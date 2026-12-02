@@ -25,6 +25,9 @@ const ClusterOverviewPage = lazy(() => import('@/features/cluster/OverviewPage')
 const NodesPage = lazy(() => import('@/features/cluster/NodesPage'))
 const ServicesPage = lazy(() => import('@/features/workload/ServicesPage'))
 const PodsPage = lazy(() => import('@/features/workload/PodsPage'))
+const UsersPage = lazy(() => import('@/features/iam/UsersPage'))
+const RolesPage = lazy(() => import('@/features/iam/RolesPage'))
+const AuditPage = lazy(() => import('@/features/iam/AuditPage'))
 const PlaceholderPage = lazy(() => import('@/app/PlaceholderPage'))
 
 /** HTTP 与 UI 状态的接线：http 层不直接依赖 store，避免循环引用。 */
@@ -99,6 +102,9 @@ export default function App() {
               <Route path="/cluster/nodes" element={<NodesPage />} />
               <Route path="/workloads/services" element={<ServicesPage />} />
               <Route path="/workloads/pods" element={<PodsPage />} />
+              <Route path="/iam/users" element={<UsersPage />} />
+              <Route path="/iam/roles" element={<RolesPage />} />
+              <Route path="/iam/audit" element={<AuditPage />} />
               <Route path="*" element={<PlaceholderPage />} />
             </Route>
           </Routes>

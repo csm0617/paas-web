@@ -7,6 +7,7 @@ import {
   Server,
   Settings,
   ShieldCheck,
+  ScrollText,
   Waypoints,
 } from 'lucide-react'
 import { logout } from '@/features/auth/api'
@@ -35,8 +36,12 @@ const NAV = [
     { to: '/workloads/config-maps', label: '配置组', icon: Settings, ready: false },
     { to: '/workloads/autoscalers', label: '自动伸缩', icon: Waypoints, ready: false },
   ] },
+  { group: '权限', items: [
+    { to: '/iam/users', label: '用户管理', icon: ShieldCheck, ready: true },
+    { to: '/iam/roles', label: '角色权限', icon: ShieldCheck, ready: true },
+    { to: '/iam/audit', label: '操作审计', icon: ScrollText, ready: true },
+  ] },
   { group: '平台', items: [
-    { to: '/iam/users', label: '用户与权限', icon: ShieldCheck, ready: false },
     { to: '/apps', label: '应用目录', icon: Boxes, ready: false },
     { to: '/registry', label: '镜像仓库', icon: Box, ready: false },
     { to: '/observability', label: '监控告警', icon: Waypoints, ready: false },
