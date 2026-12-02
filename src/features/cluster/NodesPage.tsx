@@ -16,10 +16,17 @@ import { clusterApi, type NodeView } from './api'
  */
 export default function NodesPage() {
   const [selected, setSelected] = useState<NodeView | null>(null)
+  const queryClient = useQueryClient()
   const nodes = useQuery({
     queryKey: ['cluster', 'nodes'],
     queryFn: clusterApi.nodes,
     refetchInterval: 20_000,
+  })
+
+  const scheduling = useMutation({
+    mutationFn: (input: { name: string; schedulable: boolean }) =>
+      clusterApi.setSchedulable(input.name, input.schedulable),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['cluster', 'nodes'] }),
   })
 
   return (
@@ -70,9 +77,21 @@ export default function NodesPage() {
                     {node.podCount}/{node.podCapacity}
                   </td>
                   <td className="px-4 py-2.5 text-right">
-                    <Button size="sm" variant="ghost" onClick={() => setSelected(node)}>
-                      详情
-                    </Button>
+                    <div className="flex justify-end gap-1">
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        loading={scheduling.isPending}
+                        onClick={() =>
+                          scheduling.mutate({ name: node.name, schedulable: node.unschedulable })
+                        }
+                      >
+                        {node.unschedulable ? '解除封锁' : '封锁调度'}
+                      </Button>
+                      <Button size="sm" variant="ghost" onClick={() => setSelected(node)}>
+                        详情
+                      </Button>
+                    </div>
                   </td>
                 </tr>
               ))}

@@ -40,4 +40,6 @@ export const clusterApi = {
   overview: () => api.get<ClusterOverview>('/cluster/overview'),
   nodes: () => api.get<NodeView[]>('/cluster/nodes'),
   node: (name: string) => api.get<NodeView>(`/cluster/nodes/${name}`),
+  setSchedulable: (name: string, schedulable: boolean) =>
+    api.put<void>(`/cluster/nodes/${name}/scheduling`, { schedulable }),
 }
