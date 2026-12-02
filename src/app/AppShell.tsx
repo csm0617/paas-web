@@ -48,6 +48,7 @@ const NAV = [
     { to: '/portal', label: '应用门户', icon: Package, ready: true },
     { to: '/registry', label: '镜像仓库', icon: Box, ready: true },
     { to: '/observability', label: '监控告警', icon: Activity, ready: true },
+    { to: '/platform', label: '平台设置', icon: Settings, ready: true },
   ] },
 ] as const
 
