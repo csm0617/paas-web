@@ -1,5 +1,6 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom'
 import {
+  Activity,
   Boxes,
   Box,
   LayoutDashboard,
@@ -46,7 +47,7 @@ const NAV = [
     { to: '/apps', label: '应用目录', icon: Boxes, ready: true },
     { to: '/portal', label: '应用门户', icon: Package, ready: true },
     { to: '/registry', label: '镜像仓库', icon: Box, ready: true },
-    { to: '/observability', label: '监控告警', icon: Waypoints, ready: false },
+    { to: '/observability', label: '监控告警', icon: Activity, ready: true },
   ] },
 ] as const
 
