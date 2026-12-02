@@ -4,6 +4,7 @@ import {
   Box,
   LayoutDashboard,
   LogOut,
+  Package,
   Server,
   Settings,
   ShieldCheck,
@@ -42,7 +43,8 @@ const NAV = [
     { to: '/iam/audit', label: '操作审计', icon: ScrollText, ready: true },
   ] },
   { group: '平台', items: [
-    { to: '/apps', label: '应用目录', icon: Boxes, ready: false },
+    { to: '/apps', label: '应用目录', icon: Boxes, ready: true },
+    { to: '/portal', label: '应用门户', icon: Package, ready: true },
     { to: '/registry', label: '镜像仓库', icon: Box, ready: false },
     { to: '/observability', label: '监控告警', icon: Waypoints, ready: false },
   ] },
