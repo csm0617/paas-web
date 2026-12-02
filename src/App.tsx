@@ -30,6 +30,7 @@ const RolesPage = lazy(() => import('@/features/iam/RolesPage'))
 const AuditPage = lazy(() => import('@/features/iam/AuditPage'))
 const AppsPage = lazy(() => import('@/features/app/AppsPage'))
 const PortalPage = lazy(() => import('@/features/app/PortalPage'))
+const RegistryPage = lazy(() => import('@/features/registry/RegistryPage'))
 const PlaceholderPage = lazy(() => import('@/app/PlaceholderPage'))
 
 /** HTTP 与 UI 状态的接线：http 层不直接依赖 store，避免循环引用。 */
@@ -109,6 +110,7 @@ export default function App() {
               <Route path="/iam/audit" element={<AuditPage />} />
               <Route path="/apps" element={<AppsPage />} />
               <Route path="/portal" element={<PortalPage />} />
+              <Route path="/registry" element={<RegistryPage />} />
               <Route path="*" element={<PlaceholderPage />} />
             </Route>
           </Routes>
