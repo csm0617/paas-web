@@ -118,10 +118,25 @@ export interface CreateServiceInput {
   ports: Array<{ containerPort: number; servicePort?: number; protocol?: string }>
 }
 
+/** 服务的变更记录（来自审计表，按 target 精确匹配）。 */
+export interface ServiceChange {
+  id: number
+  actorName: string | null
+  roleName: string | null
+  module: string
+  action: string
+  target: string
+  detail: Record<string, unknown>
+  ip: string | null
+  createdAt: string | null
+}
+
 export const workloadApi = {
   services: (keyword?: string) =>
     api.get<ServiceSummary[]>('/workloads/services', { keyword }),
   service: (name: string) => api.get<ServiceDetail>(`/workloads/services/${name}`),
+  serviceChanges: (name: string, limit = 30) =>
+    api.get<ServiceChange[]>(`/workloads/services/${name}/changes`, { limit }),
   create: (input: CreateServiceInput) => api.post<ServiceDetail>('/workloads/services', input),
   remove: (name: string) => api.del<void>(`/workloads/services/${name}`),
   scale: (name: string, replicas: number) =>

@@ -4,7 +4,7 @@ import { Box, Container, Eye, EyeOff, RefreshCw } from 'lucide-react'
 import { Badge, Button, Drawer, KV, SectionTitle, StatusDot } from '@/components/ui'
 import { formatDate } from '@/lib/format'
 import { errorMessage } from '@/shared/api/http'
-import { workloadApi, type ServiceState } from './api'
+import { workloadApi, type ServiceChange, type ServiceState } from './api'
 
 /**
  * 服务详情抽屉。
@@ -61,6 +61,14 @@ export function ServiceDetailDrawer({
     queryFn: () => workloadApi.pods({ service: name! }),
     enabled: !!name && open,
     refetchInterval: 10_000,
+  })
+
+  // 变更历史单独查：它来自审计表，与集群状态无关，
+  // 也没必要跟着 Pod 的 10s 轮询一起刷
+  const changes = useQuery({
+    queryKey: ['workload', 'service-changes', name],
+    queryFn: () => workloadApi.serviceChanges(name!, 30),
+    enabled: !!name && open,
   })
 
   const data = detail.data
@@ -260,6 +268,50 @@ export function ServiceDetailDrawer({
               </div>
             </section>
           )}
+
+          <section>
+            <SectionTitle>变更历史</SectionTitle>
+            {changes.isLoading && (
+              <div className="mt-2 text-[12px] text-mute">正在读取…</div>
+            )}
+            {changes.isError && (
+              <div className="mt-2 text-[12px] text-[#e08b8b]">{errorMessage(changes.error)}</div>
+            )}
+            {changes.data && changes.data.length === 0 && (
+              <div className="mt-2 text-[12px] text-mute">
+                还没有通过平台做过的变更（集群上的手工改动不会出现在这里）
+              </div>
+            )}
+            {changes.data && changes.data.length > 0 && (
+              <div className="mt-2 overflow-x-auto border border-line">
+                <table className="w-full border-collapse text-[12px]">
+                  <thead>
+                    <tr className="border-b border-line bg-paper-3 text-left text-[11px] uppercase tracking-wider text-mute">
+                      <th className="px-3 py-1.5 font-medium">时间</th>
+                      <th className="px-3 py-1.5 font-medium">动作</th>
+                      <th className="px-3 py-1.5 font-medium">说明</th>
+                      <th className="px-3 py-1.5 font-medium">操作人</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {changes.data.map((item) => (
+                      <tr key={item.id} className="border-b border-line/60 last:border-0">
+                        <td className="mono px-3 py-1.5 text-mute">{formatDate(item.createdAt)}</td>
+                        <td className="px-3 py-1.5 text-ink">{actionText(item.action)}</td>
+                        <td className="px-3 py-1.5 text-ink-3">{describeChange(item)}</td>
+                        <td className="whitespace-nowrap px-3 py-1.5 text-ink-3">
+                          {item.actorName || '—'}
+                          {item.roleName && (
+                            <span className="ml-1 text-[11px] text-mute">{item.roleName}</span>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </section>
         </div>
       )}
 
@@ -270,6 +322,60 @@ export function ServiceDetailDrawer({
       )}
     </Drawer>
   )
+}
+
+const ACTION_TEXT: Record<string, string> = {
+  CREATE: '创建',
+  UPDATE: '更新',
+  DELETE: '删除',
+  SCALE: '扩缩容',
+  ROLLOUT: '换镜像',
+  RESTART: '重启',
+  APPLY_MANIFEST: '应用 YAML',
+}
+
+function actionText(action: string) {
+  return ACTION_TEXT[action] ?? action
+}
+
+/**
+ * 把审计明细翻译成一句人话。
+ *
+ * <p>明细的字段名按动作各不相同（扩缩容是 from/to，换镜像是 fromImage/toImage），
+ * 所以这里按动作分支；遇到未知动作退回「键=值」拼接，
+ * 至少保证新动作上线后旧前端不会白屏。</p>
+ */
+function describeChange(change: ServiceChange) {
+  const d = change.detail ?? {}
+  switch (change.action) {
+    case 'SCALE':
+      return d.changed === false
+        ? `副本 ${d.from} → ${d.to}（无变化）`
+        : `副本 ${d.from} → ${d.to}`
+    case 'ROLLOUT':
+      return d.changed === false
+        ? `镜像未变（${shortImage(d.toImage)}）`
+        : `${shortImage(d.fromImage)} → ${shortImage(d.toImage)}`
+    case 'RESTART':
+      return '滚动重启'
+    case 'CREATE':
+      return `创建 · ${shortImage(d.image)} · ${d.replicas} 副本`
+    case 'DELETE':
+      return `删除（原有 ${d.replicas} 副本）`
+    case 'APPLY_MANIFEST':
+      return `应用 YAML · ${shortImage(d.image)}`
+    default:
+      return Object.entries(d)
+        .map(([key, value]) => `${key}=${String(value)}`)
+        .join(' ')
+  }
+}
+
+/** 镜像去掉仓库前缀，只留 name:tag —— 一屏里能放下，也够认出是哪个版本。 */
+function shortImage(image: unknown) {
+  if (typeof image !== 'string' || !image) return '—'
+  const slash = image.lastIndexOf('/')
+  return slash >= 0 ? image.slice(slash + 1) : image
 }
 
 /**
