@@ -1,56 +1,29 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
-import { Boxes, ChevronDown, ChevronRight, RefreshCw, RotateCcw } from 'lucide-react'
-import { Sparkline } from '@/components/charts'
-import { Button, EmptyState, PageHeader, Stat, StatusDot } from '@/components/ui'
-import { formatDate } from '@/lib/format'
+import { ChevronDown, ChevronRight, RefreshCw, RotateCcw } from 'lucide-react'
+import { Button, PageHeader, StatusDot } from '@/components/ui'
 import { errorMessage } from '@/shared/api/http'
 import { observabilityApi } from '../observability/api'
 import { frameworkApi, type FrameworkComponent, type FrameworkStatus } from './api'
 
 /**
- * 框架服务页。
+ * 框架服务：平台自身组件与中间件的运行状态。
  *
- * <p><b>「框架服务」指什么</b>：支撑平台运行的那一层——控制平面、控制台、认证网关，
- * 以及数据库、缓存、消息队列、对象存储、镜像仓库、入口网关这些中间件。
- * 不含用户部署的业务应用（在「工作负载」里），也不含 calico/coredns 这类
- * 由集群发行版负责的组件。</p>
+ * <p><b>版式</b>：单列表格，按工作负载类型分段。控制台的任务是「找到异常那一行并处理」，
+ * 表格的列对齐比卡片网格更适合扫视——卡片会把同名字段散落到不同位置。</p>
  *
- * <p><b>为什么按类别分组而不是一张长表</b>：这张表的用途是「一眼看出哪一层出了问题」。
- * 二十个组件平铺时，「数据库挂了」和「Kafka 挂了」的视觉权重一样；
- * 按 数据 / 消息 / 存储 分段之后，问题出在哪一层立刻可见。</p>
- *
- * <p><b>为什么点开是行内展开</b>：组件详情只有 Pod 列表与镜像，属于「扫一眼」的信息，
- * 没必要为它遮住整个列表。</p>
+ * <p><b>字号只三档</b>：页面标题 18、正文 14、表头与次要信息 12。
+ * 用 10px/11px 换密度，代价是可读性，观感上也像没做完的后台。</p>
  *
  * @author lyra-cloud
  */
-/**
- * 按工作负载类型分组，与厂商控制台的划分一致。
- *
- * <p>这个维度回答的是「升级或重启时会影响谁」：Deployment 挂一个还能靠副本顶住，
- * DaemonSet 一挂就是整片节点。业务类别（数据/消息/存储）作为卡片上的标签保留，
- * 用来快速定位「哪一层出了故障」。</p>
- */
-const KINDS: Array<{ key: string; label: string; hint: string }> = [
-  { key: 'Deployment', label: '无状态服务', hint: 'Deployment · 副本可水平扩展' },
-  { key: 'DaemonSet', label: '节点代理', hint: 'DaemonSet · 每个节点一个实例' },
-  { key: 'StatefulSet', label: '有状态服务', hint: 'StatefulSet · 稳定标识与存储' },
+const KINDS: Array<{ key: string; label: string; note: string }> = [
+  { key: 'Deployment', label: '无状态服务', note: '副本可水平扩展' },
+  { key: 'DaemonSet', label: '节点代理', note: '每个节点一个实例' },
+  { key: 'StatefulSet', label: '有状态服务', note: '固定标识与存储' },
 ]
 
-/** 业务类别标签的显示名，与后端 category 枚举对应。 */
-const CATEGORY_LABELS: Record<string, string> = {
-  CORE: '核心',
-  DATA: '数据',
-  MESSAGING: '消息',
-  STORAGE: '存储',
-  NETWORK: '网络',
-  REGISTRY: '镜像',
-  REMOTE: '远程',
-  OBSERVABILITY: '可观测',
-}
-
-const STATUS_META: Record<FrameworkStatus, { tone: 'ok' | 'warn' | 'bad' | 'idle'; label: string }> = {
+const STATUS: Record<FrameworkStatus, { tone: 'ok' | 'warn' | 'bad' | 'idle'; label: string }> = {
   RUNNING: { tone: 'ok', label: '运行中' },
   DEGRADED: { tone: 'warn', label: '部分就绪' },
   STOPPED: { tone: 'idle', label: '已停止' },
@@ -58,7 +31,9 @@ const STATUS_META: Record<FrameworkStatus, { tone: 'ok' | 'warn' | 'bad' | 'idle
 }
 
 export default function FrameworkPage() {
-  const [expanded, setExpanded] = useState<string>('')
+  const queryClient = useQueryClient()
+  const [expanded, setExpanded] = useState('')
+  const [message, setMessage] = useState('')
 
   const components = useQuery({
     queryKey: ['framework', 'services'],
@@ -66,16 +41,24 @@ export default function FrameworkPage() {
     refetchInterval: 30_000,
   })
 
+  const restart = useMutation({
+    mutationFn: (input: { key: string; name: string }) => frameworkApi.restart(input.key),
+    onSuccess: () => {
+      setMessage('')
+      void queryClient.invalidateQueries({ queryKey: ['framework'] })
+    },
+    onError: (error) => setMessage(errorMessage(error)),
+  })
+
   const list = components.data ?? []
   const running = list.filter((item) => item.status === 'RUNNING').length
-  const degraded = list.filter((item) => item.status === 'DEGRADED').length
-  const missing = list.filter((item) => item.status === 'MISSING' || item.status === 'STOPPED').length
+  const abnormal = list.length - running
 
   return (
     <div className="p-5">
       <PageHeader
         title="框架服务"
-        description="平台自身组件与中间件的运行状态；部署与升级由平台的发布流程负责，此处只读"
+        description="平台自身组件与中间件，确认它们是否在正常运行"
         actions={
           <Button size="sm" onClick={() => components.refetch()} loading={components.isFetching}>
             <RefreshCw size={13} /> 刷新
@@ -84,262 +67,226 @@ export default function FrameworkPage() {
       />
 
       {components.isError && (
-        <div className="mt-3 border border-[#7a3b3b] bg-[#2a1414] px-3 py-2 text-[12px] text-[#e08b8b]">
+        <div className="mt-4 border border-[#7a3b3b] bg-[#2a1414] px-4 py-3 text-sm text-[#e08b8b]">
           {errorMessage(components.error)}
         </div>
       )}
+      {message && (
+        <div className="mt-4 border border-[#7a3b3b] bg-[#2a1414] px-4 py-3 text-sm text-[#e08b8b]">
+          {message}
+        </div>
+      )}
 
-      <div className="mt-4 grid grid-cols-4 gap-3">
-        <Stat className="bg-paper" label="组件总数" value={String(list.length)} hint="按平台清单统计" />
-        <Stat className="bg-paper" label="运行中" value={String(running)} hint="全部副本就绪" />
-        <Stat
-          className="bg-paper"
-          label="部分就绪"
-          value={String(degraded)}
-          hint="有副本但未全部就绪"
-          accent={degraded > 0}
-        />
-        <Stat
-          className="bg-paper"
-          label="未运行"
-          value={String(missing)}
-          hint="未部署或副本为 0"
-          accent={missing > 0}
+      {/* 统计压成一行：这里只有四个数字，四张卡会白占掉首屏三分之一 */}
+      <div className="mt-5 flex items-center gap-10 border-b border-line pb-4">
+        <Metric label="组件" value={list.length} />
+        <Metric label="运行中" value={running} />
+        <Metric label="异常" value={abnormal} emphasis={abnormal > 0} />
+        <Metric
+          label="节点代理"
+          value={list.filter((item) => item.kind === 'DaemonSet').length}
         />
       </div>
 
       {list.length === 0 && !components.isLoading && (
-        <div className="mt-4 border border-line">
-          <EmptyState
-            icon={<Boxes size={20} strokeWidth={1.2} />}
-            title="没有可读的框架组件"
-            description="检查 lyra.framework.components 配置与集群连通性"
-          />
-        </div>
+        <div className="mt-10 text-center text-sm text-mute">没有可读取的组件</div>
       )}
 
-      <div className="mt-5 space-y-6">
-        {KINDS.map((kind) => {
-          const items = list.filter((item) => item.kind === kind.key)
-          if (items.length === 0) return null
-          const unhealthy = items.filter(
-            (item) => item.status === 'DEGRADED' || item.status === 'MISSING' || item.status === 'STOPPED',
-          ).length
-          return (
-            <section key={kind.key}>
-              <div className="mb-2 flex items-baseline gap-2">
-                <h2 className="text-[12px] font-medium uppercase tracking-wider text-ink-3">
-                  {kind.label}
-                </h2>
-                <span className="text-[11px] text-mute">{kind.hint}</span>
-                <span className="mono text-[11px] text-mute">{items.length}</span>
-                {unhealthy > 0 && (
-                  <span className="text-[11px] text-[#e0a06b]">{unhealthy} 个异常</span>
-                )}
-              </div>
+      {KINDS.map((kind) => {
+        const items = list.filter((item) => item.kind === kind.key)
+        if (items.length === 0) return null
 
-              <div className="grid grid-cols-3 items-start gap-2">
+        return (
+          <section key={kind.key} className="mt-8">
+            <div className="flex items-baseline gap-3">
+              <h2 className="text-sm font-medium text-ink">{kind.label}</h2>
+              <span className="text-xs text-mute">{kind.note}</span>
+              <span className="ml-auto text-xs text-mute">{items.length} 个</span>
+            </div>
+
+            <table className="mt-2 w-full border-collapse">
+              <thead>
+                <tr className="border-b border-line text-left text-xs text-mute">
+                  <th className="py-2 pl-1 pr-4 font-normal">名称</th>
+                  <th className="px-4 py-2 font-normal">命名空间</th>
+                  <th className="w-[80px] px-4 py-2 font-normal">副本</th>
+                  <th className="w-[110px] px-4 py-2 font-normal">状态</th>
+                  <th className="w-[210px] px-4 py-2 font-normal">版本</th>
+                  <th className="w-[110px] py-2 pl-4 pr-1 text-right font-normal">操作</th>
+                </tr>
+              </thead>
+              <tbody>
                 {items.map((item) => (
-                  <ComponentCard
+                  <Row
                     key={item.key}
                     item={item}
                     open={expanded === item.key}
                     onToggle={() => setExpanded(expanded === item.key ? '' : item.key)}
+                    onRestart={() => {
+                      if (window.confirm(`滚动重启「${item.name}」？重启期间该组件不可用。`)) {
+                        setMessage('')
+                        restart.mutate({ key: item.key, name: item.name })
+                      }
+                    }}
                   />
                 ))}
-              </div>
-            </section>
-          )
-        })}
-      </div>
-
-      <p className="mt-5 text-[11px] leading-relaxed text-mute">
-        按工作负载类型分组：节点代理出问题会影响整片节点，无状态服务则由副本顶着。
-        按工作负载类型分组：节点代理出问题会影响整片节点，无状态服务则由副本顶着。
-        组件清单来自 <span className="mono">lyra.framework.components</span> 配置；
-        清单里有、集群里没有时显示「未部署」，这与「跑挂了」是两种不同的状态。
-      </p>
+              </tbody>
+            </table>
+          </section>
+        )
+      })}
     </div>
   )
 }
 
-function ComponentCard({
+function Metric({ label, value, emphasis }: { label: string; value: number; emphasis?: boolean }) {
+  return (
+    <div className="flex items-baseline gap-2">
+      <span className="text-xs text-mute">{label}</span>
+      <span className={`num text-xl font-medium ${emphasis ? 'text-[#c9734f]' : 'text-ink'}`}>
+        {value}
+      </span>
+    </div>
+  )
+}
+
+function Row({
   item,
   open,
   onToggle,
+  onRestart,
 }: {
   item: FrameworkComponent
   open: boolean
   onToggle: () => void
+  onRestart: () => void
 }) {
-  const meta = STATUS_META[item.status]
+  const meta = STATUS[item.status]
+  const clickable = item.status !== 'MISSING'
+
   return (
-    <div className="border border-line bg-paper">
-      <button
-        type="button"
-        onClick={onToggle}
-        className="flex w-full items-start justify-between gap-2 px-3 py-2.5 text-left transition-colors hover:bg-paper-2"
+    <>
+      <tr
+        className={`border-b border-line/70 ${clickable ? 'cursor-pointer hover:bg-paper-2' : ''}`}
+        onClick={clickable ? onToggle : undefined}
       >
-        <div className="min-w-0">
-          <div className="flex items-center gap-1.5">
-            <StatusDot tone={meta.tone} pulse={item.status === 'DEGRADED'} />
-            <span className="truncate text-[13px] text-ink">{item.name}</span>
-          </div>
-          <div className="mono mt-0.5 flex items-center gap-1.5 truncate text-[11px] text-mute">
-            <span className="flex-none border border-line bg-paper-3 px-1 text-[10px] text-ink-3">
-              {CATEGORY_LABELS[item.category] ?? item.category}
+        <td className="py-3 pl-1 pr-4">
+          <div className="flex items-center gap-2">
+            <span className="w-3 flex-none text-mute">
+              {clickable && (open ? <ChevronDown size={13} /> : <ChevronRight size={13} />)}
             </span>
-            <span className="truncate">{item.namespace}/{item.resource}</span>
+            <div className="min-w-0">
+              <div className="truncate text-sm text-ink">{item.name}</div>
+              <div className="mono truncate text-xs text-mute">{item.resource}</div>
+            </div>
           </div>
-        </div>
-        <div className="flex flex-none items-center gap-1.5">
-          <span className="text-[11px] text-ink-3">{meta.label}</span>
-          {open ? (
-            <ChevronDown size={12} className="text-mute" />
-          ) : (
-            <ChevronRight size={12} className="text-mute" />
-          )}
-        </div>
-      </button>
-
-      <div className="flex items-center justify-between border-t border-line/60 px-3 py-1.5 text-[11px]">
-        <span className="mono text-ink-3">{item.version || '—'}</span>
-        <span className="text-mute">
-          {item.replicas > 0 ? `${item.readyReplicas}/${item.replicas} 副本` : '无副本'}
-          {item.ports.length > 0 && <span className="mono ml-1">:{item.ports[0]}</span>}
-        </span>
-      </div>
-
-      {open && <ComponentDetail item={item} />}
-    </div>
-  )
-}
-
-function Row({ label, value, mono }: { label: string; value: string; mono?: boolean }) {
-  return (
-    <div className="flex gap-2">
-      <span className="w-[52px] flex-none text-mute">{label}</span>
-      <span className={`min-w-0 flex-1 break-all text-ink-3 ${mono ? 'mono' : ''}`}>{value}</span>
-    </div>
-  )
-}
-
-/**
- * 组件展开区：使用率、容器实例与重启。
- *
- * <p>指标按 Pod 名前缀匹配（{@code pod=~"key-.*"}），不依赖 deployment 展开后的
- * ReplicaSet 名——那样每次发布都要重新推断。前缀匹配对 Deployment 与 DaemonSet
- * 都成立，因为它俩的 Pod 名都以工作负载名开头。</p>
- */
-function ComponentDetail({ item }: { item: FrameworkComponent }) {
-  const queryClient = useQueryClient()
-  const [message, setMessage] = useState('')
-
-  // 不加 container 过滤：这套 cadvisor 的序列上根本没有 container 标签，
-  // `container!=""` 对缺失标签求值为 false，会把所有序列过滤空（踩过）
-  const selector = `namespace="${item.namespace}",pod=~"${item.resource}-.*"`
-  const cpuExpr = `sum(rate(container_cpu_usage_seconds_total{${selector}}[5m]))`
-  const memoryExpr = `sum(container_memory_working_set_bytes{${selector}}) / 1024 / 1024`
-
-  // 只有展开时才查：28 个组件全量轮询 Prometheus 会白白压垮它
-  const cpu = useRange(cpuExpr, 60, true)
-  const memory = useRange(memoryExpr, 60, true)
-
-  const cpuPoints = cpu.data?.series?.[0]?.points ?? []
-  const memoryPoints = memory.data?.series?.[0]?.points ?? []
-  const latest = (points: Array<{ value: number }>) =>
-    points.length > 0 ? points[points.length - 1].value : null
-
-  const restart = useMutation({
-    mutationFn: () => frameworkApi.restart(item.key),
-    onSuccess: () => {
-      setMessage('')
-      void queryClient.invalidateQueries({ queryKey: ['framework'] })
-    },
-    onError: (error) => setMessage(errorMessage(error)),
-  })
-
-  const confirmRestart = () => {
-    const tip = `滚动重启「${item.name}」？\n\n` +
-      (item.category === 'CORE'
-        ? '这是平台核心组件，重启期间控制台或接口会短暂不可用。'
-        : '滚动期间该组件不可用，正在使用它的业务会受影响。')
-    if (window.confirm(tip)) {
-      restart.mutate()
-    }
-  }
-
-  const cpuValue = latest(cpuPoints)
-  const memoryValue = latest(memoryPoints)
-
-  return (
-    <div className="space-y-2 border-t border-line bg-paper-3 px-3 py-2 text-[11px]">
-      <div className="grid grid-cols-2 gap-2">
-        <div>
-          <div className="text-mute">CPU（1h）</div>
-          <div className="mono text-[12px] text-ink-3">
-            {cpuValue === null ? '—' : `${cpuValue.toFixed(2)} 核`}
+        </td>
+        <td className="mono px-4 py-3 text-xs text-ink-3">{item.namespace}</td>
+        <td className="num px-4 py-3 text-sm text-ink-3">
+          {item.replicas > 0 ? `${item.readyReplicas}/${item.replicas}` : '—'}
+        </td>
+        <td className="px-4 py-3">
+          <span className="flex items-center gap-2 text-sm text-ink-3">
+            <StatusDot tone={meta.tone} pulse={item.status === 'DEGRADED'} />
+            {meta.label}
+          </span>
+        </td>
+        <td className="px-4 py-3">
+          {/* 版本号可能很长（含 arm64 之类的后缀），截断但不换行：
+              换行会把整行撑高，破坏表格的横向节奏 */}
+          <div className="mono truncate text-xs text-ink-3" title={item.version || ''}>
+            {item.version || '—'}
           </div>
-          <Sparkline data={cpuPoints.map((point) => point.value)} height={26} color="#5aa9c9" />
-        </div>
-        <div>
-          <div className="text-mute">内存（1h）</div>
-          <div className="mono text-[12px] text-ink-3">
-            {memoryValue === null ? '—' : `${memoryValue.toFixed(0)} MiB`}
-          </div>
-          <Sparkline data={memoryPoints.map((point) => point.value)} height={26} color="#7ec699" />
-        </div>
-      </div>
-
-      <Row label="镜像" value={item.image || '—'} mono />
-      <Row label="类型" value={`${item.kind} · ${item.namespace}/${item.resource}`} mono />
-      {item.clusterIp && <Row label="集群 IP" value={item.clusterIp} mono />}
-      {item.createdAt && <Row label="创建" value={formatDate(item.createdAt)} mono />}
-
-      <div>
-        <div className="mb-1 flex items-center justify-between">
-          <span className="text-mute">容器实例</span>
+        </td>
+        <td className="py-3 pl-4 pr-1 text-right">
           <Button
             size="sm"
             variant="ghost"
-            loading={restart.isPending}
-            onClick={confirmRestart}
             disabled={item.status === 'MISSING'}
+            onClick={(event) => {
+              event.stopPropagation()
+              onRestart()
+            }}
           >
-            <RotateCcw size={11} /> 重启
+            <RotateCcw size={12} /> 重启
           </Button>
-        </div>
+        </td>
+      </tr>
+
+      {open && (
+        <tr className="border-b border-line/70 bg-paper-2">
+          <td colSpan={6} className="px-4 py-4 pl-9">
+            <Detail item={item} />
+          </td>
+        </tr>
+      )}
+    </>
+  )
+}
+
+/** 展开区：使用率、镜像与实例。信息分两列，避免一行拉得过长。 */
+function Detail({ item }: { item: FrameworkComponent }) {
+  const selector = `namespace="${item.namespace}",pod=~"${item.resource}-.*"`
+  const cpu = useRange(`sum(rate(container_cpu_usage_seconds_total{${selector}}[5m]))`)
+  const memory = useRange(`sum(container_memory_working_set_bytes{${selector}}) / 1024 / 1024`)
+
+  const latest = (points?: Array<{ value: number }>) =>
+    points && points.length > 0 ? points[points.length - 1].value : null
+  const cpuValue = latest(cpu.data?.series?.[0]?.points)
+  const memoryValue = latest(memory.data?.series?.[0]?.points)
+
+  return (
+    <div className="grid grid-cols-2 gap-x-12 gap-y-3">
+      <Field label="镜像" value={item.image || '—'} mono />
+      <Field label="集群 IP" value={item.clusterIp || '—'} mono />
+      <Field label="CPU" value={cpuValue === null ? '—' : `${cpuValue.toFixed(2)} 核`} mono />
+      <Field label="内存" value={memoryValue === null ? '—' : `${memoryValue.toFixed(0)} MiB`} mono />
+
+      <div className="col-span-2 mt-1">
+        <div className="mb-2 text-xs text-mute">容器实例</div>
         {item.pods.length === 0 ? (
-          <div className="text-mute">没有匹配的 Pod</div>
+          <div className="text-sm text-mute">没有匹配的实例</div>
         ) : (
-          <div className="space-y-1">
-            {item.pods.map((pod) => (
-              <div key={pod.name} className="flex items-center justify-between gap-2">
-                <span className="mono min-w-0 flex-1 truncate text-ink-3" title={pod.name}>
-                  {pod.name}
-                </span>
-                <span className="flex flex-none items-center gap-1">
-                  <StatusDot tone={pod.ready ? 'ok' : 'warn'} />
-                  <span className="text-mute">{pod.phase || '—'}</span>
-                  {pod.restarts > 0 && <span className="text-[#e0a06b]">重启 {pod.restarts}</span>}
-                </span>
-              </div>
-            ))}
-          </div>
+          <table className="w-full border-collapse">
+            <tbody>
+              {item.pods.map((pod) => (
+                <tr key={pod.name} className="border-t border-line/60">
+                  <td className="mono py-2 pr-4 text-xs text-ink-3">{pod.name}</td>
+                  <td className="w-[100px] py-2 pr-4 text-xs text-ink-3">
+                    <span className="flex items-center gap-2">
+                      <StatusDot tone={pod.ready ? 'ok' : 'warn'} />
+                      {pod.phase || '—'}
+                    </span>
+                  </td>
+                  <td className="mono w-[130px] py-2 pr-4 text-xs text-mute">{pod.node || '—'}</td>
+                  <td className="w-[90px] py-2 text-right text-xs text-mute">
+                    {pod.restarts > 0 ? `重启 ${pod.restarts}` : '—'}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
         )}
       </div>
-
-      {message && <div className="text-[#e08b8b]">{message}</div>}
     </div>
   )
 }
 
-/** 一小时区间的曲线；30 秒刷新足够看出趋势，不必更高频。 */
-function useRange(expression: string, step: number, enabled: boolean) {
+function Field({ label, value, mono }: { label: string; value: string; mono?: boolean }) {
+  return (
+    <div className="flex gap-3">
+      <span className="w-[60px] flex-none text-xs text-mute">{label}</span>
+      <span className={`min-w-0 flex-1 break-all text-sm text-ink-3 ${mono ? 'mono' : ''}`}>
+        {value}
+      </span>
+    </div>
+  )
+}
+
+function useRange(expression: string) {
   return useQuery({
-    queryKey: ['observability', 'range', expression, step],
-    queryFn: () => observabilityApi.queryRange(expression, step),
-    enabled,
+    queryKey: ['observability', 'range', expression, 60],
+    queryFn: () => observabilityApi.queryRange(expression, 60),
     refetchInterval: 30_000,
   })
 }
