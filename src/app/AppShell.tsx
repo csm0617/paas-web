@@ -14,6 +14,7 @@ import {
   ScrollText,
   BadgeCheck,
   FolderOpen,
+  HardDrive,
   Waypoints,
 } from 'lucide-react'
 import { logout } from '@/features/auth/api'
@@ -36,6 +37,7 @@ const NAV = [
     { to: '/cluster/overview', label: '集群概览', icon: LayoutDashboard, ready: true },
     { to: '/cluster/nodes', label: '节点管理', icon: Server, ready: true },
     { to: '/cluster/events', label: '集群事件', icon: Activity, ready: true },
+    { to: '/cluster/storage', label: '存储卷', icon: HardDrive, ready: true },
   ] },
   { group: '工作负载', items: [
     { to: '/workloads/services', label: '应用服务', icon: Boxes, ready: true },
