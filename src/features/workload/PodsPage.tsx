@@ -1,17 +1,24 @@
 import { useQuery } from '@tanstack/react-query'
-import { useState } from 'react'
-import { Box, RefreshCw, ScrollText } from 'lucide-react'
-import { Button, Drawer, EmptyState, Input, PageHeader, Panel, StatusDot } from '@/components/ui'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { ArrowDownToLine, Box, Eraser, RefreshCw, ScrollText } from 'lucide-react'
+import { Button, Drawer, EmptyState, InlineError, Input, PageHeader, Panel, Select, StatusDot } from '@/components/ui'
 import { formatDate } from '@/lib/format'
 import { errorMessage } from '@/shared/api/http'
 import { workloadApi, type PodView } from './api'
+import { usePodLogStream, type PodLogStatus } from './usePodLogStream'
 
 /**
  * 容器实例页。
  *
  * <p>列表 15 秒轮询，比服务页更频繁：Pod 是排障时最常盯的对象，
- * 重启与状态翻转需要尽快反映。日志用抽屉按需拉取最近 300 行，
- * 持续跟踪留给 WebSocket，避免浏览器为了看日志反复轮询整段文本。</p>
+ * 重启与状态翻转需要尽快反映。</p>
+ *
+ * <p><b>日志走 WebSocket</b>：抽屉打开即建立一条只读流，服务端先回放最近 300 行
+ * 再持续跟踪。相比按间隔重新拉整段文本，这种方式不会重复传输已看过的内容，
+ * 空窗期也短（断线时由 hook 自行退避重连）。</p>
+ *
+ * <p><b>自动滚动</b>：默认贴底跟随，用户一往上翻就停止跟随，
+ * 并给出「回到底部」按钮——否则新日志会把人正在看的那一行顶走。</p>
  *
  * @author lyra-cloud
  */
@@ -19,6 +26,7 @@ export default function PodsPage() {
   const [service, setService] = useState('')
   const [keyword, setKeyword] = useState('')
   const [logPod, setLogPod] = useState<PodView | null>(null)
+  const [container, setContainer] = useState('')
 
   const pods = useQuery({
     queryKey: ['workload', 'pods', service, keyword],
@@ -26,11 +34,41 @@ export default function PodsPage() {
     refetchInterval: 15_000,
   })
 
-  const logs = useQuery({
-    queryKey: ['workload', 'pod-logs', logPod?.namespace, logPod?.name],
-    queryFn: () => workloadApi.podLogs(logPod!.namespace, logPod!.name, undefined, 300),
+  const log = usePodLogStream({
+    namespace: logPod?.namespace ?? '',
+    pod: logPod?.name ?? '',
+    container: container || undefined,
+    tailLines: 300,
     enabled: !!logPod,
   })
+
+  const logRef = useRef<HTMLPreElement>(null)
+  const [stick, setStick] = useState(true)
+
+  // 贴底时随新行滚动；不贴底说明用户正在往回翻，不能抢滚动位置
+  useEffect(() => {
+    const el = logRef.current
+    if (!el || !stick) return
+    el.scrollTop = el.scrollHeight
+  }, [log.lines, stick])
+
+  const openLogs = (pod: PodView) => {
+    setStick(true)
+    setContainer(pod.containers[0]?.name ?? '')
+    setLogPod(pod)
+  }
+
+  const containerOptions = useMemo(
+    () => (logPod?.containers ?? []).map((item) => ({ value: item.name, label: item.name })),
+    [logPod],
+  )
+
+  const onScroll = () => {
+    const el = logRef.current
+    if (!el) return
+    // 24px 容差：亚像素滚动与行高取整会让「刚好到底」差几个像素
+    setStick(el.scrollHeight - el.scrollTop - el.clientHeight < 24)
+  }
 
   return (
     <div className="p-5">
@@ -95,7 +133,7 @@ export default function PodsPage() {
                 <td className="num px-4 py-2.5 text-right">{pod.restartCount}</td>
                 <td className="mono px-4 py-2.5 text-[12px] text-mute">{formatDate(pod.createdAt)}</td>
                 <td className="px-4 py-2.5 text-right">
-                  <Button size="sm" variant="ghost" onClick={() => setLogPod(pod)}>
+                  <Button size="sm" variant="ghost" onClick={() => openLogs(pod)}>
                     <ScrollText size={13} /> 日志
                   </Button>
                 </td>
@@ -116,17 +154,84 @@ export default function PodsPage() {
         open={!!logPod}
         onOpenChange={(open) => !open && setLogPod(null)}
         title={logPod?.name || ''}
-        kicker="容器日志 · 最近 300 行"
-        width={860}
+        kicker="容器日志 · 实时"
+        description={logPod ? `${logPod.namespace} · ${logPod.nodeName || '未调度'}` : undefined}
+        width={920}
+        actions={
+          <div className="flex items-center gap-2">
+            {containerOptions.length > 0 && (
+              <Select
+                value={container}
+                options={containerOptions}
+                onChange={setContainer}
+                searchable={false}
+                className="h-[26px] w-[150px] text-[12px]"
+              />
+            )}
+            <StreamState status={log.status} />
+            <Button size="sm" variant="ghost" onClick={log.clear} title="清空当前缓冲区">
+              <Eraser size={13} /> 清空
+            </Button>
+          </div>
+        }
       >
-        {logs.isLoading && <div className="text-[13px] text-mute">正在读取日志…</div>}
-        {logs.isError && <div className="text-[13px] text-signal">{errorMessage(logs.error)}</div>}
-        {logs.data && (
-          <pre className="mono max-h-[70vh] overflow-auto whitespace-pre-wrap break-all border border-line bg-[#071722] p-3 text-[12px] leading-relaxed text-[#c7dbe8]">
-            {logs.data.content || '（暂无日志输出）'}
-          </pre>
+        {log.error && (
+          <div className="mb-2">
+            <InlineError message={log.error} onRetry={log.reconnect} />
+          </div>
         )}
+
+        <div className="relative">
+          <pre
+            ref={logRef}
+            onScroll={onScroll}
+            className="mono h-[70vh] overflow-auto whitespace-pre-wrap break-all border border-line bg-[#071722] p-3 text-[12px] leading-relaxed text-[#c7dbe8]"
+          >
+            {log.lines.length > 0
+              ? log.lines.join('\n')
+              : log.status === 'connecting'
+                ? '正在建立日志连接…'
+                : '（暂无日志输出）'}
+          </pre>
+
+          {!stick && log.lines.length > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                const el = logRef.current
+                if (el) el.scrollTop = el.scrollHeight
+                setStick(true)
+              }}
+              className="absolute bottom-3 right-4 inline-flex items-center gap-1 border border-line-strong bg-paper-2 px-2 py-1 text-[11px] text-ink-3 shadow-lg hover:text-ink"
+            >
+              <ArrowDownToLine size={12} /> 回到底部
+            </button>
+          )}
+        </div>
+
+        <div className="mt-1.5 flex items-center justify-between text-[11px] text-mute">
+          <span className="mono">{log.lines.length} 行</span>
+          <span>{stick ? '跟随最新日志' : '已暂停跟随'}</span>
+        </div>
       </Drawer>
     </div>
+  )
+}
+
+/** 连接状态指示：文案与色点跟服务端关闭语义对齐。 */
+function StreamState({ status }: { status: PodLogStatus }) {
+  const map: Record<PodLogStatus, { tone: 'ok' | 'warn' | 'bad' | 'idle'; label: string }> = {
+    idle: { tone: 'idle', label: '未连接' },
+    connecting: { tone: 'warn', label: '连接中' },
+    live: { tone: 'ok', label: '实时' },
+    closed: { tone: 'idle', label: '已结束' },
+    error: { tone: 'bad', label: '已断开' },
+  }
+  const state = map[status]
+  return (
+    <span className="inline-flex items-center gap-1.5 text-[11px] text-ink-3">
+      <StatusDot tone={state.tone} pulse={status === 'live'} />
+      {state.label}
+    </span>
   )
 }
