@@ -34,6 +34,7 @@ const PortalPage = lazy(() => import('@/features/app/PortalPage'))
 const RegistryPage = lazy(() => import('@/features/registry/RegistryPage'))
 const ObservabilityPage = lazy(() => import('@/features/observability/ObservabilityPage'))
 const PlatformPage = lazy(() => import('@/features/platform/PlatformPage'))
+const InfraPage = lazy(() => import('@/features/platform/InfraPage'))
 const DatabasesPage = lazy(() => import('@/features/datastore/DatabasesPage'))
 const PlaceholderPage = lazy(() => import('@/app/PlaceholderPage'))
 
@@ -118,6 +119,7 @@ export default function App() {
               <Route path="/registry" element={<RegistryPage />} />
               <Route path="/observability" element={<ObservabilityPage />} />
               <Route path="/platform" element={<PlatformPage />} />
+              <Route path="/platform/infra" element={<InfraPage />} />
               <Route path="/databases" element={<DatabasesPage />} />
               <Route path="*" element={<PlaceholderPage />} />
             </Route>

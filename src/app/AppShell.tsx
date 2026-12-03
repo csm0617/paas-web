@@ -3,6 +3,7 @@ import {
   Activity,
   Boxes,
   Database,
+  Network,
   Box,
   LayoutDashboard,
   LogOut,
@@ -51,6 +52,7 @@ const NAV = [
     { to: '/registry', label: '镜像仓库', icon: Box, ready: true },
     { to: '/observability', label: '监控告警', icon: Activity, ready: true },
     { to: '/platform', label: '平台设置', icon: Settings, ready: true },
+    { to: '/platform/infra', label: '网络与备份', icon: Network, ready: true },
     { to: '/databases', label: '数据库服务', icon: Database, ready: true },
   ] },
 ] as const

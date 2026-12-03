@@ -23,6 +23,25 @@ export interface WhitelistEntry {
   createdAt: string | null
 }
 
+export interface VipItem {
+  id: string
+  ip: string
+  interfaceName: string
+  description: string | null
+  createdAt: string | null
+}
+
+export interface BackupItem {
+  id: string
+  scope: string
+  targetName: string | null
+  sizeBytes: number
+  status: string
+  message: string | null
+  startedAt: string | null
+  finishedAt: string | null
+}
+
 export const platformApi = {
   settings: (group?: string) => api.get<SettingItem[]>('/platform/settings', { group }),
   saveSettings: (group: string, values: Record<string, string>) =>
@@ -31,4 +50,11 @@ export const platformApi = {
   addWhitelist: (cidr: string, description?: string) =>
     api.post<{ id: string }>('/platform/whitelist', { cidr, description }),
   removeWhitelist: (id: string) => api.del<void>(`/platform/whitelist/${id}`),
+  vips: () => api.get<VipItem[]>('/platform/vips'),
+  addVip: (ip: string, interfaceName: string, description?: string) =>
+    api.post<{ id: string }>('/platform/vips', { ip, interfaceName, description }),
+  removeVip: (id: string) => api.del<void>(`/platform/vips/${id}`),
+  backups: (limit = 50) => api.get<BackupItem[]>('/platform/backups', { limit }),
+  createBackup: (scope: string, targetName?: string) =>
+    api.post<{ id: string }>('/platform/backups', { scope, targetName }),
 }
