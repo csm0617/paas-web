@@ -32,6 +32,33 @@ export interface BackupRow {
   finishedAt: string | null
 }
 
+export interface AccountRow {
+  id: string
+  username: string
+  description: string | null
+  privileges: string[]
+  createdAt: string | null
+}
+
+export interface AccountSecret {
+  username: string
+  password: string
+}
+
+/** 与后端 {@code Privilege} 枚举一一对应，顺序即展示顺序。 */
+export const PRIVILEGES = [
+  'CONNECT',
+  'CREATE',
+  'TEMPORARY',
+  'SELECT',
+  'INSERT',
+  'UPDATE',
+  'DELETE',
+  'TRUNCATE',
+  'REFERENCES',
+  'TRIGGER',
+] as const
+
 export const dataStoreApi = {
   list: (params: { page?: number; size?: number; keyword?: string }) =>
     api.get<Page<DatabaseRow>>('/databases', params),
@@ -48,4 +75,20 @@ export const dataStoreApi = {
   backups: (id: string) => api.get<BackupRow[]>(`/databases/${id}/backups`),
   createBackup: (id: string, type: string) =>
     api.post<{ id: string }>(`/databases/${id}/backups`, { type }),
+
+  accounts: (id: string) => api.get<AccountRow[]>(`/databases/${id}/accounts`),
+  createAccount: (
+    id: string,
+    body: { username: string; password?: string; description?: string; privileges?: string[] },
+  ) => api.post<AccountSecret>(`/databases/${id}/accounts`, body),
+  deleteAccount: (id: string, username: string) =>
+    api.del<void>(`/databases/${id}/accounts/${username}`),
+  resetPassword: (id: string, username: string, password?: string) =>
+    api.post<AccountSecret>(`/databases/${id}/accounts/${username}/reset`, { password }),
+  revealPassword: (id: string, username: string) =>
+    api.get<AccountSecret>(`/databases/${id}/accounts/${username}/password`),
+  grants: (id: string, username: string) =>
+    api.get<string[]>(`/databases/${id}/accounts/${username}/grants`),
+  updateGrants: (id: string, username: string, privileges: string[]) =>
+    api.put<void>(`/databases/${id}/accounts/${username}/grants`, { privileges }),
 }

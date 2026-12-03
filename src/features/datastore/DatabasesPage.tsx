@@ -1,10 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
-import { Database, Plus, RefreshCw, Trash2 } from 'lucide-react'
-import { Button, Drawer, EmptyState, Input, Modal, PageHeader, Panel, StatusDot } from '@/components/ui'
+import { Database, KeyRound, Plus, RefreshCw, RotateCcw, Trash2 } from 'lucide-react'
+import { Button, CopyText, Drawer, EmptyState, Input, Modal, MultiSelect, PageHeader, Panel, StatusDot, TagList } from '@/components/ui'
 import { formatDate } from '@/lib/format'
 import { errorMessage } from '@/shared/api/http'
-import { dataStoreApi, type DatabaseRow } from './api'
+import { dataStoreApi, PRIVILEGES, type AccountSecret, type DatabaseRow } from './api'
 
 /**
  * 数据库服务页。
@@ -19,6 +19,10 @@ export default function DatabasesPage() {
   const [keyword, setKeyword] = useState('')
   const [open, setOpen] = useState(false)
   const [backupsFor, setBackupsFor] = useState<DatabaseRow | null>(null)
+  const [accountsFor, setAccountsFor] = useState<DatabaseRow | null>(null)
+  const [secret, setSecret] = useState<AccountSecret | null>(null)
+  const [accountForm, setAccountForm] = useState({ username: '', password: '', privileges: [] as string[] })
+  const [grantsFor, setGrantsFor] = useState<{ username: string; privileges: string[] } | null>(null)
   const [message, setMessage] = useState('')
   const [form, setForm] = useState({ name: '', host: '', port: 5432, storageGb: 10, description: '' })
 
@@ -33,7 +37,60 @@ export default function DatabasesPage() {
     enabled: !!backupsFor,
   })
 
+  const accounts = useQuery({
+    queryKey: ['databases', 'accounts', accountsFor?.id],
+    queryFn: () => dataStoreApi.accounts(accountsFor!.id),
+    enabled: !!accountsFor,
+  })
+
   const refresh = () => queryClient.invalidateQueries({ queryKey: ['databases'] })
+
+  const createAccount = useMutation({
+    mutationFn: () =>
+      dataStoreApi.createAccount(accountsFor!.id, {
+        username: accountForm.username.trim(),
+        password: accountForm.password.trim() || undefined,
+        privileges: accountForm.privileges,
+      }),
+    onSuccess: (result) => {
+      // 口令只返回这一次，先展示再清空表单
+      setSecret(result)
+      setAccountForm({ username: '', password: '', privileges: [] })
+      queryClient.invalidateQueries({ queryKey: ['databases', 'accounts'] })
+      refresh()
+    },
+    onError: (error) => setMessage(errorMessage(error)),
+  })
+
+  const resetPassword = useMutation({
+    mutationFn: (username: string) => dataStoreApi.resetPassword(accountsFor!.id, username),
+    onSuccess: (result) => setSecret(result),
+    onError: (error) => setMessage(errorMessage(error)),
+  })
+
+  const removeAccount = useMutation({
+    mutationFn: (username: string) => dataStoreApi.deleteAccount(accountsFor!.id, username),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['databases', 'accounts'] })
+      refresh()
+    },
+    onError: (error) => setMessage(errorMessage(error)),
+  })
+
+  const revealPassword = useMutation({
+    mutationFn: (username: string) => dataStoreApi.revealPassword(accountsFor!.id, username),
+    onSuccess: (result) => setSecret(result),
+    onError: (error) => setMessage(errorMessage(error)),
+  })
+
+  const updateGrants = useMutation({
+    mutationFn: () => dataStoreApi.updateGrants(accountsFor!.id, grantsFor!.username, grantsFor!.privileges),
+    onSuccess: () => {
+      setGrantsFor(null)
+      queryClient.invalidateQueries({ queryKey: ['databases', 'accounts'] })
+    },
+    onError: (error) => setMessage(errorMessage(error)),
+  })
 
   const create = useMutation({
     mutationFn: () =>
@@ -128,6 +185,16 @@ export default function DatabasesPage() {
                 <td className="mono px-4 py-2.5 text-[12px] text-mute">{formatDate(db.createdAt)}</td>
                 <td className="px-4 py-2.5 text-right">
                   <div className="flex justify-end gap-1">
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => {
+                        setSecret(null)
+                        setAccountsFor(db)
+                      }}
+                    >
+                      账号 {db.accountCount > 0 ? `(${db.accountCount})` : ''}
+                    </Button>
                     <Button size="sm" variant="ghost" onClick={() => setBackupsFor(db)}>
                       备份
                     </Button>
@@ -238,6 +305,189 @@ export default function DatabasesPage() {
           <div className="py-8 text-center text-[12px] text-mute">暂无备份记录</div>
         )}
       </Drawer>
+
+      <Drawer
+        open={!!accountsFor}
+        onOpenChange={(value) => {
+          if (!value) {
+            setAccountsFor(null)
+            setSecret(null)
+          }
+        }}
+        title={accountsFor ? `${accountsFor.name} · 账号与授权` : ''}
+        kicker={`${accountsFor?.host ?? ''}:${accountsFor?.port ?? ''}`}
+        description="口令加密存储，平台只在新建 / 重置 / 查看时返回明文"
+        width={820}
+      >
+        {secret && (
+          <div className="mb-3 border border-[#2f5e46] bg-[#0e2a1e] px-3 py-2.5">
+            <div className="mb-1 text-[11px] text-[#7ec699]">
+              {secret.username} 的口令（仅此时显示，关闭后需重新查看）
+            </div>
+            <div className="flex items-center gap-3">
+              {/* CopyText 本身就是「显示值 + 点击复制」，再套一个 code 会把口令渲染两遍 */}
+              <CopyText value={secret.password} label="点击复制口令" />
+              <span className="text-[11px] text-mute">点击口令即可复制</span>
+            </div>
+          </div>
+        )}
+
+        <div className="mb-3 flex flex-wrap items-end gap-2 border border-line bg-paper-3 px-3 py-2.5">
+          <label className="block">
+            <span className="label mb-1 block">账号名</span>
+            <Input
+              value={accountForm.username}
+              onChange={(event) => setAccountForm({ ...accountForm, username: event.target.value })}
+              placeholder="biz_reader"
+              className="h-[30px] w-[160px]"
+            />
+          </label>
+          <label className="block">
+            <span className="label mb-1 block">口令（留空自动生成）</span>
+            <Input
+              value={accountForm.password}
+              onChange={(event) => setAccountForm({ ...accountForm, password: event.target.value })}
+              placeholder="≥ 8 位，留空生成 20 位随机串"
+              className="h-[30px] w-[220px]"
+            />
+          </label>
+          <div className="w-[240px]">
+            <span className="label mb-1 block">初始权限</span>
+            <MultiSelect
+              value={accountForm.privileges}
+              options={PRIVILEGES.map((item) => ({ value: item, label: item }))}
+              onChange={(value) => setAccountForm({ ...accountForm, privileges: value })}
+              placeholder="选择权限"
+              clearable
+            />
+          </div>
+          <Button
+            size="sm"
+            variant="primary"
+            loading={createAccount.isPending}
+            disabled={!accountForm.username}
+            onClick={() => {
+              setMessage('')
+              createAccount.mutate()
+            }}
+          >
+            <Plus size={13} /> 新建账号
+          </Button>
+        </div>
+
+        <table className="w-full border-collapse text-[13px]">
+          <thead>
+            <tr className="border-b border-line text-left text-[11px] uppercase tracking-wider text-mute">
+              <th className="px-3 py-2 font-medium">账号</th>
+              <th className="px-3 py-2 font-medium">权限</th>
+              <th className="px-3 py-2 font-medium">创建时间</th>
+              <th className="px-3 py-2 text-right font-medium">操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            {(accounts.data ?? []).map((account) => (
+              <tr key={account.id} className="border-b border-line/60 last:border-0">
+                <td className="px-3 py-2">
+                  <div className="mono text-ink">{account.username}</div>
+                  {account.description && (
+                    <div className="text-[11px] text-mute">{account.description}</div>
+                  )}
+                </td>
+                <td className="px-3 py-2">
+                  {account.privileges.length > 0 ? (
+                    <TagList names={account.privileges} />
+                  ) : (
+                    <span className="text-[12px] text-mute">未授权</span>
+                  )}
+                </td>
+                <td className="mono px-3 py-2 text-[12px] text-mute">{formatDate(account.createdAt)}</td>
+                <td className="px-3 py-2 text-right">
+                  <div className="inline-flex items-center gap-1">
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      loading={revealPassword.isPending}
+                      onClick={() => {
+                        setMessage('')
+                        revealPassword.mutate(account.username)
+                      }}
+                    >
+                      <KeyRound size={12} /> 口令
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => setGrantsFor({ username: account.username, privileges: account.privileges })}
+                    >
+                      授权
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      title="重置为新的随机口令"
+                      onClick={() => {
+                        if (window.confirm(`重置 ${account.username} 的口令？旧口令立即失效。`)) {
+                          setMessage('')
+                          resetPassword.mutate(account.username)
+                        }
+                      }}
+                    >
+                      <RotateCcw size={12} />
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => {
+                        if (window.confirm(`删除账号 ${account.username}？其权限会一并收回。`)) {
+                          removeAccount.mutate(account.username)
+                        }
+                      }}
+                    >
+                      <Trash2 size={12} />
+                    </Button>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        {(accounts.data ?? []).length === 0 && !accounts.isLoading && (
+          <div className="py-8 text-center text-[12px] text-mute">
+            暂无账号，先在上方新建一个
+          </div>
+        )}
+      </Drawer>
+
+      <Modal
+        open={!!grantsFor}
+        onOpenChange={(value) => !value && setGrantsFor(null)}
+        title={grantsFor ? `${grantsFor.username} · 授权` : ''}
+        footer={
+          <div className="flex justify-end gap-2">
+            <Button size="sm" onClick={() => setGrantsFor(null)}>
+              取消
+            </Button>
+            <Button size="sm" variant="primary" loading={updateGrants.isPending} onClick={() => updateGrants.mutate()}>
+              保存
+            </Button>
+          </div>
+        }
+      >
+        <div className="space-y-3">
+          <Field label="权限">
+            <MultiSelect
+              value={grantsFor?.privileges ?? []}
+              options={PRIVILEGES.map((item) => ({ value: item, label: item }))}
+              onChange={(value) => setGrantsFor((current) => (current ? { ...current, privileges: value } : current))}
+              placeholder="选择权限"
+              clearable
+            />
+          </Field>
+          <p className="text-[11px] leading-relaxed text-mute">
+            平台只记录期望的权限集合，实际 GRANT 由外部编排下发；清空表示收回全部权限。
+          </p>
+        </div>
+      </Modal>
     </div>
   )
 }
