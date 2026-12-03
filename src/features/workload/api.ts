@@ -132,6 +132,8 @@ export const workloadApi = {
     api.post<ServiceDetail>(`/workloads/services/${name}/mutations`, { type: 'ROLLOUT', image }),
   pods: (params: { service?: string; node?: string; keyword?: string }) =>
     api.get<PodView[]>('/workloads/pods', params),
+  podManifest: (namespace: string, pod: string) =>
+    api.get<{ manifest: string }>(`/workloads/pods/${namespace}/${pod}/manifest`),
   podLogs: (namespace: string, pod: string, container?: string, tailLines = 300) =>
     api.get<{ content: string }>(`/workloads/pods/${namespace}/${pod}/logs`, { container, tailLines }),
 

@@ -1,6 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowDownToLine, Box, Eraser, RefreshCw, ScrollText, TerminalSquare } from 'lucide-react'
+import { ArrowDownToLine, Box, Copy, Eraser, FileCode2, RefreshCw, ScrollText, TerminalSquare } from 'lucide-react'
 import { Button, Drawer, EmptyState, InlineError, Input, PageHeader, Panel, Select, StatusDot } from '@/components/ui'
 import { formatDate } from '@/lib/format'
 import { errorMessage } from '@/shared/api/http'
@@ -30,6 +30,7 @@ export default function PodsPage() {
   const [keyword, setKeyword] = useState('')
   const [logPod, setLogPod] = useState<PodView | null>(null)
   const [container, setContainer] = useState('')
+  const [manifestPod, setManifestPod] = useState<PodView | null>(null)
   const [execPod, setExecPod] = useState<PodView | null>(null)
   const [execContainer, setExecContainer] = useState('')
 
@@ -37,6 +38,12 @@ export default function PodsPage() {
     queryKey: ['workload', 'pods', service, keyword],
     queryFn: () => workloadApi.pods({ service: service || undefined, keyword: keyword || undefined }),
     refetchInterval: 15_000,
+  })
+
+  const manifest = useQuery({
+    queryKey: ['workload', 'pod-manifest', manifestPod?.namespace, manifestPod?.name],
+    queryFn: () => workloadApi.podManifest(manifestPod!.namespace, manifestPod!.name),
+    enabled: !!manifestPod,
   })
 
   const log = usePodLogStream({
@@ -155,6 +162,9 @@ export default function PodsPage() {
                     <Button size="sm" variant="ghost" onClick={() => openTerminal(pod)}>
                       <TerminalSquare size={13} /> 终端
                     </Button>
+                    <Button size="sm" variant="ghost" onClick={() => setManifestPod(pod)}>
+                      <FileCode2 size={13} /> YAML
+                    </Button>
                   </div>
                 </td>
               </tr>
@@ -262,6 +272,36 @@ export default function PodsPage() {
               container={execContainer || undefined}
             />
           </Suspense>
+        )}
+      </Drawer>
+
+      <Drawer
+        open={!!manifestPod}
+        onOpenChange={(open) => !open && setManifestPod(null)}
+        title={manifestPod?.name || ''}
+        kicker="Pod 清单 · 只读"
+        description={manifestPod ? `${manifestPod.namespace} · 已去除 managedFields` : undefined}
+        width={980}
+        actions={
+          <Button
+            size="sm"
+            variant="ghost"
+            disabled={!manifest.data?.manifest}
+            onClick={() => {
+              if (manifest.data?.manifest) navigator.clipboard.writeText(manifest.data.manifest)
+            }}
+          >
+            <Copy size={13} /> 复制
+          </Button>
+        }
+      >
+        {manifest.isError && (
+          <div className="text-[12px] text-[#e08b8b]">{errorMessage(manifest.error)}</div>
+        )}
+        {manifest.data && (
+          <pre className="mono h-[70vh] overflow-auto whitespace-pre border border-line bg-[#071722] p-3 text-[11.5px] leading-relaxed text-[#c7dbe8]">
+            {manifest.data.manifest}
+          </pre>
         )}
       </Drawer>
     </div>
