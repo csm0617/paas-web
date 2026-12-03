@@ -62,6 +62,7 @@ const NAV = [
     { to: '/platform', label: '平台设置', icon: Settings, ready: true },
     { to: '/platform/infra', label: '网络与备份', icon: Network, ready: true },
     { to: '/platform/license', label: '授权管理', icon: BadgeCheck, ready: true },
+    { to: '/framework', label: '框架服务', icon: Boxes, ready: true },
     { to: '/databases', label: '数据库服务', icon: Database, ready: true },
     { to: '/files', label: '文件管理', icon: FolderOpen, ready: true },
   ] },
