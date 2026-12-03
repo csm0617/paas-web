@@ -26,6 +26,8 @@ const NodesPage = lazy(() => import('@/features/cluster/NodesPage'))
 const EventsPage = lazy(() => import('@/features/cluster/EventsPage'))
 const ServicesPage = lazy(() => import('@/features/workload/ServicesPage'))
 const PodsPage = lazy(() => import('@/features/workload/PodsPage'))
+const ConfigMapsPage = lazy(() => import('@/features/workload/ConfigMapsPage'))
+const AutoscalersPage = lazy(() => import('@/features/workload/AutoscalersPage'))
 const UsersPage = lazy(() => import('@/features/iam/UsersPage'))
 const RolesPage = lazy(() => import('@/features/iam/RolesPage'))
 const AuditPage = lazy(() => import('@/features/iam/AuditPage'))
@@ -113,6 +115,8 @@ export default function App() {
               <Route path="/cluster/events" element={<EventsPage />} />
               <Route path="/workloads/services" element={<ServicesPage />} />
               <Route path="/workloads/pods" element={<PodsPage />} />
+              <Route path="/workloads/config-maps" element={<ConfigMapsPage />} />
+              <Route path="/workloads/autoscalers" element={<AutoscalersPage />} />
               <Route path="/iam/users" element={<UsersPage />} />
               <Route path="/iam/roles" element={<RolesPage />} />
               <Route path="/iam/audit" element={<AuditPage />} />

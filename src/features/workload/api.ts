@@ -77,6 +77,38 @@ export interface PodView {
   deletionTimestamp: string | null
 }
 
+export interface ConfigMapView {
+  name: string
+  namespace: string
+  data: Record<string, string>
+  createdAt: string | null
+  updatedAt: string | null
+}
+
+export interface AutoscalerView {
+  name: string
+  namespace: string
+  targetService: string
+  minReplicas: number
+  maxReplicas: number
+  cpuUtilization: number
+  memoryUtilization: number
+  currentReplicas: number
+  desiredReplicas: number
+  enabled: boolean
+  createdAt: string | null
+}
+
+export interface AutoscalerInput {
+  name: string
+  targetService: string
+  minReplicas: number
+  maxReplicas: number
+  cpuUtilization: number
+  memoryUtilization: number
+  enabled: boolean
+}
+
 export interface CreateServiceInput {
   name: string
   displayName?: string
@@ -102,4 +134,21 @@ export const workloadApi = {
     api.get<PodView[]>('/workloads/pods', params),
   podLogs: (namespace: string, pod: string, container?: string, tailLines = 300) =>
     api.get<{ content: string }>(`/workloads/pods/${namespace}/${pod}/logs`, { container, tailLines }),
+
+  configMaps: (namespace?: string) =>
+    api.get<ConfigMapView[]>('/workloads/config-maps', { namespace }),
+  createConfigMap: (body: { name: string; data: Record<string, string> }, namespace?: string) =>
+    api.post<ConfigMapView>('/workloads/config-maps', body, { namespace }),
+  /** 整体替换：不在 data 里的键会被删除，所以编辑器用「整表保存」语义 */
+  replaceConfigMap: (name: string, data: Record<string, string>, namespace?: string) =>
+    api.put<ConfigMapView>(`/workloads/config-maps/${name}`, { name, data }, { namespace }),
+  deleteConfigMap: (name: string, namespace?: string) =>
+    api.del<void>(`/workloads/config-maps/${name}`, { namespace }),
+
+  autoscalers: (namespace?: string) =>
+    api.get<AutoscalerView[]>('/workloads/autoscalers', { namespace }),
+  upsertAutoscaler: (body: AutoscalerInput, namespace?: string) =>
+    api.post<AutoscalerView>('/workloads/autoscalers', body, { namespace }),
+  deleteAutoscaler: (name: string, namespace?: string) =>
+    api.del<void>(`/workloads/autoscalers/${name}`, { namespace }),
 }

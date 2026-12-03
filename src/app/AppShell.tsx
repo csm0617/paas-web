@@ -40,8 +40,8 @@ const NAV = [
   { group: '工作负载', items: [
     { to: '/workloads/services', label: '应用服务', icon: Boxes, ready: true },
     { to: '/workloads/pods', label: '容器实例', icon: Box, ready: true },
-    { to: '/workloads/config-maps', label: '配置组', icon: Settings, ready: false },
-    { to: '/workloads/autoscalers', label: '自动伸缩', icon: Waypoints, ready: false },
+    { to: '/workloads/config-maps', label: '配置组', icon: Settings, ready: true },
+    { to: '/workloads/autoscalers', label: '自动伸缩', icon: Waypoints, ready: true },
   ] },
   { group: '权限', items: [
     { to: '/iam/users', label: '用户管理', icon: ShieldCheck, ready: true },
