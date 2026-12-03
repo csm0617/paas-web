@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   ScrollText,
   BadgeCheck,
+  FolderOpen,
   Waypoints,
 } from 'lucide-react'
 import { logout } from '@/features/auth/api'
@@ -56,6 +57,7 @@ const NAV = [
     { to: '/platform/infra', label: '网络与备份', icon: Network, ready: true },
     { to: '/platform/license', label: '授权管理', icon: BadgeCheck, ready: true },
     { to: '/databases', label: '数据库服务', icon: Database, ready: true },
+    { to: '/files', label: '文件管理', icon: FolderOpen, ready: true },
   ] },
 ] as const
 
