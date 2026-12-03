@@ -1,11 +1,14 @@
 import { useQuery } from '@tanstack/react-query'
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowDownToLine, Box, Eraser, RefreshCw, ScrollText } from 'lucide-react'
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { ArrowDownToLine, Box, Eraser, RefreshCw, ScrollText, TerminalSquare } from 'lucide-react'
 import { Button, Drawer, EmptyState, InlineError, Input, PageHeader, Panel, Select, StatusDot } from '@/components/ui'
 import { formatDate } from '@/lib/format'
 import { errorMessage } from '@/shared/api/http'
 import { workloadApi, type PodView } from './api'
 import { usePodLogStream, type PodLogStatus } from './usePodLogStream'
+
+// xterm 有 300KB 左右，容器列表页用不到；按需加载，别让「看 Pod 列表」也背上这个包
+const PodTerminal = lazy(() => import('./PodTerminal').then((module) => ({ default: module.PodTerminal })))
 
 /**
  * 容器实例页。
@@ -27,6 +30,8 @@ export default function PodsPage() {
   const [keyword, setKeyword] = useState('')
   const [logPod, setLogPod] = useState<PodView | null>(null)
   const [container, setContainer] = useState('')
+  const [execPod, setExecPod] = useState<PodView | null>(null)
+  const [execContainer, setExecContainer] = useState('')
 
   const pods = useQuery({
     queryKey: ['workload', 'pods', service, keyword],
@@ -58,9 +63,19 @@ export default function PodsPage() {
     setLogPod(pod)
   }
 
+  const openTerminal = (pod: PodView) => {
+    setExecContainer(pod.containers[0]?.name ?? '')
+    setExecPod(pod)
+  }
+
   const containerOptions = useMemo(
     () => (logPod?.containers ?? []).map((item) => ({ value: item.name, label: item.name })),
     [logPod],
+  )
+
+  const execContainerOptions = useMemo(
+    () => (execPod?.containers ?? []).map((item) => ({ value: item.name, label: item.name })),
+    [execPod],
   )
 
   const onScroll = () => {
@@ -133,9 +148,14 @@ export default function PodsPage() {
                 <td className="num px-4 py-2.5 text-right">{pod.restartCount}</td>
                 <td className="mono px-4 py-2.5 text-[12px] text-mute">{formatDate(pod.createdAt)}</td>
                 <td className="px-4 py-2.5 text-right">
-                  <Button size="sm" variant="ghost" onClick={() => openLogs(pod)}>
-                    <ScrollText size={13} /> 日志
-                  </Button>
+                  <div className="inline-flex items-center gap-1">
+                    <Button size="sm" variant="ghost" onClick={() => openLogs(pod)}>
+                      <ScrollText size={13} /> 日志
+                    </Button>
+                    <Button size="sm" variant="ghost" onClick={() => openTerminal(pod)}>
+                      <TerminalSquare size={13} /> 终端
+                    </Button>
+                  </div>
                 </td>
               </tr>
             ))}
@@ -213,6 +233,36 @@ export default function PodsPage() {
           <span className="mono">{log.lines.length} 行</span>
           <span>{stick ? '跟随最新日志' : '已暂停跟随'}</span>
         </div>
+      </Drawer>
+
+      <Drawer
+        open={!!execPod}
+        onOpenChange={(open) => !open && setExecPod(null)}
+        title={execPod?.name || ''}
+        kicker="容器终端 · 交互 shell"
+        description={execPod ? `${execPod.namespace} · ${execPod.nodeName || '未调度'}` : undefined}
+        width={1000}
+        actions={
+          execContainerOptions.length > 0 ? (
+            <Select
+              value={execContainer}
+              options={execContainerOptions}
+              onChange={setExecContainer}
+              searchable={false}
+              className="h-[26px] w-[150px] text-[12px]"
+            />
+          ) : undefined
+        }
+      >
+        {execPod && (
+          <Suspense fallback={<div className="text-[12px] text-mute">正在加载终端组件…</div>}>
+            <PodTerminal
+              namespace={execPod.namespace}
+              pod={execPod.name}
+              container={execContainer || undefined}
+            />
+          </Suspense>
+        )}
       </Drawer>
     </div>
   )
