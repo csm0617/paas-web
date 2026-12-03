@@ -1,8 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
-import { Button, Drawer, EmptyState, PageHeader, Panel, StatusDot } from '@/components/ui'
+import { Button, EmptyState, PageHeader, Panel, StatusDot } from '@/components/ui'
 import { formatDate } from '@/lib/format'
 import { errorMessage } from '@/shared/api/http'
+import { NodeMonitorDrawer } from './NodeMonitorDrawer'
 import { clusterApi, type NodeView } from './api'
 
 /**
@@ -89,7 +90,7 @@ export default function NodesPage() {
                         {node.unschedulable ? '解除封锁' : '封锁调度'}
                       </Button>
                       <Button size="sm" variant="ghost" onClick={() => setSelected(node)}>
-                        详情
+                        监控
                       </Button>
                     </div>
                   </td>
@@ -103,45 +104,11 @@ export default function NodesPage() {
         )}
       </Panel>
 
-      <Drawer
+      <NodeMonitorDrawer
+        node={selected}
         open={!!selected}
         onOpenChange={(open) => !open && setSelected(null)}
-        title={selected?.name || ''}
-        width={520}
-      >
-        {selected && (
-          <div className="space-y-4 text-[13px]">
-            <Row label="状态" value={selected.ready ? '就绪' : '异常'} />
-            <Row label="角色" value={selected.roles.join(', ')} />
-            <Row label="内网 IP" value={selected.internalIp || '—'} />
-            <Row label="kubelet" value={selected.kubeletVersion} />
-            <Row label="CPU 可分配" value={`${(selected.cpuMilli / 1000).toFixed(2)} 核`} />
-            <Row label="内存可分配" value={`${(selected.memoryMiB / 1024).toFixed(2)} GiB`} />
-            <Row label="容器容量" value={`${selected.podCount} / ${selected.podCapacity}`} />
-            <Row label="加入时间" value={formatDate(selected.createdAt)} />
-            <div>
-              <div className="label mb-2">标签</div>
-              <div className="mono space-y-1 border border-line bg-paper-2 p-3 text-[12px]">
-                {Object.entries(selected.labels).map(([key, value]) => (
-                  <div key={key} className="flex justify-between gap-4">
-                    <span className="text-mute">{key}</span>
-                    <span className="truncate text-ink-3">{value || '—'}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-      </Drawer>
-    </div>
-  )
-}
-
-function Row({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex items-center justify-between border-b border-line/60 pb-2">
-      <span className="text-mute">{label}</span>
-      <span className="mono text-ink">{value}</span>
+      />
     </div>
   )
 }
