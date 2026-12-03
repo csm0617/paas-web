@@ -4,6 +4,7 @@ import { Boxes, Plus, RefreshCw, Trash2 } from 'lucide-react'
 import { Button, EmptyState, Input, Modal, PageHeader, Panel, StatusDot } from '@/components/ui'
 import { formatDate } from '@/lib/format'
 import { errorMessage } from '@/shared/api/http'
+import { ServiceDetailDrawer } from './ServiceDetailDrawer'
 import { workloadApi, type ServiceState, type ServiceSummary } from './api'
 
 /**
@@ -36,6 +37,8 @@ export default function ServicesPage() {
   const [keyword, setKeyword] = useState('')
   const [createOpen, setCreateOpen] = useState(false)
   const [scaling, setScaling] = useState<ServiceSummary | null>(null)
+  // 详情抽屉：点服务名进入，运维「看一眼就回去」的动线
+  const [detailOf, setDetailOf] = useState<string | null>(null)
   const [replicas, setReplicas] = useState(1)
   const [form, setForm] = useState({
     name: '',
@@ -139,7 +142,14 @@ export default function ServicesPage() {
             {(services.data ?? []).map((service) => (
               <tr key={service.name} className="border-b border-line/60 last:border-0 hover:bg-paper-2">
                 <td className="px-4 py-2.5">
-                  <div className="mono text-ink">{service.name}</div>
+                  <button
+                    type="button"
+                    onClick={() => setDetailOf(service.name)}
+                    className="mono text-left text-ink transition-colors hover:text-signal"
+                    title="查看服务详情"
+                  >
+                    {service.name}
+                  </button>
                   <div className="text-[11px] text-mute">{service.displayName || '—'}</div>
                 </td>
                 <td className="px-4 py-2.5">
@@ -160,6 +170,9 @@ export default function ServicesPage() {
                 <td className="mono px-4 py-2.5 text-[12px] text-mute">{formatDate(service.createdAt)}</td>
                 <td className="px-4 py-2.5 text-right">
                   <div className="flex justify-end gap-1">
+                    <Button size="sm" variant="ghost" onClick={() => setDetailOf(service.name)}>
+                      详情
+                    </Button>
                     <Button
                       size="sm"
                       variant="ghost"
@@ -307,6 +320,11 @@ export default function ServicesPage() {
           />
         </Field>
       </Modal>
+      <ServiceDetailDrawer
+        name={detailOf}
+        open={!!detailOf}
+        onOpenChange={(open) => !open && setDetailOf(null)}
+      />
     </div>
   )
 }
