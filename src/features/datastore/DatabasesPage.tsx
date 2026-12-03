@@ -1,10 +1,10 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
-import { Database, KeyRound, Plus, RefreshCw, RotateCcw, Trash2 } from 'lucide-react'
+import { Database, History, KeyRound, Plus, RefreshCw, RotateCcw, Trash2 } from 'lucide-react'
 import { Button, CopyText, Drawer, EmptyState, Input, Modal, MultiSelect, PageHeader, Panel, StatusDot, TagList } from '@/components/ui'
 import { formatDate } from '@/lib/format'
 import { errorMessage } from '@/shared/api/http'
-import { dataStoreApi, PRIVILEGES, type AccountSecret, type DatabaseRow } from './api'
+import { dataStoreApi, PRIVILEGES, type AccountSecret, type DatabaseRow, type InstanceChange } from './api'
 
 /**
  * 数据库服务页。
@@ -20,6 +20,7 @@ export default function DatabasesPage() {
   const [open, setOpen] = useState(false)
   const [backupsFor, setBackupsFor] = useState<DatabaseRow | null>(null)
   const [accountsFor, setAccountsFor] = useState<DatabaseRow | null>(null)
+  const [historyFor, setHistoryFor] = useState<DatabaseRow | null>(null)
   const [secret, setSecret] = useState<AccountSecret | null>(null)
   const [accountForm, setAccountForm] = useState({ username: '', password: '', privileges: [] as string[] })
   const [grantsFor, setGrantsFor] = useState<{ username: string; privileges: string[] } | null>(null)
@@ -195,6 +196,14 @@ export default function DatabasesPage() {
                     >
                       账号 {db.accountCount > 0 ? `(${db.accountCount})` : ''}
                     </Button>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => setHistoryFor(db)}
+                      title="变更历史"
+                    >
+                      <History size={12} /> 历史
+                    </Button>
                     <Button size="sm" variant="ghost" onClick={() => setBackupsFor(db)}>
                       备份
                     </Button>
@@ -304,6 +313,17 @@ export default function DatabasesPage() {
         {(backups.data ?? []).length === 0 && !backups.isLoading && (
           <div className="py-8 text-center text-[12px] text-mute">暂无备份记录</div>
         )}
+      </Drawer>
+
+      <Drawer
+        open={!!historyFor}
+        onOpenChange={(value) => !value && setHistoryFor(null)}
+        title={historyFor ? `${historyFor.name} · 变更历史` : ''}
+        kicker={`${historyFor?.host ?? ''}:${historyFor?.port ?? ''}`}
+        description="来自审计表；账号的增删与口令操作也记在这里"
+        width={860}
+      >
+        <HistoryList id={historyFor?.id ?? null} />
       </Drawer>
 
       <Drawer
@@ -499,4 +519,112 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
       {children}
     </label>
   )
+}
+
+/* ---------------------------- 变更历史 ---------------------------- */
+
+const ACTION_TEXT: Record<string, string> = {
+  CREATE: '创建实例',
+  UPDATE: '更新实例',
+  DELETE: '删除实例',
+  BACKUP: '发起备份',
+  CREATE_ACCOUNT: '新建账号',
+  RESET_PASSWORD: '重置口令',
+  REVEAL_SECRET: '查看口令',
+  DELETE_ACCOUNT: '删除账号',
+  UPDATE_GRANTS: '修改权限',
+}
+
+function HistoryList({ id }: { id: string | null }) {
+  const changes = useQuery({
+    queryKey: ['databases', 'changes', id],
+    queryFn: () => dataStoreApi.changes(id!),
+    enabled: !!id,
+  })
+
+  if (changes.isLoading) {
+    return <div className="text-[12px] text-mute">正在读取…</div>
+  }
+  if (changes.isError) {
+    return <div className="text-[12px] text-[#e08b8b]">{errorMessage(changes.error)}</div>
+  }
+  if ((changes.data ?? []).length === 0) {
+    return (
+      <div className="py-8 text-center text-[12px] text-mute">
+        还没有通过平台做过的变更
+      </div>
+    )
+  }
+
+  return (
+    <table className="w-full border-collapse text-[12.5px]">
+      <thead>
+        <tr className="border-b border-line text-left text-[11px] uppercase tracking-wider text-mute">
+          <th className="px-2 py-2 font-medium">时间</th>
+          <th className="px-2 py-2 font-medium">动作</th>
+          <th className="px-2 py-2 font-medium">说明</th>
+          <th className="px-2 py-2 font-medium">操作人</th>
+        </tr>
+      </thead>
+      <tbody>
+        {(changes.data ?? []).map((item) => (
+          <tr key={item.id} className="border-b border-line/60 last:border-0">
+            <td className="mono whitespace-nowrap px-2 py-2 text-mute">{formatDate(item.createdAt)}</td>
+            <td className="px-2 py-2 text-ink">{ACTION_TEXT[item.action] ?? item.action}</td>
+            <td className="px-2 py-2 text-ink-3">{describeChange(item)}</td>
+            <td className="whitespace-nowrap px-2 py-2 text-ink-3">
+              {item.actorName || '—'}
+              {item.roleName && <span className="ml-1 text-[11px] text-mute">{item.roleName}</span>}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )
+}
+
+/**
+ * 把审计明细翻译成一句人话。
+ *
+ * <p>每种动作的字段完全不同；未知动作退回「键=值」，保证后端加新动作后
+ * 旧前端不会白屏。</p>
+ */
+function describeChange(change: InstanceChange) {
+  const d = change.detail ?? {}
+  const text = (value: unknown) => (value === null || value === undefined ? '—' : String(value))
+  switch (change.action) {
+    case 'CREATE':
+      return `${text(d.name)} · ${text(d.host)}:${text(d.port)} · ${text(d.storageGb)} GB`
+    case 'UPDATE': {
+      // 明细是扁平化的 xxxFrom / xxxTo，逐项列出真正变化的字段
+      const fields = Object.keys(d)
+        .filter((key) => key.endsWith('From'))
+        .map((key) => key.slice(0, -4))
+      if (fields.length === 0) return '无字段变化'
+      return fields.map((f) => `${f} ${text(d[f + 'From'])} → ${text(d[f + 'To'])}`).join('；')
+    }
+    case 'DELETE':
+      return `${text(d.name)}（含 ${text(d.accountCount)} 个账号）`
+    case 'BACKUP':
+      return text(d.type)
+    case 'CREATE_ACCOUNT':
+      return `${text(d.username)} · 权限 ${(d.privileges as string[] | undefined)?.join(', ') || '无'}`
+    case 'RESET_PASSWORD':
+      return `${text(d.username)} · ${d.passwordGenerated ? '平台生成' : '手动指定'}`
+    case 'REVEAL_SECRET':
+      return `${text(d.username)} 的明文口令`
+    case 'DELETE_ACCOUNT': {
+      const revoked = (d.revokedPrivileges as string[] | undefined) ?? []
+      return `${text(d.username)}${revoked.length > 0 ? ` · 收回 ${revoked.join(', ')}` : ''}`
+    }
+    case 'UPDATE_GRANTS': {
+      const from = (d.from as string[] | undefined) ?? []
+      const to = (d.to as string[] | undefined) ?? []
+      return `${text(d.username)} · ${from.join(',') || '无'} → ${to.join(',') || '无'}`
+    }
+    default:
+      return Object.entries(d)
+        .map(([key, value]) => `${key}=${text(value)}`)
+        .join(' ')
+  }
 }

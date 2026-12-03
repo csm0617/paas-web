@@ -9,6 +9,8 @@ import {
   LogOut,
   Package,
   Server,
+  Gauge,
+  Wrench,
   Settings,
   ShieldCheck,
   ScrollText,
@@ -36,6 +38,8 @@ const NAV = [
   { group: '集群', items: [
     { to: '/cluster/overview', label: '集群概览', icon: LayoutDashboard, ready: true },
     { to: '/cluster/nodes', label: '节点管理', icon: Server, ready: true },
+    { to: '/cluster/resources', label: '资源总览', icon: Gauge, ready: true },
+    { to: '/cluster/node-ops', label: '节点运维', icon: Wrench, ready: true },
     { to: '/cluster/events', label: '集群事件', icon: Activity, ready: true },
     { to: '/cluster/storage', label: '存储卷', icon: HardDrive, ready: true },
   ] },

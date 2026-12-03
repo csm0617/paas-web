@@ -40,6 +40,8 @@ const InfraPage = lazy(() => import('@/features/platform/InfraPage'))
 const LicensePage = lazy(() => import('@/features/license/LicensePage'))
 const FilePage = lazy(() => import('@/features/file/FilePage'))
 const StoragePage = lazy(() => import('@/features/storage/StoragePage'))
+const ResourcesPage = lazy(() => import('@/features/cluster/ResourcesPage'))
+const NodeOpsPage = lazy(() => import('@/features/cluster/NodeOpsPage'))
 const DatabasesPage = lazy(() => import('@/features/datastore/DatabasesPage'))
 const PlaceholderPage = lazy(() => import('@/app/PlaceholderPage'))
 
@@ -115,7 +117,8 @@ export default function App() {
               <Route path="/cluster/nodes" element={<NodesPage />} />
               <Route path="/cluster/events" element={<EventsPage />} />
               <Route path="/cluster/storage" element={<StoragePage />} />
-              <Route path="/cluster/storage" element={<StoragePage />} />
+              <Route path="/cluster/resources" element={<ResourcesPage />} />
+              <Route path="/cluster/node-ops" element={<NodeOpsPage />} />
               <Route path="/workloads/services" element={<ServicesPage />} />
               <Route path="/workloads/pods" element={<PodsPage />} />
               <Route path="/workloads/config-maps" element={<ConfigMapsPage />} />

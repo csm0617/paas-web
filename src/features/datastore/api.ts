@@ -59,6 +59,19 @@ export const PRIVILEGES = [
   'TRIGGER',
 ] as const
 
+/** 审计行：与后端 {@code AuditViews.Row} 对齐。 */
+export interface InstanceChange {
+  id: number
+  actorName: string | null
+  roleName: string | null
+  module: string
+  action: string
+  target: string
+  detail: Record<string, unknown>
+  ip: string | null
+  createdAt: string | null
+}
+
 export const dataStoreApi = {
   list: (params: { page?: number; size?: number; keyword?: string }) =>
     api.get<Page<DatabaseRow>>('/databases', params),
@@ -77,6 +90,10 @@ export const dataStoreApi = {
     api.post<{ id: string }>(`/databases/${id}/backups`, { type }),
 
   accounts: (id: string) => api.get<AccountRow[]>(`/databases/${id}/accounts`),
+
+  /** 实例变更历史（来自审计表，含账号操作） */
+  changes: (id: string, limit = 50) =>
+    api.get<InstanceChange[]>(`/databases/${id}/changes`, { limit }),
   createAccount: (
     id: string,
     body: { username: string; password?: string; description?: string; privileges?: string[] },

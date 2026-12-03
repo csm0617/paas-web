@@ -56,4 +56,7 @@ export const clusterApi = {
     api.get<EventView[]>('/cluster/events', { namespace, limit }),
   setSchedulable: (name: string, schedulable: boolean) =>
     api.put<void>(`/cluster/nodes/${name}/scheduling`, { schedulable }),
+  /** 覆盖节点自定义标签（整组替换，不在其中的会被删除）。 */
+  replaceLabels: (name: string, labels: Record<string, string>) =>
+    api.put<void>(`/cluster/nodes/${name}/labels`, labels),
 }

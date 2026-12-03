@@ -1,7 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
-import { Layers, RefreshCw, Trash2 } from 'lucide-react'
+import { ChevronDown, ChevronRight, Copy, Layers, RefreshCw, Trash2 } from 'lucide-react'
 import { Button, EmptyState, Input, PageHeader, Panel } from '@/components/ui'
+import { formatBytes, formatDate } from '@/lib/format'
 import { errorMessage } from '@/shared/api/http'
 import { registryApi, type RepositoryView } from './api'
 
@@ -20,6 +21,8 @@ export default function RegistryPage() {
   const [project, setProject] = useState<string>('')
   const [repository, setRepository] = useState<RepositoryView | null>(null)
   const [message, setMessage] = useState('')
+  // 展开的标签：不弹抽屉，详情就三行，就地展开比遮住列表更合适
+  const [expanded, setExpanded] = useState<string>('')
 
   const projects = useQuery({
     queryKey: ['registry', 'projects'],
@@ -29,6 +32,12 @@ export default function RegistryPage() {
   const repositories = useQuery({
     queryKey: ['registry', 'repositories', project],
     queryFn: () => registryApi.repositories(project || undefined),
+  })
+
+  const config = useQuery({
+    queryKey: ['registry', 'config'],
+    queryFn: () => registryApi.config(),
+    staleTime: 10 * 60 * 1000,
   })
 
   const tags = useQuery({
@@ -174,31 +183,72 @@ export default function RegistryPage() {
             {repository && (tags.data?.tags ?? []).length === 0 && !tags.isLoading && (
               <div className="px-3 py-8 text-center text-[12px] text-mute">暂无标签</div>
             )}
-            {(tags.data?.tags ?? []).map((tag) => (
-              <div
-                key={tag.tag}
-                className="flex items-center justify-between border-b border-line/50 px-3 py-2 last:border-0"
-              >
-                <div className="min-w-0">
-                  <div className="mono truncate text-[13px] text-ink">{tag.tag}</div>
-                  <div className="mono truncate text-[11px] text-mute" title={tag.digest || ''}>
-                    {tag.digest ? tag.digest.slice(0, 24) : '—'}
+            {(tags.data?.tags ?? []).map((tag) => {
+              const open = expanded === tag.tag
+              const pull = repository
+                ? `docker pull ${config.data?.host ? config.data.host + '/' : ''}${repository.fullName}:${tag.tag}`
+                : ''
+              return (
+                <div key={tag.tag} className="border-b border-line/50 last:border-0">
+                  <div className="flex items-center justify-between px-3 py-2">
+                    <button
+                      type="button"
+                      onClick={() => setExpanded(open ? '' : tag.tag)}
+                      className="flex min-w-0 flex-1 items-center gap-1.5 text-left"
+                    >
+                      {open ? <ChevronDown size={12} className="text-mute" /> : <ChevronRight size={12} className="text-mute" />}
+                      <span className="mono truncate text-[13px] text-ink">{tag.tag}</span>
+                      {(tag.size ?? 0) > 0 && (
+                        <span className="flex-none text-[11px] text-mute">{formatBytes(tag.size)}</span>
+                      )}
+                    </button>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => {
+                        if (!repository) return
+                        if (window.confirm(`确认删除标签 ${tag.tag}？`)) {
+                          deleteTag.mutate({ repository: repository.fullName, tag: tag.tag })
+                        }
+                      }}
+                    >
+                      <Trash2 size={12} />
+                    </Button>
                   </div>
+
+                  {open && (
+                    <div className="space-y-1.5 border-t border-line/40 bg-paper-3 px-3 py-2 text-[11.5px]">
+                      <div className="flex gap-2">
+                        <span className="w-[64px] flex-none text-mute">Digest</span>
+                        <span className="mono min-w-0 flex-1 break-all text-ink-3">{tag.digest || '—'}</span>
+                      </div>
+                      <div className="flex gap-2">
+                        <span className="w-[64px] flex-none text-mute">大小</span>
+                        <span className="mono text-ink-3">
+                          {(tag.size ?? 0) > 0 ? formatBytes(tag.size) : '未知'}
+                        </span>
+                      </div>
+                      <div className="flex items-start gap-2">
+                        <span className="w-[64px] flex-none pt-0.5 text-mute">拉取</span>
+                        <div className="min-w-0 flex-1">
+                          <code className="mono block select-all break-all text-[11px] text-[#a9c9dd]">
+                            {pull || '—'}
+                          </code>
+                        </div>
+                        <button
+                          type="button"
+                          className="flex-none text-[11px] text-mute hover:text-signal"
+                          title="复制拉取命令"
+                          onClick={() => void navigator.clipboard.writeText(pull)}
+                        >
+                          <Copy size={12} />
+                        </button>
+                      </div>
+                    </div>
+                  )}
                 </div>
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  onClick={() => {
-                    if (!repository) return
-                    if (window.confirm(`确认删除标签 ${tag.tag}？`)) {
-                      deleteTag.mutate({ repository: repository.fullName, tag: tag.tag })
-                    }
-                  }}
-                >
-                  <Trash2 size={12} />
-                </Button>
-              </div>
-            ))}
+              )
+            })}
           </div>
         </div>
       </div>

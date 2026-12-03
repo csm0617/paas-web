@@ -33,6 +33,8 @@ export interface TagList {
 }
 
 export const registryApi = {
+  /** 仓库地址（无协议头），用来拼拉取命令 */
+  config: () => api.get<{ host: string }>('/registry/config'),
   projects: (keyword?: string) => api.get<ProjectView[]>('/registry/projects', { keyword }),
   repositories: (project?: string, keyword?: string) =>
     api.get<RepositoryView[]>('/registry/repositories', { project, keyword }),
