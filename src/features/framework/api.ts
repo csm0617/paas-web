@@ -37,4 +37,6 @@ export interface FrameworkComponent {
 
 export const frameworkApi = {
   list: () => api.get<FrameworkComponent[]>('/framework/services'),
+  /** 滚动重启：改工作负载模板的重启注解，由控制器逐副本替换。 */
+  restart: (key: string) => api.post<void>(`/framework/services/${key}/restart`),
 }

@@ -1,9 +1,11 @@
-import { useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
-import { Boxes, ChevronDown, ChevronRight, RefreshCw } from 'lucide-react'
+import { Boxes, ChevronDown, ChevronRight, RefreshCw, RotateCcw } from 'lucide-react'
+import { Sparkline } from '@/components/charts'
 import { Button, EmptyState, PageHeader, Stat, StatusDot } from '@/components/ui'
 import { formatDate } from '@/lib/format'
 import { errorMessage } from '@/shared/api/http'
+import { observabilityApi } from '../observability/api'
 import { frameworkApi, type FrameworkComponent, type FrameworkStatus } from './api'
 
 /**
@@ -208,38 +210,7 @@ function ComponentCard({
         </span>
       </div>
 
-      {open && (
-        <div className="space-y-1.5 border-t border-line bg-paper-3 px-3 py-2 text-[11px]">
-          <Row label="镜像" value={item.image || '—'} mono />
-          <Row label="类型" value={`${item.kind} · ${item.namespace}/${item.resource}`} mono />
-          {item.clusterIp && <Row label="集群 IP" value={item.clusterIp} mono />}
-          {item.createdAt && <Row label="创建" value={formatDate(item.createdAt)} mono />}
-
-          <div className="pt-1">
-            <div className="mb-1 text-mute">容器实例</div>
-            {item.pods.length === 0 ? (
-              <div className="text-mute">没有匹配的 Pod</div>
-            ) : (
-              <div className="space-y-1">
-                {item.pods.map((pod) => (
-                  <div key={pod.name} className="flex items-center justify-between gap-2">
-                    <span className="mono min-w-0 flex-1 truncate text-ink-3" title={pod.name}>
-                      {pod.name}
-                    </span>
-                    <span className="flex flex-none items-center gap-1">
-                      <StatusDot tone={pod.ready ? 'ok' : 'warn'} />
-                      <span className="text-mute">{pod.phase || '—'}</span>
-                      {pod.restarts > 0 && (
-                        <span className="text-[#e0a06b]">重启 {pod.restarts}</span>
-                      )}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        </div>
-      )}
+      {open && <ComponentDetail item={item} />}
     </div>
   )
 }
@@ -251,4 +222,124 @@ function Row({ label, value, mono }: { label: string; value: string; mono?: bool
       <span className={`min-w-0 flex-1 break-all text-ink-3 ${mono ? 'mono' : ''}`}>{value}</span>
     </div>
   )
+}
+
+/**
+ * 组件展开区：使用率、容器实例与重启。
+ *
+ * <p>指标按 Pod 名前缀匹配（{@code pod=~"key-.*"}），不依赖 deployment 展开后的
+ * ReplicaSet 名——那样每次发布都要重新推断。前缀匹配对 Deployment 与 DaemonSet
+ * 都成立，因为它俩的 Pod 名都以工作负载名开头。</p>
+ */
+function ComponentDetail({ item }: { item: FrameworkComponent }) {
+  const queryClient = useQueryClient()
+  const [message, setMessage] = useState('')
+
+  // 不加 container 过滤：这套 cadvisor 的序列上根本没有 container 标签，
+  // `container!=""` 对缺失标签求值为 false，会把所有序列过滤空（踩过）
+  const selector = `namespace="${item.namespace}",pod=~"${item.resource}-.*"`
+  const cpuExpr = `sum(rate(container_cpu_usage_seconds_total{${selector}}[5m]))`
+  const memoryExpr = `sum(container_memory_working_set_bytes{${selector}}) / 1024 / 1024`
+
+  // 只有展开时才查：28 个组件全量轮询 Prometheus 会白白压垮它
+  const cpu = useRange(cpuExpr, 60, true)
+  const memory = useRange(memoryExpr, 60, true)
+
+  const cpuPoints = cpu.data?.series?.[0]?.points ?? []
+  const memoryPoints = memory.data?.series?.[0]?.points ?? []
+  const latest = (points: Array<{ value: number }>) =>
+    points.length > 0 ? points[points.length - 1].value : null
+
+  const restart = useMutation({
+    mutationFn: () => frameworkApi.restart(item.key),
+    onSuccess: () => {
+      setMessage('')
+      void queryClient.invalidateQueries({ queryKey: ['framework'] })
+    },
+    onError: (error) => setMessage(errorMessage(error)),
+  })
+
+  const confirmRestart = () => {
+    const tip = `滚动重启「${item.name}」？\n\n` +
+      (item.category === 'CORE'
+        ? '这是平台核心组件，重启期间控制台或接口会短暂不可用。'
+        : '滚动期间该组件不可用，正在使用它的业务会受影响。')
+    if (window.confirm(tip)) {
+      restart.mutate()
+    }
+  }
+
+  const cpuValue = latest(cpuPoints)
+  const memoryValue = latest(memoryPoints)
+
+  return (
+    <div className="space-y-2 border-t border-line bg-paper-3 px-3 py-2 text-[11px]">
+      <div className="grid grid-cols-2 gap-2">
+        <div>
+          <div className="text-mute">CPU（1h）</div>
+          <div className="mono text-[12px] text-ink-3">
+            {cpuValue === null ? '—' : `${cpuValue.toFixed(2)} 核`}
+          </div>
+          <Sparkline data={cpuPoints.map((point) => point.value)} height={26} color="#5aa9c9" />
+        </div>
+        <div>
+          <div className="text-mute">内存（1h）</div>
+          <div className="mono text-[12px] text-ink-3">
+            {memoryValue === null ? '—' : `${memoryValue.toFixed(0)} MiB`}
+          </div>
+          <Sparkline data={memoryPoints.map((point) => point.value)} height={26} color="#7ec699" />
+        </div>
+      </div>
+
+      <Row label="镜像" value={item.image || '—'} mono />
+      <Row label="类型" value={`${item.kind} · ${item.namespace}/${item.resource}`} mono />
+      {item.clusterIp && <Row label="集群 IP" value={item.clusterIp} mono />}
+      {item.createdAt && <Row label="创建" value={formatDate(item.createdAt)} mono />}
+
+      <div>
+        <div className="mb-1 flex items-center justify-between">
+          <span className="text-mute">容器实例</span>
+          <Button
+            size="sm"
+            variant="ghost"
+            loading={restart.isPending}
+            onClick={confirmRestart}
+            disabled={item.status === 'MISSING'}
+          >
+            <RotateCcw size={11} /> 重启
+          </Button>
+        </div>
+        {item.pods.length === 0 ? (
+          <div className="text-mute">没有匹配的 Pod</div>
+        ) : (
+          <div className="space-y-1">
+            {item.pods.map((pod) => (
+              <div key={pod.name} className="flex items-center justify-between gap-2">
+                <span className="mono min-w-0 flex-1 truncate text-ink-3" title={pod.name}>
+                  {pod.name}
+                </span>
+                <span className="flex flex-none items-center gap-1">
+                  <StatusDot tone={pod.ready ? 'ok' : 'warn'} />
+                  <span className="text-mute">{pod.phase || '—'}</span>
+                  {pod.restarts > 0 && <span className="text-[#e0a06b]">重启 {pod.restarts}</span>}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {message && <div className="text-[#e08b8b]">{message}</div>}
+    </div>
+  )
+}
+
+/** 一小时区间的曲线；30 秒刷新足够看出趋势，不必更高频。 */
+function useRange(expression: string, step: number, enabled: boolean) {
+  return useQuery({
+    queryKey: ['observability', 'range', expression, step],
+    queryFn: () => observabilityApi.queryRange(expression, step),
+    enabled,
+    refetchInterval: 30_000,
+  })
 }
