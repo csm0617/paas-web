@@ -22,6 +22,18 @@ export interface NodeView {
   createdAt: string | null
 }
 
+export interface EventView {
+  type: string
+  reason: string
+  message: string
+  kind: string | null
+  name: string | null
+  namespace: string | null
+  count: number
+  source: string | null
+  lastSeen: string | null
+}
+
 export interface ClusterOverview {
   nodeTotal: number
   nodeReady: number
@@ -40,6 +52,8 @@ export const clusterApi = {
   overview: () => api.get<ClusterOverview>('/cluster/overview'),
   nodes: () => api.get<NodeView[]>('/cluster/nodes'),
   node: (name: string) => api.get<NodeView>(`/cluster/nodes/${name}`),
+  events: (namespace?: string, limit = 200) =>
+    api.get<EventView[]>('/cluster/events', { namespace, limit }),
   setSchedulable: (name: string, schedulable: boolean) =>
     api.put<void>(`/cluster/nodes/${name}/scheduling`, { schedulable }),
 }

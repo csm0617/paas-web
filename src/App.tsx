@@ -23,6 +23,7 @@ import { configureHttp } from '@/shared/api/http'
 const LoginPage = lazy(() => import('@/features/auth/LoginPage'))
 const ClusterOverviewPage = lazy(() => import('@/features/cluster/OverviewPage'))
 const NodesPage = lazy(() => import('@/features/cluster/NodesPage'))
+const EventsPage = lazy(() => import('@/features/cluster/EventsPage'))
 const ServicesPage = lazy(() => import('@/features/workload/ServicesPage'))
 const PodsPage = lazy(() => import('@/features/workload/PodsPage'))
 const UsersPage = lazy(() => import('@/features/iam/UsersPage'))
@@ -106,6 +107,7 @@ export default function App() {
               <Route index element={<Navigate to="/cluster/overview" replace />} />
               <Route path="/cluster/overview" element={<ClusterOverviewPage />} />
               <Route path="/cluster/nodes" element={<NodesPage />} />
+              <Route path="/cluster/events" element={<EventsPage />} />
               <Route path="/workloads/services" element={<ServicesPage />} />
               <Route path="/workloads/pods" element={<PodsPage />} />
               <Route path="/iam/users" element={<UsersPage />} />

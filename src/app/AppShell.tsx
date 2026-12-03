@@ -32,6 +32,7 @@ const NAV = [
   { group: '集群', items: [
     { to: '/cluster/overview', label: '集群概览', icon: LayoutDashboard, ready: true },
     { to: '/cluster/nodes', label: '节点管理', icon: Server, ready: true },
+    { to: '/cluster/events', label: '集群事件', icon: Activity, ready: true },
   ] },
   { group: '工作负载', items: [
     { to: '/workloads/services', label: '应用服务', icon: Boxes, ready: true },
