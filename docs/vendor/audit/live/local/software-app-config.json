@@ -1,0 +1,433 @@
+{
+  "id": "software-app-config",
+  "route": "/software/application/config",
+  "env": "local",
+  "requestedUrl": "http://localhost:5173/software/application/config",
+  "capturedAt": "2026-11-25T15:29:55.644Z",
+  "httpStatus": 200,
+  "finalUrl": "http://localhost:5173/software/application/config",
+  "blockingModal": null,
+  "url": "http://localhost:5173/software/application/config",
+  "title": "MSOP · 机动微服务运行框架",
+  "heading": "",
+  "mainRect": {
+    "x": 210,
+    "y": 132,
+    "width": 1230,
+    "height": 768
+  },
+  "headerCount": 10,
+  "headers": [
+    {
+      "text": "",
+      "width": 48,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "序号",
+      "width": 80,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "名称",
+      "width": 200,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "标识",
+      "width": 200,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "关联席位",
+      "width": 200,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "更新时间",
+      "width": 180,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "描述",
+      "width": 150,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "置顶",
+      "width": 80,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "创建时间",
+      "width": 180,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "操作",
+      "width": 220,
+      "align": "center",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 170,
+      "colCount": 10,
+      "rowCount": 2,
+      "header": [
+        "",
+        "序号",
+        "名称",
+        "标识",
+        "关联席位",
+        "更新时间",
+        "描述",
+        "置顶",
+        "创建时间",
+        "操作"
+      ]
+    }
+  ],
+  "tableCount": 1,
+  "tableTop": 170,
+  "rowCount": 2,
+  "empty": false,
+  "toolbarButtons": [
+    {
+      "text": "新增应用",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 106,
+        "height": 32
+      }
+    },
+    {
+      "text": "导入应用",
+      "disabled": false,
+      "rect": {
+        "x": 324,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "导出应用",
+      "disabled": false,
+      "rect": {
+        "x": 437,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "运行最小集",
+      "disabled": false,
+      "rect": {
+        "x": 550,
+        "y": 132,
+        "width": 119,
+        "height": 32
+      }
+    },
+    {
+      "text": "切换显示",
+      "disabled": false,
+      "rect": {
+        "x": 677,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "搜索",
+      "disabled": false,
+      "rect": {
+        "x": 1404,
+        "y": 132,
+        "width": 36,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "新增应用",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 106,
+        "height": 32
+      }
+    },
+    {
+      "text": "导入应用",
+      "disabled": false,
+      "rect": {
+        "x": 324,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "导出应用",
+      "disabled": false,
+      "rect": {
+        "x": 437,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "运行最小集",
+      "disabled": false,
+      "rect": {
+        "x": 550,
+        "y": 132,
+        "width": 119,
+        "height": 32
+      }
+    },
+    {
+      "text": "切换显示",
+      "disabled": false,
+      "rect": {
+        "x": 677,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "搜索",
+      "disabled": false,
+      "rect": {
+        "x": 1404,
+        "y": 132,
+        "width": 36,
+        "height": 32
+      }
+    },
+    {
+      "text": "标识",
+      "disabled": false,
+      "rect": {
+        "x": 618,
+        "y": 174,
+        "width": 42,
+        "height": 21
+      }
+    },
+    {
+      "text": "创建时间",
+      "disabled": false,
+      "rect": {
+        "x": 1404,
+        "y": 174,
+        "width": 70,
+        "height": 21
+      }
+    },
+    {
+      "text": "展开",
+      "disabled": false,
+      "rect": {
+        "x": 223,
+        "y": 219,
+        "width": 24,
+        "height": 24
+      }
+    },
+    {
+      "text": "添加席位",
+      "disabled": false,
+      "rect": {
+        "x": 836.5,
+        "y": 219.6,
+        "width": 73,
+        "height": 24.8
+      }
+    },
+    {
+      "text": "访问",
+      "disabled": true,
+      "rect": {
+        "x": 1277,
+        "y": 221,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "配置",
+      "disabled": false,
+      "rect": {
+        "x": 1315,
+        "y": 221,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1353,
+        "y": 221,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "展开",
+      "disabled": false,
+      "rect": {
+        "x": 223,
+        "y": 292.4,
+        "width": 24,
+        "height": 24
+      }
+    },
+    {
+      "text": "添加席位",
+      "disabled": false,
+      "rect": {
+        "x": 802.5,
+        "y": 305,
+        "width": 73,
+        "height": 24.8
+      }
+    },
+    {
+      "text": "访问",
+      "disabled": true,
+      "rect": {
+        "x": 1277,
+        "y": 294.4,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "配置",
+      "disabled": false,
+      "rect": {
+        "x": 1315,
+        "y": 294.4,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1353,
+        "y": 294.4,
+        "width": 28,
+        "height": 22
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "",
+      "placeholder": "请输入应用名搜索",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "新增应用 导入应用 导出应用 运行最小集 切换显示 序号 名称 标识 关联席位 更新时间 描述 置顶 创建时间 操作 1 paas paas 测试席位 添加席位 2026-11-18 23:18:22 2026-11-10 02:04:45 访问 配置 更多 2 test2 test2 测试席位 测试席位2 添加席位 2026-11-20 23:04:46 访问 配置 更多 当前第 1 / 1 页",
+  "textLength": 159,
+  "menuItems": [
+    "容器概览",
+    "应用配置",
+    "应用",
+    "应用服务",
+    "基础服务",
+    "容器",
+    "服务配置",
+    "服务延迟启动",
+    "自动伸缩策略",
+    "工作负载"
+  ],
+  "dialogTests": [
+    {
+      "n": 1,
+      "buttonText": "新增应用",
+      "opened": true,
+      "dialog": {
+        "kind": "dialog",
+        "title": "新增应用",
+        "labels": [
+          "容器化应用（B/S）",
+          "上传图片",
+          "上传图片"
+        ],
+        "placeholders": [],
+        "buttons": [
+          {
+            "text": "取消",
+            "disabled": false
+          },
+          {
+            "text": "确定",
+            "disabled": false
+          }
+        ],
+        "text": "新增应用 * 应用名称： 英文名称： 法文名称： * 应用类型： 容器化应用（B/S） * 应用标识： 关联席位： 请选择席位 应用描述： 应用截图： 上传图片 应用图标： 上传图片 取消 确定"
+      },
+      "closed": true
+    },
+    {
+      "n": 2,
+      "buttonText": "导入应用",
+      "opened": true,
+      "dialog": {
+        "kind": "dialog",
+        "title": "导入应用",
+        "labels": [
+          "单击或拖动文件到该区域以上传",
+          "是否执行初始化 SQL",
+          "是否覆盖配置文件"
+        ],
+        "placeholders": [],
+        "buttons": [
+          {
+            "text": "取消",
+            "disabled": false
+          },
+          {
+            "text": "确定",
+            "disabled": true
+          }
+        ],
+        "text": "导入应用 应用备份文件 单击或拖动文件到该区域以上传 是否执行初始化 SQL 是否覆盖配置文件 取消 确定"
+      },
+      "closed": true
+    }
+  ],
+  "ok": true
+}

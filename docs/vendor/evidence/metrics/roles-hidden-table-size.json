@@ -1,0 +1,24 @@
+{
+  "url": "http://172.16.209.170/gaop/database-setting/table-size",
+  "route": "/database-setting/table-size",
+  "pageId": "roles-hidden-table-size",
+  "title": "数据库管理",
+  "capturedAt": "2026-11-22T16:12:59.114Z",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "menu": [
+    "数据库信息",
+    "数据库用户",
+    "SQL日志"
+  ],
+  "tabs": [],
+  "tables": [],
+  "buttons": [],
+  "inputs": [],
+  "modals": [],
+  "canvases": [],
+  "pagination": "",
+  "pageText": "微服务公共平台 训练模式 qaopadmin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 数据库信息 数据库用户 SQL日志"
+}

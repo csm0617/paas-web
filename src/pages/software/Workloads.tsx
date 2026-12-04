@@ -259,6 +259,7 @@ export default function WorkloadsPage() {
     {
       key: 'key',
       header: '服务标识',
+      width: 220,
       align: 'center',
       cell: (row) => <span className="text-[14px] text-ink">{nameOf(row)}</span>,
     },
@@ -365,6 +366,7 @@ export default function WorkloadsPage() {
           rowKey={(row) => nameOf(row)}
           loading={query.isLoading}
           rowHeight={77}
+          scrollBodyHeight="auto"
           emptyTitle="暂无部署文件"
           emptyDescription="命名空间内没有可展示的 Deployment。"
         />
@@ -440,6 +442,10 @@ export default function WorkloadsPage() {
         }}
         title="创建部署文件"
         width={1080}
+        titleAlign="center"
+        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        bodyStyle={{ padding: 20 }}
+        footerClassName="border-t-0 bg-transparent"
         footer={
           <>
             <Button size="sm" onClick={() => setCreateOpen(false)}>

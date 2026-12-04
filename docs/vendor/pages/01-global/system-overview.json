@@ -1,0 +1,483 @@
+{
+  "meta": {
+    "id": "global-system-overview",
+    "module": "01-global",
+    "route": "/global/system-overview",
+    "title": "系统概览",
+    "entry": "侧边菜单：全局概览 / 系统概览",
+    "status": "documented",
+    "breadcrumb": [
+      "全局概览",
+      "系统概览"
+    ]
+  },
+  "permissions": {
+    "visibleRoles": [
+      "运维管理员"
+    ],
+    "rules": [
+      {
+        "target": "节点重启",
+        "condition": "需先选中表格中的节点；实测抓取时该按钮为 disabled，其余顶部按钮均可用",
+        "evidence": "evidence/metrics/global-system-overview.json"
+      },
+      {
+        "target": "终端登录 / 节点告警设置",
+        "condition": "实测均为可用状态；终端登录在未选节点时应先选择目标节点",
+        "evidence": "evidence/metrics/global-system-overview.json"
+      },
+      {
+        "target": "行操作「监控」「更多」",
+        "condition": "每行始终显示；「更多」下拉菜单项厂商未采集，本地无对应实现"
+      },
+      {
+        "target": "资源均衡弹窗「重启所选」",
+        "condition": "至少勾选 1 个待迁移 Pod 后才可点击",
+        "evidence": "src/pages/global/SystemOverview.tsx"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      {
+        "id": "summary",
+        "description": "顶部统计条：节点数量 / 正常节点 / 异常节点",
+        "position": "top",
+        "height": "auto"
+      },
+      {
+        "id": "toolbar",
+        "description": "统计条右侧按钮组：添加主机节点 / 终端登录 / 均衡 / 节点重启 / 节点告警设置",
+        "position": "top",
+        "height": "32px"
+      },
+      {
+        "id": "table",
+        "description": "节点资源表格：勾选列 + 资源列 + 右侧固定操作列，横向滚动",
+        "position": "center",
+        "height": "auto"
+      },
+      {
+        "id": "status-cards",
+        "description": "表格下方两组状态卡片：系统状态（左 6 / 右 5 独立两列堆叠，共 11 项，无「网桥」）/ 基础服务状态（单列 5 项）",
+        "position": "bottom",
+        "height": "auto"
+      }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "视口 1440×800；表格数据总宽 1692px、可视宽 1222px，出现横向滚动；操作列 sticky right，宽 160px，另有 8px 右侧占位。表头含 32px 勾选列，未计入数据列。"
+  },
+  "toolbar": [
+    {
+      "id": "add-node",
+      "label": "添加主机节点",
+      "kind": "button",
+      "icon": "plus",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "跳转 /global/host-service?action=add，并打开「添加主机节点」抽屉（本地实现在资源统计页）"
+    },
+    {
+      "id": "terminal-login",
+      "label": "终端登录",
+      "kind": "button",
+      "icon": "terminal",
+      "enabledWhen": "始终可用（实测未禁用）",
+      "visibleWhen": "始终可见",
+      "action": "打开所选节点的 SSH 终端（NodeTerminalModal；本地入口位于资源统计页）"
+    },
+    {
+      "id": "balance",
+      "label": "均衡",
+      "kind": "button",
+      "icon": "scale",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "打开「节点资源均衡」弹窗，按节点分 Tab 列出待迁移 Pod",
+      "dialog": "node-balance"
+    },
+    {
+      "id": "node-restart",
+      "label": "节点重启",
+      "kind": "button",
+      "icon": "rotate-cw",
+      "enabledWhen": "需先选中节点；实测抓取时无选中因而置灰",
+      "visibleWhen": "始终可见",
+      "action": "跳转资源统计页并打开「重启节点组件」弹窗（Worker / Master 组件）"
+    },
+    {
+      "id": "node-alert",
+      "label": "节点告警设置",
+      "kind": "button",
+      "icon": "settings",
+      "enabledWhen": "始终可用（实测未禁用）",
+      "visibleWhen": "始终可见",
+      "action": "设置当前节点告警阈值（CPU / 内存 / 磁盘），本地实现为资源统计页节点详情内的内联面板"
+    }
+  ],
+  "tables": [
+    {
+      "id": "main",
+      "selectable": true,
+      "pageSize": 10,
+      "rowHeight": 126,
+      "headerHeight": 30,
+      "emptyText": "暂无数据",
+      "pagination": "当前第 1 / 1 页",
+      "columns": [
+        {
+          "key": "name",
+          "title": "名称/IP",
+          "width": 200,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "节点名称 + 内部 IP，如 k8s-master 172.16.209.25"
+        },
+        {
+          "key": "status",
+          "title": "状态",
+          "width": 80,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "statusDot",
+          "format": "运行中=绿色圆点；异常=红色圆点"
+        },
+        {
+          "key": "role",
+          "title": "角色",
+          "width": 80,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "worker / master"
+        },
+        {
+          "key": "containerCount",
+          "title": "容器数量",
+          "width": 80,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "number"
+        },
+        {
+          "key": "cpu",
+          "title": "CPU",
+          "width": 200,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "三行：资源总量 / 系统分配 / 实际使用，如「资源总量：4000 m 系统分配：3620 m 实际使用：72.33 %」"
+        },
+        {
+          "key": "memory",
+          "title": "内存",
+          "width": 200,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "三行：资源总量 / 系统分配 / 实际使用，如「资源总量：9.68 GB 系统分配：3.9 GB 实际使用：79.48 %」"
+        },
+        {
+          "key": "scheduling",
+          "title": "调度状态",
+          "width": 100,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "statusDot",
+          "format": "正常调度=绿色；暂停调度=黄色"
+        },
+        {
+          "key": "disk",
+          "title": "磁盘情况",
+          "width": 180,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "如「健康41.72 % 存储容量：99 GB」"
+        },
+        {
+          "key": "filesystem",
+          "title": "文件系统",
+          "width": 190,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "如「无状态0 % 所属组：undefined 容量：NaN GB / NaN GB」；厂商数据存在 undefined / NaN 缺省"
+        },
+        {
+          "key": "created",
+          "title": "创建时间",
+          "width": 190,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "dateTime",
+          "format": "YYYY-MM-DD HH:mm:ss"
+        },
+        {
+          "key": "actions",
+          "title": "操作",
+          "width": 160,
+          "align": "center",
+          "fixed": "right",
+          "renderer": "buttonGroup",
+          "format": "监控（蓝色文字）+ 更多（蓝色文字）"
+        }
+      ]
+    }
+  ],
+  "rowActions": [
+    {
+      "id": "monitor",
+      "label": "监控",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用",
+      "action": "打开该节点监控弹窗：CPU / 内存 / 网络吞吐 / 磁盘 IO / TCP 连接趋势（GET /v1/pub/nodeMonitor，本地实现于资源统计页）"
+    },
+    {
+      "id": "more",
+      "label": "更多",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用",
+      "action": "展开更多节点操作菜单；厂商菜单项未采集，本地未实现"
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "node-balance",
+      "title": "节点资源均衡",
+      "width": 900,
+      "titleAlign": "left",
+      "fields": [],
+      "submit": {
+        "method": "DELETE",
+        "path": "/v1/service/servicePods",
+        "body": "{\"namespace\":\"gaop-namespace\",\"force\":false,\"podNames\":[\"<podName>\"]}",
+        "successToast": "Pod 重启指令已下发",
+        "refreshAfter": "refetch ['balance-pods']"
+      },
+      "evidence": "src/pages/global/SystemOverview.tsx"
+    }
+  ],
+  "states": {
+    "loading": "节点表格显示骨架占位行；统计条与图表在数据未返回时显示「—」",
+    "empty": "无节点时表格下方提示「未获取到节点数据」；列表无数据时显示「暂无数据」",
+    "error": "指标接口失败时顶部出现「监控指标暂不可用（metrics-server 未返回数据）」降级横幅并支持重试；节点就绪状态仍基于 Kubernetes 数据",
+    "disabled": "未选中节点时节点重启等需节点上下文的按钮置灰（实测「节点重启」disabled）；均衡弹窗未勾选 Pod 时「重启所选」置灰"
+  },
+  "api": [
+    {
+      "id": "node-list",
+      "method": "GET",
+      "path": "/cloud/nodes",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "nodes.nodes[].objectMeta.name",
+        "nodes.nodes[].objectMeta.labels",
+        "nodes.nodes[].status.addresses[]",
+        "nodes.nodes[].status.capacity",
+        "nodes.nodes[].schedulable",
+        "pod_count[].name",
+        "pod_count[].nodeName",
+        "pod_count[].count"
+      ],
+      "refreshAfter": "每 20 秒自动刷新"
+    },
+    {
+      "id": "cluster-summary",
+      "method": "GET",
+      "path": "/cloud/summary",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "static.pod",
+        "static.node.schedulable",
+        "static.resource.cupSum",
+        "static.resource.allocatedCPU",
+        "static.resource.memSumByKB",
+        "static.resource.allocatedMemByKB",
+        "dynamic.useRate.cpu",
+        "dynamic.useRate.mem"
+      ],
+      "refreshAfter": "每 20 秒自动刷新"
+    },
+    {
+      "id": "node-summary",
+      "method": "GET",
+      "path": "/cloud/nodesummary",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "nodeInfo.health",
+        "nodeInfo.total",
+        "cpu[].name",
+        "cpu[].used",
+        "memory[].name",
+        "memory[].used"
+      ],
+      "refreshAfter": "每 20 秒自动刷新"
+    },
+    {
+      "id": "cockpit",
+      "method": "GET",
+      "path": "/api/v2/dashboards/cockpit",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "nodeInfo[].nodeCpu[]",
+        "nodeInfo[].nodeMemory[]",
+        "podHealthRateInfo.normalRate",
+        "podHealthRateInfo.running",
+        "podHealthRateInfo.podHealthRateList[]",
+        "harborInfo",
+        "systemService.serviceList[]"
+      ],
+      "refreshAfter": "每 30 秒自动刷新"
+    },
+    {
+      "id": "node-consumption",
+      "method": "GET",
+      "path": "/cloud/nodes/resource-consumption",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "<nodeName>.limits.cpu",
+        "<nodeName>.limits.memory",
+        "<nodeName>.requests.cpu",
+        "<nodeName>.requests.memory"
+      ],
+      "refreshAfter": "每 30 秒自动刷新"
+    },
+    {
+      "id": "balance-pods",
+      "method": "GET",
+      "path": "/cloud/nodes/sorted_pods",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "<nodeName>[].podName",
+        "<nodeName>[].serviceName",
+        "<nodeName>[].callServiceName",
+        "<nodeName>[].nodeName",
+        "<nodeName>[].requestCpuSize",
+        "<nodeName>[].requestMemorySize",
+        "<nodeName>[].restartCount",
+        "<nodeName>[].status"
+      ],
+      "refreshAfter": "均衡弹窗打开时每 10 秒刷新"
+    },
+    {
+      "id": "pod-restart",
+      "method": "DELETE",
+      "path": "/v1/service/servicePods",
+      "query": "",
+      "body": "{\"namespace\":\"gaop-namespace\",\"force\":false,\"podNames\":[\"<podName>\"]}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "refetch ['balance-pods']"
+    },
+    {
+      "id": "node-monitor",
+      "method": "GET",
+      "path": "/v1/pub/nodeMonitor",
+      "query": "name=<nodeName>&queryTimeType=true&timeType=ONE_HOURS",
+      "body": "",
+      "responseKeys": [
+        "cpu.metrics[]",
+        "memory.metrics[]",
+        "inboundNetwork.metrics[]",
+        "outboundNetwork.metrics[]",
+        "diskReadIo.metrics[]",
+        "diskWriteIo.metrics[]",
+        "currEstab.metrics[]",
+        "tcpTimeouts.metrics[]"
+      ],
+      "refreshAfter": "切换 1 小时 / 6 小时时重新请求"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/global-system-overview.png",
+    "metrics": "evidence/metrics/global-system-overview.json",
+    "capturedAt": "2026-11-22T13:38:56.487Z",
+    "sourceUrl": "http://172.16.209.170/gaop/global/system-overview",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "主表格列顺序 / 列宽 / 居中 / 右侧固定操作列",
+      "localFile": "src/pages/global/SystemOverview.tsx",
+      "status": "aligned",
+      "detail": "已恢复单行节点表格：勾选列 32 + 200/80/80/80/200/200/100/180/190/190，操作列 160 固定右侧；table-layout fixed、总宽 1692px，外层 table-scroll 横向滚动。"
+    },
+    {
+      "item": "节点表格 + 两组状态卡片布局",
+      "localFile": "src/pages/global/SystemOverview.tsx",
+      "status": "aligned",
+      "detail": "表格下方仅两组卡片：系统状态（左列 k8s/dns/logging（日志）/monitor（监控）/apiserver/etcd 6 项，右列 框架后端/框架前端/框架数据库/网关/框架redis 5 项，左右两列独立堆叠、不按行交错，共 11 项且无「网桥」）与基础服务状态（单列 业务数据库/镜像服务/文件存储/业务redis/kafka 5 项）；不再渲染独立「框架状态」组。每项为「名称 + 6px 圆点 + 状态文字（14px）」，正常 #33b867、异常 #f85a59、未知 #6f8aa5。"
+    },
+    {
+      "item": "顶部按钮组",
+      "localFile": "src/pages/global/SystemOverview.tsx",
+      "status": "aligned",
+      "detail": "按 添加主机节点 / 终端登录 / 均衡 / 节点重启 / 节点告警设置 顺序渲染；节点重启未勾选节点时 disabled，其余始终可用；终端登录未选节点时提示先选择目标节点。"
+    },
+    {
+      "item": "节点监控弹窗",
+      "localFile": "src/pages/global/HostService.tsx",
+      "status": "aligned",
+      "detail": "行操作「监控」跳转资源统计页并打开本地节点监控 Modal（980px），按 1 小时 / 6 小时查询 GET /v1/pub/nodeMonitor，展示 CPU、内存、网络、磁盘 IO、TCP 趋势。"
+    },
+    {
+      "item": "资源均衡弹窗",
+      "localFile": "src/pages/global/SystemOverview.tsx",
+      "status": "aligned",
+      "detail": "Modal 900px；按节点 Tab 展示 sorted_pods，勾选后 DELETE /v1/service/servicePods 下发重启。"
+    },
+    {
+      "item": "行操作「更多」菜单项",
+      "localFile": "src/pages/global/SystemOverview.tsx",
+      "status": "unknown",
+      "detail": "厂商「更多」菜单内容未采集；本地按已有能力实现为 终端登录 / 节点告警设置 / 节点重启 三项，无法确认与厂商菜单一致。"
+    },
+    {
+      "item": "节点状态卡片数据来源",
+      "localFile": "src/pages/global/SystemOverview.tsx",
+      "status": "aligned",
+      "detail": "GET /v1/pub/serviceStatus 返回 sysInfo（k8s/dns/monitor/apiserver/etcd 的 status，status==='Running' 为正常）与 appstatus.deployments[]（按 metadata.name 匹配，spec.replicas>0 且 status.readyReplicas>=spec.replicas 为正常）。框架后端=gaop-be、框架前端=gaop-web、框架数据库=gaop-mysql、网关=gaop-gateway-auth、框架redis=gaop-redis；镜像服务=gaop-image-uploader、文件存储=gaop-fdfs 且 file/storage.status===7、业务redis=redis、kafka=kafka。logging 取 GET /loki/logs/getLogsAssertInfo 的 lokiPodStatus。业务数据库在 deployments 中无 business 相关服务，按「必需基础服务缺失→异常」显示红色「异常」。状态无法判断时显示灰色「未知」，不伪造正常。"
+    },
+    {
+      "item": "容器数量数据口径",
+      "localFile": "src/pages/global/SystemOverview.tsx",
+      "status": "aligned",
+      "detail": "优先取 GET /cloud/nodes 的 pod_count[].count（实测 k8s-master=56），缺失时回退 cockpit.podHealthRateInfo.podHealthRateList[].total，均无数据时显示「--」。"
+    },
+    {
+      "item": "状态列 / CPU / 内存 / 调度开关单元格",
+      "localFile": "src/pages/global/SystemOverview.tsx",
+      "status": "aligned",
+      "detail": "状态列=14px 绿色 check-circle（#33b867）+ 绿色「运行中」，非就绪时为红色圆点 + 「异常」。CPU/内存三行均为全角冒号且数值与单位间保留空格：资源总量取 /cloud/nodes 的 cpu_total/1000 与 memory_total_kb；系统分配取 /cloud/nodes/resource-consumption 的 requests.cpu（m）与 requests.memory（KB→GB），分配率>80% 文字 #d63031、否则 #2db7f5；实际使用取 /v1/pub/nodeUsage 的 cpuUsage[0].data / memoryUsage[0].data（失败回退 /cloud/nodesummary），保留 2 位并追加 12px 问号图标。调度列为 28×16、#177ddc 的 switch（role=switch、aria-checked），checked 由 /cloud/nodes 的 spec.unschedulable（缺失时回退 schedulable===false）推导，下行为 12px「正常调度」/「暂停调度」+ 问号图标，点击不发请求。"
+    },
+    {
+      "item": "磁盘情况 / 文件系统列数据",
+      "localFile": "src/pages/global/SystemOverview.tsx",
+      "status": "aligned",
+      "detail": "磁盘情况：第一行为绿色「健康」标签（/v1/pub/nodeUsage 的 diskUsage[0].alert=true 时改为红色「异常」）+ diskUsage[0].data 保留 2 位 + 问号图标；第二行「存储容量：」+ Math.ceil(/v1/pub/nodeDisk 的 [0].size/1024^3) GB（实测 99 GB）。文件系统：直接 fetch GET http://172.16.209.170:19527/v1/pub/file/storage 的 data[0]，第一行 status===7 为绿色「正常」（否则红色「异常」）+ (1-percentMemoryLeft)*100 保留 2 位 + 问号图标，第二行「所属组：」+ group，第三行「容量：」+ Math.ceil((totalSize-freeSize)/1024) GB / Math.ceil(totalSize/1024) GB（实测 minio 56 GB / 91 GB）；接口失败整列静默显示「--」，未改 vite 配置。"
+    },
+    {
+      "item": "按钮 / 表头 / 弹窗细节",
+      "localFile": "src/styles/global.css / src/pages/global/SystemOverview.tsx",
+      "status": "aligned",
+      "detail": "全局页作用域内按钮高 32px、主色 #177ddc、字号 14px/400；禁用态 rgba(255,255,255,.08) 背景 + rgba(255,255,255,.3) 文字；工具栏按钮间距 15px；行内「监控/更多」60×32 透明底蓝字。表头 30px / #1d335d / rgba(255,255,255,.85) / 600；数据行 126px、操作列固定 160px、状态卡片单项 38px（±2px 内）。弹窗：添加主机节点 620px 且补齐「网络接口」字段；节点重启 480px、标题「重启节点组件 / 卸载节点」含「操作类型」及 Worker/Master/卸载节点选项；节点告警设置 520px、CPU/内存/磁盘三字段 + 取消/确定页脚。复验仅剩告警弹窗标签「CPU 告警(%)」较厂商「CPU 告警 (%)」少一个空格（见 detail-diff-after.json）。"
+    }
+  ],
+  "notes": [
+    "metrics 将表头（tables[0]）与表体（tables[1]）拆成两张表，规格已合并为一张 main 表。表头首个 32px 列为勾选列，未计入数据列。",
+    "表格总宽 1692px、可视宽 1222px，横向滚动；操作列 sticky right，宽 160px，另有 8px 右侧占位。表头行高 30px，数据行高 126px。",
+    "metrics.tables[2] / [3] / [4] 是三组状态卡片网格（无表头、行高 37px），不是主表格：系统状态 k8s、dns、logging（日志）、monitor（监控）、apiserver、etcd 均正常；框架状态 框架后端、框架前端、框架数据库、网关、框架redis 均正常；基础服务状态 业务数据库异常，镜像服务、文件存储、业务redis、kafka 正常。本地已按厂商 2026-11-24 实测合并为两组：系统状态（原系统状态 6 项 + 原框架状态 5 项，左 6 / 右 5 独立两列共 11 项，无「网桥」）与基础服务状态（单列 5 项）。",
+    "按钮实测 disabled 状态：节点重启 disabled=true，其余为 false。",
+    "页面无搜索框；节点通过表格勾选或行点击选中。"
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "database-table-size",
+  "route": "/database-setting/table-size",
+  "env": "local",
+  "requestedUrl": "http://localhost:5173/database-setting/table-size",
+  "capturedAt": "2026-11-25T15:32:40.309Z",
+  "httpStatus": 200,
+  "finalUrl": "http://localhost:5173/database-setting/table-size",
+  "blockingModal": null,
+  "url": "http://localhost:5173/database-setting/table-size",
+  "title": "MSOP · 机动微服务运行框架",
+  "heading": "表容量",
+  "mainRect": {
+    "x": 210,
+    "y": 132,
+    "width": 1230,
+    "height": 768
+  },
+  "headerCount": 0,
+  "headers": [],
+  "tables": [],
+  "tableCount": 0,
+  "tableTop": 132,
+  "rowCount": 0,
+  "empty": false,
+  "toolbarButtons": [],
+  "allButtons": [
+    {
+      "text": "刷新",
+      "disabled": false,
+      "rect": {
+        "x": 1363,
+        "y": 132,
+        "width": 77,
+        "height": 32
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [],
+  "modals": [],
+  "pageText": "表容量 1 DATABASES · 1.55 MB MYSQL / PLATFORM 刷新 数据表 容量占比 容量 gaop 39 TABLES 1.55 MB g_user_audit 0.38 MB g_image_log 0.17 MB g_user 0.08 MB g_file 0.06 MB g_role_software 0.05 MB g_user_role 0.05 MB g_sub_role_role 0.05 MB g_language_version 0.05 MB g_role 0.03 MB g_oauth_code 0.03 MB g_sub_role 0.03 MB g_language 0.03 MB g_software 0.02 MB g_service 0.02 MB g_service_auth 0.02 MB g_service_port 0.02 MB g_setting 0.02 MB g_mode 0.02 MB g_software_app 0.02 MB g_upload_store_record 0.02 MB g_user_login 0.02 MB g_user_sub_role 0.02 MB g_white_list 0.02 MB g_pod_event 0.02 MB g_activate 0.02 MB g_group 0.02 MB g_file_project 0.02 MB g_dictionary 0.02 MB g_database_user 0.02 MB g_database_record 0.02 MB g_database 0.02 MB g_client 0.02 MB g_ci_cd 0.02 MB g_backup_setting 0.02 MB g_backup 0.02 MB g_auth 0.02 MB g_alert_strategy 0.02 MB g_alert_rule 0.02 MB g_alert_record 0.02 MB",
+  "textLength": 748,
+  "menuItems": [
+    "数据库信息",
+    "数据库用户",
+    "SQL日志"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

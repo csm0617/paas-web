@@ -1,0 +1,786 @@
+{
+  "meta": {
+    "id": "global-host-service",
+    "module": "01-global",
+    "route": "/global/host-service",
+    "title": "资源统计",
+    "entry": "侧边菜单：全局概览 / 资源统计",
+    "status": "documented",
+    "breadcrumb": ["全局概览", "资源统计"]
+  },
+  "permissions": {
+    "visibleRoles": ["运维管理员"],
+    "rules": [
+      {
+        "target": "顶部操作（SSH 终端 / 监控 / 暂停调度 / 重启组件 / 重启 FDFS / 关闭服务器 / 卸载节点）",
+        "condition": "需先在左侧选择节点；未选择节点时按钮置灰（disabled={!node}）",
+        "evidence": "src/pages/global/HostService.tsx"
+      },
+      {
+        "target": "统一 etcd 节点按钮",
+        "condition": "需已选中 etcd 节点，且检测到不少于 2 个带 etcd 标签的节点",
+        "evidence": "src/pages/global/HostService.tsx"
+      },
+      {
+        "target": "告警设置",
+        "condition": "维护内存空闲/内存高占用/CPU空闲/CPU高占用四个阈值，均为 0-100 数字",
+        "evidence": "src/pages/global/HostService.tsx"
+      },
+      {
+        "target": "关闭服务器 / 卸载节点",
+        "condition": "二次确认后执行，属于不可撤销的危险操作",
+        "evidence": "src/pages/global/HostService.tsx"
+      },
+      {
+        "target": "添加节点「开始接入」",
+        "condition": "节点 IP 与节点名称必填；节点名称需通过 /v1/pub/existNodeName 唯一性校验",
+        "evidence": "src/pages/global/HostService.tsx"
+      },
+      {
+        "target": "行操作「停止」",
+        "condition": "服务处于运行中/启动中时显示停止；已停止时切换为「启动」",
+        "evidence": "src/pages/software/ServiceManage.tsx"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      {
+        "id": "toolbar",
+        "description": "顶部工具栏：左侧「告警设置」「刷新」，右侧搜索框",
+        "position": "top",
+        "height": "32px"
+      },
+      {
+        "id": "table",
+        "description": "服务资源列表：序号、服务名称、节点、服务标识、状态、镜像、内存限制、CPU/GPU 配置、版本更新时间、右侧固定操作列",
+        "position": "center",
+        "height": "auto"
+      }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "视口 1440×800；表格数据总宽 2227px、可视宽 1222px，出现横向滚动；操作列 sticky right，宽 180px，另有 8px 右侧占位。"
+  },
+  "toolbar": [
+    {
+      "id": "search",
+      "label": "请输入服务名/服务标识搜索",
+      "kind": "search",
+      "icon": "search",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "按服务名称 / 服务标识过滤列表（本地为前端过滤，可扩展为请求 keyword）"
+    },
+    {
+      "id": "alert",
+      "label": "告警设置",
+      "kind": "button",
+      "icon": "settings",
+      "enabledWhen": "始终可用；本地作用于当前选中节点",
+      "visibleWhen": "始终可见",
+      "action": "打开资源告警阈值设置（内存/CPU 的空闲与高占用阈值）",
+      "dialog": "alert-setting"
+    },
+    {
+      "id": "refresh",
+      "label": "刷新",
+      "kind": "button",
+      "icon": "refresh",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "重新请求服务列表与节点资源指标"
+    }
+  ],
+  "tables": [
+    {
+      "id": "main",
+      "selectable": false,
+      "pageSize": 10,
+      "rowHeight": 95.8,
+      "headerHeight": 30,
+      "emptyText": "暂无数据",
+      "pagination": "当前第 1 / 1 页",
+      "columns": [
+        {
+          "key": "index",
+          "title": "序号",
+          "width": 80,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "number",
+          "format": "行号，从 1 递增"
+        },
+        {
+          "key": "serviceName",
+          "title": "服务名称",
+          "width": 200,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "如 test2、框架后端"
+        },
+        {
+          "key": "node",
+          "title": "节点",
+          "width": 200,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "服务实例所在节点名，如 k8s-master"
+        },
+        {
+          "key": "serviceKey",
+          "title": "服务标识",
+          "width": 200,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "code",
+          "format": "等宽字体，如 test2、gaop-be"
+        },
+        {
+          "key": "status",
+          "title": "状态",
+          "width": 140,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "statusDot",
+          "format": "运行中 1/1 全部运行 已重启 N 次（两行）"
+        },
+        {
+          "key": "image",
+          "title": "镜像",
+          "width": 367.5,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "如 gaop/nginx:alpine-arm64；未配置时显示 undefined/undefined"
+        },
+        {
+          "key": "memoryLimit",
+          "title": "内存限制",
+          "width": 260,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "如「100M~128M 最低4.5M~最高4.5M」"
+        },
+        {
+          "key": "cpuConfig",
+          "title": "CPU配置",
+          "width": 200,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "如「0.1~0.5 最低0.000~最高0.000」"
+        },
+        {
+          "key": "gpuConfig",
+          "title": "GPU配置",
+          "width": 200,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "暂无 GPU 时显示「未使用GPU」"
+        },
+        {
+          "key": "updated",
+          "title": "版本更新时间",
+          "width": 200,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "dateTime",
+          "format": "YYYY-MM-DD HH:mm:ss；无更新时显示 --"
+        },
+        {
+          "key": "actions",
+          "title": "操作",
+          "width": 180,
+          "align": "center",
+          "fixed": "right",
+          "renderer": "buttonGroup",
+          "format": "配置（蓝）+ 停止（红 #a61d24）+ 更多（蓝）"
+        }
+      ]
+    }
+  ],
+  "rowActions": [
+    {
+      "id": "config",
+      "label": "配置",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用",
+      "action": "打开服务配置；本地以 ServiceConfigPage 右侧面板实现，非弹窗"
+    },
+    {
+      "id": "stop",
+      "label": "停止",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "服务运行中或启动中；已停止时按钮文案变为「启动」",
+      "action": "PUT /v1/service/stop（或 /v1/service/start），body 为服务标识数组",
+      "confirm": "操作将立即下发至 Kubernetes 集群，请确认当前业务可接受短暂波动。"
+    },
+    {
+      "id": "more",
+      "label": "更多",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用",
+      "action": "展开更多菜单：版本切换（弹窗）/ 历史日志 / 实时日志 / 终端登录 / 监控 / 重启（PUT /v1/service/reStart）"
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "alert-setting",
+      "title": "告警设置",
+      "width": 400,
+      "titleAlign": "left",
+      "fields": [
+        {
+          "key": "memoryLower",
+          "label": "内存空闲告警阈值",
+          "type": "number",
+          "required": true,
+          "default": "10",
+          "placeholder": "",
+          "optionsSource": "GET /settings 中 alarm.memory.lower_limit",
+          "validation": "0-100 数字",
+          "disabledWhen": ""
+        },
+        {
+          "key": "memoryUp",
+          "label": "内存高占用告警阈值",
+          "type": "number",
+          "required": true,
+          "default": "80",
+          "placeholder": "",
+          "optionsSource": "GET /settings 中 alarm.memory.up_limit",
+          "validation": "0-100 数字",
+          "disabledWhen": ""
+        },
+        {
+          "key": "cpuLower",
+          "label": "CPU空闲告警阈值",
+          "type": "number",
+          "required": true,
+          "default": "10",
+          "placeholder": "",
+          "optionsSource": "GET /settings 中 alarm.cpu.lower_limit",
+          "validation": "0-100 数字",
+          "disabledWhen": ""
+        },
+        {
+          "key": "cpuUp",
+          "label": "CPU高占用告警阈值",
+          "type": "number",
+          "required": true,
+          "default": "80",
+          "placeholder": "",
+          "optionsSource": "GET /settings 中 alarm.cpu.up_limit",
+          "validation": "0-100 数字",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "PUT",
+        "path": "/settings/update/alarm",
+        "body": "[{\"key\":\"alarm.cpu.lower_limit\",\"value\":\"<cpuLower>\"},{\"key\":\"alarm.cpu.up_limit\",\"value\":\"<cpuUp>\"},{\"key\":\"alarm.memory.lower_limit\",\"value\":\"<memoryLower>\"},{\"key\":\"alarm.memory.up_limit\",\"value\":\"<memoryUp>\"}]",
+        "successToast": "修改成功",
+        "refreshAfter": "invalidate ['resource-alert-setting']"
+      },
+      "evidence": "src/components/node/ResourceAlertSettingModal.tsx"
+    },
+    {
+      "id": "version-switch",
+      "title": "版本切换",
+      "width": 620,
+      "titleAlign": "center",
+      "fields": [
+        {
+          "key": "strategy",
+          "label": "滚动策略",
+          "type": "select",
+          "required": true,
+          "default": "2",
+          "placeholder": "",
+          "optionsSource": "2=先停止旧服务，再启动新服务；1=先启动新服务，再停止旧服务",
+          "validation": "必选",
+          "disabledWhen": ""
+        },
+        {
+          "key": "tag",
+          "label": "目标版本",
+          "type": "select",
+          "required": true,
+          "default": "",
+          "placeholder": "请选择目标版本",
+          "optionsSource": "GET /v1/image/tagInfo?imageName=<项目/镜像（去掉 registry 前缀）>&page=1&size=100，排除当前版本",
+          "validation": "必选，且不能与当前版本相同",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "PUT",
+        "path": "/v1/service/rollingUpdate",
+        "body": "{\"name\":\"<serviceKey>\",\"version\":\"<image>:<tag>\",\"type\":<1|2>}",
+        "successToast": "镜像版本已切换",
+        "refreshAfter": "invalidate ['services']"
+      },
+      "evidence": "src/pages/software/ServiceManage.tsx"
+    },
+    {
+      "id": "add-node",
+      "title": "添加主机节点",
+      "width": 620,
+      "titleAlign": "left",
+      "fields": [
+        {
+          "key": "ip",
+          "label": "节点 IP",
+          "type": "input",
+          "required": true,
+          "default": "",
+          "placeholder": "如 172.16.209.26",
+          "optionsSource": "",
+          "validation": "非空；IPv4 地址",
+          "disabledWhen": ""
+        },
+        {
+          "key": "hostname",
+          "label": "节点名称",
+          "type": "input",
+          "required": true,
+          "default": "",
+          "placeholder": "kylin-worker01",
+          "optionsSource": "",
+          "validation": "非空；集群内唯一（GET /v1/pub/existNodeName）",
+          "disabledWhen": ""
+        },
+        {
+          "key": "labelNvidia",
+          "label": "是否具备显卡",
+          "type": "select",
+          "required": false,
+          "default": "否",
+          "placeholder": "",
+          "optionsSource": "否 / 是",
+          "validation": "",
+          "disabledWhen": ""
+        },
+        {
+          "key": "uninstall",
+          "label": "清理系统环境",
+          "type": "select",
+          "required": false,
+          "default": "否",
+          "placeholder": "",
+          "optionsSource": "否 / 是",
+          "validation": "选择「是」时先执行 /v1/pub/uninstallNode 清理旧组件",
+          "disabledWhen": ""
+        },
+        {
+          "key": "netWorkInterface",
+          "label": "网络接口",
+          "type": "input",
+          "required": false,
+          "default": "",
+          "placeholder": "连接测试后自动填充",
+          "optionsSource": "GET /v1/pub/testConnect?ip=<ip> 返回 netWorkInfo",
+          "validation": "",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "按顺序：/v1/pub/initHost → /v1/pub/setDockerConfig → /v1/pub/finallyAddNode → /v1/pub/addFdfsByNode；uninstall=是 时先调用 /v1/pub/uninstallNode",
+        "body": "{\"ip\":\"<ip>\",\"hostname\":\"<hostname>\",\"labelNvidia\":<bool>,\"uninstall\":<bool>,\"netWorkInterface\":\"<iface>\"}；addFdfsByNode 仅需 {\"ip\":\"<ip>\"}",
+        "successToast": "节点已加入集群",
+        "refreshAfter": "invalidate ['nodes','nodes-summary']"
+      },
+      "evidence": "src/pages/global/HostService.tsx"
+    },
+    {
+      "id": "node-action",
+      "title": "重启节点组件 / 卸载节点",
+      "width": 480,
+      "titleAlign": "left",
+      "fields": [
+        {
+          "key": "action",
+          "label": "操作类型",
+          "type": "radio",
+          "required": true,
+          "default": "restart-worker",
+          "placeholder": "",
+          "optionsSource": "restart-worker（Worker 组件）/ restart-master（Master 组件）/ uninstall（卸载节点）",
+          "validation": "必选",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "重启：/v1/pub/restartServer；卸载：/v1/pub/uninstallNode",
+        "body": "重启：{\"worker\":<bool>,\"master\":<bool>}；卸载：{\"nodeName\":\"<node>\",\"ip\":\"<ip>\"}",
+        "successToast": "节点组件重启指令已下发 / 节点卸载任务已下发",
+        "refreshAfter": "invalidate ['nodes']"
+      },
+      "evidence": "src/pages/global/HostService.tsx"
+    }
+  ],
+  "states": {
+    "loading": "表格显示加载骨架；统计条与节点详情指标未返回时显示「—」",
+    "empty": "无数据时表格显示「暂无数据」；左侧节点列表为空时显示「暂无节点」；节点服务为空时显示「该节点暂未承载服务」",
+    "error": "metrics-server / 接口失败时顶部显示「metrics-server 暂未返回节点资源指标」降级提示；操作失败 toast 提示错误信息",
+    "disabled": "顶部节点级操作未选择节点时置灰；统一 etcd 节点按钮在未选择或 etcd 节点少于 2 个时置灰；服务已停止时「停止」切换为「启动」"
+  },
+  "api": [
+    {
+      "id": "service-list",
+      "method": "GET",
+      "path": "/v1/service/serviceInfoByNode",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "services[].name",
+        "services[].nameUs",
+        "services[].nameFr",
+        "services[].belongNodeList[]",
+        "services[].service.metadata.name",
+        "services[].service.metadata.namespace",
+        "services[].service.spec.type",
+        "services[].deployment.spec.template.spec.containers[0].image",
+        "services[].deployment.status.readyReplicas",
+        "services[].deployment.spec.replicas",
+        "services[].softwareNameList[]",
+        "services[].service.metadata.creationTimestamp",
+        "total"
+      ],
+      "refreshAfter": "查询列表；停止/启动后 refetch ['services-by-node']"
+    },
+    {
+      "id": "service-stop",
+      "method": "PUT",
+      "path": "/v1/service/stop",
+      "query": "",
+      "body": "[\"<serviceKey>\"]",
+      "responseKeys": ["code", "msg"],
+      "refreshAfter": "invalidate ['services']"
+    },
+    {
+      "id": "service-start",
+      "method": "PUT",
+      "path": "/v1/service/start",
+      "query": "",
+      "body": "[\"<serviceKey>\"]",
+      "responseKeys": ["code", "msg"],
+      "refreshAfter": "invalidate ['services']"
+    },
+    {
+      "id": "service-restart",
+      "method": "PUT",
+      "path": "/v1/service/reStart",
+      "query": "",
+      "body": "[\"<serviceKey>\"]",
+      "responseKeys": ["code", "msg"],
+      "refreshAfter": "invalidate ['services']"
+    },
+    {
+      "id": "service-version-tags",
+      "method": "GET",
+      "path": "/v1/image/tagInfo",
+      "query": "imageName=<项目/镜像（去掉 registry 前缀）>&page=1&size=100",
+      "body": "",
+      "responseKeys": ["list[].name"],
+      "refreshAfter": "打开版本切换弹窗时查询"
+    },
+    {
+      "id": "service-monitor",
+      "method": "GET",
+      "path": "/v1/pub/serviceMonitor",
+      "query": "namespace=<namespace>&name=<serviceKey>&queryTimeType=true&timeType=ONE_HOURS",
+      "body": "",
+      "responseKeys": [
+        "cpu[].podName",
+        "cpu[].metrics[].floatValue",
+        "memory[].podName",
+        "memory[].metrics[].floatValue",
+        "inboundNetwork[].metrics[].floatValue",
+        "outboundNetwork[].metrics[].floatValue",
+        "diskReadIo[].metrics[].floatValue",
+        "diskWriteIo[].metrics[].floatValue"
+      ],
+      "refreshAfter": "当前页服务观测区间随列表查询（最多 10 条）；打开「监控」时按服务查询最近 1 小时趋势"
+    },
+    {
+      "id": "service-rolling-update",
+      "method": "PUT",
+      "path": "/v1/service/rollingUpdate",
+      "query": "",
+      "body": "{\"name\":\"<serviceKey>\",\"version\":\"<image>:<tag>\",\"type\":<1|2>}",
+      "responseKeys": ["code", "msg"],
+      "refreshAfter": "invalidate ['services']"
+    },
+    {
+      "id": "node-list",
+      "method": "GET",
+      "path": "/cloud/nodes",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "nodes.nodes[].objectMeta.name",
+        "nodes.nodes[].objectMeta.labels",
+        "nodes.nodes[].status.addresses[]",
+        "nodes.nodes[].status.capacity",
+        "nodes.nodes[].schedulable"
+      ],
+      "refreshAfter": "每 30 秒刷新"
+    },
+    {
+      "id": "node-summary",
+      "method": "GET",
+      "path": "/cloud/nodesummary",
+      "query": "",
+      "body": "",
+      "responseKeys": ["cpu[].name", "cpu[].used", "memory[].name", "memory[].used"],
+      "refreshAfter": "每 30 秒刷新"
+    },
+    {
+      "id": "node-usage",
+      "method": "GET",
+      "path": "/v1/pub/nodeUsage",
+      "query": "nodeName=<nodeName>",
+      "body": "",
+      "responseKeys": ["cpuUsage[].data", "memoryUsage[].data", "diskUsage[].data"],
+      "refreshAfter": "每 30 秒刷新"
+    },
+    {
+      "id": "node-monitor",
+      "method": "GET",
+      "path": "/v1/pub/nodeMonitor",
+      "query": "name=<nodeName>&queryTimeType=true&timeType=ONE_HOURS",
+      "body": "",
+      "responseKeys": [
+        "cpu.metrics[]",
+        "memory.metrics[]",
+        "inboundNetwork.metrics[]",
+        "outboundNetwork.metrics[]",
+        "diskReadIo.metrics[]",
+        "diskWriteIo.metrics[]",
+        "currEstab.metrics[]",
+        "tcpTimeouts.metrics[]"
+      ],
+      "refreshAfter": "切换监控时间范围时重新请求"
+    },
+    {
+      "id": "node-disk",
+      "method": "GET",
+      "path": "/v1/pub/nodeDisk",
+      "query": "nodeName=<nodeName>",
+      "body": "",
+      "responseKeys": ["[].name", "[].size"],
+      "refreshAfter": "节点切换时查询"
+    },
+    {
+      "id": "node-ports",
+      "method": "GET",
+      "path": "/v1/pub/nodePortUsed",
+      "query": "nodeName=<nodeName>",
+      "body": "",
+      "responseKeys": ["[].name", "[].port"],
+      "refreshAfter": "节点切换时查询"
+    },
+    {
+      "id": "node-services",
+      "method": "GET",
+      "path": "/v1/service/serviceInfoByNode",
+      "query": "nodeName=<nodeName>&page=1&size=50",
+      "body": "",
+      "responseKeys": ["total", "services[].nameUs", "services[].nameFr", "services[].deployment.status.readyReplicas", "services[].deployment.spec.replicas", "services[].service.spec.type", "services[].service.spec.ports[]"],
+      "refreshAfter": "每 60 秒刷新"
+    },
+    {
+      "id": "node-alert-get",
+      "method": "GET",
+      "path": "/v1/pub/getNodeAlertSetting",
+      "query": "name=<nodeName>",
+      "body": "",
+      "responseKeys": ["cpuUsageAlert", "memoryUsageAlert", "diskUsageAlert"],
+      "refreshAfter": "节点切换时查询"
+    },
+    {
+      "id": "node-alert-set",
+      "method": "POST",
+      "path": "/v1/pub/setNodeAlertSetting",
+      "query": "",
+      "body": "{\"name\":\"<nodeName>\",\"cpuUsageAlert\":<cpu>,\"memoryUsageAlert\":<memory>,\"diskUsageAlert\":<disk>}",
+      "responseKeys": ["code", "msg"],
+      "refreshAfter": "invalidate ['node-alert-setting', selectedNode]"
+    },
+    {
+      "id": "node-connect-test",
+      "method": "GET",
+      "path": "/v1/pub/testConnect",
+      "query": "ip=<ip>",
+      "body": "",
+      "responseKeys": ["connect", "hostname", "netWorkInfo[].netName", "netWorkInfo[].ipList[]"],
+      "refreshAfter": "添加节点弹窗内点击「连接测试」"
+    },
+    {
+      "id": "node-name-exists",
+      "method": "GET",
+      "path": "/v1/pub/existNodeName",
+      "query": "name=<hostname>",
+      "body": "",
+      "responseKeys": ["data（boolean）"],
+      "refreshAfter": "提交添加节点前校验"
+    },
+    {
+      "id": "node-init",
+      "method": "POST",
+      "path": "/v1/pub/initHost",
+      "query": "",
+      "body": "{\"ip\":\"<ip>\",\"hostname\":\"<hostname>\",\"labelNvidia\":<bool>,\"uninstall\":<bool>,\"netWorkInterface\":\"<iface>\"}",
+      "responseKeys": ["code", "msg"],
+      "refreshAfter": "添加节点流程第 1 步"
+    },
+    {
+      "id": "node-docker-config",
+      "method": "POST",
+      "path": "/v1/pub/setDockerConfig",
+      "query": "",
+      "body": "同 node-init",
+      "responseKeys": ["code", "msg"],
+      "refreshAfter": "添加节点流程第 2 步"
+    },
+    {
+      "id": "node-finally-add",
+      "method": "POST",
+      "path": "/v1/pub/finallyAddNode",
+      "query": "",
+      "body": "同 node-init",
+      "responseKeys": ["code", "msg"],
+      "refreshAfter": "添加节点流程第 3 步"
+    },
+    {
+      "id": "node-add-fdfs",
+      "method": "POST",
+      "path": "/v1/pub/addFdfsByNode",
+      "query": "",
+      "body": "{\"ip\":\"<ip>\"}",
+      "responseKeys": ["code", "msg"],
+      "refreshAfter": "添加节点流程第 4 步；成功后 invalidate ['nodes','nodes-summary']"
+    },
+    {
+      "id": "node-uninstall",
+      "method": "POST",
+      "path": "/v1/pub/uninstallNode",
+      "query": "",
+      "body": "{\"nodeName\":\"<nodeName>\",\"ip\":\"<ip>\"}",
+      "responseKeys": ["code", "msg"],
+      "refreshAfter": "invalidate ['nodes']"
+    },
+    {
+      "id": "node-restart-component",
+      "method": "POST",
+      "path": "/v1/pub/restartServer",
+      "query": "",
+      "body": "{\"worker\":<bool>,\"master\":<bool>}",
+      "responseKeys": ["code", "msg"],
+      "refreshAfter": "invalidate ['nodes']"
+    },
+    {
+      "id": "etcd-check",
+      "method": "GET",
+      "path": "/v1/pub/etcd_label/check",
+      "query": "",
+      "body": "",
+      "responseKeys": ["[].hostname", "[].host"],
+      "refreshAfter": "节点切换时查询"
+    },
+    {
+      "id": "etcd-unify",
+      "method": "POST",
+      "path": "/v1/pub/unify/etcd",
+      "query": "etcdNodeIp=<ip>",
+      "body": "",
+      "responseKeys": ["code", "msg"],
+      "refreshAfter": "refetch ['etcd-nodes']"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/global-host-service.png",
+    "metrics": "evidence/metrics/global-host-service.json",
+    "capturedAt": "2026-11-22T13:38:59.937Z",
+    "sourceUrl": "http://172.16.209.170/gaop/global/host-service",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "页面内容与表格结构",
+      "localFile": "src/pages/global/HostService.tsx",
+      "status": "aligned",
+      "detail": "已由节点资源统计改为服务资源列表：序号 / 服务名称 / 节点 / 服务标识 / 状态 / 镜像 / 内存限制 / CPU配置 / GPU配置 / 版本更新时间 / 操作，数据来自 GET /v1/service?page=1&size=100，节点取 belongNodeList 或 hostIP。"
+    },
+    {
+      "item": "厂商列宽 / 居中 / 右固定操作列",
+      "localFile": "src/pages/global/HostService.tsx",
+      "status": "aligned",
+      "detail": "固定布局 data-table 按 80/200/200/200/140/367.5/260/200/200/200/180 渲染，全部居中，总宽 2227.5px，操作列 is-sticky-right 固定宽度 180。"
+    },
+    {
+      "item": "行操作",
+      "localFile": "src/pages/global/HostService.tsx",
+      "status": "aligned",
+      "detail": "行内按钮为 配置 / 停止（启动）/ 更多；配置打开 ServiceConfigPage 右侧面板，停止/启动按运行状态切换并调用 PUT /v1/service/stop|start。"
+    },
+    {
+      "item": "行操作「更多」菜单项",
+      "localFile": "src/pages/global/HostService.tsx",
+      "status": "aligned",
+      "detail": "「更多」菜单与厂商逐项一致：版本切换（弹窗，目标版本来自 GET /v1/image/tagInfo?imageName=<项目/镜像>&page=1&size=100，提交 PUT /v1/service/rollingUpdate，未选择版本时确定按钮禁用）/ 历史日志、实时日志、终端登录（复用 ServiceConsole，历史日志走 POST /v1/service/logs，实时日志与终端走网关 SockJS）/ 监控（弹窗读取 GET /v1/pub/serviceMonitor 最近 1 小时 CPU、内存、网络、磁盘趋势）/ 重启（PUT /v1/service/reStart）。"
+    },
+    {
+      "item": "顶部工具栏",
+      "localFile": "src/pages/global/HostService.tsx",
+      "status": "aligned",
+      "detail": "PageToolbar 左侧为「告警设置」「刷新」，右侧搜索框，占位「请输入服务名/服务标识搜索」，按服务名/服务标识前端过滤；已移除节点级 SSH/监控/调度/重启组件/关机/卸载按钮。"
+    },
+    {
+      "item": "告警设置的作用对象",
+      "localFile": "src/pages/global/HostService.tsx",
+      "status": "aligned",
+      "detail": "告警设置打开 520px Modal，内含节点选择与 CPU/内存/磁盘阈值（默认 80/85/90），读取 GET /v1/pub/getNodeAlertSetting，保存 POST /v1/pub/setNodeAlertSetting。"
+    },
+    {
+      "item": "服务列表接口",
+      "localFile": "src/pages/global/HostService.tsx",
+      "status": "aligned",
+      "detail": "已改为 GET /v1/service/serviceInfoByNode（无 page/size），口径与厂商一致；厂商实测返回 12 条，节点列数据来源为 belongNodeList（如 [\"k8s-master\"]），镜像取 deployment.spec.template.spec.containers[0].image 并去掉 registry 前缀（/^[^/]+:\\d+\\//）展示。"
+    },
+    {
+      "item": "添加节点流程",
+      "localFile": "src/pages/global/HostService.tsx",
+      "status": "unknown",
+      "detail": "本地保留 Drawer 620px，由系统概览「添加主机节点」以 ?action=add 唤起，依次调用 initHost → setDockerConfig → finallyAddNode → addFdfsByNode；厂商资源统计页未采集到该按钮/弹窗。"
+    },
+    {
+      "item": "内存/CPU 最低~最高实测值",
+      "localFile": "src/pages/global/HostService.tsx",
+      "status": "aligned",
+      "detail": "第二行观测区间来自 GET /v1/pub/serviceMonitor?namespace=<namespace>&name=<serviceKey>&queryTimeType=true&timeType=ONE_HOURS，仅对当前页可见行（pageRows，最多 10 条）用 useQueries 查询；聚合 cpu[] 与 memory[] 所有 pod 的 metrics[].floatValue 计算 min/max，内存按字节转 MiB 保留 1 位（如 test2 的 4567040 字节 → 最低4.4M~最高4.4M，厂商显示 4.5M 为四舍五入差异），CPU 以核为单位保留 3 位（如 最低0.000~最高0.000）；无数据或失败保持「最低—~最高—」。"
+    },
+    {
+      "item": "按钮 / 表头 / 弹窗细节",
+      "localFile": "src/styles/global.css / src/pages/global/HostService.tsx",
+      "status": "aligned",
+      "detail": "全局页作用域内按钮高 32px、主色 #177ddc、字号 14px/400，工具栏按钮间距 15px；行内「配置/停止/更多」均 35×32 透明底（停止为红色文字）。表头 30px / #1d335d / rgba(255,255,255,.85) / 600；数据行 95.8px、操作列固定 180px。弹窗：告警设置 520px（CPU/内存/磁盘阈值 + 取消/确定）、版本切换 620px 居中标题（滚动策略/目标版本 + 取消/禁用确定）、服务监控 980px、历史/实时日志与终端控制台 1100px。复验仅剩告警弹窗标签「CPU 告警(%)」较厂商「CPU 告警 (%)」少一个空格（见 detail-diff-after.json）。"
+    }
+  ],
+  "notes": [
+    "metrics 将表头（tables[0]）与表体（tables[1]）拆成两张表，规格已合并为 main 表；表头含 8px 右侧占位列。",
+    "表格总宽 2227px、可视宽 1222px，横向滚动；操作列 sticky right，宽 180px。表头高 30px，数据行高 95.8px。",
+    "实测表体行数 11，示例行包含 test2 / test3 / test-nginx / Redis；状态列同时展示「运行中 1/1 全部运行 已重启 N 次」。",
+    "Redis 行镜像为 undefined/undefined、版本更新时间为 --，说明厂商对缺省字段未做兜底。",
+    "toolbar 仅采集到「告警设置」「刷新」两个按钮和搜索框，未采集到弹窗（modals 为空）。",
+    "本地「节点告警阈值」是节点详情内的内联面板，没有真实弹窗宽度；规格中的 520px 采用平台 Modal 默认宽度，仅作占位。",
+    "本页表格为服务资源视角；本地 /global/host-service 实际实现为节点资源统计，规格中的 add-node / node-action / alert-setting 等弹窗来自该本地页面，使用时需注意与厂商表格语义不一致。"
+  ]
+}

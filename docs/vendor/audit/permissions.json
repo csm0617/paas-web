@@ -1,0 +1,94 @@
+{
+  "case": [
+    {
+      "account": "admin",
+      "role": "运维管理员",
+      "expected": "登录后落地 /global/system-overview",
+      "actualUrl": "/global/system-overview",
+      "pass": true,
+      "screenshot": "docs/vendor/audit/live/perm-admin-landing.png",
+      "notes": ""
+    },
+    {
+      "account": "admin",
+      "role": "运维管理员",
+      "expected": "访问 /usermanage/account 正常渲染表格（含「用户管理」与表头）",
+      "actualUrl": "/usermanage/account",
+      "pass": true,
+      "screenshot": "docs/vendor/audit/live/perm-admin-usermanage-account.png",
+      "notes": "表头：序号 / 用户名 / 用户昵称 / 关联角色 / 关联席位 / 关联子角色 / 描述 / 更新时间"
+    },
+    {
+      "account": "admin",
+      "role": "运维管理员",
+      "expected": "访问 /operate/home 被重定向回 /global/system-overview",
+      "actualUrl": "/global/system-overview",
+      "pass": true,
+      "screenshot": "docs/vendor/audit/live/perm-admin-operate-home-redirect.png",
+      "notes": ""
+    },
+    {
+      "account": "qaopadmin",
+      "role": "运维管理员",
+      "expected": "登录后落地 /global/system-overview",
+      "actualUrl": "/global/system-overview",
+      "pass": true,
+      "screenshot": "docs/vendor/audit/live/perm-qaopadmin-landing.png",
+      "notes": ""
+    },
+    {
+      "account": "qaopadmin",
+      "role": "运维管理员",
+      "expected": "访问 /usermanage/role 正常（含「席位管理」）",
+      "actualUrl": "/usermanage/role",
+      "pass": true,
+      "screenshot": "docs/vendor/audit/live/perm-qaopadmin-usermanage-role.png",
+      "notes": "表头：序号 / 席位名称 / 唯一标识 / 关联应用 / 关联子角色 / 更新时间 / 已登录用户 / 席位描述"
+    },
+    {
+      "account": "qaopseat",
+      "role": "测试席位",
+      "expected": "登录后落地 /operate/home",
+      "actualUrl": "/operate/home",
+      "pass": true,
+      "screenshot": "docs/vendor/audit/live/perm-qaopseat-landing.png",
+      "notes": ""
+    },
+    {
+      "account": "qaopseat",
+      "role": "测试席位",
+      "expected": "访问 /usermanage/account 落到 /no-auth 且页面有返回入口",
+      "actualUrl": "/no-auth",
+      "pass": true,
+      "screenshot": "docs/vendor/audit/live/perm-qaopseat-no-auth.png",
+      "notes": "「返回首页」按钮可见"
+    },
+    {
+      "account": "qaopseat",
+      "role": "测试席位",
+      "expected": "在 /no-auth 点击返回后回到 /operate/home",
+      "actualUrl": "/operate/home",
+      "pass": true,
+      "screenshot": "docs/vendor/audit/live/perm-qaopseat-return-home.png",
+      "notes": ""
+    },
+    {
+      "account": "wangwu",
+      "role": "测试席位2",
+      "expected": "登录后落地 /operate/home",
+      "actualUrl": "/operate/home",
+      "pass": true,
+      "screenshot": "docs/vendor/audit/live/perm-wangwu-landing.png",
+      "notes": ""
+    },
+    {
+      "account": "wangwu",
+      "role": "测试席位2",
+      "expected": "访问 /ops/status-monitor 落到 /no-auth 且页面有返回入口",
+      "actualUrl": "/no-auth",
+      "pass": true,
+      "screenshot": "docs/vendor/audit/live/perm-wangwu-no-auth.png",
+      "notes": "「返回首页」按钮可见"
+    }
+  ]
+}

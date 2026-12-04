@@ -1,30 +1,12 @@
 import { useQuery } from '@tanstack/react-query'
 import { FitAddon } from '@xterm/addon-fit'
 import { Terminal } from '@xterm/xterm'
-import {
-  ArrowDownToLine,
-  ChevronDown,
-  ChevronUp,
-  CirclePause,
-  CirclePlay,
-  Eraser,
-  History,
-  Maximize2,
-  Minimize2,
-  PlugZap,
-  RotateCw,
-  ScrollText,
-  Search,
-  SquareTerminal,
-  WrapText,
-  X,
-} from 'lucide-react'
+import { ChevronDown, Maximize2, Minimize2, Pause, Play, RotateCw, X } from 'lucide-react'
 import SockJS from 'sockjs-client'
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { api, errorMessage } from '@/lib/api'
-import { formatNumber } from '@/lib/format'
-import type { PodInfoItem, ServiceItem, ServiceLogData } from '@/types'
-import { Badge, Select, Tip } from '@/components/ui'
+import type { PodInfoItem, ServiceItem } from '@/types'
+import { Select } from '@/components/ui'
 import { cn } from '@/lib/utils'
 
 const API_BASE = (import.meta.env.VITE_API_BASE as string | undefined) || '/api/gaop'
@@ -43,45 +25,9 @@ function stripAnsi(value: string) {
   return value.replace(ANSI_RE, '')
 }
 
-function formatHistory(block: { logs: Array<{ timeNano: string | number; log: string }> } | undefined) {
-  if (!block?.logs?.length) return ''
-  return block.logs
-    .map((line) => {
-      const date = new Date(Number(line.timeNano) / 1e6)
-      const time = Number.isNaN(date.getTime())
-        ? '--:--:--'
-        : date.toLocaleTimeString('zh-CN', { hour12: false })
-      return `[${time}] ${line.log.replace(/\n$/, '')}`
-    })
-    .join('\n')
-}
-
 function appendCapped(current: string, chunk: string) {
   const next = current + chunk
   return next.length > 900_000 ? next.slice(next.length - 700_000) : next
-}
-
-function highlightLine(line: string, keyword: string) {
-  if (!keyword) return line
-  const lower = line.toLowerCase()
-  const target = keyword.toLowerCase()
-  const parts: ReactNode[] = []
-  let cursor = 0
-  let index = lower.indexOf(target)
-  let key = 0
-  while (index >= 0 && key < 20) {
-    if (index > cursor) parts.push(line.slice(cursor, index))
-    parts.push(
-      <mark key={key} className="bg-signal/35 px-0.5 text-[#ffe3d8]">
-        {line.slice(index, index + keyword.length)}
-      </mark>,
-    )
-    key += 1
-    cursor = index + keyword.length
-    index = lower.indexOf(target, cursor)
-  }
-  if (cursor < line.length) parts.push(line.slice(cursor))
-  return parts
 }
 
 function StateDot({ state }: { state: ConnState }) {
@@ -101,14 +47,6 @@ function StateDot({ state }: { state: ConnState }) {
   )
 }
 
-const stateLabel: Record<ConnState, string> = {
-  idle: '待连接',
-  connecting: '连接中',
-  open: '已连接',
-  closed: '已断开',
-  error: '连接失败',
-}
-
 export interface ServiceConsoleProps {
   open: boolean
   serviceName: string
@@ -117,6 +55,8 @@ export interface ServiceConsoleProps {
   podOverride?: string
   namespaceOverride?: string
   containerOverride?: string
+  /** 厂商 .ant-modal 高度（含 24px 底部外边距）：应用服务日志 710，系统服务日志 510；终端固定 666（可见卡片 = height - 24） */
+  height?: number
 }
 
 export function ServiceConsole({
@@ -127,8 +67,9 @@ export function ServiceConsole({
   podOverride,
   namespaceOverride,
   containerOverride,
+  height = 710,
 }: ServiceConsoleProps) {
-  const [mode, setMode] = useState<ConsoleMode>(initialMode)
+  const [mode, setMode] = useState<ConsoleMode>(initialMode === 'terminal' ? 'terminal' : 'logs')
   const [pod, setPod] = useState('')
   const [container, setContainer] = useState('')
   const [conn, setConn] = useState<ConnState>('idle')
@@ -136,10 +77,7 @@ export function ServiceConsole({
   const [error, setError] = useState<string | null>(null)
   const [logText, setLogText] = useState('')
   const [paused, setPaused] = useState(false)
-  const [matchCursor, setMatchCursor] = useState(0)
-  const [autoScroll, setAutoScroll] = useState(true)
-  const [wrap, setWrap] = useState(true)
-  const [keyword, setKeyword] = useState('')
+  const [atBottom, setAtBottom] = useState(true)
   const [maximized, setMaximized] = useState(false)
 
   const logRef = useRef<HTMLDivElement | null>(null)
@@ -147,9 +85,9 @@ export function ServiceConsole({
   const termHostRef = useRef<HTMLDivElement | null>(null)
   const termRef = useRef<Terminal | null>(null)
   const termSocketRef = useRef<SockJsClient | null>(null)
+  const atBottomRef = useRef(true)
   const pausedRef = useRef(false)
   const pendingRef = useRef('')
-  const seedKeyRef = useRef('')
   const attemptRef = useRef(0)
 
   const podsQuery = useQuery({
@@ -163,12 +101,6 @@ export function ServiceConsole({
     queryFn: () => api.get<ServiceItem>(`/v1/service/${encodeURIComponent(serviceName)}`),
     enabled: open && !!serviceName && !podOverride,
     staleTime: 60_000,
-  })
-  const historyQuery = useQuery({
-    queryKey: ['console-history', serviceName],
-    queryFn: () => api.post<ServiceLogData>('/v1/service/logs', { serviceName, size: 1000 }),
-    enabled: open && !!serviceName && !podOverride,
-    staleTime: 30_000,
   })
 
   const pods = useMemo(() => {
@@ -187,41 +119,28 @@ export function ServiceConsole({
   const containers = useMemo(() => {
     if (containerOverride) return [containerOverride]
     const names = new Set<string>()
-    const historyPods = historyQuery.data?.podLogs ?? []
-    historyPods
-      .find((item) => item.podName === pod)
-      ?.containerLogs?.forEach((item) => names.add(item.containerName))
     const spec = detailQuery.data?.deployment?.spec?.template?.spec
     const declared = (spec as { containers?: Array<{ name: string }> } | undefined)?.containers ?? []
     declared.forEach((item) => names.add(item.name))
     if (names.size === 0 && serviceName) names.add(serviceName)
     return Array.from(names)
-  }, [detailQuery.data, historyQuery.data, pod, serviceName, containerOverride])
-
-  const historyBlock = useMemo(() => {
-    return historyQuery.data?.podLogs
-      ?.find((item) => item.podName === pod)
-      ?.containerLogs?.find((item) => item.containerName === container)
-  }, [historyQuery.data, pod, container])
-
-  const historyText = useMemo(() => formatHistory(historyBlock), [historyBlock])
+  }, [detailQuery.data, serviceName, containerOverride])
 
   /* reset on service / open */
   useEffect(() => {
     if (!open) return
-    setMode(initialMode)
+    setMode(initialMode === 'terminal' ? 'terminal' : 'logs')
     setPod('')
     setContainer('')
     setLogText('')
-    setKeyword('')
     setError(null)
     attemptRef.current = 0
     setConn('idle')
-    seedKeyRef.current = ''
-    pendingRef.current = ''
+    atBottomRef.current = true
+    setAtBottom(true)
     pausedRef.current = false
+    pendingRef.current = ''
     setPaused(false)
-    setMatchCursor(0)
   }, [open, serviceName, initialMode])
 
   /* auto-select pod */
@@ -242,27 +161,7 @@ export function ServiceConsole({
     if (!container || !containers.includes(container)) setContainer(containers[0])
   }, [open, containers, container])
 
-  /* seed historical logs (history view only) */
-  useEffect(() => {
-    if (!open || mode !== 'history' || !pod || !container) return
-    if (podOverride) return
-    if (historyQuery.isLoading) return
-    const key = `${pod}|${container}`
-    if (seedKeyRef.current === key) return
-    seedKeyRef.current = key
-    setLogText(historyText ? `${historyText}\n` : '')
-  }, [open, mode, pod, container, historyQuery.isLoading, historyQuery.dataUpdatedAt, historyText, podOverride])
-
-  useEffect(() => {
-    pausedRef.current = paused
-    if (!paused && pendingRef.current) {
-      const buffered = pendingRef.current
-      pendingRef.current = ''
-      setLogText((prev) => appendCapped(prev, buffered))
-    }
-  }, [paused])
-
-  /* live logs socket (live view only) */
+  /* live logs socket */
   useEffect(() => {
     if (!open || mode !== 'logs' || !pod || !container) return
     setError(null)
@@ -314,42 +213,26 @@ export function ServiceConsole({
       }
       if (logSocketRef.current === socket) logSocketRef.current = null
     }
-  }, [open, mode, pod, container, namespace, historyQuery.isLoading, reconnectKey])
+  }, [open, mode, pod, container, namespace, reconnectKey])
 
   /* terminal */
   useEffect(() => {
     if (!open || mode !== 'terminal' || !pod || !termHostRef.current) return
     const host = termHostRef.current
     const term = new Terminal({
-      fontSize: 12.5,
-      fontFamily: '"IBM Plex Mono", "SFMono-Regular", Menlo, monospace',
-      lineHeight: 1.3,
+      fontSize: 15,
+      fontFamily: 'courier-new, courier, monospace',
+      lineHeight: 1,
       scrollback: 5000,
       convertEol: true,
       cursorBlink: true,
       cursorStyle: 'underline',
       theme: {
-        background: '#0d1012',
-        foreground: '#d9d5c9',
-        cursor: '#d8401d',
-        cursorAccent: '#0d1012',
-        selectionBackground: 'rgba(216,64,29,0.35)',
-        black: '#14171a',
-        red: '#e2481e',
-        green: '#4aa880',
-        yellow: '#d0a033',
-        blue: '#6b93b3',
-        magenta: '#b07aa1',
-        cyan: '#5aa9a3',
-        white: '#e6e1d5',
-        brightBlack: '#6b7275',
-        brightRed: '#ff6b45',
-        brightGreen: '#6fc79c',
-        brightYellow: '#e7bd5f',
-        brightBlue: '#8db4d2',
-        brightMagenta: '#c99bb9',
-        brightCyan: '#7fc7c1',
-        brightWhite: '#fffaf0',
+        background: '#000000',
+        foreground: '#ffffff',
+        cursor: '#ffffff',
+        cursorAccent: '#000000',
+        selectionBackground: 'rgba(255,255,255,0.3)',
       },
     })
     const fit = new FitAddon()
@@ -361,9 +244,6 @@ export function ServiceConsole({
       /* ignore */
     }
     termRef.current = term
-    term.writeln('\x1b[38;5;241mMSOP CONTAINER SHELL\x1b[0m')
-    term.writeln(`\x1b[38;5;241mpod=${pod}  namespace=${namespace}\x1b[0m`)
-    term.writeln('')
     setError(null)
     setConn('connecting')
 
@@ -464,11 +344,14 @@ export function ServiceConsole({
     }
   }, [open, mode, pod, namespace, reconnectKey])
 
-  /* scrolling / body lock / esc */
+  /* keep the view pinned to the newest line while the user is at the bottom */
   useEffect(() => {
-    if (autoScroll && logRef.current) logRef.current.scrollTop = logRef.current.scrollHeight
-  }, [logText, autoScroll, mode])
+    const el = logRef.current
+    if (!el) return
+    if (atBottomRef.current) el.scrollTop = el.scrollHeight
+  }, [logText])
 
+  /* body lock / esc */
   useEffect(() => {
     if (!open) return
     const prev = document.body.style.overflow
@@ -489,32 +372,6 @@ export function ServiceConsole({
     return lines.length > 5000 ? lines.slice(lines.length - 5000) : lines
   }, [logText])
 
-  const matchedLines = useMemo(() => {
-    const value = keyword.trim().toLowerCase()
-    if (!value) return [] as number[]
-    const result: number[] = []
-    displayLines.forEach((line, index) => {
-      if (line.toLowerCase().includes(value)) result.push(index)
-    })
-    return result
-  }, [displayLines, keyword])
-
-  const matchedSet = useMemo(() => new Set(matchedLines), [matchedLines])
-
-  useEffect(() => {
-    setMatchCursor(0)
-  }, [keyword])
-
-  const jumpMatch = (delta: number) => {
-    if (matchedLines.length === 0) return
-    const next = (matchCursor + delta + matchedLines.length) % matchedLines.length
-    setMatchCursor(next)
-    setAutoScroll(false)
-    window.requestAnimationFrame(() => {
-      logRef.current?.querySelector(`[data-line="${matchedLines[next]}"]`)?.scrollIntoView({ block: 'center' })
-    })
-  }
-
   if (!open) return null
 
   const reconnect = () => {
@@ -524,381 +381,199 @@ export function ServiceConsole({
     setReconnectKey((key) => key + 1)
   }
 
-  const clearLogs = () => {
-    setLogText('')
-    pendingRef.current = ''
-    seedKeyRef.current = mode === 'history' ? `${pod}|${container}` : ''
+  const onLogScroll = () => {
+    const el = logRef.current
+    if (!el) return
+    const bottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 8
+    atBottomRef.current = bottom
+    setAtBottom(bottom)
   }
 
-  const switchMode = (next: ConsoleMode) => {
-    if (next === mode) return
-    setMode(next)
-    setError(null)
-    if (next === 'logs') {
-      setLogText('')
-      pendingRef.current = ''
+  const scrollToBottom = () => {
+    const el = logRef.current
+    if (!el) return
+    el.scrollTop = el.scrollHeight
+    atBottomRef.current = true
+    setAtBottom(true)
+  }
+
+  /* 与厂商一致：底部时暂停/继续接收，向上滚动时回到底部 */
+  const togglePause = () => {
+    if (pausedRef.current) {
       pausedRef.current = false
       setPaused(false)
+      if (pendingRef.current) {
+        const buffered = pendingRef.current
+        pendingRef.current = ''
+        setLogText((cur) => appendCapped(cur, buffered))
+      }
+      return
     }
-    if (next === 'history') {
-      seedKeyRef.current = ''
-    }
+    pausedRef.current = true
+    setPaused(true)
   }
 
-  const refreshHistory = () => {
-    seedKeyRef.current = ''
-    historyQuery.refetch()
-  }
-
-  const downloadLogs = () => {
-    const blob = new Blob([logText], { type: 'text/plain;charset=utf-8' })
-    const url = URL.createObjectURL(blob)
-    const anchor = document.createElement('a')
-    anchor.href = url
-    anchor.download = `${serviceName}-${pod}-${container}-${Date.now()}.log`
-    anchor.click()
-    URL.revokeObjectURL(url)
-  }
-
-  const darkSelect =
-    'h-8 max-w-[260px] border border-[#343c41] bg-[#1a1f23] px-2 font-mono text-[12px] text-[#c8cecd] outline-none transition-colors hover:border-[#59656b] focus:border-[#d8401d]'
+  /* 终端登录固定 1200×666；实时日志为厂商 .ant-modal-content 高度（710/510 减去 24px 外边距） */
+  const isTerminal = mode === 'terminal'
+  const isSystemLogs = !isTerminal && height === 510
+  const singleSelect = isTerminal || isSystemLogs
+  const cardHeight = isTerminal ? 666 : Math.max(height - 24, 320)
+  const reconnectDisabled = conn === 'open' || conn === 'connecting'
 
   return (
-    <div className="fixed inset-0 z-[95] flex bg-[#090b0d]/80 backdrop-blur-[3px]" role="dialog" aria-modal="true">
+    <div className="fixed inset-0 z-[95] flex justify-center overflow-y-auto bg-[#090b0d]/70" role="dialog" aria-modal="true">
       <div
         className={cn(
-          'mx-auto flex w-full flex-col border border-[#2b3236] bg-[#101417] shadow-[0_30px_80px_rgba(0,0,0,0.55)]',
-          maximized ? 'h-full max-w-none' : 'my-auto h-[calc(100%-32px)] max-w-[1100px] lg:h-[78vh]',
+          'console-log relative flex flex-col overflow-hidden rounded-[2px] border-2 border-[#3a6288] bg-[#1f1f1f] shadow-[0_30px_80px_rgba(0,0,0,0.55)]',
+          maximized
+            ? 'h-full w-full max-w-none'
+            : 'mb-10 mt-[100px] w-[calc(100vw_-_32px)] max-w-[1200px] flex-none',
         )}
+        style={maximized ? undefined : { height: cardHeight }}
       >
-        {/* header */}
-        <header className="flex h-14 flex-none items-center gap-3 border-b border-[#2b3236] bg-[#171b1f] px-4">
-          <div className="flex h-8 w-8 flex-none items-center justify-center border border-signal/50 text-signal">
-            <SquareTerminal size={15} />
-          </div>
-          <div className="min-w-0">
-            <div className="font-mono text-[12px] tracking-[0.24em] text-[#68716f]">
-              CONTAINER CONSOLE / {mode === 'history' ? 'HISTORY' : mode === 'logs' ? 'SOCKJS' : 'SHELL'}
-            </div>
-            <div className="flex items-baseline gap-2">
-              <span className="truncate text-[14px] font-medium text-[#ece7db]">{serviceName}</span>
-              <span className="mono truncate text-[12px] text-[#7f8987]">
-                {pod || 'NO POD'} / {container || 'NO CONTAINER'}
-              </span>
-            </div>
-          </div>
+        <button
+          type="button"
+          onClick={onClose}
+          className="console-close absolute right-0 top-0 z-10 flex h-8 w-8 items-center justify-center"
+          title="关闭"
+        >
+          <X size={16} />
+        </button>
 
-          <div className="ml-3 flex h-8 border border-[#343c41]">
-            {(
-              [
-                { value: 'history', label: '历史日志', icon: <History size={11} /> },
-                { value: 'logs', label: '实时日志', icon: <ScrollText size={11} /> },
-                { value: 'terminal', label: '容器终端', icon: <SquareTerminal size={11} /> },
-              ] as const
-            ).map((item) => (
-              <button
-                key={item.value}
-                onClick={() => switchMode(item.value)}
-                className={cn(
-                  'flex items-center gap-1.5 px-3 font-mono text-[12px] tracking-[0.12em] transition-colors',
-                  mode === item.value
-                    ? 'bg-signal text-[#fff8ef]'
-                    : 'text-[#8b9492] hover:bg-white/[0.04] hover:text-[#d5d9d8]',
-                )}
-              >
-                {item.icon}
-                {item.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="ml-auto flex items-center gap-2">
-            {mode === 'history' ? (
-              <div className="flex h-8 items-center gap-2 border border-[#343c41] px-2.5">
-                <StateDot state={historyQuery.isLoading ? 'connecting' : 'open'} />
-                <span className="font-mono text-[12px] tracking-[0.14em] text-[#aab1b0]">
-                  {historyQuery.isLoading ? '读取历史' : `历史记录 · ${formatNumber(displayLines.length, 0)} 行`}
+        <div className="flex min-h-0 flex-1 flex-col bg-[#111930] p-5">
+          {/* 头部表单行：与厂商 antd 弹窗一致（42px 高、控件顶部对齐） */}
+          <div className="flex h-[42px] flex-none items-start">
+            {singleSelect ? (
+              <>
+                <span className="flex h-8 w-[58px] shrink-0 items-center pr-3 text-[14px] text-white/85">
+                  {!isSystemLogs && <span className="mr-1 text-[#a61d24]">*</span>}
+                  {isSystemLogs ? '容器:' : '实例:'}
                 </span>
-              </div>
+                <Select
+                  className="h-[30px] w-[409px] flex-none"
+                  placeholder={isSystemLogs ? '无容器' : '无运行 Pod'}
+                  value={isSystemLogs ? container : pod}
+                  options={
+                    isSystemLogs
+                      ? containers.map((item) => ({ value: item, label: item }))
+                      : pods.map((item) => ({ value: item.podName, label: item.podName }))
+                  }
+                  onChange={isSystemLogs ? setContainer : setPod}
+                />
+              </>
             ) : (
-              <div className="flex h-8 items-center gap-2 border border-[#343c41] px-2.5">
-                <StateDot state={conn} />
-                <span className="font-mono text-[12px] tracking-[0.14em] text-[#aab1b0]">{stateLabel[conn]}</span>
-              </div>
+              <>
+                <span className="flex h-8 w-[92px] shrink-0 items-center pr-3 text-[14px] text-white/85">
+                  <span className="mr-1 text-[#a61d24]">*</span>实例:
+                </span>
+                <Select
+                  className="h-[30px] w-[277px] flex-none"
+                  placeholder="无运行 Pod"
+                  value={pod}
+                  options={pods.map((item) => ({ value: item.podName, label: item.podName }))}
+                  onChange={(value) => setPod(value)}
+                />
+                <span className="ml-6 flex h-8 w-[92px] shrink-0 items-center pr-3 text-[14px] text-white/85">
+                  <span className="mr-1 text-[#a61d24]">*</span>容器:
+                </span>
+                <Select
+                  className="h-[30px] w-[277px] flex-none"
+                  placeholder="无容器"
+                  value={container}
+                  options={containers.map((item) => ({ value: item, label: item }))}
+                  onChange={(value) => setContainer(value)}
+                />
+              </>
             )}
             <button
-              onClick={mode === 'history' ? refreshHistory : reconnect}
-              className="flex h-8 w-8 items-center justify-center border border-[#343c41] text-[#8b9492] transition-colors hover:border-[#59656b] hover:text-[#e7e2d5]"
-              title={mode === 'history' ? '刷新历史日志' : '重新连接'}
+              type="button"
+              onClick={reconnect}
+              disabled={reconnectDisabled}
+              className="console-reconnect ml-6 flex h-8 w-[110px] flex-none items-center justify-center gap-1.5 rounded-[2px] text-[14px]"
             >
-              <RotateCw size={13} className={mode === 'history' && historyQuery.isFetching ? 'animate-spin' : undefined} />
+              <RotateCw size={14} />
+              重新连接
             </button>
-            <button
-              onClick={() => setMaximized((value) => !value)}
-              className="flex h-8 w-8 items-center justify-center border border-[#343c41] text-[#8b9492] transition-colors hover:border-[#59656b] hover:text-[#e7e2d5]"
-              title={maximized ? '退出全屏' : '全屏'}
-            >
-              {maximized ? <Minimize2 size={13} /> : <Maximize2 size={13} />}
-            </button>
-            <button
-              onClick={onClose}
-              className="flex h-8 w-8 items-center justify-center border border-[#343c41] text-[#8b9492] transition-colors hover:border-signal hover:bg-signal hover:text-[#fff8ef]"
-              title="关闭控制台"
-            >
-              <X size={14} />
-            </button>
-          </div>
-        </header>
-
-        {/* toolbar */}
-        <div className="flex min-h-11 flex-wrap items-center gap-2 border-b border-[#262d31] bg-[#14181b] px-4 py-1.5">
-          <div className="flex items-center gap-1.5">
-            <span className="font-mono text-[12px] tracking-[0.16em] text-[#68716f]">POD</span>
-            <Select
-              className={cn(darkSelect, 'flex items-center')}
-              placeholder="无运行 Pod"
-              value={pod}
-              options={pods.map((item) => ({ value: item.podName, label: item.podName }))}
-              onChange={(value) => setPod(value)}
-            />
-          </div>
-          <div className="flex items-center gap-1.5">
-            <span className="font-mono text-[12px] tracking-[0.16em] text-[#68716f]">CONTAINER</span>
-            <Select
-              className={cn(darkSelect, 'flex items-center')}
-              placeholder="无容器"
-              value={container}
-              options={containers.map((item) => ({ value: item, label: item }))}
-              onChange={(value) => setContainer(value)}
-            />
-          </div>
-          <div className="hidden h-5 w-px bg-[#2b3236] sm:block" />
-          <span className="hidden font-mono text-[12px] tracking-[0.14em] text-[#68716f] sm:inline">NS / {namespace}</span>
-
-          {(mode === 'history' || mode === 'logs') && (
-            <>
-              <div className="relative ml-auto">
-                <Search size={11} className="absolute left-2 top-1/2 -translate-y-1/2 text-[#6b7472]" />
-                <input
-                  value={keyword}
-                  onChange={(event) => setKeyword(event.target.value)}
-                  onKeyDown={(event) => {
-                    if (event.key !== 'Enter') return
-                    event.preventDefault()
-                    jumpMatch(event.shiftKey ? -1 : 1)
-                  }}
-                  placeholder="检索日志"
-                  className="h-8 w-[210px] border border-[#343c41] bg-[#1a1f23] pl-7 pr-[84px] font-mono text-[12px] text-[#d5d9d8] outline-none transition-colors placeholder:text-[#5e6765] focus:border-[#d8401d]"
-                />
-                {keyword && (
-                  <div className="absolute right-1 top-1/2 flex -translate-y-1/2 items-center gap-0.5">
-                    <span className="mr-1 font-mono text-[12px] text-[#7f8987]">
-                      {matchedLines.length ? matchCursor + 1 : 0}/{matchedLines.length}
-                    </span>
-                    <button
-                      onClick={() => jumpMatch(-1)}
-                      disabled={matchedLines.length === 0}
-                      className="flex h-5 w-5 items-center justify-center text-[#7f8987] transition-colors hover:text-[#e7e2d5] disabled:opacity-40 disabled:hover:text-[#7f8987]"
-                      title="上一个匹配"
-                    >
-                      <ChevronUp size={12} />
-                    </button>
-                    <button
-                      onClick={() => jumpMatch(1)}
-                      disabled={matchedLines.length === 0}
-                      className="flex h-5 w-5 items-center justify-center text-[#7f8987] transition-colors hover:text-[#e7e2d5] disabled:opacity-40 disabled:hover:text-[#7f8987]"
-                      title="下一个匹配"
-                    >
-                      <ChevronDown size={12} />
-                    </button>
-                  </div>
-                )}
-              </div>
-              {mode === 'logs' && (
-                <>
-                  <Tip content={paused ? '继续接收日志' : '暂停接收日志'}>
-                    <button
-                      onClick={() => setPaused((value) => !value)}
-                      className={cn(
-                        'flex h-8 w-8 items-center justify-center border transition-colors',
-                        paused
-                          ? 'border-warn/60 bg-warn/15 text-[#e0b04a]'
-                          : 'border-[#343c41] text-[#8b9492] hover:border-[#59656b] hover:text-[#e7e2d5]',
-                      )}
-                    >
-                      {paused ? <CirclePlay size={13} /> : <CirclePause size={13} />}
-                    </button>
-                  </Tip>
-                  <Tip content={autoScroll ? '关闭自动滚动' : '开启自动滚动'}>
-                    <button
-                      onClick={() => setAutoScroll((value) => !value)}
-                      className={cn(
-                        'flex h-8 w-8 items-center justify-center border transition-colors',
-                        autoScroll
-                          ? 'border-[#59656b] text-[#e7e2d5]'
-                          : 'border-[#343c41] text-[#8b9492] hover:border-[#59656b] hover:text-[#e7e2d5]',
-                      )}
-                    >
-                      <ArrowDownToLine size={12} />
-                    </button>
-                  </Tip>
-                </>
-              )}
-              <Tip content={wrap ? '关闭自动换行' : '开启自动换行'}>
-                <button
-                  onClick={() => setWrap((value) => !value)}
-                  className={cn(
-                    'flex h-8 w-8 items-center justify-center border transition-colors',
-                    wrap ? 'border-[#59656b] text-[#e7e2d5]' : 'border-[#343c41] text-[#8b9492]',
-                  )}
-                >
-                  <WrapText size={12} />
-                </button>
-              </Tip>
-              <Tip content="清空当前视图">
-                <button
-                  onClick={clearLogs}
-                  className="flex h-8 w-8 items-center justify-center border border-[#343c41] text-[#8b9492] transition-colors hover:border-[#59656b] hover:text-[#e7e2d5]"
-                >
-                  <Eraser size={12} />
-                </button>
-              </Tip>
-              <Tip content="下载日志">
-                <button
-                  onClick={downloadLogs}
-                  className="flex h-8 w-8 items-center justify-center border border-[#343c41] text-[#8b9492] transition-colors hover:border-[#59656b] hover:text-[#e7e2d5]"
-                >
-                  <ArrowDownToLine size={12} />
-                </button>
-              </Tip>
-            </>
-          )}
-
-          {mode === 'terminal' && (
-            <>
-              <div className="ml-auto flex items-center gap-2">
-                <span className="font-mono text-[12px] tracking-[0.14em] text-[#6b7472]">
-                  TTY / {pod || '—'} · {namespace} · AUTO SHELL
-                </span>
-                {error && <Badge tone="bad">{error}</Badge>}
-              </div>
-            </>
-          )}
-        </div>
-
-        {/* body */}
-        <div className="relative flex min-h-0 flex-1 flex-col bg-[#0d1012]">
-          {mode !== 'terminal' ? (
-            <>
-              <div
-                ref={logRef}
-                className={cn(
-                  'min-h-0 flex-1 overflow-auto px-4 py-3 font-mono text-[12px] leading-[1.85] text-[#c9cfce]',
-                  !wrap && 'overflow-x-auto whitespace-pre',
-                )}
+            {!isTerminal && (
+              <button
+                type="button"
+                onClick={() => setMaximized((value) => !value)}
+                className="console-fullscreen ml-[74px] flex h-8 w-[82px] flex-none items-center justify-center gap-1.5 rounded-[2px] text-[14px]"
+                title={maximized ? '退出全屏' : '全屏'}
               >
-                {displayLines.map((line, index) => {
-                  const trimmed = line.trim()
-                  if (!trimmed) return <div key={index} className="h-2" />
-                  const matched = matchedSet.has(index)
-                  const active = matched && matchedLines[matchCursor] === index
-                  return (
-                    <div
-                      key={index}
-                      data-line={index}
-                      className={cn(
-                        'whitespace-pre-wrap break-all border-l-2 border-transparent pl-2',
-                        matched && 'border-signal/70 bg-signal/[0.06]',
-                        active && 'bg-signal/[0.18]',
-                      )}
-                    >
-                      <span className="mr-4 inline-block w-10 select-none text-right text-[12px] text-[#4d5655]">
-                        {String(index + 1).padStart(3, '0')}
+                {maximized ? <Minimize2 size={14} /> : <Maximize2 size={14} />} 全屏
+              </button>
+            )}
+          </div>
+
+          {/* 日志 / 终端区域：与厂商 Monaco、xterm 一致 */}
+          <div className="relative flex min-h-0 flex-1">
+            {!isTerminal ? (
+              <>
+                <div
+                  ref={logRef}
+                  onScroll={onLogScroll}
+                  className="log-scroll min-h-0 flex-1 overflow-auto bg-[#1e1e1e] font-mono text-[12px] leading-[18px] text-[#d4d4d4]"
+                  style={{ fontFamily: 'Menlo, Monaco, "Courier New", monospace' }}
+                >
+                  {displayLines.map((line, index) => (
+                    <div key={index} className="whitespace-pre">
+                      <span className="inline-block w-[62px] select-none pr-3 text-right text-[12px] text-[#858585]">
+                        {index + 1}
                       </span>
-                      {highlightLine(line, keyword.trim())}
+                      <span>{line || ' '}</span>
                     </div>
-                  )
-                })}
-                {displayLines.length === 0 && (
-                  <div className="flex h-full flex-col items-center justify-center gap-2 text-[#68716f]">
-                    <ScrollText size={22} strokeWidth={1.2} />
-                    <span className="font-mono text-[12px] tracking-[0.16em]">
-                      {mode === 'history'
-                        ? historyQuery.isLoading
-                          ? 'LOADING HISTORY…'
-                          : 'NO HISTORY LOG'
-                        : podsQuery.isLoading
-                          ? 'LOADING LOG STREAM…'
-                          : conn === 'open'
-                            ? 'WAITING FOR LOG PUSH…'
-                            : 'NO LOG OUTPUT'}
-                    </span>
-                    <span className="text-[12px]">
-                      {mode === 'history'
-                        ? '当前 Pod / 容器没有可展示的历史日志。'
-                        : conn === 'open'
-                          ? '已连接日志流，等待后端推送新的日志。'
-                          : '等待容器日志输出，或检查 Pod 是否正在运行。'}
-                    </span>
+                  ))}
+                </div>
+                {conn === 'open' && (
+                  <button
+                    type="button"
+                    aria-label={!atBottom ? '滚动到底部' : paused ? '继续接收日志' : '暂停接收日志'}
+                    title={!atBottom ? '滚动到底部' : paused ? '继续' : '暂停'}
+                    onClick={() => {
+                      if (!atBottom) scrollToBottom()
+                      else togglePause()
+                    }}
+                    className="absolute bottom-[15px] right-[30px] flex h-8 w-8 items-center justify-center rounded-full bg-[#177ddc] text-white opacity-90 transition-opacity hover:opacity-100"
+                  >
+                    {!atBottom ? <ChevronDown size={16} /> : paused ? <Play size={16} /> : <Pause size={16} />}
+                  </button>
+                )}
+                {error && (
+                  <div className="pointer-events-none absolute bottom-2 left-2 max-w-[70%] truncate rounded-[2px] border border-[#a61d24] bg-[#2b0f12]/90 px-2 py-1 text-[12px] text-[#f2a6a6]">
+                    {error}
                   </div>
                 )}
-                {paused && mode === 'logs' && (
-                  <div className="sticky bottom-2 ml-auto w-fit border border-warn/50 bg-[#241b0b] px-2 py-1 font-mono text-[12px] tracking-widest text-[#e0b04a]">
-                    STREAM PAUSED · {formatNumber(pendingRef.current.length, 0)} BYTES BUFFERED
+              </>
+            ) : (
+              <div className="relative min-h-0 flex-1 bg-black">
+                <div ref={termHostRef} className="console-term h-full w-full" />
+                {conn !== 'open' && (
+                  <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#0d1012]/60">
+                    <div className="flex items-center gap-2 border border-[#343c41] bg-[#14181b] px-3 py-2">
+                      <StateDot state={conn} />
+                      <span className="font-mono text-[12px] tracking-[0.16em] text-[#aab1b0]">
+                        {conn === 'connecting'
+                          ? 'ESTABLISHING SHELL…'
+                          : conn === 'error'
+                            ? 'SHELL CONNECTION FAILED'
+                            : 'SHELL DISCONNECTED'}
+                      </span>
+                      {(conn === 'error' || conn === 'closed') && (
+                        <button
+                          onClick={reconnect}
+                          className="mono ml-2 text-[12px] tracking-widest text-signal hover:underline"
+                        >
+                          RECONNECT
+                        </button>
+                      )}
+                    </div>
                   </div>
                 )}
               </div>
-              {error && mode === 'logs' && (
-                <div className="flex flex-none items-center gap-2 border-t border-signal/30 bg-signal/[0.08] px-4 py-1.5">
-                  <PlugZap size={11} className="text-signal" />
-                  <span className="text-[12px] text-[#e7b1a4]">{error}</span>
-                  <button onClick={reconnect} className="mono ml-auto text-[12px] tracking-widest text-signal hover:underline">
-                    重连
-                  </button>
-                </div>
-              )}
-            </>
-          ) : (
-            <div className="relative min-h-0 flex-1">
-              <div ref={termHostRef} className="console-term h-full w-full" />
-              {conn !== 'open' && (
-                <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#0d1012]/60">
-                  <div className="flex items-center gap-2 border border-[#343c41] bg-[#14181b] px-3 py-2">
-                    <StateDot state={conn} />
-                    <span className="font-mono text-[12px] tracking-[0.16em] text-[#aab1b0]">
-                      {conn === 'connecting' ? 'ESTABLISHING SHELL…' : conn === 'error' ? 'SHELL CONNECTION FAILED' : 'SHELL DISCONNECTED'}
-                    </span>
-                    {(conn === 'error' || conn === 'closed') && (
-                      <button onClick={reconnect} className="mono ml-2 text-[12px] tracking-widest text-signal hover:underline">
-                        RECONNECT
-                      </button>
-                    )}
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
+            )}
+          </div>
         </div>
-
-        {/* footer */}
-        <footer className="flex h-7 flex-none items-center gap-3 border-t border-[#262d31] bg-[#14181b] px-4 font-mono text-[12px] tracking-[0.14em] text-[#5f6967]">
-          <span className="flex items-center gap-1.5">
-            <span className="h-1 w-1 bg-signal" />
-            {mode === 'history'
-              ? 'HISTORY /api/gaop/v1/service/logs'
-              : mode === 'logs'
-                ? 'SOCKJS /api/gaop/logs'
-                : 'SOCKJS /api/gaop/exec'}
-          </span>
-          <span className="hidden sm:inline">POD / {pod || '—'}</span>
-          <span className="hidden sm:inline">NS / {namespace}</span>
-          {mode !== 'terminal' && <span>{formatNumber(displayLines.length, 0)} LINES</span>}
-          {mode === 'terminal' && <span>TTY / {EXEC_COLS}×{EXEC_ROWS}</span>}
-          <span className="ml-auto flex items-center gap-2">
-            <span>{error && mode === 'logs' ? 'CHECK CONNECTION' : 'SECURE CHANNEL'}</span>
-            <span className="hidden md:inline">ESC 关闭</span>
-          </span>
-        </footer>
       </div>
     </div>
   )

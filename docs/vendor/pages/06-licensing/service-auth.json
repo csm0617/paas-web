@@ -1,0 +1,348 @@
+{
+  "meta": {
+    "id": "licensing-service-auth",
+    "module": "06-licensing",
+    "route": "/auth-manager",
+    "title": "服务授权",
+    "entry": "侧边菜单：授权管理 / 服务授权",
+    "status": "documented",
+    "breadcrumb": ["授权管理", "服务授权"]
+  },
+  "permissions": {
+    "visibleRoles": ["运维管理员"],
+    "rules": [
+      {
+        "target": "获取申请码 / 取消授权",
+        "condition": "未勾选任何服务时置灰不可点（实测 disabled=true）；勾选至少 1 行后启用",
+        "evidence": "evidence/metrics/licensing-service-auth.json"
+      },
+      {
+        "target": "授权服务",
+        "condition": "始终可见且可点（实测 disabled=false）；未勾选服务时点击仅 toast「请先选择服务」，不打开弹窗",
+        "evidence": "evidence/metrics/licensing-service-auth.json"
+      },
+      {
+        "target": "行内授权设置",
+        "condition": "每行始终可见且可用；打开下拉菜单选择授权方式，确认后提交",
+        "evidence": "evidence/metrics/licensing-service-auth.json"
+      },
+      {
+        "target": "授权状态表头筛选",
+        "condition": "表头下拉可选：全部 / 已授权 / 未授权 / 已过期 / 授权中 / 授权失败；本地按 auth 值过滤",
+        "evidence": "evidence/metrics/licensing-service-auth.json"
+      },
+      {
+        "target": "全选与行勾选",
+        "condition": "仅勾选当前页；分页文案展示已选数量",
+        "evidence": "evidence/metrics/licensing-service-auth.json"
+      },
+      {
+        "target": "页面访问",
+        "condition": "本地仅校验登录态，未做席位级路由/按钮权限拦截；厂商角色差异未取证"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      { "id": "toolbar", "description": "顶部工具栏：左侧「获取申请码 / 取消授权 / 授权服务」按钮，右侧搜索框", "position": "top", "height": "56px" },
+      { "id": "table", "description": "服务授权列表：勾选列、左侧固定序号/服务名称、右侧固定操作列、横向滚动、底部分页", "position": "center", "height": "auto" },
+      { "id": "pager", "description": "右下角分页：首页 / 上一页 / 当前第 N / M 页 / 下一页 / 末页，并显示已选数量", "position": "bottom", "height": "44px" }
+    ],
+    "pagePadding": "10px",
+    "notes": "表格总宽 1500px、可视宽 1430px，出现横向滚动；左侧 sticky 为「全选 80 + 序号 80 + 服务名称 180」，右侧 sticky 为操作列 260；规格通过 selectable 表达全选/行勾选，未把全选列重复写入 columns。"
+  },
+  "toolbar": [
+    {
+      "id": "search",
+      "label": "请输入服务名/服务标识搜索",
+      "kind": "search",
+      "icon": "search",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "按服务名称或服务标识本地过滤列表"
+    },
+    {
+      "id": "generate-code",
+      "label": "获取申请码",
+      "kind": "button",
+      "icon": "",
+      "enabledWhen": "已勾选至少 1 行（selected.length > 0）",
+      "visibleWhen": "始终可见",
+      "action": "POST /auth/gene_identifier，请求体为选中服务标识数组，成功后打开「申请码」弹窗展示返回内容",
+      "dialog": "auth-code"
+    },
+    {
+      "id": "cancel-auth",
+      "label": "取消授权",
+      "kind": "button",
+      "icon": "",
+      "enabledWhen": "已勾选至少 1 行（selected.length > 0）",
+      "visibleWhen": "始终可见",
+      "action": "打开取消授权确认框，确认后 POST /auth/cancelAuth，请求体为选中服务标识数组",
+      "dialog": ""
+    },
+    {
+      "id": "authorize-service",
+      "label": "授权服务",
+      "kind": "button",
+      "icon": "",
+      "enabledWhen": "始终可用；未勾选时点击仅提示「请先选择服务」",
+      "visibleWhen": "始终可见",
+      "action": "打开「服务授权」弹窗，输入或上传授权码后提交",
+      "dialog": "service-license"
+    }
+  ],
+  "tables": [
+    {
+      "id": "main",
+      "selectable": true,
+      "pageSize": 10,
+      "rowHeight": 65,
+      "headerHeight": 37,
+      "emptyText": "暂无数据",
+      "pagination": "当前第 1 / 1 页（底部右侧，含已选数量）",
+      "columns": [
+        { "key": "index", "title": "序号", "width": 80, "align": "center", "fixed": "left", "renderer": "number", "format": "按当前页行号从 1 递增" },
+        { "key": "name", "title": "服务名称", "width": 180, "align": "center", "fixed": "left", "renderer": "text", "format": "nameFr 优先，其次 nameUs；空值显示 --" },
+        { "key": "key", "title": "服务标识", "width": 180, "align": "center", "fixed": "none", "renderer": "text", "format": "deployment.metadata.name，其次 nameFr / nameUs" },
+        { "key": "type", "title": "服务类型", "width": 120, "align": "center", "fixed": "none", "renderer": "text", "format": "service.metadata.labels['system/appType']=business → 后台服务，front → 前台服务，其余 --" },
+        { "key": "auth", "title": "授权状态", "width": 120, "align": "center", "fixed": "none", "renderer": "statusDot", "format": "auth=1 已授权（绿 #31c48d）、2 已过期（橙 #e6a23c）、3 授权中（蓝 #52a8ff）、4 授权失败（红 #ff7b7b）、其余 未授权（默认文字色）" },
+        { "key": "method", "title": "认证方式", "width": 120, "align": "center", "fixed": "none", "renderer": "text", "format": "authType=1 → 一次性授权；否则按 authInterval 映射 600000=10分钟、3600000=1小时、86400000=24小时；无授权信息显示 --" },
+        { "key": "authTime", "title": "授权时间", "width": 180, "align": "center", "fixed": "none", "renderer": "dateTime", "format": "serviceAuth.createdAt，YYYY-MM-DD HH:mm:ss；空值 --" },
+        { "key": "expire", "title": "过期时间", "width": 180, "align": "center", "fixed": "none", "renderer": "dateTime", "format": "serviceAuth.authTime，YYYY-MM-DD HH:mm:ss；空值 --" },
+        { "key": "actions", "title": "操作", "width": 260, "align": "center", "fixed": "right", "renderer": "buttonGroup", "format": "授权设置（蓝 #4aa3f0）" }
+      ]
+    }
+  ],
+  "rowActions": [
+    {
+      "id": "auth-setting",
+      "label": "授权设置",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用",
+      "action": "打开下拉菜单：一次性授权 / 定时授权（10分钟、1小时、24小时）；选择后弹出确认框，确认后更新授权并自动重启已授权服务",
+      "dialog": "auth-setting",
+      "confirm": "您是否确认修改服务授权？修改后，已授权服务将自动重启。"
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "auth-code",
+      "title": "申请码",
+      "width": 660,
+      "titleAlign": "left",
+      "headerStyle": "",
+      "fields": [
+        {
+          "key": "code",
+          "label": "申请码",
+          "type": "textarea",
+          "required": false,
+          "default": "",
+          "placeholder": "获取申请码后在此展示",
+          "optionsSource": "",
+          "validation": "只读展示 POST /auth/gene_identifier 返回的字符串；弹窗内提供「导出申请码文件」（申请码.txt）与复制按钮",
+          "disabledWhen": "始终只读"
+        }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "/auth/gene_identifier",
+        "body": "{\"serviceIdList\":[\"<serviceKey>\", ...]}",
+        "successToast": "申请码已生成（结果展示在弹窗内）",
+        "refreshAfter": "不刷新列表；关闭弹窗后保留原选择"
+      },
+      "evidence": ""
+    },
+    {
+      "id": "service-license",
+      "title": "服务授权",
+      "width": 600,
+      "titleAlign": "left",
+      "headerStyle": "",
+      "fields": [
+        {
+          "key": "authToken",
+          "label": "授权码",
+          "type": "textarea",
+          "required": true,
+          "default": "",
+          "placeholder": "请输入授权码",
+          "optionsSource": "",
+          "validation": "非空；可通过「上传授权码文件」读取文本填入",
+          "disabledWhen": ""
+        },
+        {
+          "key": "file",
+          "label": "上传授权码文件",
+          "type": "file",
+          "required": false,
+          "default": "",
+          "placeholder": "选择 .txt / .lic / .license / .dat 文件",
+          "optionsSource": ".txt,.lic,.license,.dat；读取文件文本覆盖授权码",
+          "validation": "可选；选择后立即填充授权码文本",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "/v1/pub/authing",
+        "body": "{\"authToken\":\"<authToken>\"}",
+        "successToast": "授权成功（toast 展示匹配成功的 serviceId；无匹配时提示「授权未匹配到服务」）",
+        "refreshAfter": "invalidate ['service-auth']，清空已选服务"
+      },
+      "evidence": ""
+    },
+    {
+      "id": "auth-setting",
+      "title": "授权设置",
+      "width": 420,
+      "titleAlign": "left",
+      "headerStyle": "",
+      "fields": [
+        {
+          "key": "authType",
+          "label": "授权方式",
+          "type": "radio",
+          "required": true,
+          "default": "一次性授权",
+          "placeholder": "",
+          "optionsSource": "一次性授权 / 定时授权",
+          "validation": "必选",
+          "disabledWhen": ""
+        },
+        {
+          "key": "authInterval",
+          "label": "授权周期",
+          "type": "select",
+          "required": false,
+          "default": "",
+          "placeholder": "请选择定时授权周期",
+          "optionsSource": "10分钟=600000；1小时=3600000；24小时=86400000",
+          "validation": "授权方式=定时授权时必选；一次性授权时忽略",
+          "disabledWhen": "授权方式=一次性授权"
+        }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "/auth/updateAuthInfo",
+        "body": "{\"serviceId\":\"<serviceKey>\",\"auth\":true,\"authType\":<1|2>,\"authInterval\":<null|600000|3600000|86400000>}",
+        "successToast": "授权设置成功",
+        "refreshAfter": "invalidate ['service-auth']"
+      },
+      "evidence": ""
+    }
+  ],
+  "states": {
+    "loading": "表格区域显示骨架屏（每列随机宽度占位条）",
+    "empty": "无数据时表格下方显示「暂无数据」空态",
+    "error": "接口失败时 toast 提示错误信息，保留搜索词、授权状态筛选与已选服务",
+    "disabled": "未勾选服务时「获取申请码」「取消授权」置灰；「授权服务」始终可点但未勾选时提示「请先选择服务」；获取申请码/取消授权/授权提交进行中按钮显示 loading"
+  },
+  "api": [
+    {
+      "id": "auth-service-list",
+      "method": "GET",
+      "path": "/v1/service/serviceAuth",
+      "query": "page=1&size=200&keyword=&authType=&serviceType=1",
+      "body": "",
+      "responseKeys": ["services[].nameFr", "services[].nameUs", "services[].deployment.metadata.name", "services[].service.metadata.labels['system/appType']", "services[].serviceAuth.auth", "services[].serviceAuth.authType", "services[].serviceAuth.authInterval", "services[].serviceAuth.createdAt", "services[].serviceAuth.authTime", "total"],
+      "refreshAfter": "查询接口（5 秒轮询）"
+    },
+    {
+      "id": "auth-generate-code",
+      "method": "POST",
+      "path": "/auth/gene_identifier",
+      "query": "",
+      "body": "{\"serviceIdList\":[\"<serviceKey>\", ...]}",
+      "responseKeys": ["data（申请码字符串）"],
+      "refreshAfter": "不刷新列表"
+    },
+    {
+      "id": "auth-import",
+      "method": "POST",
+      "path": "/v1/pub/authing",
+      "query": "",
+      "body": "{\"authToken\":\"<authToken>\"}",
+      "responseKeys": ["[].serviceId", "[].result"],
+      "refreshAfter": "invalidate ['service-auth']"
+    },
+    {
+      "id": "auth-cancel",
+      "method": "POST",
+      "path": "/auth/cancelAuth",
+      "query": "",
+      "body": "[\"<serviceKey>\", ...]",
+      "responseKeys": ["code", "msg"],
+      "refreshAfter": "invalidate ['service-auth']"
+    },
+    {
+      "id": "auth-update",
+      "method": "POST",
+      "path": "/auth/updateAuthInfo",
+      "query": "",
+      "body": "{\"serviceId\":\"<serviceKey>\",\"auth\":true,\"authType\":<1|2>,\"authInterval\":<null|600000|3600000|86400000>}",
+      "responseKeys": ["code", "msg"],
+      "refreshAfter": "invalidate ['service-auth']"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/licensing-service-auth.png",
+    "metrics": "evidence/metrics/licensing-service-auth.json",
+    "capturedAt": "2026-11-22T13:40:37.845Z",
+    "sourceUrl": "http://172.16.209.170/gaop/auth-manager",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "勾选列与列宽",
+      "localFile": "src/pages/setting/ServiceAuth.tsx",
+      "status": "unknown",
+      "detail": "序号 80（fixed left）/ 服务名称 180（fixed left）/ 服务标识 180 / 服务类型、授权状态、认证方式各 120 / 授权时间、过期时间各 180 / 操作 260（fixed right）已对齐厂商；勾选列由 DataTable 固定为 36px，未达厂商 80px，需改 DataTable，本次不重构。"
+    },
+    {
+      "item": "工具栏禁用逻辑",
+      "localFile": "src/pages/setting/ServiceAuth.tsx",
+      "status": "aligned",
+      "detail": "实测获取申请码、取消授权 disabled=true；本地在 selected.length===0 时禁用，授权服务始终可用。"
+    },
+    {
+      "item": "服务类型与认证方式映射",
+      "localFile": "src/pages/setting/ServiceAuth.tsx",
+      "status": "aligned",
+      "detail": "本地由 system/appType 映射后台/前台服务；authType=1 显示一次性授权，否则按 10分钟/1小时/24小时映射；实测未授权行显示「--」，与本地一致。"
+    },
+    {
+      "item": "授权状态颜色",
+      "localFile": "src/pages/setting/ServiceAuth.tsx",
+      "status": "unknown",
+      "detail": "厂商仅实测到「未授权」默认文字色；本地其余状态颜色（已授权绿、已过期橙、授权中蓝、授权失败红）未在厂商页面验证。"
+    },
+    {
+      "item": "授权设置交互",
+      "localFile": "src/pages/setting/ServiceAuth.tsx",
+      "status": "unknown",
+      "detail": "厂商仅采集到行内「授权设置」按钮，未采集点击后的菜单/弹窗；本地为下拉菜单（一次性授权、定时授权 10分钟/1小时/24小时）+ 确认框，规格按等价表单建模。"
+    },
+    {
+      "item": "接口",
+      "localFile": "src/pages/setting/ServiceAuth.tsx",
+      "status": "unknown",
+      "detail": "本地列表 GET /v1/service/serviceAuth（page=1&size=200&serviceType=1，5 秒轮询）、申请码 POST /auth/gene_identifier、授权 POST /v1/pub/authing、取消 POST /auth/cancelAuth、更新 POST /auth/updateAuthInfo；厂商实际接口未在 metrics 中体现。"
+    },
+    {
+      "item": "行高与表头高度",
+      "localFile": "src/pages/setting/ServiceAuth.tsx",
+      "status": "unknown",
+      "detail": "实测行高 65px、表头 37px；本地 DataTable 默认行高 65px 已一致，但表头固定 30px，需改 DataTable，本次不重构。"
+    }
+  ],
+  "notes": [
+    "页面标题：服务授权；浏览器 document.title 实测为「授权管理」，侧边菜单为「授权管理 / 服务授权」。",
+    "metrics 单表包含全选列（80px，sticky left）；规格用 selectable=true 表达，columns 从序号开始，避免重复列。",
+    "「授权设置」在本地为行内下拉菜单而非弹窗，dialogs 中按等价单选表单建模，便于 AI 复刻；确认提示见 rowActions.confirm。",
+    "「申请码」弹窗是只读结果展示：申请动作在打开弹窗前由工具栏按钮触发，弹窗内支持导出 申请码.txt 与复制。",
+    "「服务授权」弹窗支持手工输入授权码或上传 .txt/.lic/.license/.dat 文件自动填充；提交成功后清空已选并刷新列表。",
+    "列宽、对齐、固定、表头/行高严格取自 metrics；接口与弹窗细节来自本地 src/pages/setting/ServiceAuth.tsx，差异见 knownDeltas。"
+  ]
+}

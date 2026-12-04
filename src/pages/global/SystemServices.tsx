@@ -1,10 +1,13 @@
 import { useQuery } from '@tanstack/react-query'
-import { Activity, Layers, RefreshCw, ScrollText, SquareTerminal } from 'lucide-react'
-import { lazy, Suspense, useEffect, useMemo, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { Activity, ChevronLeft, History, Layers, RefreshCw, ScrollText, SquareTerminal } from 'lucide-react'
+import { lazy, Suspense, useMemo, useState } from 'react'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { api } from '@/lib/api'
 import { formatDate, formatNumber } from '@/lib/format'
 import { Badge, Button, Drawer, EmptyState, PageHeader, Panel, StatusDot } from '@/components/ui'
+import { AreaTrend } from '@/components/charts'
+import { HistoryLogModal } from '@/components/console/HistoryLogModal'
+import { DateTimeRangePicker } from '@/components/DateTimeRangePicker'
 import { DataTable, type Column } from '@/components/DataTable'
 import { cn } from '@/lib/utils'
 
@@ -84,13 +87,41 @@ interface CorePod {
 
 type KindFilter = 'ALL' | WorkloadRow['kind']
 
+const COMPONENT_GROUPS: Array<{ label: string; keywords: string[] }> = [
+  { label: 'Kubernetes基础组件', keywords: ['kube-apiserver', 'kube-controller-manager', 'kube-scheduler'] },
+  { label: '网络组件', keywords: ['coredns', 'kube-proxy'] },
+  { label: '监控组件', keywords: ['prometheus', 'cadvisor'] },
+  { label: '日志组件', keywords: ['loki'] },
+]
+const OTHER_GROUP = '其他组件'
+
+function classifyWorkload(row: WorkloadRow) {
+  const haystack = `${row.name} ${row.namespace}`.toLowerCase()
+  const group = COMPONENT_GROUPS.find((item) => item.keywords.some((keyword) => haystack.includes(keyword)))
+  return group?.label ?? OTHER_GROUP
+}
+
+function workloadStatus(row: WorkloadRow): { label: string; tone: 'ok' | 'warn' | 'bad' } {
+  if (row.desired > 0 && row.ready >= row.desired) return { label: '全部运行', tone: 'ok' }
+  if (row.ready > 0) return { label: '部分运行', tone: 'warn' }
+  return { label: '未运行', tone: 'bad' }
+}
+
+const SYS_SERVICE_MANAGE_PATH = '/ops/status-monitor/sys-service-manage'
+
 export default function SystemServicesPage() {
   const params = useParams()
+  const navigate = useNavigate()
+  const location = useLocation()
+  const isVendorGroupLayout = location.pathname.replace(/\/+$/, '') === SYS_SERVICE_MANAGE_PATH
+  const isDetailLayout = location.pathname.includes('/sys-service-detail/')
   const [filter, setFilter] = useState<KindFilter>('ALL')
   const [detail, setDetail] = useState<WorkloadRow | null>(null)
+  const [monitorTarget, setMonitorTarget] = useState<{ pod: string; namespace: string } | null>(null)
+  const [historyTarget, setHistoryTarget] = useState<{ service: string; pod?: string } | null>(null)
   const [consoleState, setConsoleState] = useState<{
     service: string
-    mode: 'logs' | 'terminal'
+    mode: 'history' | 'logs' | 'terminal'
     pod?: string
     namespace?: string
     container?: string
@@ -187,11 +218,81 @@ export default function SystemServicesPage() {
     return rows.filter((row) => row.kind === filter)
   }, [rows, filter])
 
-  useEffect(() => {
-    if (!params.name || detail) return
-    const match = rows.find((row) => row.name === params.name)
-    if (match) setDetail(match)
-  }, [params.name, rows, detail])
+  const grouped = useMemo(() => {
+    const buckets = new Map<string, WorkloadRow[]>()
+    for (const group of [...COMPONENT_GROUPS.map((item) => item.label), OTHER_GROUP]) {
+      buckets.set(group, [])
+    }
+    filtered.forEach((row) => {
+      buckets.get(classifyWorkload(row))?.push(row)
+    })
+    return [...buckets.entries()].map(([label, items]) => ({ label, rows: items }))
+  }, [filtered])
+
+  // 厂商的「系统服务管理」还包含 kube-apiserver 等核心组件（来自 /v1/k8s/components），
+  // 这些不在 Deployment/DaemonSet/StatefulSet 列表里，需要合并进分组卡片。
+  const groupedWithCore = useMemo(() => {
+    if (!isVendorGroupLayout) return grouped
+    const known = new Set(rows.map((row) => row.name))
+    const extras: WorkloadRow[] = corePods
+      .map((pod) => pod.metadata?.name || '')
+      .filter((name) => name && !known.has(name))
+      .map((name) => ({
+        key: `core-${name}`,
+        kind: 'Deployment' as const,
+        name,
+        namespace: 'kube-system',
+        image: '',
+        ready: 0,
+        desired: 0,
+      }))
+    if (!extras.length) return grouped
+    const buckets = new Map<string, WorkloadRow[]>(grouped.map((group) => [group.label, [...group.rows]]))
+    extras.forEach((row) => {
+      buckets.get(classifyWorkload(row))?.unshift(row)
+    })
+    return [...buckets.entries()].map(([label, items]) => ({ label, rows: items }))
+  }, [corePods, grouped, isVendorGroupLayout, rows])
+
+  // 详情页：按 URL 中的组件名匹配工作负载；核心组件不在 otherPlugin 列表中时按 kube-system 处理
+  const detailWorkload = useMemo<WorkloadRow | null>(() => {
+    if (!isDetailLayout) return null
+    const name = params.name ? decodeURIComponent(params.name) : ''
+    const found = rows.find((row) => row.name === name)
+    if (found) return found
+    return { key: `detail-${name}`, kind: 'Deployment', name, namespace: 'kube-system', image: '', ready: 0, desired: 0 }
+  }, [isDetailLayout, params.name, rows])
+  const detailPodsQuery = useQuery({
+    queryKey: ['sys-service-detail-pods', detailWorkload?.namespace, detailWorkload?.name],
+    queryFn: () =>
+      api.get<{ items?: K8sPod[] }>('/k8s/api/v1/pods', {
+        pretty: 'true',
+        fieldSelector: `metadata.namespace=${detailWorkload?.namespace}`,
+      }),
+    enabled: !!detailWorkload,
+    refetchInterval: 15_000,
+  })
+  const detailPagePods = useMemo(() => {
+    if (!detailWorkload) return [] as K8sPod[]
+    const selector = detailWorkload.selector && Object.keys(detailWorkload.selector).length ? detailWorkload.selector : null
+    return (detailPodsQuery.data?.items ?? []).filter((pod) => {
+      const labels = pod.metadata?.labels ?? {}
+      if (selector) return Object.entries(selector).every(([key, value]) => labels[key] === value)
+      return (pod.metadata?.name ?? '').includes(detailWorkload.name)
+    })
+  }, [detailPodsQuery.data, detailWorkload])
+
+  function openDetailConsole(mode: 'history' | 'logs', pod?: K8sPod) {
+    if (!detailWorkload) return
+    const target = pod ?? detailPagePods[0]
+    setConsoleState({
+      service: detailWorkload.name,
+      mode,
+      pod: target?.metadata?.name,
+      namespace: detailWorkload.namespace,
+      container: target?.spec?.containers?.[0]?.name || detailWorkload.name,
+    })
+  }
 
   const healthy = rows.filter((row) => row.desired > 0 && row.ready >= row.desired).length
   const events = eventsQuery.data ?? []
@@ -251,6 +352,96 @@ export default function SystemServicesPage() {
 
   return (
     <div>
+      {isDetailLayout && detailWorkload && (
+        <div>
+          <div className="mb-2.5 flex h-8 items-center">
+            <Button
+              size="sm"
+              variant="primary"
+              className="h-8 gap-1.5 rounded-[2px] px-[15px]"
+              onClick={() => navigate(SYS_SERVICE_MANAGE_PATH)}
+            >
+              <ChevronLeft size={12} /> 返回
+            </Button>
+            <span className="pl-2.5 text-[20px] leading-8 text-white">系统服务：{detailWorkload.name}</span>
+            <Button
+              size="sm"
+              variant="primary"
+              className="ml-[15px] h-8 gap-1.5 rounded-[2px] px-[15px]"
+              onClick={() => setHistoryTarget({ service: detailWorkload.name, pod: detailPagePods[0]?.metadata?.name })}
+            >
+              <History size={12} /> 历史日志
+            </Button>
+          </div>
+
+          <div className="bg-[#182445]">
+            <table className="w-full table-fixed border-collapse text-[14px]">
+              <thead>
+                <tr className="h-[30px] bg-[#1d335d] text-white/85">
+                  {['服务实例', '状态', '所属节点', '重启次数', '操作'].map((header) => (
+                    <th key={header} className="w-1/5 border-b border-[#303030] px-2 text-center font-semibold">
+                      {header}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {detailPagePods.map((pod) => {
+                  const statuses = pod.status?.containerStatuses ?? []
+                  const ready = statuses.filter((item) => item.ready).length
+                  const total = statuses.length
+                  const restarts = statuses.reduce((sum, item) => sum + (item.restartCount ?? 0), 0)
+                  const allReady = total > 0 && ready === total
+                  const partial = ready > 0 && ready < total
+                  return (
+                    <tr key={pod.metadata?.name} className="h-[74px] text-white/85">
+                      <td className="truncate border-b border-[#3a6288] px-4 text-center">{pod.metadata?.name || '—'}</td>
+                      <td className="border-b border-[#3a6288] px-4 text-center">
+                        <div className={allReady ? 'text-[#33b867]' : partial ? 'text-warn' : 'text-[#f23e3f]'}>
+                          {allReady ? '全部运行' : partial ? '部分运行' : '未运行'}
+                        </div>
+                        <div className="text-[12px] text-[#808080]">
+                          容器数量: {ready} / {total}
+                        </div>
+                      </td>
+                      <td className="border-b border-[#3a6288] px-4 text-center">{pod.spec?.nodeName || '—'}</td>
+                      <td className="border-b border-[#3a6288] px-4 text-center">{restarts}</td>
+                      <td className="border-b border-[#3a6288] px-4 text-center">
+                        <button
+                          type="button"
+                          className="h-8 px-[15px] text-[14px] text-[#177ddc] transition-colors hover:text-[#3c9ae8]"
+                          onClick={() => openDetailConsole('logs', pod)}
+                        >
+                          实时日志
+                        </button>
+                        <button
+                          type="button"
+                          className="h-8 px-[15px] text-[14px] text-[#177ddc] transition-colors hover:text-[#3c9ae8]"
+                          onClick={() =>
+                            setMonitorTarget({ pod: pod.metadata?.name || '', namespace: detailWorkload.namespace })
+                          }
+                        >
+                          监控
+                        </button>
+                      </td>
+                    </tr>
+                  )
+                })}
+                {detailPagePods.length === 0 && (
+                  <tr>
+                    <td colSpan={5} className="h-[167px] border-b border-[#3a6288] text-center text-white/85">
+                      暂无数据
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {!isDetailLayout && !isVendorGroupLayout && (
+        <>
       <PageHeader
         index="01 / 03"
         en="GLOBAL · SYSTEM COMPONENTS"
@@ -361,7 +552,64 @@ export default function SystemServicesPage() {
           )}
         </div>
       </Panel>
+        </>
+      )}
 
+      {isVendorGroupLayout && (
+        <div className="pb-2">
+          {query.isLoading && rows.length === 0 ? (
+            <div className="py-6 text-center text-[12px] text-mute">正在读取系统组件…</div>
+          ) : (
+            <div className="space-y-5">
+              {groupedWithCore.map((group) => (
+                <div key={group.label}>
+                  <div
+                    className="mb-2.5 h-[35px] border-l-[3px] pl-4 text-[20px] font-bold leading-[35px] text-white/85"
+                    style={{ borderLeftColor: '#2db7f5' }}
+                  >
+                    {group.label}
+                  </div>
+                  <div className="flex flex-wrap gap-[10px]">
+                    {group.rows.map((row) => {
+                      const status = workloadStatus(row)
+                      return (
+                        <button
+                          key={row.key}
+                          type="button"
+                          onClick={() => navigate(`/ops/status-monitor/sys-service-detail/${encodeURIComponent(row.name)}`)}
+                          className="flex h-[121px] w-[165px] flex-col items-start overflow-hidden rounded-[2px] border border-[#24405a] bg-[#182445]/60 px-6 py-6 text-left transition-colors hover:border-[#2f6fa8] hover:bg-[#1a2c4a]"
+                        >
+                          <span className="w-full truncate text-[14px] leading-[22px] text-white/85">{row.name}</span>
+                          <span className="w-full truncate text-[12px] leading-[19px] text-[#808080]">
+                            实例数：{row.ready} / {row.desired}
+                          </span>
+                          <span
+                            className={cn(
+                              'text-[14px] leading-[22px]',
+                              status.tone === 'ok'
+                                ? 'text-[#33b867]'
+                                : status.tone === 'warn'
+                                  ? 'text-warn'
+                                  : 'text-[#f23e3f]',
+                            )}
+                          >
+                            {status.label}
+                          </span>
+                        </button>
+                      )
+                    })}
+                    {group.rows.length === 0 && (
+                      <div className="py-2 text-[12px] text-mute">暂无组件</div>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {!isDetailLayout && !isVendorGroupLayout && (
       <Panel kicker="CLUSTER WORKLOADS" title="组件清单" bodyClassName="p-0">
         <DataTable
           columns={columns}
@@ -373,6 +621,7 @@ export default function SystemServicesPage() {
           emptyDescription="集群尚未返回 Deployment / DaemonSet / StatefulSet 列表。"
         />
       </Panel>
+      )}
 
       <Drawer
         open={!!detail}
@@ -496,6 +745,15 @@ export default function SystemServicesPage() {
         )}
       </Drawer>
 
+      <HistoryLogModal
+        open={!!historyTarget}
+        serviceName={historyTarget?.service || ''}
+        podOverride={historyTarget?.pod}
+        onClose={() => setHistoryTarget(null)}
+      />
+
+      <ServiceMonitorDrawer open={!!monitorTarget} target={monitorTarget} onClose={() => setMonitorTarget(null)} />
+
       <Suspense fallback={null}>
         <ServiceConsole
           open={!!consoleState}
@@ -504,9 +762,174 @@ export default function SystemServicesPage() {
           podOverride={consoleState?.pod}
           namespaceOverride={consoleState?.namespace}
           containerOverride={consoleState?.container}
+          height={510}
           onClose={() => setConsoleState(null)}
         />
       </Suspense>
     </div>
+  )
+}
+
+const MONITOR_RANGES = [
+  { key: 'ONE_HOURS', label: '最近1小时' },
+  { key: 'SIX_HOURS', label: '最近6小时' },
+  { key: 'TWENTY_FOUR_HOURS', label: '最近24小时' },
+  { key: 'SEVEN_DAY', label: '最近7天' },
+  { key: 'THIRTY_DAY', label: '最近30天' },
+] as const
+type MonitorRange = (typeof MONITOR_RANGES)[number]['key']
+
+interface MonitorPoint {
+  timestamp?: string
+  value?: number | string
+}
+interface MonitorSeries {
+  podName?: string
+  metrics?: MonitorPoint[]
+}
+interface MonitorData {
+  cpu?: MonitorSeries[]
+  memory?: MonitorSeries[]
+  inboundNetwork?: MonitorSeries[]
+  outboundNetwork?: MonitorSeries[]
+}
+
+function trendSeries(list: MonitorSeries[] | undefined, factor = 1) {
+  return (list ?? []).map((series) => ({
+    name: series.podName || '容器',
+    points: (series.metrics ?? []).map((point) => {
+      const date = point.timestamp ? new Date(point.timestamp) : null
+      const valid = date && !Number.isNaN(date.getTime())
+      return {
+        label: valid
+          ? `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`
+          : '',
+        value: Number(point.value ?? 0) * factor,
+        tip: valid ? date.toLocaleString() : undefined,
+      }
+    }),
+  }))
+}
+
+/** 与厂商一致的容器监控抽屉：时间段切换 + CPU/内存/网络曲线 */
+function ServiceMonitorDrawer({
+  open,
+  target,
+  onClose,
+}: {
+  open: boolean
+  target: { pod: string; namespace: string } | null
+  onClose: () => void
+}) {
+  const [range, setRange] = useState<MonitorRange>('ONE_HOURS')
+  const [custom, setCustom] = useState(false)
+  const [start, setStart] = useState('')
+  const [end, setEnd] = useState('')
+
+  const query = useQuery({
+    queryKey: ['sys-service-monitor', target?.pod, custom ? `${start}~${end}` : range],
+    queryFn: () =>
+      api.get<MonitorData>(
+        '/v1/pub/serviceMonitor',
+        custom
+          ? {
+              namespace: target?.namespace,
+              name: target?.pod,
+              podName: target?.pod,
+              queryTimeType: false,
+              start: start ? new Date(start).toISOString() : undefined,
+              end: end ? new Date(end).toISOString() : undefined,
+            }
+          : {
+              namespace: target?.namespace,
+              name: target?.pod,
+              podName: target?.pod,
+              queryTimeType: true,
+              timeType: range,
+            },
+      ),
+    enabled: open && !!target?.pod && (!custom || (!!start && !!end)),
+  })
+
+  const tabClass = (active: boolean) =>
+    cn(
+      'inline-flex h-7 items-center border px-3 text-[14px] transition-colors',
+      active ? 'border-[#1890ff] bg-[#1670c2] text-white' : 'border-[#2f6fa8] text-ink-3 hover:text-ink',
+    )
+
+  return (
+    <Drawer
+      open={open}
+      onOpenChange={(value) => !value && onClose()}
+      title={`监控: ${target?.pod || ''}`}
+      width={960}
+      headerTone="primary"
+    >
+      <div className="mb-4 flex flex-wrap items-center">
+        <button
+          type="button"
+          className={tabClass(custom)}
+          onClick={() => {
+            setCustom(true)
+            setStart('')
+            setEnd('')
+          }}
+        >
+          自定义日期
+        </button>
+        {MONITOR_RANGES.map((item) => (
+          <button
+            key={item.key}
+            type="button"
+            className={cn(tabClass(!custom && range === item.key), '-ml-px')}
+            onClick={() => {
+              setCustom(false)
+              setRange(item.key)
+            }}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+      {custom && (
+        <div className="mb-4">
+          <DateTimeRangePicker start={start} end={end} className="w-[380px]" onChange={(nextStart, nextEnd) => { setStart(nextStart); setEnd(nextEnd) }} />
+        </div>
+      )}
+      <div className="mb-3 text-[14px] text-ink-3">时间间隔：1 分钟</div>
+      {custom && (!start || !end) ? (
+        <div className="py-10 text-center text-[12px] text-mute">请选择起止时间</div>
+      ) : query.isLoading ? (
+        <div className="py-10 text-center text-[12px] text-mute">正在采集容器指标…</div>
+      ) : (
+        <div className="space-y-5">
+          <div>
+            <div className="label mb-2">CPU 使用量（m）</div>
+            <AreaTrend series={trendSeries(query.data?.cpu, 1000)} height={170} unit=" m" />
+          </div>
+          <div>
+            <div className="label mb-2">内存使用量（MB）</div>
+            <AreaTrend series={trendSeries(query.data?.memory, 1 / 1024 / 1024)} height={170} unit=" MB" />
+          </div>
+          <div>
+            <div className="label mb-2">网络吞吐（KB/s）</div>
+            <AreaTrend
+              series={[
+                ...trendSeries(query.data?.inboundNetwork, 1 / 1024).map((series) => ({
+                  ...series,
+                  name: `${series.name}-入站`,
+                })),
+                ...trendSeries(query.data?.outboundNetwork, 1 / 1024).map((series) => ({
+                  ...series,
+                  name: `${series.name}-出站`,
+                })),
+              ]}
+              height={170}
+              unit=" KB/s"
+            />
+          </div>
+        </div>
+      )}
+    </Drawer>
   )
 }

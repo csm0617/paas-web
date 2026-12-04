@@ -1,0 +1,483 @@
+{
+  "id": "software-app-pod",
+  "route": "/software/application/service-pod",
+  "env": "vendor",
+  "requestedUrl": "http://172.16.209.170/gaop/software/application/service-pod",
+  "capturedAt": "2026-11-25T15:32:07.501Z",
+  "httpStatus": 200,
+  "finalUrl": "http://172.16.209.170/gaop/software/application/service-pod",
+  "blockingModal": null,
+  "url": "http://172.16.209.170/gaop/software/application/service-pod",
+  "title": "容器",
+  "heading": "",
+  "mainRect": {
+    "x": 200,
+    "y": 132,
+    "width": 1240,
+    "height": 768
+  },
+  "headerCount": 10,
+  "headers": [
+    {
+      "text": "",
+      "width": 32,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "序号",
+      "width": 80,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "容器名称",
+      "width": 328.9,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "状态",
+      "width": 140,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "所属服务",
+      "width": 177.3,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "镜像",
+      "width": 328.3,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "访问地址",
+      "width": 140,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "创建时间",
+      "width": 180,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "操作",
+      "width": 200,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "",
+      "width": 8,
+      "align": "center",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 188,
+      "colCount": 10,
+      "rowCount": 0,
+      "header": [
+        "",
+        "序号",
+        "容器名称",
+        "状态",
+        "所属服务",
+        "镜像",
+        "访问地址",
+        "创建时间",
+        "操作",
+        ""
+      ]
+    },
+    {
+      "index": 1,
+      "top": 218,
+      "colCount": 9,
+      "rowCount": 10,
+      "header": []
+    }
+  ],
+  "tableCount": 2,
+  "tableTop": 188,
+  "rowCount": 10,
+  "empty": false,
+  "toolbarButtons": [
+    {
+      "text": "重新分配",
+      "disabled": true,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "强制删除",
+      "disabled": true,
+      "rect": {
+        "x": 325,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "重新分配",
+      "disabled": true,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "强制删除",
+      "disabled": true,
+      "rect": {
+        "x": 325,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "test2-85d67bb6c-g6rlq",
+      "disabled": false,
+      "rect": {
+        "x": 392,
+        "y": 250.4,
+        "width": 188.9,
+        "height": 32
+      }
+    },
+    {
+      "text": "终端登录",
+      "disabled": false,
+      "rect": {
+        "x": 1266,
+        "y": 250.4,
+        "width": 88,
+        "height": 32
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1354,
+        "y": 250.4,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "test3-5fc9f459cf-ndpxx",
+      "disabled": false,
+      "rect": {
+        "x": 389.7,
+        "y": 346.3,
+        "width": 193.6,
+        "height": 32
+      }
+    },
+    {
+      "text": "终端登录",
+      "disabled": false,
+      "rect": {
+        "x": 1266,
+        "y": 346.3,
+        "width": 88,
+        "height": 32
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1354,
+        "y": 346.3,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "test-nginx-7bd5cb56cb-nl5k4",
+      "disabled": false,
+      "rect": {
+        "x": 369.9,
+        "y": 442.1,
+        "width": 233.1,
+        "height": 32
+      }
+    },
+    {
+      "text": "终端登录",
+      "disabled": false,
+      "rect": {
+        "x": 1266,
+        "y": 442.1,
+        "width": 88,
+        "height": 32
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1354,
+        "y": 442.1,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "paas-web-77755794f5-mfkxc",
+      "disabled": false,
+      "rect": {
+        "x": 370.4,
+        "y": 538,
+        "width": 232.1,
+        "height": 32
+      }
+    },
+    {
+      "text": "终端登录",
+      "disabled": false,
+      "rect": {
+        "x": 1266,
+        "y": 538,
+        "width": 88,
+        "height": 32
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1354,
+        "y": 538,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "paas-web-preview-77c7cccddf-ng6c7",
+      "disabled": false,
+      "rect": {
+        "x": 342.4,
+        "y": 633.8,
+        "width": 288.2,
+        "height": 32
+      }
+    },
+    {
+      "text": "终端登录",
+      "disabled": false,
+      "rect": {
+        "x": 1266,
+        "y": 633.8,
+        "width": 88,
+        "height": 32
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1354,
+        "y": 633.8,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "gaop-be-797c488664-rwmfx",
+      "disabled": false,
+      "rect": {
+        "x": 372.6,
+        "y": 729.6,
+        "width": 227.7,
+        "height": 32
+      }
+    },
+    {
+      "text": "终端登录",
+      "disabled": false,
+      "rect": {
+        "x": 1266,
+        "y": 729.6,
+        "width": 88,
+        "height": 32
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1354,
+        "y": 729.6,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "gaop-mysql-5f854885c6-l8nf4",
+      "disabled": false,
+      "rect": {
+        "x": 366.1,
+        "y": 825.5,
+        "width": 240.6,
+        "height": 32
+      }
+    },
+    {
+      "text": "终端登录",
+      "disabled": false,
+      "rect": {
+        "x": 1266,
+        "y": 825.5,
+        "width": 88,
+        "height": 32
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1354,
+        "y": 825.5,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "gaop-image-uploader-d97dd5668-zlrqt",
+      "disabled": false,
+      "rect": {
+        "x": 338,
+        "y": 921.3,
+        "width": 296.9,
+        "height": 32
+      }
+    },
+    {
+      "text": "终端登录",
+      "disabled": false,
+      "rect": {
+        "x": 1266,
+        "y": 921.3,
+        "width": 88,
+        "height": 32
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1354,
+        "y": 921.3,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "gaop-web-7f577b5c47-58td6",
+      "disabled": false,
+      "rect": {
+        "x": 370.6,
+        "y": 1017.2,
+        "width": 231.8,
+        "height": 32
+      }
+    },
+    {
+      "text": "终端登录",
+      "disabled": false,
+      "rect": {
+        "x": 1266,
+        "y": 1017.2,
+        "width": 88,
+        "height": 32
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1354,
+        "y": 1017.2,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "kafka-ui-55778d56f8-65b2f",
+      "disabled": false,
+      "rect": {
+        "x": 375.3,
+        "y": 1113,
+        "width": 222.3,
+        "height": 32
+      }
+    },
+    {
+      "text": "终端登录",
+      "disabled": false,
+      "rect": {
+        "x": 1266,
+        "y": 1113,
+        "width": 88,
+        "height": 32
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1354,
+        "y": 1113,
+        "width": 60,
+        "height": 32
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "text",
+      "placeholder": "请输入容器名称搜索",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "重新分配强制删除 序号 容器名称 状态 所属服务 镜像 访问地址 创建时间 操作 1 test2-85d67bb6c-g6rlq 运行中 1/1全部运行 已重启 0 次 test2 gaop/nginx:alpine-arm64 100.116.59.82 2026-11-21 23:05:54 终端登录更多 2 test3-5fc9f459cf-ndpxx 运行中 1/1全部运行 已重启 0 次 test3 gaop/nginx:alpine-arm64 100.116.59.118 2026-11-21 16:57:11 终端登录更多 3 test-nginx-7bd5cb56cb-nl5k4 运行中 1/1全部运行 已重启 0 次 test-nginx gaop/nginx:alpine-arm64 100.116.59.67 2026-11-21 01:10:15 终端登录更多 4 paas-web-77755794f5-mfkxc 运行中 1/1全部运行 已重启 0 次 -- -- 100.116.59.65 2026-11-18 19:11:47 终端登录更多 5 paas-web-preview-77c7cccddf-ng6c7 运行中 1/1全部运行 已重启 0 次 -- -- 100.116.59.101 2026-11-18 18:12:54 终端登录更多 6 gaop-be-797c488664-rwmfx 运行中 1/1全部运行 已重启 78 次 gaop-be gaop-be:V1.3.5-20260803-1522-arm64/-- 100.116.59.114 2026-11-11 23:59:37 终端登录更多 7 gaop-mysql-5f854885c6-l8nf4 运行中 1/1全部运行 已重启 0 次 gaop-mysql library/mysql:8.4.4 100.116.59.89 2026-11-10 07:46:40 终端登录更多 8 gaop-image-uploader-d97dd5668-zlrqt 运行中 1/1全部运行 已重启 1 次 gaop-image-uploader -- 100.116.59.120 2026-11-10 03:07:51 终端登录更多 9 gaop-web-7f577b5c47-58td6 运行中 1/1全部运行 已重启 5 次 gaop-web gaop-web:V1.3.5-20260805-1146-arm64/-- 100.116.59.96 2026-11-10 02:20:07 终端登录更多 10 kafka-ui-55778d56f8-65b2f 运行中 1/1全部运行 已重启 1 次 kafka-ui provectuslabs/kafka-ui:v0.",
+  "textLength": 1114,
+  "menuItems": [
+    "容器概览",
+    "应用",
+    "应用服务",
+    "基础服务",
+    "容器",
+    "服务配置",
+    "服务延迟启动",
+    "自动伸缩策略"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

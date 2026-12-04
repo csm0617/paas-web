@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1440, initial-scale=1">
+<title>盲复刻预览 · 行为审计（access-audit）</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #0f2133; }
+  .page-scroll { width: 1440px; height: 900px; overflow-y: auto; overflow-x: hidden; }
+  .page-scroll::-webkit-scrollbar { width: 0; height: 0; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    color: rgba(255,255,255,.85);
+  }
+  .app { width: 1440px; height: 900px; overflow: hidden; display: flex; flex-direction: column; background: #0b1631; }
+
+  /* ---------- 外壳（非页面规格，按截图近似） ---------- */
+  .topbar {
+    height: 50px; flex: 0 0 50px; position: relative;
+    background: linear-gradient(180deg, #192547 0%, #25396d 100%);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .topbar-title { font-size: 20px; letter-spacing: 2px; color: #eaf2ff; }
+  .topbar-right {
+    position: absolute; right: 24px; top: 0; height: 100%;
+    display: flex; align-items: center; gap: 18px; font-size: 14px; color: #8fb4dd;
+  }
+  .topbar-right b { color: #eaf2ff; font-weight: 500; }
+  .topbar-right .dot { font-size: 17px; }
+  .nav {
+    height: 66px; flex: 0 0 66px; background: #142844;
+    display: flex; align-items: center; gap: 7px; padding: 0 14px;
+  }
+  .nav-item {
+    height: 48px; padding: 0 9px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 4px;
+    font-size: 11px; color: #9fb6d4; border-radius: 4px; white-space: nowrap;
+  }
+  .nav-item .ico {
+    width: 22px; height: 22px; border-radius: 3px;
+    background: linear-gradient(180deg, #3c8fd6, #1d5a9a);
+    color: #eaf6ff; font-size: 12px; line-height: 22px; text-align: center;
+  }
+  .nav-item.active { background: #1d4a80; color: #fff; }
+  .nav-item.active .ico { background: linear-gradient(180deg, #59aef0, #2273b8); }
+
+  .body { flex: 1; min-height: 0; display: flex; }
+  .sidebar { width: 200px; flex: 0 0 200px; background: #0b1631; padding-top: 12px; }
+  .side-item {
+    height: 40px; margin: 4px 12px; padding: 0 12px; border-radius: 4px;
+    display: flex; align-items: center; gap: 10px;
+    font-size: 14px; color: #c7d6ea;
+  }
+  .side-item .si { width: 14px; height: 14px; border: 1px solid currentColor; border-radius: 2px; opacity: .85; }
+  .side-item.active { background: #25355d; color: #ffffff; }
+
+  .content {
+    flex: 1; min-width: 0; background: #0b1631;
+    padding: 16px 0 0 10px; display: flex; flex-direction: column;
+  }
+
+  /* ---------- 工具栏 ---------- */
+  .toolbar { height: 56px; flex: 0 0 56px; display: flex; align-items: flex-start; padding-right: 8px; }
+  .btn {
+    height: 32px; min-width: 110px; padding: 0 10px; border: 0; border-radius: 2px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    font-size: 14px; font-family: inherit; color: #fff; background: #177ddc; cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn svg { width: 14px; height: 14px; }
+  .btn.export { min-width: 82px; }
+  .right-group { margin-left: auto; display: flex; align-items: flex-start; }
+  .select {
+    width: 140px; height: 32px; padding: 0 10px;
+    border: 1px solid #2b4a6b; border-radius: 2px; background: #182445;
+    color: #dbe6f5; font-size: 14px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .select .chev { font-size: 11px; color: #9fb6d4; }
+  .range {
+    width: 252px; height: 32px; margin-left: 14px; padding: 0 10px;
+    border: 1px solid #2b4a6b; border-radius: 2px; background: #182445;
+    display: flex; align-items: center; gap: 8px; font-size: 14px; color: #7d8ea6;
+  }
+  .range .part { flex: 1; white-space: nowrap; }
+  .range .arrow { color: #9fb6d4; }
+  .range svg { width: 15px; height: 15px; color: #9fb6d4; flex: 0 0 15px; }
+  .search-wrap {
+    margin-left: 28px; width: 392px; height: 32px; display: flex;
+    border: 1px solid #2b4a6b; border-radius: 2px; overflow: hidden; background: #182445;
+  }
+  .search-wrap input {
+    flex: 1; min-width: 0; height: 100%; border: 0; outline: none;
+    background: #182445; color: #eaf2ff; font-size: 14px; font-family: inherit; padding: 0 12px;
+  }
+  .search-wrap input::placeholder { color: #7d8ea6; }
+  .search-btn {
+    width: 32px; height: 30px; border: 0; background: #177ddc; color: #fff;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .search-btn svg { width: 16px; height: 16px; }
+
+  /* ---------- 表格 ---------- */
+  .table-wrap { overflow-x: hidden; }
+  table.data {
+    width: 1221px; table-layout: fixed; border-collapse: separate; border-spacing: 0;
+    font-size: 14px;
+  }
+  .data th {
+    height: 30px; padding: 0; text-align: center; vertical-align: middle;
+    background: #1d335d; color: rgba(255,255,255,.85);
+    font-weight: 600; border-bottom: 1px solid #3a6288;
+  }
+  .data td {
+    height: 50px; padding: 0; text-align: center; vertical-align: middle;
+    background: #182445; color: rgba(255,255,255,.85);
+    border-bottom: 1px solid #3a6288;
+  }
+  .data tbody tr:hover td { background: #283a6a; }
+  .data .login { color: #33b867; }
+  .info {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 13px; height: 13px; margin-left: 5px; border-radius: 50%;
+    border: 1px solid #7cc4ff; color: #7cc4ff; font-size: 9px;
+    font-style: normal; line-height: 1; vertical-align: 1px;
+  }
+
+  /* ---------- 分页 ---------- */
+  .pager {
+    height: 44px; flex: 0 0 44px; display: flex; align-items: center;
+    justify-content: flex-end; gap: 8px; padding-right: 12px;
+    font-size: 14px; color: #dbe6f5;
+  }
+  .pager .arrow { font-size: 16px; color: #c9d8ea; }
+
+  /* ---------- 页外补充 ---------- */
+  .supplement {
+    width: 1440px; margin-top: 40px; padding: 28px 40px 60px;
+    background: #0f2133; color: #dbe6f5; border-top: 1px solid #24405f;
+  }
+  .supplement h2 { font-size: 20px; margin: 0 0 6px; color: #eaf2ff; font-weight: 600; }
+  .supplement p { font-size: 13px; color: #8fb4dd; margin: 0 0 22px; }
+  .supplement h3 { font-size: 15px; margin: 28px 0 10px; color: #bfe0ff; font-weight: 500; }
+  .mini { border: 1px solid #2b4568; background: #182445; }
+  .mini table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 13px; }
+  .mini th { height: 30px; background: #1d335d; color: rgba(255,255,255,.85); font-weight: 600; text-align: center; border-bottom: 1px solid #3a6288; }
+  .mini td { height: 52px; text-align: center; border-bottom: 1px solid #2b4568; }
+  .mini td.empty { color: #8fa3bd; height: 110px; }
+</style>
+</head>
+<body>
+<div class="page-scroll">
+<div class="app">
+  <!-- 外壳：页面规格未记录，按截图近似 -->
+  <header class="topbar">
+    <div class="topbar-title">微服务公共平台</div>
+    <div class="topbar-right"><span>训练模式</span><b>admin</b><span class="dot">⚙</span><span class="dot">🔔</span></div>
+  </header>
+  <nav class="nav">
+    <div class="nav-item"><span class="ico">▦</span>全局概览</div>
+    <div class="nav-item"><span class="ico">▤</span>镜像管理</div>
+    <div class="nav-item"><span class="ico">◫</span>应用管理</div>
+    <div class="nav-item"><span class="ico">◎</span>网络管理</div>
+    <div class="nav-item"><span class="ico">▣</span>存储管理</div>
+    <div class="nav-item"><span class="ico">◉</span>授权管理</div>
+    <div class="nav-item active"><span class="ico">♚</span>权限管理</div>
+    <div class="nav-item"><span class="ico">⚒</span>运维管理</div>
+    <div class="nav-item"><span class="ico">▥</span>数据库管理</div>
+  </nav>
+  <div class="body">
+    <aside class="sidebar">
+      <div class="side-item"><span class="si"></span>用户管理</div>
+      <div class="side-item"><span class="si"></span>席位管理</div>
+      <div class="side-item"><span class="si"></span>子角色管理</div>
+      <div class="side-item active"><span class="si"></span>行为审计</div>
+    </aside>
+    <main class="content">
+      <!-- 工具栏：toolbar[0..3] -->
+      <div class="toolbar">
+        <button class="btn export">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M8 2v9M4.5 7.5L8 11l3.5-3.5"/><path d="M2 11v3h12v-3"/></svg>
+          导出
+        </button>
+        <div class="right-group">
+          <div class="select"><span>请选择行为类型</span><span class="chev">▼</span></div>
+          <div class="range">
+            <span class="part">开始日期</span>
+            <span class="arrow">→</span>
+            <span class="part">结束日期</span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M2 6.5h12M5 1.5v3M11 1.5v3"/></svg>
+          </div>
+          <div class="search-wrap">
+            <input type="text" placeholder="请输入用户名搜索">
+            <button class="search-btn" aria-label="搜索">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 表格：tables[0]，7 列，无勾选列、无固定列 -->
+      <div class="table-wrap">
+        <table class="data">
+          <colgroup>
+            <col style="width:122px">
+            <col style="width:183px">
+            <col style="width:183px">
+            <col style="width:183px">
+            <col style="width:183px">
+            <col style="width:184px">
+            <col style="width:183px">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>序号</th><th>用户名</th><th>关联席位</th><th>行为</th><th>行为类型</th><th>主机IP</th><th>行为时间</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>wangwu</td><td>席位操作员</td><td class="login">登录</td><td>用户</td><td>172.16.209.25</td><td>2026-11-22 22:02:00</td></tr>
+            <tr><td>2</td><td>admin</td><td>运维管理员</td><td class="login">登录</td><td>用户</td><td>172.16.209.25</td><td>2026-11-22 21:23:07</td></tr>
+            <tr><td>3</td><td>admin</td><td>运维管理员</td><td>创建<i class="info" title="dictionaryType 存在时展示说明">i</i></td><td>用户</td><td>100.116.59.76</td><td>2026-11-22 21:16:46</td></tr>
+            <tr><td>4</td><td>admin</td><td>运维管理员</td><td>创建<i class="info" title="dictionaryType 存在时展示说明">i</i></td><td>用户</td><td>100.116.59.76</td><td>2026-11-22 21:16:46</td></tr>
+            <tr><td>5</td><td>admin</td><td>运维管理员</td><td>创建<i class="info" title="dictionaryType 存在时展示说明">i</i></td><td>用户</td><td>100.116.59.76</td><td>2026-11-22 21:16:46</td></tr>
+            <tr><td>6</td><td>csm</td><td>运维管理员</td><td>创建<i class="info" title="dictionaryType 存在时展示说明">i</i></td><td>子角色</td><td>100.116.59.69</td><td>2026-11-22 20:57:01</td></tr>
+            <tr><td>7</td><td>csm</td><td>运维管理员</td><td>创建<i class="info" title="dictionaryType 存在时展示说明">i</i></td><td>席位</td><td>100.116.59.69</td><td>2026-11-22 20:56:34</td></tr>
+            <tr><td>8</td><td>csm</td><td>运维管理员</td><td class="login">登录</td><td>用户</td><td>172.16.209.25</td><td>2026-11-22 20:56:08</td></tr>
+            <tr><td>9</td><td>csm</td><td>运维管理员</td><td class="login">登录</td><td>用户</td><td>172.16.209.25</td><td>2026-11-22 20:55:33</td></tr>
+            <tr><td>10</td><td>admin</td><td>运维管理员</td><td class="login">登录</td><td>用户</td><td>172.16.209.25</td><td>2026-11-22 20:02:24</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 分页：截图实测 1 / 83 -->
+      <div class="pager">
+        <span class="arrow">«</span><span class="arrow">‹</span>
+        <span>当前第 1 / 83 页</span>
+        <span class="arrow">›</span><span class="arrow">»</span>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- ================= 以下不属于 1440×900 页面视图 ================= -->
+<section class="supplement">
+  <h2>验证补充（非页面区域）</h2>
+  <p>用于核对截图未覆盖的 states.empty；不参与与厂商整页截图的像素比对。</p>
+  <h3>states.empty：空态文案（暂无数据）</h3>
+  <div class="mini" style="width:1221px">
+    <table>
+      <colgroup>
+        <col style="width:122px"><col style="width:183px"><col style="width:183px">
+        <col style="width:183px"><col style="width:183px"><col style="width:184px"><col style="width:183px">
+      </colgroup>
+      <thead><tr><th>序号</th><th>用户名</th><th>关联席位</th><th>行为</th><th>行为类型</th><th>主机IP</th><th>行为时间</th></tr></thead>
+      <tbody><tr><td colspan="7" class="empty">暂无数据</td></tr></tbody>
+    </table>
+  </div>
+  <h3>permissions.rules：行为列两种渲染（LOGIN 绿色 / 非登录带 Info 图标）</h3>
+  <div class="mini" style="width:760px">
+    <table>
+      <colgroup><col style="width:180px"><col style="width:180px"><col style="width:220px"><col style="width:180px"></colgroup>
+      <thead><tr><th>用户名</th><th>行为</th><th>行为类型</th><th>行为时间</th></tr></thead>
+      <tbody>
+        <tr><td>csm</td><td class="login">登录</td><td>用户</td><td>2026-11-22 20:56:08</td></tr>
+        <tr><td>csm</td><td>创建<i class="info" title="dictionaryType 存在时展示说明">i</i></td><td>子角色</td><td>2026-11-22 20:57:01</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+</div>
+</body>
+</html>

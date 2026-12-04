@@ -1,0 +1,39 @@
+{
+  "id": "software-workloads",
+  "route": "/software/workloads",
+  "env": "vendor",
+  "requestedUrl": "http://172.16.209.170/gaop/software/workloads",
+  "capturedAt": "2026-11-25T15:32:51.533Z",
+  "httpStatus": 200,
+  "finalUrl": "http://172.16.209.170/gaop/software/workloads",
+  "blockingModal": null,
+  "url": "http://172.16.209.170/gaop/software/workloads",
+  "title": "工作负载",
+  "heading": "",
+  "mainRect": {
+    "x": 0,
+    "y": 0,
+    "width": 1440,
+    "height": 900
+  },
+  "headerCount": 0,
+  "headers": [],
+  "tables": [],
+  "tableCount": 0,
+  "tableTop": 0,
+  "rowCount": 0,
+  "empty": false,
+  "toolbarButtons": [],
+  "allButtons": [],
+  "tabs": [],
+  "inputs": [],
+  "modals": [],
+  "pageText": "微服务公共平台 训练模式 admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 容器概览 应用配置 工作负载 部署文件",
+  "textLength": 69,
+  "menuItems": [
+    "容器概览",
+    "部署文件"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

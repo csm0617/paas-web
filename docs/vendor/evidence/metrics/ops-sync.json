@@ -1,0 +1,188 @@
+{
+  "url": "http://172.16.209.170/gaop/ops/Backup-sync/sync",
+  "route": "/ops/Backup-sync/sync",
+  "pageId": "ops-sync",
+  "title": "数据同步",
+  "capturedAt": "2026-11-22T13:41:31.358Z",
+  "viewport": {
+    "width": 1440,
+    "height": 800
+  },
+  "menu": [
+    "资源概览",
+    "标签管理",
+    "系统服务管理",
+    "框架服务",
+    "白名单"
+  ],
+  "tabs": [],
+  "tables": [],
+  "buttons": [
+    {
+      "text": "连接测试",
+      "disabled": true,
+      "x": 1075.6,
+      "y": 276,
+      "width": 88,
+      "height": 32,
+      "align": "center",
+      "position": "relative",
+      "zIndex": "auto",
+      "bg": "rgba(255, 255, 255, 0.08)",
+      "color": "rgba(255, 255, 255, 0.3)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    },
+    {
+      "text": "开始同步",
+      "disabled": true,
+      "x": 562.3,
+      "y": 524,
+      "width": 88,
+      "height": 32,
+      "align": "center",
+      "position": "relative",
+      "zIndex": "auto",
+      "bg": "rgba(255, 255, 255, 0.08)",
+      "color": "rgba(255, 255, 255, 0.3)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    }
+  ],
+  "inputs": [
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "placeholder": "请输入源服务器IP，例如：192.168.2.11",
+      "value": "",
+      "x": 562.3,
+      "y": 276,
+      "width": 514.3,
+      "height": 32
+    },
+    {
+      "tag": "INPUT",
+      "type": "radio",
+      "placeholder": "",
+      "value": "0",
+      "x": 562.3,
+      "y": 351.8,
+      "width": 14,
+      "height": 14
+    },
+    {
+      "tag": "INPUT",
+      "type": "radio",
+      "placeholder": "",
+      "value": "1",
+      "x": 656.3,
+      "y": 351.8,
+      "width": 14,
+      "height": 14
+    },
+    {
+      "tag": "INPUT",
+      "type": "checkbox",
+      "placeholder": "",
+      "value": "role",
+      "x": 562.3,
+      "y": 393.8,
+      "width": 14,
+      "height": 14
+    },
+    {
+      "tag": "INPUT",
+      "type": "checkbox",
+      "placeholder": "",
+      "value": "user",
+      "x": 762.7,
+      "y": 393.8,
+      "width": 14,
+      "height": 14
+    },
+    {
+      "tag": "INPUT",
+      "type": "checkbox",
+      "placeholder": "",
+      "value": "sub_role",
+      "x": 963.1,
+      "y": 393.8,
+      "width": 14,
+      "height": 14
+    },
+    {
+      "tag": "INPUT",
+      "type": "checkbox",
+      "placeholder": "",
+      "value": "software",
+      "x": 562.3,
+      "y": 425.8,
+      "width": 14,
+      "height": 14
+    },
+    {
+      "tag": "INPUT",
+      "type": "checkbox",
+      "placeholder": "",
+      "value": "mirror",
+      "x": 762.7,
+      "y": 425.8,
+      "width": 14,
+      "height": 14
+    },
+    {
+      "tag": "INPUT",
+      "type": "checkbox",
+      "placeholder": "",
+      "value": "client",
+      "x": 963.1,
+      "y": 425.8,
+      "width": 14,
+      "height": 14
+    },
+    {
+      "tag": "INPUT",
+      "type": "checkbox",
+      "placeholder": "",
+      "value": "service",
+      "x": 562.3,
+      "y": 457.8,
+      "width": 14,
+      "height": 14
+    },
+    {
+      "tag": "INPUT",
+      "type": "checkbox",
+      "placeholder": "",
+      "value": "configmap",
+      "x": 762.7,
+      "y": 457.8,
+      "width": 14,
+      "height": 14
+    },
+    {
+      "tag": "INPUT",
+      "type": "checkbox",
+      "placeholder": "",
+      "value": "network",
+      "x": 963.1,
+      "y": 457.8,
+      "width": 14,
+      "height": 14
+    },
+    {
+      "tag": "INPUT",
+      "type": "checkbox",
+      "placeholder": "",
+      "value": "database",
+      "x": 562.3,
+      "y": 489.8,
+      "width": 14,
+      "height": 14
+    }
+  ],
+  "modals": [],
+  "canvases": [],
+  "pagination": "",
+  "pageText": "微服务公共平台 训练模式 admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 状态监控 资源概览 标签管理 系统服务管理 框架服务 平台备份还原 告警设置 告警记录 白名单 源服务器IP 连接测试 提示：源服务器的数据将同步到本服务器 同步数据 增量同步 覆盖同步 同步数据 席位数据 用户数据 子角色数据 应用数据 镜像数据 客户端应用包 服务数据 配置组数据 网络配置 数据库数据 开始同步"
+}

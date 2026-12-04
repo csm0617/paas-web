@@ -1,0 +1,234 @@
+{
+  "id": "software-app-autoscale",
+  "route": "/software/application/autoscale",
+  "env": "local",
+  "requestedUrl": "http://localhost:5173/software/application/autoscale",
+  "capturedAt": "2026-11-25T15:30:22.635Z",
+  "httpStatus": 200,
+  "finalUrl": "http://localhost:5173/software/application/autoscale",
+  "blockingModal": null,
+  "url": "http://localhost:5173/software/application/autoscale",
+  "title": "MSOP · 机动微服务运行框架",
+  "heading": "",
+  "mainRect": {
+    "x": 210,
+    "y": 132,
+    "width": 1230,
+    "height": 768
+  },
+  "headerCount": 8,
+  "headers": [
+    {
+      "text": "序号",
+      "width": 93.3,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "策略名称",
+      "width": 140.5,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "服务标识",
+      "width": 140.5,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "开启状态",
+      "width": 140.5,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "阈值",
+      "width": 140.5,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "最小实例数",
+      "width": 140.5,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "最大实例数",
+      "width": 140.5,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "操作",
+      "width": 292,
+      "align": "center",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 212,
+      "colCount": 8,
+      "rowCount": 1,
+      "header": [
+        "序号",
+        "策略名称",
+        "服务标识",
+        "开启状态",
+        "阈值",
+        "最小实例数",
+        "最大实例数",
+        "操作"
+      ]
+    }
+  ],
+  "tableCount": 1,
+  "tableTop": 212,
+  "rowCount": 1,
+  "empty": false,
+  "toolbarButtons": [
+    {
+      "text": "创建策略",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 106,
+        "height": 32
+      }
+    },
+    {
+      "text": "搜索",
+      "disabled": false,
+      "rect": {
+        "x": 1404,
+        "y": 132,
+        "width": 36,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "创建策略",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 106,
+        "height": 32
+      }
+    },
+    {
+      "text": "搜索",
+      "disabled": false,
+      "rect": {
+        "x": 1404,
+        "y": 132,
+        "width": 36,
+        "height": 32
+      }
+    },
+    {
+      "text": "伸缩事件",
+      "disabled": false,
+      "rect": {
+        "x": 1227,
+        "y": 280.5,
+        "width": 56,
+        "height": 22
+      }
+    },
+    {
+      "text": "编辑",
+      "disabled": false,
+      "rect": {
+        "x": 1293,
+        "y": 280.5,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1331,
+        "y": 280.5,
+        "width": 28,
+        "height": 22
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "",
+      "placeholder": "请输入策略或服务名称搜索",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "创建策略 策略清单 序号 策略名称 服务标识 开启状态 阈值 最小实例数 最大实例数 操作 1 nginx test-nginx 已启用 CPU：0% / 80% 内存:5% / 80% 1 2 伸缩事件 编辑 更多 当前第 1 / 1 页",
+  "textLength": 91,
+  "menuItems": [
+    "容器概览",
+    "应用配置",
+    "应用",
+    "应用服务",
+    "基础服务",
+    "容器",
+    "服务配置",
+    "服务延迟启动",
+    "自动伸缩策略",
+    "工作负载"
+  ],
+  "dialogTests": [
+    {
+      "n": 1,
+      "buttonText": "创建策略",
+      "opened": true,
+      "dialog": {
+        "kind": "dialog",
+        "title": "创建自动伸缩策略",
+        "labels": [],
+        "placeholders": [],
+        "buttons": [
+          {
+            "text": "输入服务标识或关键字搜索",
+            "disabled": false
+          },
+          {
+            "text": "CPU阈值",
+            "disabled": false
+          },
+          {
+            "text": "删除",
+            "disabled": true
+          },
+          {
+            "text": "添加阈值",
+            "disabled": false
+          },
+          {
+            "text": "取消",
+            "disabled": false
+          },
+          {
+            "text": "确定",
+            "disabled": false
+          }
+        ],
+        "text": "创建自动伸缩策略 *策略名称： *服务标识： 输入服务标识或关键字搜索 *最小实例数： *最大实例数： 阈值： CPU阈值 % 删除 添加阈值 取消 确定"
+      },
+      "closed": true
+    }
+  ],
+  "ok": true
+}

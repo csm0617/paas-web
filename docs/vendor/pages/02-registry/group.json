@@ -1,0 +1,233 @@
+{
+  "meta": {
+    "id": "registry-group",
+    "module": "02-registry",
+    "route": "/mirror/group",
+    "title": "镜像仓库",
+    "entry": "侧边菜单：镜像管理 / 镜像仓库",
+    "status": "blocked",
+    "breadcrumb": [
+      "镜像管理",
+      "镜像仓库"
+    ]
+  },
+  "permissions": {
+    "visibleRoles": [
+      "运维管理员"
+    ],
+    "rules": [
+      {
+        "target": "页面主体",
+        "condition": "厂商抓取时页面为空白，仅渲染顶部导航与侧边菜单，无法确认列表、工具栏和操作权限"
+      },
+      {
+        "target": "仓库组管理（本地）",
+        "condition": "侧边栏可新增 / 删除仓库组；删除前二次确认",
+        "evidence": "src/components/layout/AppShell.tsx"
+      },
+      {
+        "target": "上传 / 删除镜像（本地）",
+        "condition": "需先进入具体仓库组；删除镜像包需二次确认",
+        "evidence": "src/pages/mirror/MirrorPage.tsx"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      {
+        "id": "content",
+        "description": "页面主体：厂商未渲染任何列表、工具栏或图表（空白）",
+        "position": "center",
+        "height": "auto"
+      }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "厂商页面在 1440×800 视口下仅渲染顶部导航和镜像管理菜单，pageText 无主体内容；tables / buttons / inputs / modals / canvases 全部为空，无法测量布局与列宽。"
+  },
+  "toolbar": [],
+  "tables": [],
+  "rowActions": [],
+  "dialogs": [],
+  "states": {
+    "loading": "无主体数据可加载，厂商页面保持空白",
+    "empty": "页面主体空白，未出现「暂无数据」空态提示",
+    "error": "未捕获到错误提示",
+    "disabled": "无按钮渲染，无禁用态"
+  },
+  "api": [
+    {
+      "id": "project-list",
+      "method": "GET",
+      "path": "/v1/image/projectList",
+      "query": "page=1&size=999",
+      "body": "",
+      "responseKeys": [
+        "list[].project_id",
+        "list[].name",
+        "total"
+      ],
+      "refreshAfter": "侧边栏与页面初始化时查询"
+    },
+    {
+      "id": "project-create",
+      "method": "POST",
+      "path": "/v1/image/project",
+      "query": "",
+      "body": "{\"name\":\"<projectName>\"}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['image-projects']"
+    },
+    {
+      "id": "project-delete",
+      "method": "DELETE",
+      "path": "/v1/image/project",
+      "query": "",
+      "body": "{\"projectId\":<projectId>}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['image-projects']"
+    },
+    {
+      "id": "image-repositories",
+      "method": "GET",
+      "path": "/v1/image/repositories",
+      "query": "storage=<group>&page=1&size=100&keyword=",
+      "body": "",
+      "responseKeys": [
+        "list[].id",
+        "list[].name",
+        "list[].tags_count",
+        "list[].description",
+        "list[].lastVersion",
+        "list[].lastUserName",
+        "list[].update_time",
+        "list[].relateSoftwareList[].serviceName",
+        "list[].relateSoftwareList[].serviceKey",
+        "total"
+      ],
+      "refreshAfter": "每 60 秒自动刷新"
+    },
+    {
+      "id": "image-storage",
+      "method": "GET",
+      "path": "/v1/service/imageStorage",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "total",
+        "free"
+      ],
+      "refreshAfter": "每 60 秒自动刷新"
+    },
+    {
+      "id": "image-delete",
+      "method": "DELETE",
+      "path": "/v1/image",
+      "query": "name=<imageName>",
+      "body": "",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['images', group]"
+    },
+    {
+      "id": "image-upload",
+      "method": "POST",
+      "path": "/v1/image/upload",
+      "query": "storage=<group>&username=<username>&type=1",
+      "body": "multipart/form-data：file=<tar 包>",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['images', group]"
+    },
+    {
+      "id": "image-tags",
+      "method": "GET",
+      "path": "/v1/image/tags",
+      "query": "name=<imageName>",
+      "body": "",
+      "responseKeys": [
+        "[].name",
+        "[].push_time",
+        "[].workLoad"
+      ],
+      "refreshAfter": "镜像详情抽屉打开时每 30 秒刷新"
+    },
+    {
+      "id": "tag-delete",
+      "method": "DELETE",
+      "path": "/v1/image",
+      "query": "name=<imageName>&tag=<tag1,tag2>",
+      "body": "",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['image-tags', imageName]"
+    },
+    {
+      "id": "image-download",
+      "method": "GET",
+      "path": "/v1/image/download",
+      "query": "name=<imageName>&tag=<tag>&token=<token>",
+      "body": "",
+      "responseKeys": [
+        "二进制 tar 流"
+      ],
+      "refreshAfter": "无"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/registry-group.png",
+    "metrics": "evidence/metrics/registry-group.json",
+    "capturedAt": "2026-11-22T13:39:09.042Z",
+    "sourceUrl": "http://172.16.209.170/gaop/mirror/group",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "页面主体与表格",
+      "localFile": "src/pages/mirror/MirrorPage.tsx",
+      "status": "unknown",
+      "detail": "厂商页面空白，无 metrics 表头与列宽；本地已实现工具栏（上传镜像包 / 删除镜像包 / 上传记录 / 存储容量进度条）+ 搜索 + 表格（序号 70、镜像名称、所属服务、版本数量、最新版本、上传用户、更新时间、描述、操作 120）+ 分页。"
+    },
+    {
+      "item": "仓库组侧边栏",
+      "localFile": "src/components/layout/AppShell.tsx",
+      "status": "unknown",
+      "detail": "本地按 /v1/image/projectList 展开仓库组子菜单，支持新增仓库组和删除仓库组；厂商页面空白，无法比对。"
+    },
+    {
+      "item": "上传镜像包",
+      "localFile": "src/pages/mirror/MirrorPage.tsx",
+      "status": "unknown",
+      "detail": "本地 Modal 520px，多文件拖拽/选择 .tar/.tar.gz/.gz，逐个 POST /v1/image/upload?storage=<group>&username=<username>&type=1，并显示进度。"
+    },
+    {
+      "item": "镜像详情与版本删除",
+      "localFile": "src/pages/mirror/MirrorPage.tsx",
+      "status": "unknown",
+      "detail": "本地 Drawer 1200px，展示版本、已创建服务、构建时间，支持下载和批量删除版本。"
+    },
+    {
+      "item": "厂商列宽 / 空态 / 分页",
+      "localFile": "src/pages/mirror/MirrorPage.tsx",
+      "status": "unknown",
+      "detail": "厂商未渲染表格，无法确认列宽、固定列、空态文案和分页规格。"
+    }
+  ],
+  "notes": [
+    "厂商 /mirror/group 页面仅渲染顶部导航和「镜像构建 / 镜像仓库」菜单，pageText 无主体内容；tables、buttons、inputs、modals、canvases 全部为空，因此 meta.status 标记为 blocked。",
+    "本文件保留 toolbar / tables / rowActions / dialogs 为空数组，避免用本地实现冒充厂商页面。",
+    "api 与 knownDeltas 由 src/pages/mirror/MirrorPage.tsx、src/components/layout/AppShell.tsx 推导，仅作为后续复刻参考，未与厂商页面比对。",
+    "本地 /mirror/group 会自动重定向到 /mirror/group/{首个仓库组}，并以仓库组名作为 storage 查询镜像列表。"
+  ]
+}

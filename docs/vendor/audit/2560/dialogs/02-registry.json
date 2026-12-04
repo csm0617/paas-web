@@ -1,0 +1,70 @@
+[
+  {
+    "id": "registry-build",
+    "route": "/mirror/build",
+    "dialogs": [
+      {
+        "trigger": "创建任务",
+        "title": "创建任务",
+        "labels": [
+          "仓库组*请选择仓库组",
+          "镜像名称*",
+          "镜像描述",
+          "dockerfile*FROM nginx:1.22.0\nCOPY dist/ /usr/share/nginx/html/"
+        ],
+        "buttons": [
+          "请选择仓库组",
+          "取消",
+          "确定"
+        ],
+        "inputs": [
+          {
+            "ph": "请输入镜像名称",
+            "type": "text",
+            "label": "镜像名称*"
+          },
+          {
+            "ph": "",
+            "type": "text",
+            "label": "镜像描述"
+          },
+          {
+            "ph": "请输入Dockerfile文件内容",
+            "type": "text",
+            "label": "dockerfile*FROM nginx:1.22.0\nCOPY dist/ /usr/share/nginx/html/"
+          }
+        ],
+        "w": 920,
+        "h": 714,
+        "text": "创建任务仓库组*请选择仓库组镜像名称*镜像描述dockerfile*FROM nginx:1.22.0 COPY dist/ /usr/share/nginx/html/ 取消确定"
+      }
+    ]
+  },
+  {
+    "id": "registry-group",
+    "route": "/mirror/group",
+    "dialogs": [
+      {
+        "trigger": "上传镜像包",
+        "title": "上传镜像包",
+        "labels": [
+          "单击或拖动文件到该区域以上传"
+        ],
+        "buttons": [
+          "取消",
+          "确定"
+        ],
+        "inputs": [
+          {
+            "ph": "",
+            "type": "file",
+            "label": "单击或拖动文件到该区域以上传"
+          }
+        ],
+        "w": 520,
+        "h": 392,
+        "text": "上传镜像包单击或拖动文件到该区域以上传取消确定"
+      }
+    ]
+  }
+]

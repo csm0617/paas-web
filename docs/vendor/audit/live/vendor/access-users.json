@@ -1,0 +1,628 @@
+{
+  "id": "access-users",
+  "route": "/usermanage/account",
+  "env": "vendor",
+  "requestedUrl": "http://172.16.209.170/gaop/usermanage/account",
+  "capturedAt": "2026-11-25T15:33:59.482Z",
+  "httpStatus": 200,
+  "finalUrl": "http://172.16.209.170/gaop/usermanage/account",
+  "blockingModal": null,
+  "url": "http://172.16.209.170/gaop/usermanage/account",
+  "title": "用户管理",
+  "heading": "",
+  "mainRect": {
+    "x": 200,
+    "y": 132,
+    "width": 1240,
+    "height": 768
+  },
+  "headerCount": 12,
+  "headers": [
+    {
+      "text": "",
+      "width": 32,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "序号",
+      "width": 80,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "用户名",
+      "width": 150,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "用户昵称",
+      "width": 150,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "关联角色",
+      "width": 202,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "关联席位",
+      "width": 202,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "关联子角色",
+      "width": 202,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "描述",
+      "width": 120,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "更新时间",
+      "width": 200,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "禁用/启用",
+      "width": 120,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "操作",
+      "width": 200,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "",
+      "width": 8,
+      "align": "center",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 188,
+      "colCount": 12,
+      "rowCount": 0,
+      "header": [
+        "",
+        "序号",
+        "用户名",
+        "用户昵称",
+        "关联角色",
+        "关联席位",
+        "关联子角色",
+        "描述",
+        "更新时间",
+        "禁用/启用",
+        "操作",
+        ""
+      ]
+    },
+    {
+      "index": 1,
+      "top": 218,
+      "colCount": 11,
+      "rowCount": 10,
+      "header": []
+    }
+  ],
+  "tableCount": 2,
+  "tableTop": 188,
+  "rowCount": 10,
+  "empty": false,
+  "toolbarButtons": [
+    {
+      "text": "新增用户",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "导入用户",
+      "disabled": false,
+      "rect": {
+        "x": 325,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "导出用户",
+      "disabled": false,
+      "rect": {
+        "x": 440,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除用户",
+      "disabled": true,
+      "rect": {
+        "x": 555,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "下载模板",
+      "disabled": false,
+      "rect": {
+        "x": 670,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "新增用户",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "导入用户",
+      "disabled": false,
+      "rect": {
+        "x": 325,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "导出用户",
+      "disabled": false,
+      "rect": {
+        "x": 440,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除用户",
+      "disabled": true,
+      "rect": {
+        "x": 555,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "下载模板",
+      "disabled": false,
+      "rect": {
+        "x": 670,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "启用",
+      "disabled": false,
+      "rect": {
+        "x": 1580,
+        "y": 252.2,
+        "width": 56,
+        "height": 22
+      }
+    },
+    {
+      "text": "编辑",
+      "disabled": false,
+      "rect": {
+        "x": 1280,
+        "y": 246.5,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1340,
+        "y": 246.5,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "启用",
+      "disabled": false,
+      "rect": {
+        "x": 1580,
+        "y": 334.7,
+        "width": 56,
+        "height": 22
+      }
+    },
+    {
+      "text": "编辑",
+      "disabled": false,
+      "rect": {
+        "x": 1280,
+        "y": 329,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1340,
+        "y": 329,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "禁用",
+      "disabled": false,
+      "rect": {
+        "x": 1580,
+        "y": 422.7,
+        "width": 56,
+        "height": 22
+      }
+    },
+    {
+      "text": "编辑",
+      "disabled": false,
+      "rect": {
+        "x": 1280,
+        "y": 417,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1340,
+        "y": 417,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "启用",
+      "disabled": false,
+      "rect": {
+        "x": 1580,
+        "y": 521.7,
+        "width": 56,
+        "height": 22
+      }
+    },
+    {
+      "text": "编辑",
+      "disabled": false,
+      "rect": {
+        "x": 1280,
+        "y": 516,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1340,
+        "y": 516,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "启用",
+      "disabled": false,
+      "rect": {
+        "x": 1580,
+        "y": 620.7,
+        "width": 56,
+        "height": 22
+      }
+    },
+    {
+      "text": "编辑",
+      "disabled": false,
+      "rect": {
+        "x": 1280,
+        "y": 615,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1340,
+        "y": 615,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "启用",
+      "disabled": false,
+      "rect": {
+        "x": 1580,
+        "y": 714.2,
+        "width": 56,
+        "height": 22
+      }
+    },
+    {
+      "text": "编辑",
+      "disabled": false,
+      "rect": {
+        "x": 1280,
+        "y": 708.5,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1340,
+        "y": 708.5,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "启用",
+      "disabled": false,
+      "rect": {
+        "x": 1580,
+        "y": 790.7,
+        "width": 56,
+        "height": 22
+      }
+    },
+    {
+      "text": "编辑",
+      "disabled": false,
+      "rect": {
+        "x": 1280,
+        "y": 785,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1340,
+        "y": 785,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "启用",
+      "disabled": false,
+      "rect": {
+        "x": 1580,
+        "y": 855.7,
+        "width": 56,
+        "height": 22
+      }
+    },
+    {
+      "text": "编辑",
+      "disabled": false,
+      "rect": {
+        "x": 1280,
+        "y": 850,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1340,
+        "y": 850,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "启用",
+      "disabled": false,
+      "rect": {
+        "x": 1580,
+        "y": 920.7,
+        "width": 56,
+        "height": 22
+      }
+    },
+    {
+      "text": "编辑",
+      "disabled": false,
+      "rect": {
+        "x": 1280,
+        "y": 915,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1340,
+        "y": 915,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "启用",
+      "disabled": true,
+      "rect": {
+        "x": 1580,
+        "y": 985.7,
+        "width": 56,
+        "height": 22
+      }
+    },
+    {
+      "text": "编辑",
+      "disabled": false,
+      "rect": {
+        "x": 1280,
+        "y": 980,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": true,
+      "rect": {
+        "x": 1340,
+        "y": 980,
+        "width": 60,
+        "height": 32
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "text",
+      "placeholder": "请输入用户名搜索",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "新增用户导入用户导出用户删除用户下载模板 序号 用户名 用户昵称 关联角色 关联席位 关联子角色 描述 更新时间 禁用/启用 操作 1 qaopseat 席位操作员取证 席位操作员 测试席位 添加席位 添加子角色 2026-11-25 21:17:10 启用 编辑删除 2 qaopadmin 普通运维管理员 运维管理员 -- -- 权限差异取证账号 2026-11-23 00:04:35 启用 编辑删除 3 qa_ai_disabled AI禁用测试 席位操作员 添加席位 添加子角色 AI复刻文档测试账号：禁用态 2026-11-22 21:16:46 禁用 编辑删除 4 qa_ai_admin AI运维测试 运维管理员 -- -- AI复刻文档测试账号：运维管理员 2026-11-22 21:16:46 启用 编辑删除 5 qa_ai_seat AI席位测试 席位操作员 测试席位 添加席位 测试子角色 添加子角色 AI复刻文档测试账号：席位操作员 2026-11-22 21:16:46 启用 编辑删除 6 wangwu wangwu 席位操作员 测试席位2 测试席位 添加席位 测试子角色 添加子角色 2026-11-22 18:13:45 启用 编辑删除 7 lisi lisi 席位操作员 添加席位 添加子角色 2026-11-22 13:49:19 启用 编辑删除 8 zhangsan 张三 运维管理员 -- -- 2026-11-22 18:13:45 启用 编辑删除 9 csm csm 运维管理员 -- -- 2026-11-10 03:59:30 启用 编辑删除 10 admin 运维管理员 -- -- 2026-11-12 08:35:02 启用 编辑删除 当前第 1 / 1 页",
+  "textLength": 634,
+  "menuItems": [
+    "用户管理",
+    "席位管理",
+    "子角色管理",
+    "行为审计"
+  ],
+  "dialogTests": [
+    {
+      "n": 1,
+      "buttonText": "新增用户",
+      "opened": true,
+      "dialog": {
+        "kind": "ant-modal",
+        "title": "新增用户",
+        "labels": [
+          "用户名",
+          "用户名",
+          "用户昵称",
+          "用户昵称",
+          "密码",
+          "密码",
+          "关联角色",
+          "关联角色",
+          "关联席位",
+          "关联席位",
+          "关联子角色",
+          "关联子角色",
+          "描述",
+          "描述"
+        ],
+        "placeholders": [
+          "请输入密码"
+        ],
+        "buttons": [
+          {
+            "text": "Close",
+            "disabled": false
+          },
+          {
+            "text": "取 消",
+            "disabled": false
+          },
+          {
+            "text": "确 定",
+            "disabled": false
+          }
+        ],
+        "text": "新增用户 用户名 用户昵称 密码 关联角色 关联席位 关联子角色 描述 取 消确 定"
+      },
+      "closed": true
+    },
+    {
+      "n": 2,
+      "buttonText": "导入用户",
+      "opened": true,
+      "dialog": {
+        "kind": "ant-modal",
+        "title": "导入用户",
+        "labels": [
+          "是",
+          "否"
+        ],
+        "placeholders": [],
+        "buttons": [
+          {
+            "text": "Close",
+            "disabled": false
+          },
+          {
+            "text": "取 消",
+            "disabled": false
+          },
+          {
+            "text": "确 定",
+            "disabled": true
+          }
+        ],
+        "text": "导入用户 单击或拖动文件到该区域以上传 导入的重复数据是否覆盖 是 否 取 消 确 定"
+      },
+      "closed": true
+    }
+  ],
+  "ok": true
+}

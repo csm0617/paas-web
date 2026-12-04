@@ -1,0 +1,147 @@
+{
+  "url": "http://172.16.209.170/gaop/storage/persistent-volume-claim",
+  "route": "/storage/persistent-volume-claim",
+  "pageId": "storage-pvc",
+  "title": "持久卷申领",
+  "capturedAt": "2026-11-22T13:40:34.798Z",
+  "viewport": {
+    "width": 1440,
+    "height": 800
+  },
+  "menu": [
+    "本地存储",
+    "持久卷",
+    "持久卷申领"
+  ],
+  "tabs": [],
+  "tables": [
+    {
+      "index": 0,
+      "header": [
+        {
+          "text": "序号",
+          "x": 210,
+          "y": 132,
+          "width": 174.6,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "名称",
+          "x": 384.6,
+          "y": 132,
+          "width": 261.8,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "申领卷",
+          "x": 646.4,
+          "y": 132,
+          "width": 261.8,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "状态",
+          "x": 908.3,
+          "y": 132,
+          "width": 261.8,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "创建时间",
+          "x": 1170.1,
+          "y": 132,
+          "width": 261.9,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "",
+          "x": 1432,
+          "y": 132,
+          "width": 8,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        }
+      ],
+      "headerHeight": 30,
+      "rowHeight": 0,
+      "rowCount": 0,
+      "scroll": {
+        "className": "ant-table ant-table-empty ant-table-layout-fixed ant-table-fixed-header ant-table-scroll-horizontal",
+        "scrollWidth": 1230,
+        "clientWidth": 1230
+      },
+      "sampleRows": []
+    },
+    {
+      "index": 1,
+      "header": [],
+      "headerHeight": 0,
+      "rowHeight": 167,
+      "rowCount": 2,
+      "scroll": {
+        "className": "ant-table-body",
+        "scrollWidth": 1222,
+        "clientWidth": 1222
+      },
+      "sampleRows": [
+        [
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "暂无数据"
+        ]
+      ]
+    }
+  ],
+  "buttons": [],
+  "inputs": [],
+  "modals": [],
+  "canvases": [],
+  "pagination": "",
+  "pageText": "微服务公共平台 训练模式 admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 本地存储 持久卷 持久卷申领 序号 名称 申领卷 状态 创建时间 暂无数据"
+}

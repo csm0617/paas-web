@@ -1,0 +1,438 @@
+{
+  "meta": {
+    "id": "ops-base-service",
+    "module": "08-operations",
+    "route": "/ops/base-service",
+    "title": "框架服务",
+    "entry": "侧边菜单：运维管理 / 框架服务",
+    "status": "documented",
+    "breadcrumb": [
+      "运维管理",
+      "框架服务"
+    ]
+  },
+  "permissions": {
+    "visibleRoles": [
+      "运维管理员"
+    ],
+    "rules": [
+      {
+        "target": "系统镜像组按钮",
+        "condition": "仅在框架服务（type=1）入口显示，跳转 /ops/base-service/images/system_containers",
+        "evidence": "evidence/metrics/ops-base-service.json"
+      },
+      {
+        "target": "停止 / 启动",
+        "condition": "运行中（运行中/滚动发布中/启动中）显示「停止」，否则显示「启动」；操作前需确认",
+        "evidence": "evidence/metrics/ops-base-service.json"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      {
+        "id": "toolbar",
+        "description": "顶部工具栏：左侧「系统镜像组」按钮",
+        "position": "top",
+        "height": "44px"
+      },
+      {
+        "id": "table",
+        "description": "框架服务列表：左侧固定序号/服务名称，右侧固定操作列，横向可滚动；底部无分页条",
+        "position": "center",
+        "height": "auto"
+      }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "表格总宽 1354px，可视宽 1222px，出现横向滚动；行高约 95.8px（状态列三行文本撑开）。"
+  },
+  "toolbar": [
+    {
+      "id": "system-images",
+      "label": "系统镜像组",
+      "kind": "button",
+      "icon": "file-archive",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "框架服务入口（type=1）下显示",
+      "action": "跳转系统镜像组页面 /ops/base-service/images/system_containers"
+    }
+  ],
+  "tables": [
+    {
+      "id": "main",
+      "selectable": false,
+      "pageSize": 10,
+      "rowHeight": 95.8,
+      "headerHeight": 30,
+      "emptyText": "暂无基础服务",
+      "pagination": "当前第 1 / 1 页（实测共 7 条，无底部分页条）",
+      "columns": [
+        {
+          "key": "index",
+          "title": "序号",
+          "width": 80,
+          "align": "center",
+          "fixed": "left",
+          "renderer": "number",
+          "format": "行号，从 1 递增"
+        },
+        {
+          "key": "serviceName",
+          "title": "服务名称",
+          "width": 120,
+          "align": "center",
+          "fixed": "left",
+          "renderer": "text",
+          "format": "取自 Deployment annotation gaop/serviceLabel，缺失显示 --"
+        },
+        {
+          "key": "serviceKey",
+          "title": "服务标识",
+          "width": 164.1,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "Deployment 名称，如 gaop-auth / gaop-be / gaop-mysql"
+        },
+        {
+          "key": "status",
+          "title": "状态",
+          "width": 160,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "custom",
+          "format": "三行：运行中/已停止/滚动发布中/启动中；ready/desired + 全部运行/部分运行/全部停止；已重启 N 次"
+        },
+        {
+          "key": "image",
+          "title": "镜像",
+          "width": 350,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "仓库/镜像:版本，过长截断；如 gaop-be:V1.3.5-20260803-1522-arm64/--"
+        },
+        {
+          "key": "createdAt",
+          "title": "创建时间",
+          "width": 180,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "dateTime",
+          "format": "YYYY-MM-DD HH:mm:ss"
+        },
+        {
+          "key": "updatedAt",
+          "title": "版本更新时间",
+          "width": 120,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "dateTime",
+          "format": "YYYY-MM-DD HH:mm:ss；无 annotation gaop/updateTimestamp 时显示 --"
+        },
+        {
+          "key": "actions",
+          "title": "操作",
+          "width": 180,
+          "align": "center",
+          "fixed": "right",
+          "renderer": "buttonGroup",
+          "format": "配置（蓝）+ 停止/启动（运行中红、已停止蓝）+ 更多"
+        }
+      ]
+    }
+  ],
+  "rowActions": [
+    {
+      "id": "config",
+      "label": "配置",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用",
+      "action": "打开服务配置面板（ServiceConfigPage），按 Deployment 名称加载配置"
+    },
+    {
+      "id": "stop-start",
+      "label": "停止 / 启动",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用（按钮文案随运行状态切换）",
+      "action": "运行中调用 PUT /v1/service/stop，否则 PUT /v1/service/start，body 为 [\"<deploymentName>\"]",
+      "confirm": "框架服务为平台运行的基础组件，操作后可能短暂影响对应功能。"
+    },
+    {
+      "id": "more",
+      "label": "更多",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用",
+      "action": "下拉菜单：版本切换（打开版本切换抽屉）、历史日志、实时日志、终端登录、监控（打开资源监控抽屉）、重启（POST /v1/service/reStartBaseService）"
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "version-switch",
+      "title": "服务版本切换",
+      "width": 520,
+      "titleAlign": "left",
+      "headerStyle": "",
+      "fields": [
+        {
+          "key": "image",
+          "label": "镜像仓库",
+          "type": "input",
+          "required": true,
+          "default": "当前镜像去掉 tag 部分",
+          "placeholder": "如 gaop-be",
+          "optionsSource": "",
+          "validation": "非空",
+          "disabledWhen": ""
+        },
+        {
+          "key": "tag",
+          "label": "镜像版本",
+          "type": "input",
+          "required": true,
+          "default": "当前 tag",
+          "placeholder": "如 V1.3.5-20260803-1522-arm64",
+          "optionsSource": "GET /v1/image/tagInfo?imageName=<repo>&page=1&size=200",
+          "validation": "非空，最终镜像为 image:tag",
+          "disabledWhen": ""
+        },
+        {
+          "key": "strategy",
+          "label": "更新策略",
+          "type": "select",
+          "required": true,
+          "default": "2",
+          "placeholder": "",
+          "optionsSource": "2=滚动更新；1=先停止再启动",
+          "validation": "必选",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "PUT",
+        "path": "/v1/service/rollingUpdate",
+        "body": "{\"name\":\"<deploymentName>\",\"version\":\"<image:tag>\",\"type\":<1|2>}",
+        "successToast": "镜像版本已切换（Deployment 将触发滚动更新）",
+        "refreshAfter": "invalidate ['base-services']"
+      },
+      "evidence": ""
+    },
+    {
+      "id": "monitor",
+      "title": "服务资源监控",
+      "width": 920,
+      "titleAlign": "left",
+      "headerStyle": "",
+      "fields": [
+        {
+          "key": "timeType",
+          "label": "时间范围",
+          "type": "select",
+          "required": true,
+          "default": "ONE_HOURS",
+          "placeholder": "",
+          "optionsSource": "ONE_HOURS / SIX_HOURS / TWENTY_FOUR_HOURS / SEVEN_DAY / THIRTY_DAY；或自定义日期",
+          "validation": "必选；自定义时需同时提供 start/end",
+          "disabledWhen": ""
+        },
+        {
+          "key": "start",
+          "label": "起始时间",
+          "type": "date",
+          "required": false,
+          "default": "",
+          "placeholder": "自定义日期时填写",
+          "optionsSource": "",
+          "validation": "自定义模式必填",
+          "disabledWhen": "未选择自定义日期"
+        },
+        {
+          "key": "end",
+          "label": "结束时间",
+          "type": "date",
+          "required": false,
+          "default": "",
+          "placeholder": "自定义日期时填写",
+          "optionsSource": "",
+          "validation": "自定义模式必填",
+          "disabledWhen": "未选择自定义日期"
+        },
+        {
+          "key": "pod",
+          "label": "容器实例",
+          "type": "select",
+          "required": false,
+          "default": "首个 Pod",
+          "placeholder": "暂无实例",
+          "optionsSource": "GET /v1/pub/serviceMonitor → cpu[].podName",
+          "validation": "「合并显示」时禁用",
+          "disabledWhen": "displayMode=1（合并显示）"
+        },
+        {
+          "key": "displayMode",
+          "label": "展示方式",
+          "type": "radio",
+          "required": true,
+          "default": "1",
+          "placeholder": "",
+          "optionsSource": "1=合并显示；2=单独显示",
+          "validation": "必选",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "GET",
+        "path": "/v1/pub/serviceMonitor",
+        "body": "query: namespace=<ns>&name=<deploymentName>&queryTimeType=true&timeType=<range>；自定义时为 queryTimeType=false&start=<ISO>&end=<ISO>",
+        "successToast": "无（只读）",
+        "refreshAfter": "切换范围/Pod/展示方式后重新请求"
+      },
+      "evidence": ""
+    }
+  ],
+  "states": {
+    "loading": "表格显示加载骨架；监控抽屉显示「正在采集服务指标…」",
+    "empty": "无服务时显示「暂无基础服务」，说明「未检测到基础服务，或当前账户无权查看。」；监控无数据时显示「该时间范围内暂无监控数据」",
+    "error": "操作失败 toast 提示错误信息；版本切换失败提示「版本切换失败」；重启失败提示「重启失败」",
+    "disabled": "停止/启动按钮按状态切换文案；监控抽屉自定义日期未选全时显示「请选择起止时间」；合并显示时容器实例下拉禁用"
+  },
+  "api": [
+    {
+      "id": "base-services",
+      "method": "GET",
+      "path": "/v1/service/gaop",
+      "query": "type=1&page=1&size=50&keyword=",
+      "body": "",
+      "responseKeys": [
+        "services[].nameUs",
+        "services[].nameFr",
+        "services[].restartCount",
+        "services[].terminated",
+        "services[].imageInfo",
+        "services[].deployment.metadata.name",
+        "services[].deployment.metadata.creationTimestamp",
+        "services[].deployment.spec.replicas",
+        "services[].deployment.spec.template.metadata.annotations.gaop/serviceLabel",
+        "services[].deployment.spec.template.metadata.annotations.gaop/updateTimestamp",
+        "services[].deployment.status.readyReplicas",
+        "services[].deployment.status.replicas"
+      ],
+      "refreshAfter": "3s 轮询"
+    },
+    {
+      "id": "service-stop",
+      "method": "PUT",
+      "path": "/v1/service/stop",
+      "query": "",
+      "body": "[\"<deploymentName>\"]",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['base-services']"
+    },
+    {
+      "id": "service-start",
+      "method": "PUT",
+      "path": "/v1/service/start",
+      "query": "",
+      "body": "[\"<deploymentName>\"]",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['base-services']"
+    },
+    {
+      "id": "service-restart",
+      "method": "POST",
+      "path": "/v1/service/reStartBaseService",
+      "query": "",
+      "body": "{\"podName\":\"<podName>\"}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['base-services']"
+    },
+    {
+      "id": "rolling-update",
+      "method": "PUT",
+      "path": "/v1/service/rollingUpdate",
+      "query": "",
+      "body": "{\"name\":\"<deploymentName>\",\"version\":\"<image:tag>\",\"type\":<1|2>}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['base-services']"
+    },
+    {
+      "id": "image-tags",
+      "method": "GET",
+      "path": "/v1/image/tagInfo",
+      "query": "imageName=<repo>&page=1&size=200",
+      "body": "",
+      "responseKeys": [
+        "list[].name"
+      ],
+      "refreshAfter": "版本抽屉打开后请求"
+    },
+    {
+      "id": "service-monitor",
+      "method": "GET",
+      "path": "/v1/pub/serviceMonitor",
+      "query": "namespace=<ns>&name=<deploymentName>&queryTimeType=<true|false>&timeType=<range>&start=<ISO>&end=<ISO>",
+      "body": "",
+      "responseKeys": [
+        "cpu[].podName",
+        "cpu[].metrics[].timestamp",
+        "cpu[].metrics[].floatValue",
+        "memory[].metrics[].floatValue",
+        "inboundNetwork[].metrics[].floatValue",
+        "outboundNetwork[].metrics[].floatValue",
+        "diskReadIo[].metrics[].floatValue",
+        "diskWriteIo[].metrics[].floatValue"
+      ],
+      "refreshAfter": "打开监控抽屉及切换筛选后请求"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/ops-base-service.png",
+    "metrics": "evidence/metrics/ops-base-service.json",
+    "capturedAt": "2026-11-22T13:41:25.257Z",
+    "sourceUrl": "http://172.16.209.170/gaop/ops/base-service",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "服务标识 / 版本更新时间列宽",
+      "localFile": "src/pages/ops/BaseServices.tsx",
+      "status": "aligned",
+      "detail": "已按实测调整为 服务标识 164.1、版本更新时间 120"
+    },
+    {
+      "item": "序号 / 服务名称 / 操作固定列",
+      "localFile": "src/pages/ops/BaseServices.tsx",
+      "status": "aligned",
+      "detail": "左固定序号与服务名称、右固定操作列，横向滚动"
+    },
+    {
+      "item": "状态列内容",
+      "localFile": "src/pages/ops/BaseServices.tsx",
+      "status": "aligned",
+      "detail": "本地同样输出三行：状态文案、ready/desired + 全部/部分运行、已重启 N 次"
+    },
+    {
+      "item": "镜像展示",
+      "localFile": "src/pages/ops/BaseServices.tsx",
+      "status": "aligned",
+      "detail": "已改为「仓库:tag-arm64/--」格式：取镜像最后一段（含 :tag）并追加 /--，如 gaop-be:V1.3.5-20260803-1522-arm64/--；该组件同时供框架服务与应用配置/基础服务复用，两页均可用"
+    }
+  ],
+  "notes": [
+    "实测共 7 条框架服务：框架授权 gaop-auth、框架后端 gaop-be、网关 gaop-gateway-auth、框架数据库 gaop-mysql、框架 Redis gaop-redis、框架分批启动控制 gaop-startup、框架前端 gaop-web，全部运行中。",
+    "每行操作区均为「配置 / 停止 / 更多」，停止按钮实测置灰（运行中状态下的禁用样式）。",
+    "表格 header 中操作列 x=1252 与版本更新时间 x=1264 存在重叠，说明操作列为右侧 sticky 覆盖；规格保留 fixed=right。"
+  ]
+}

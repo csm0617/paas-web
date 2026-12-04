@@ -1,12 +1,12 @@
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { AppWindow, ArrowDown, ArrowUp, Check, ChevronDown, ChevronsUpDown, CircleCheck, CircleX, Copy, Download, ExternalLink, Filter, Info, KeyRound, LayoutGrid, List, Network, Pin, Play, Plus, RefreshCw, Save, ShieldCheck, SquareChevronDown, SquareChevronRight, Trash2, Upload, Users, X } from 'lucide-react'
+import { AppWindow, ArrowDown, ArrowUp, Check, ChevronsUpDown, CircleCheck, CircleX, Copy, Download, Filter, Info, KeyRound, LayoutGrid, List, Network, Pin, Play, Plus, RefreshCw, Save, ShieldCheck, SquareChevronDown, SquareChevronRight, Trash2, Upload, Users, X } from 'lucide-react'
 import { Fragment, lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { api, errorMessage, API_BASE } from '@/lib/api'
 import { formatDate } from '@/lib/format'
-import { useConfirm } from '@/components/ui'
+import { MultiSelect, useConfirm } from '@/components/ui'
 import { toast } from '@/stores/toast'
 import { useAuthStore } from '@/stores/auth'
 import type { RoleItem, ServiceItem, ServiceList, Software } from '@/types'
@@ -23,10 +23,13 @@ import {
   Panel,
   SectionTitle,
   Select,
+  TagList,
   Tip,
 } from '@/components/ui'
 import { cn } from '@/lib/utils'
+import { HistoryLogModal } from '@/components/console/HistoryLogModal'
 import { AreaTrend } from '@/components/charts'
+import { useCellTip } from '@/components/DataTable'
 import { DateTimeRangePicker } from '@/components/DateTimeRangePicker'
 
 const ServiceConsole = lazy(() =>
@@ -409,96 +412,11 @@ function FormRow({
   )
 }
 
-function TagSelect({
-  value,
-  options,
-  onChange,
-  placeholder,
-}: {
-  value: string[]
-  options: Array<{ value: string; label: string }>
-  onChange: (value: string[]) => void
-  placeholder: string
-}) {
-  const [open, setOpen] = useState(false)
-  return (
-    <DropdownMenu.Root open={open} onOpenChange={setOpen}>
-      <DropdownMenu.Trigger asChild>
-        <div
-          role="button"
-          tabIndex={0}
-          className={cn(
-            'field flex min-h-8 w-full cursor-pointer flex-wrap items-center gap-1 px-1.5 py-1 text-[14px]',
-            open && 'border-signal',
-          )}
-        >
-          {value.length === 0 && <span className="text-mute">{placeholder}</span>}
-          {value.map((item) => {
-            const label = options.find((option) => option.value === item)?.label || item
-            return (
-              <span
-                key={item}
-                className="inline-flex items-center gap-1 rounded-sm border border-[#2f6392] bg-[#123a5b] px-1.5 py-[1px] text-[12px] text-[#cfe6ff]"
-              >
-                {label}
-                <span
-                  role="button"
-                  tabIndex={-1}
-                  onClick={(event) => {
-                    event.stopPropagation()
-                    onChange(value.filter((current) => current !== item))
-                  }}
-                  className="text-[#7ea7cc] hover:text-white"
-                >
-                  <X size={10} />
-                </span>
-              </span>
-            )
-          })}
-          <ChevronDown size={12} className="ml-auto flex-none text-mute" />
-        </div>
-      </DropdownMenu.Trigger>
-      <DropdownMenu.Portal>
-        <DropdownMenu.Content
-          side="bottom"
-          align="start"
-          sideOffset={4}
-          className="z-[80] max-h-[220px] w-[var(--radix-dropdown-menu-trigger-width)] overflow-auto border border-line bg-paper-2 py-1 shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
-        >
-          {options.length === 0 && <div className="px-3 py-2 text-[14px] text-mute">暂无数据</div>}
-          {options.map((option) => {
-            const checked = value.includes(option.value)
-            return (
-              <DropdownMenu.CheckboxItem
-                key={option.value}
-                checked={checked}
-                onSelect={(event) => event.preventDefault()}
-                onCheckedChange={() =>
-                  onChange(
-                    checked
-                      ? value.filter((current) => current !== option.value)
-                      : [...value, option.value],
-                  )
-                }
-                className="flex cursor-pointer items-center justify-between gap-3 px-3 py-1.5 text-[14px] text-ink-3 outline-none transition-colors data-[highlighted]:bg-[#16304a] data-[highlighted]:text-ink data-[state=checked]:text-ink"
-              >
-                <span className="truncate">{option.label}</span>
-                <DropdownMenu.ItemIndicator>
-                  <Check size={12} className="flex-none text-signal" />
-                </DropdownMenu.ItemIndicator>
-              </DropdownMenu.CheckboxItem>
-            )
-          })}
-        </DropdownMenu.Content>
-      </DropdownMenu.Portal>
-    </DropdownMenu.Root>
-  )
-}
-
 export default function SoftwareListPage() {
   const queryClient = useQueryClient()
   const confirm = useConfirm()
   const navigate = useNavigate()
+  const { cellTipProps, cellTipLayer } = useCellTip()
   const [keyword, setKeyword] = useState('')
   const [modalOpen, setModalOpen] = useState(false)
   const [editField, setEditField] = useState<string | null>(null)
@@ -506,11 +424,10 @@ export default function SoftwareListPage() {
   const [form, setForm] = useState(emptyForm)
   const [seatTarget, setSeatTarget] = useState<Software | null>(null)
   const [seatKeys, setSeatKeys] = useState<string[]>([])
-  const [seatSelectOpen, setSeatSelectOpen] = useState(false)
   const [createOpen, setCreateOpen] = useState(false)
   const [createSeatNames, setCreateSeatNames] = useState<string[]>([])
   const [sortField, setSortField] = useState<'key' | 'createdAt'>('key')
-  const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc')
+  const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc')
   const [authFilter, setAuthFilter] = useState<'all' | 'yes' | 'no'>('all')
   const [importOpen, setImportOpen] = useState(false)
   const [importFile, setImportFile] = useState<File | null>(null)
@@ -557,6 +474,7 @@ export default function SoftwareListPage() {
     service: string
     mode: 'history' | 'logs' | 'terminal'
   } | null>(null)
+  const [historyTarget, setHistoryTarget] = useState<string | null>(null)
   const [govOpen, setGovOpen] = useState(false)
   const [govTab, setGovTab] = useState<'auth' | 'gateway'>('auth')
   const [authCode, setAuthCode] = useState('')
@@ -1137,12 +1055,7 @@ export default function SoftwareListPage() {
 
   function openSeats(item: Software) {
     setSeatTarget(item)
-    setSeatSelectOpen(false)
     setSeatKeys((item.roleList ?? []).map((role) => role.key).filter((key): key is string => !!key))
-  }
-
-  function toggleSeat(key: string) {
-    setSeatKeys((prev) => (prev.includes(key) ? prev.filter((item) => item !== key) : [...prev, key]))
   }
 
   function readImage(file: File) {
@@ -1375,7 +1288,7 @@ export default function SoftwareListPage() {
   return (
     <div>
       <PageToolbar
-        search={{ value: keyword, onChange: setKeyword, placeholder: '请输入应用名称/标识搜索' }}
+        search={{ value: keyword, onChange: setKeyword, placeholder: '请输入应用名搜索' }}
       >
         <Button size="sm" variant="signal" onClick={openCreate}>
           <Plus size={12} /> 新增应用
@@ -1443,8 +1356,9 @@ export default function SoftwareListPage() {
         </Panel>
       ) : viewMode === 'table' ? (
         <Panel bodyClassName="p-0">
-          <div className="table-scroll">
-            <table className="data-table">
+          <div className="table-scroll" {...cellTipProps}>
+            {cellTipLayer}
+            <table className="data-table is-fixed-layout" style={{ width: '100%', minWidth: 1538 }}>
               <thead>
                 <tr>
                   <th className="w-12" />
@@ -1510,26 +1424,28 @@ export default function SoftwareListPage() {
                         <td className="text-center">
                           <span className="text-[14px] text-ink">{(current - 1) * pageSize + index + 1}</span>
                         </td>
-                        <td>
+                        <td data-cell-tip="">
                           <span className="text-[14px] text-ink">{item.name}</span>
                         </td>
-                        <td>
+                        <td data-cell-tip="">
                           <span className="text-[14px] text-ink">{item.key}</span>
                         </td>
-                        <td>
-                          <div className="flex flex-wrap items-center justify-center gap-1">
-                            {(item.roleList ?? []).slice(0, 2).map((role) => (
-                              <Badge key={role.key || role.id} tone="info">
-                                {role.name || role.key}
-                              </Badge>
-                            ))}
-                            {(item.roleList ?? []).length > 2 && (
-                              <span
-                                className="text-[12px] text-[#4aa3f0]"
-                                title={(item.roleList ?? []).map((role) => role.name || role.key).join('、')}
-                              >
-                                ...
-                              </span>
+                        <td
+                          data-cell-tip=""
+                          data-cell-tip-text={
+                            (item.roleList ?? [])
+                              .map((role) => role.name || role.key)
+                              .filter(Boolean)
+                              .join('、') || undefined
+                          }
+                        >
+                          <div className="flex flex-col items-center gap-1">
+                            {(item.roleList ?? []).length > 0 && (
+                              <TagList
+                                names={(item.roleList ?? [])
+                                  .map((role) => role.name || role.key || '')
+                                  .filter(Boolean) as string[]}
+                              />
                             )}
                             <button
                               onClick={(event) => {
@@ -1542,7 +1458,7 @@ export default function SoftwareListPage() {
                             </button>
                           </div>
                         </td>
-                        <td>
+                        <td data-cell-tip="">
                           <span className="whitespace-nowrap text-[14px] text-ink">
                             {updatedAt ? formatDate(updatedAt, true) : ''}
                           </span>
@@ -1782,7 +1698,7 @@ export default function SoftwareListPage() {
                                                 { label: '版本切换', onSelect: () => openImageVersion(service) },
                                                 {
                                                   label: '历史日志',
-                                                  onSelect: () => setConsoleState({ service: name, mode: 'history' }),
+                                                  onSelect: () => setHistoryTarget(name),
                                                 },
                                                 {
                                                   label: '实时日志',
@@ -1827,41 +1743,49 @@ export default function SoftwareListPage() {
           </div>
 
           <div className="flex items-center justify-end gap-2 border-t border-line px-4 py-2">
-            <button
-              className="inline-flex h-6 w-6 items-center justify-center text-[#8fb4d4] transition-colors hover:text-white disabled:opacity-30"
-              disabled={current <= 1}
-              onClick={() => setPage(1)}
-              aria-label="首页"
-            >
-              «
-            </button>
-            <button
-              className="inline-flex h-6 w-6 items-center justify-center text-[#8fb4d4] transition-colors hover:text-white disabled:opacity-30"
-              disabled={current <= 1}
-              onClick={() => setPage(current - 1)}
-              aria-label="上一页"
-            >
-              ‹
-            </button>
-            <span className="text-[12px] text-ink-3">
+            {totalPages > 1 && (
+              <button
+                className="inline-flex h-6 w-6 items-center justify-center text-[#8fb4d4] transition-colors hover:text-white disabled:opacity-30"
+                disabled={current <= 1}
+                onClick={() => setPage(1)}
+                aria-label="首页"
+              >
+                «
+              </button>
+            )}
+            {totalPages > 1 && (
+              <button
+                className="inline-flex h-6 w-6 items-center justify-center text-[#8fb4d4] transition-colors hover:text-white disabled:opacity-30"
+                disabled={current <= 1}
+                onClick={() => setPage(current - 1)}
+                aria-label="上一页"
+              >
+                ‹
+              </button>
+            )}
+            <span className="text-[14px] text-ink-3">
               当前第 {current} / {totalPages} 页
             </span>
-            <button
-              className="inline-flex h-6 w-6 items-center justify-center text-[#8fb4d4] transition-colors hover:text-white disabled:opacity-30"
-              disabled={current >= totalPages}
-              onClick={() => setPage(current + 1)}
-              aria-label="下一页"
-            >
-              ›
-            </button>
-            <button
-              className="inline-flex h-6 w-6 items-center justify-center text-[#8fb4d4] transition-colors hover:text-white disabled:opacity-30"
-              disabled={current >= totalPages}
-              onClick={() => setPage(totalPages)}
-              aria-label="末页"
-            >
-              »
-            </button>
+            {totalPages > 1 && (
+              <button
+                className="inline-flex h-6 w-6 items-center justify-center text-[#8fb4d4] transition-colors hover:text-white disabled:opacity-30"
+                disabled={current >= totalPages}
+                onClick={() => setPage(current + 1)}
+                aria-label="下一页"
+              >
+                ›
+              </button>
+            )}
+            {totalPages > 1 && (
+              <button
+                className="inline-flex h-6 w-6 items-center justify-center text-[#8fb4d4] transition-colors hover:text-white disabled:opacity-30"
+                disabled={current >= totalPages}
+                onClick={() => setPage(totalPages)}
+                aria-label="末页"
+              >
+                »
+              </button>
+            )}
           </div>
         </Panel>
       ) : (
@@ -1913,12 +1837,6 @@ export default function SoftwareListPage() {
                       label: item.orderTop ? '取消置顶' : '置顶应用',
                       onSelect: () => orderMutation.mutate({ id: item.id, top: !item.orderTop }),
                       icon: <Pin size={12} />,
-                    },
-                    {
-                      label: '打开入口',
-                      disabled: !item.routerKey,
-                      onSelect: () => window.open(`http://${platformHost}${item.routerKey}`, '_blank', 'noopener'),
-                      icon: <ExternalLink size={12} />,
                     },
                     { label: '删除应用', danger: true, onSelect: () => remove(item), icon: <Trash2 size={12} /> },
                   ]}
@@ -2006,7 +1924,11 @@ export default function SoftwareListPage() {
           }
         }}
         title="新增应用"
-        width={800}
+        width={520}
+        titleAlign="center"
+        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        bodyStyle={{ padding: 20 }}
+        footerClassName="border-t-0 bg-transparent"
         footer={
           <>
             <Button size="sm" onClick={() => setCreateOpen(false)}>
@@ -2018,7 +1940,7 @@ export default function SoftwareListPage() {
           </>
         }
       >
-        <div className="space-y-3 px-2 py-1">
+        <div className="space-y-2.5">
           <FormRow label="应用名称" required>
             <input
               className="field h-8 w-full text-[14px]"
@@ -2062,7 +1984,7 @@ export default function SoftwareListPage() {
             />
           </FormRow>
           <FormRow label="关联席位">
-            <TagSelect
+            <MultiSelect
               value={createSeatNames}
               options={createRoleOptions}
               onChange={setCreateSeatNames}
@@ -2071,8 +1993,8 @@ export default function SoftwareListPage() {
           </FormRow>
           <FormRow label="应用描述">
             <textarea
-              className="field text-[14px]"
-              rows={3}
+              className="field min-h-[54px] text-[14px]"
+              rows={2}
               value={form.desc}
               onChange={(event) => setForm({ ...form, desc: event.target.value })}
             />
@@ -2082,7 +2004,7 @@ export default function SoftwareListPage() {
               {shots.map((shot, index) => (
                 <div
                   key={index}
-                  className="group relative h-[130px] w-[130px] border border-dashed border-line-strong bg-paper-2"
+                  className="group relative h-[104px] w-[104px] border border-dashed border-line-strong bg-paper-2"
                 >
                   <img src={iconSrc(shot)} alt="" className="h-full w-full object-cover" />
                   <button
@@ -2093,7 +2015,7 @@ export default function SoftwareListPage() {
                   </button>
                 </div>
               ))}
-              <label className="flex h-[130px] w-[130px] cursor-pointer flex-col items-center justify-center gap-2 border border-dashed border-line-strong text-[14px] text-ink-3 transition-colors hover:border-signal hover:text-signal">
+              <label className="flex h-[104px] w-[104px] cursor-pointer flex-col items-center justify-center gap-2 border border-dashed border-line-strong text-[14px] text-ink-3 transition-colors hover:border-signal hover:text-signal">
                 <Plus size={18} />
                 上传图片
                 <input
@@ -2111,7 +2033,7 @@ export default function SoftwareListPage() {
           </FormRow>
           <FormRow label="应用图标">
             <div className="flex items-start gap-3">
-              <label className="flex h-[130px] w-[130px] cursor-pointer flex-col items-center justify-center gap-2 border border-dashed border-line-strong text-[14px] text-ink-3 transition-colors hover:border-signal hover:text-signal">
+              <label className="flex h-[104px] w-[104px] cursor-pointer flex-col items-center justify-center gap-2 border border-dashed border-line-strong text-[14px] text-ink-3 transition-colors hover:border-signal hover:text-signal">
                 {form.icon ? (
                   <img src={iconSrc(form.icon)} alt="" className="h-full w-full object-contain p-2" />
                 ) : (
@@ -2155,7 +2077,7 @@ export default function SoftwareListPage() {
           }
         }}
         title={editing ? `应用配置 ${editing.name}` : '新增应用'}
-        width={760}
+        width={editing ? 1200 : 800}
         footer={
           <>
             <Button size="sm" onClick={() => setModalOpen(false)}>
@@ -2551,6 +2473,10 @@ export default function SoftwareListPage() {
         }}
         title="选择关联服务"
         width={360}
+        titleAlign="center"
+        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        bodyStyle={{ padding: 20 }}
+        footerClassName="border-t-0 bg-transparent"
         footer={
           <>
             <Button size="sm" onClick={() => setRelationOpen(false)}>
@@ -2628,6 +2554,10 @@ export default function SoftwareListPage() {
         onOpenChange={(open) => !open && setMappingTarget(null)}
         title="服务端口映射路径"
         width={300}
+        titleAlign="center"
+        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        bodyStyle={{ padding: 20 }}
+        footerClassName="border-t-0 bg-transparent"
         footer={
           <>
             <Button size="sm" onClick={() => setMappingTarget(null)}>
@@ -2693,11 +2623,14 @@ export default function SoftwareListPage() {
         open={!!seatTarget}
         onOpenChange={(open) => {
           if (open) return
-          setSeatSelectOpen(false)
           setSeatTarget(null)
         }}
         title="新增关联席位"
-        width={600}
+        width={450}
+        titleAlign="center"
+        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        bodyStyle={{ padding: 20 }}
+        footerClassName="border-t-0 bg-transparent"
         footer={
           <>
             <Button size="sm" onClick={() => setSeatTarget(null)}>
@@ -2709,79 +2642,14 @@ export default function SoftwareListPage() {
           </>
         }
       >
-        <div className="flex w-[500px] max-w-full items-start gap-2 px-4 py-3">
-          <span className="w-[68px] flex-none pt-[7px] text-right text-[14px] text-ink-3">关联席位：</span>
-          <div className="min-w-0 flex-1">
-            <DropdownMenu.Root open={seatSelectOpen} onOpenChange={setSeatSelectOpen}>
-              <DropdownMenu.Trigger asChild>
-                <div
-                  role="button"
-                  tabIndex={0}
-                  className={cn(
-                    'field flex min-h-8 w-full cursor-pointer flex-wrap items-center gap-1 px-1.5 py-1 text-[14px]',
-                    seatSelectOpen && 'border-signal',
-                  )}
-                >
-                  {seatKeys.length === 0 && <span className="text-mute">请选择席位</span>}
-                  {seatKeys.map((key) => {
-                    const role = roleOptions.find((item) => item.key === key)
-                    return (
-                      <span
-                        key={key}
-                        className="inline-flex items-center gap-1 rounded-sm border border-[#2f6392] bg-[#123a5b] px-1.5 py-[1px] text-[12px] text-[#cfe6ff]"
-                      >
-                        {role?.name || key}
-                        <span
-                          role="button"
-                          tabIndex={-1}
-                          onClick={(event) => {
-                            event.stopPropagation()
-                            toggleSeat(key)
-                          }}
-                          className="text-[#7ea7cc] hover:text-white"
-                        >
-                          <X size={10} />
-                        </span>
-                      </span>
-                    )
-                  })}
-                  <ChevronDown size={12} className="ml-auto flex-none text-mute" />
-                </div>
-              </DropdownMenu.Trigger>
-              <DropdownMenu.Portal>
-                <DropdownMenu.Content
-                  side="bottom"
-                  align="start"
-                  sideOffset={4}
-                  className="z-[80] max-h-[240px] w-[var(--radix-dropdown-menu-trigger-width)] overflow-auto border border-line bg-paper-2 py-1 shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
-                >
-                  {roleOptions.length === 0 && (
-                    <div className="px-3 py-2 text-[14px] text-mute">
-                      {rolesQuery.isLoading ? '加载中…' : '暂无数据'}
-                    </div>
-                  )}
-                  {roleOptions.map((role) => {
-                    const checked = seatKeys.includes(role.key)
-                    return (
-                      <DropdownMenu.CheckboxItem
-                        key={role.key}
-                        checked={checked}
-                        onSelect={(event) => event.preventDefault()}
-                        onCheckedChange={() => toggleSeat(role.key)}
-                        className="flex cursor-pointer items-center justify-between gap-3 px-3 py-1.5 text-[14px] text-ink-3 outline-none transition-colors data-[highlighted]:bg-[#16304a] data-[highlighted]:text-ink data-[state=checked]:text-ink"
-                      >
-                        <span className="truncate">{role.name}</span>
-                        <DropdownMenu.ItemIndicator>
-                          <Check size={12} className="flex-none text-signal" />
-                        </DropdownMenu.ItemIndicator>
-                      </DropdownMenu.CheckboxItem>
-                    )
-                  })}
-                </DropdownMenu.Content>
-              </DropdownMenu.Portal>
-            </DropdownMenu.Root>
-          </div>
-        </div>
+        <FormRow label="关联席位">
+          <MultiSelect
+            value={seatKeys}
+            options={roleOptions.map((role) => ({ value: role.key, label: role.name }))}
+            onChange={setSeatKeys}
+            placeholder="请选择席位"
+          />
+        </FormRow>
       </Modal>
 
       <Modal
@@ -2792,7 +2660,11 @@ export default function SoftwareListPage() {
           if (!open) setImportFile(null)
         }}
         title="导入应用"
-        width={560}
+        width={520}
+        titleAlign="center"
+        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        bodyStyle={{ padding: 20 }}
+        footerClassName="border-t-0 bg-transparent"
         footer={
           <>
             <Button
@@ -2831,7 +2703,7 @@ export default function SoftwareListPage() {
             }}
           />
           <Upload size={28} className="text-[#4791d0]" />
-          <span className="text-[14px] text-ink-3">{importFile ? importFile.name : '点击或拖拽文件到该区域上传'}</span>
+          <span className="text-[14px] text-ink-3">{importFile ? importFile.name : '单击或拖动文件到该区域以上传'}</span>
           {importFile && <span className="text-[12px] text-mute">点击可重新选择文件</span>}
         </label>
         {importing && (
@@ -2847,7 +2719,7 @@ export default function SoftwareListPage() {
               checked={replaceDatabase}
               onChange={(event) => setReplaceDatabase(event.target.checked)}
             />
-            是否执行初始化 SQL
+            是否执行初始化SQL
           </label>
           <label className="flex cursor-pointer items-center gap-2">
             <input
@@ -2856,7 +2728,7 @@ export default function SoftwareListPage() {
               checked={replaceConfigmap}
               onChange={(event) => setReplaceConfigmap(event.target.checked)}
             />
-            是否执行初始化 ConfigMap
+            是否执行初始化configmap
           </label>
         </div>
       </Modal>
@@ -2870,6 +2742,10 @@ export default function SoftwareListPage() {
         }}
         title="选择应用"
         width={560}
+        titleAlign="center"
+        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        bodyStyle={{ padding: 20 }}
+        footerClassName="border-t-0 bg-transparent"
         footer={
           <>
             <Button size="sm" disabled={exporting} onClick={() => setExportOpen(false)}>
@@ -2901,7 +2777,7 @@ export default function SoftwareListPage() {
             />
           </div>
           <div className="flex items-center gap-2.5">
-            <span className="w-[72px] flex-none text-right text-[14px] text-ink-3">导出：</span>
+            <span className="w-[72px] flex-none text-right text-[14px] text-ink-3">导出范围：</span>
             <div className="flex items-center gap-6 text-[14px] text-ink">
               <label className="flex cursor-pointer items-center gap-1.5">
                 <input
@@ -2964,18 +2840,20 @@ export default function SoftwareListPage() {
         title={
           <span className="flex items-center gap-1.5">
             运行最小集
-            <Tip content="仅启动列表内勾选的应用，未勾选的应用将被停止。">
-              <Info size={13} className="text-mute" />
+            <Tip content="仅启动最小集中的应用，停止其他应用运行" className="max-w-[320px] whitespace-nowrap text-[12px] leading-[20px] py-1">
+              <Info size={15} className="text-white/70" />
             </Tip>
           </span>
         }
         width={720}
+        headerTone="primary"
+        bodyClassName="px-6 py-3"
       >
         <div className="mb-3 flex items-center gap-2.5">
-          <Button size="sm" variant="signal" loading={minSetSaving} onClick={saveMinSet}>
+          <Button size="sm" className="h-8 px-[15px]" variant="signal" loading={minSetSaving} onClick={saveMinSet}>
             <Save size={11} /> 保存
           </Button>
-          <Button size="sm" variant="signal" loading={minSetExecuting} onClick={executeMinSet}>
+          <Button size="sm" className="h-8 px-[15px]" variant="signal" loading={minSetExecuting} onClick={executeMinSet}>
             <Play size={11} /> 执行
           </Button>
         </div>
@@ -3228,6 +3106,8 @@ export default function SoftwareListPage() {
         title="版本切换"
         titleAlign="center"
         width={620}
+        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        footerClassName="border-t-0 bg-transparent"
         footer={
           <div className="flex w-full items-center justify-center gap-3">
             <Button size="sm" onClick={() => setVersionTarget(null)}>
@@ -3372,7 +3252,11 @@ export default function SoftwareListPage() {
       >
         <div className="mb-4 flex flex-wrap items-center">
           <button
-            onClick={() => setMonitorCustom(true)}
+            onClick={() => {
+              setMonitorCustom(true)
+              setMonitorStart('')
+              setMonitorEnd('')
+            }}
             className={cn(
               'inline-flex h-7 items-center border px-3 text-[14px] transition-colors',
               monitorCustom ? 'border-signal bg-[#1670c2] text-white' : 'border-[#2f6fa8] text-ink-3 hover:text-ink',
@@ -3484,7 +3368,13 @@ export default function SoftwareListPage() {
         </Suspense>
       )}
 
-      <Suspense fallback={null}>
+            <HistoryLogModal
+        open={!!historyTarget}
+        serviceName={historyTarget || ''}
+        onClose={() => setHistoryTarget(null)}
+      />
+
+<Suspense fallback={null}>
         <ServiceConsole
           open={!!consoleState}
           serviceName={consoleState?.service || ''}

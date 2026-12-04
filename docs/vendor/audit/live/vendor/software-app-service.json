@@ -1,0 +1,322 @@
+{
+  "id": "software-app-service",
+  "route": "/software/application/service",
+  "env": "vendor",
+  "requestedUrl": "http://172.16.209.170/gaop/software/application/service",
+  "capturedAt": "2026-11-25T15:31:43.522Z",
+  "httpStatus": 200,
+  "finalUrl": "http://172.16.209.170/gaop/software/application/service",
+  "blockingModal": null,
+  "url": "http://172.16.209.170/gaop/software/application/service",
+  "title": "应用服务",
+  "heading": "",
+  "mainRect": {
+    "x": 200,
+    "y": 132,
+    "width": 1240,
+    "height": 768
+  },
+  "headerCount": 13,
+  "headers": [
+    {
+      "text": "",
+      "width": 94.6,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "序号",
+      "width": 94.6,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "服务名称",
+      "width": 94.6,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "服务标识",
+      "width": 94.6,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "服务类型",
+      "width": 94.6,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "所属应用",
+      "width": 94.6,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "状态",
+      "width": 94.6,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "镜像",
+      "width": 94.6,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "授权状态",
+      "width": 94.6,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "版本更新时间",
+      "width": 94.6,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "创建时间",
+      "width": 94.6,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "操作",
+      "width": 94.6,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "",
+      "width": 94.7,
+      "align": "center",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 188,
+      "colCount": 13,
+      "rowCount": 0,
+      "header": [
+        "",
+        "序号",
+        "服务名称",
+        "服务标识",
+        "服务类型",
+        "所属应用",
+        "状态",
+        "镜像",
+        "授权状态",
+        "版本更新时间",
+        "创建时间",
+        "操作",
+        ""
+      ]
+    },
+    {
+      "index": 1,
+      "top": 218,
+      "colCount": 12,
+      "rowCount": 0,
+      "header": []
+    }
+  ],
+  "tableCount": 2,
+  "tableTop": 188,
+  "rowCount": 0,
+  "empty": true,
+  "toolbarButtons": [
+    {
+      "text": "创建服务",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "配置导入",
+      "disabled": false,
+      "rect": {
+        "x": 325,
+        "y": 138,
+        "width": 115,
+        "height": 20
+      }
+    },
+    {
+      "text": "配置导入",
+      "disabled": false,
+      "rect": {
+        "x": 325,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除服务",
+      "disabled": true,
+      "rect": {
+        "x": 440,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "创建服务",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "配置导入",
+      "disabled": false,
+      "rect": {
+        "x": 325,
+        "y": 138,
+        "width": 115,
+        "height": 20
+      }
+    },
+    {
+      "text": "配置导入",
+      "disabled": false,
+      "rect": {
+        "x": 325,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除服务",
+      "disabled": true,
+      "rect": {
+        "x": 440,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "text",
+      "placeholder": "请输入服务名/服务标识搜索",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "创建服务 配置导入 删除服务 序号 服务名称 服务标识 服务类型 所属应用 状态 镜像 授权状态 版本更新时间 创建时间 操作 暂无数据",
+  "textLength": 54,
+  "menuItems": [
+    "容器概览",
+    "应用",
+    "应用服务",
+    "基础服务",
+    "容器",
+    "服务配置",
+    "服务延迟启动",
+    "自动伸缩策略"
+  ],
+  "dialogTests": [
+    {
+      "n": 1,
+      "buttonText": "创建服务",
+      "opened": true,
+      "dialog": {
+        "kind": "ant-modal",
+        "title": "创建服务",
+        "labels": [
+          "服务名称",
+          "服务名称",
+          "英文名称",
+          "英文名称",
+          "法文名称",
+          "法文名称",
+          "服务标识",
+          "服务标识",
+          "服务类型",
+          "服务类型",
+          "后台服务",
+          "前台服务",
+          "所属可操作服务",
+          "所属可操作服务",
+          "镜像选择",
+          "镜像选择",
+          "资源优先级",
+          "资源优先级",
+          "环境变量",
+          "环境变量",
+          "资源分配",
+          "资源分配",
+          "X86计算",
+          "高性能计算GPU",
+          "1X 128M 内存 0.1~0.5CPU",
+          "4X 1GB 内存 0.4~1CPU",
+          "8X 2GB 内存 0.8~1CPU",
+          "16X 4GB 内存 1CPU",
+          "32X 8GB 内存 2CPU",
+          "自定义 ~ MB内存 ~ 核CPU",
+          "访问方式",
+          "访问方式",
+          "进入点",
+          "进入点",
+          "镜像默认",
+          "自定义",
+          "启动命令",
+          "启动命令",
+          "镜像默认",
+          "自定义",
+          "文件映射",
+          "文件映射",
+          "NodePort",
+          "NodePort",
+          "禁用",
+          "启用",
+          "节点调度",
+          "节点调度",
+          "系统默认调度",
+          "指定主机名及IP上运行"
+        ],
+        "placeholders": [
+          "镜像默认",
+          "镜像默认"
+        ],
+        "buttons": [
+          {
+            "text": "Close",
+            "disabled": false
+          },
+          {
+            "text": "提 交",
+            "disabled": false
+          }
+        ],
+        "text": "创建服务 服务名称 英文名称 法文名称 服务标识 服务类型 后台服务 前台服务 所属可操作服务 镜像选择 资源优先级 无 环境变量 变量名 类型 变量值 操作 添加环境变量 资源分配 X86计算 高性能计算GPU 1X 128M 内存 0.1~0.5CPU 4X 1GB 内存 0.4~1CPU 8X 2GB 内存 0.8~1CPU 16X 4GB 内存 1CPU 32X 8GB 内存 2CPU 自定义 ~ MB内存 ~ 核CPU 访问方式 容器端口 协议 操作 添加映射端口 进入点 镜像默认 自定义 启动命令 镜像默认 自定义 文件映射 挂载目录 配置组 配置文件 操作 添加配置目录 NodePort 禁用 启用 节点调度 系统默认调度 指定主机名及IP上运行 提 交"
+      },
+      "closed": true
+    }
+  ],
+  "ok": true
+}

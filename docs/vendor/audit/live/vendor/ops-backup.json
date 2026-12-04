@@ -1,0 +1,521 @@
+{
+  "id": "ops-backup",
+  "route": "/ops/Backup-sync/backup",
+  "env": "vendor",
+  "requestedUrl": "http://172.16.209.170/gaop/ops/Backup-sync/backup",
+  "capturedAt": "2026-11-25T15:34:59.721Z",
+  "httpStatus": 200,
+  "finalUrl": "http://172.16.209.170/gaop/ops/Backup-sync/backup",
+  "blockingModal": null,
+  "url": "http://172.16.209.170/gaop/ops/Backup-sync/backup",
+  "title": "备份还原",
+  "heading": "",
+  "mainRect": {
+    "x": 200,
+    "y": 132,
+    "width": 1240,
+    "height": 768
+  },
+  "headerCount": 4,
+  "headers": [
+    {
+      "text": "数据名称",
+      "width": 193.8,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "数据大小",
+      "width": 167.3,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "最后一次保存时间",
+      "width": 328.8,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "操作",
+      "width": 540,
+      "align": "center",
+      "fixed": false
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 174,
+      "colCount": 4,
+      "rowCount": 8,
+      "header": [
+        "数据名称",
+        "数据大小",
+        "最后一次保存时间",
+        "操作"
+      ]
+    }
+  ],
+  "tableCount": 1,
+  "tableTop": 174,
+  "rowCount": 8,
+  "empty": false,
+  "toolbarButtons": [
+    {
+      "text": "一键备份",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "一键导出",
+      "disabled": false,
+      "rect": {
+        "x": 325,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "一键还原",
+      "disabled": false,
+      "rect": {
+        "x": 440,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "一键重置",
+      "disabled": false,
+      "rect": {
+        "x": 555,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "查看备份日志",
+      "disabled": false,
+      "rect": {
+        "x": 670,
+        "y": 132,
+        "width": 138,
+        "height": 32
+      }
+    },
+    {
+      "text": "查看还原日志",
+      "disabled": false,
+      "rect": {
+        "x": 813,
+        "y": 132,
+        "width": 138,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "一键备份",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "一键导出",
+      "disabled": false,
+      "rect": {
+        "x": 325,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "一键还原",
+      "disabled": false,
+      "rect": {
+        "x": 440,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "一键重置",
+      "disabled": false,
+      "rect": {
+        "x": 555,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "查看备份日志",
+      "disabled": false,
+      "rect": {
+        "x": 670,
+        "y": 132,
+        "width": 138,
+        "height": 32
+      }
+    },
+    {
+      "text": "查看还原日志",
+      "disabled": false,
+      "rect": {
+        "x": 813,
+        "y": 132,
+        "width": 138,
+        "height": 32
+      }
+    },
+    {
+      "text": "备份",
+      "disabled": false,
+      "rect": {
+        "x": 1050,
+        "y": 220,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "导出",
+      "disabled": false,
+      "rect": {
+        "x": 1110,
+        "y": 220,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "还原",
+      "disabled": false,
+      "rect": {
+        "x": 1170,
+        "y": 220,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "重置",
+      "disabled": false,
+      "rect": {
+        "x": 1230,
+        "y": 220,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "备份",
+      "disabled": false,
+      "rect": {
+        "x": 1050,
+        "y": 285,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "导出",
+      "disabled": false,
+      "rect": {
+        "x": 1110,
+        "y": 285,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "还原",
+      "disabled": false,
+      "rect": {
+        "x": 1170,
+        "y": 285,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "重置",
+      "disabled": false,
+      "rect": {
+        "x": 1230,
+        "y": 285,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "备份",
+      "disabled": false,
+      "rect": {
+        "x": 1050,
+        "y": 350,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "导出",
+      "disabled": false,
+      "rect": {
+        "x": 1110,
+        "y": 350,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "还原",
+      "disabled": false,
+      "rect": {
+        "x": 1170,
+        "y": 350,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "重置",
+      "disabled": false,
+      "rect": {
+        "x": 1230,
+        "y": 350,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "备份",
+      "disabled": false,
+      "rect": {
+        "x": 1050,
+        "y": 415,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "导出",
+      "disabled": false,
+      "rect": {
+        "x": 1110,
+        "y": 415,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "还原",
+      "disabled": false,
+      "rect": {
+        "x": 1170,
+        "y": 415,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "重置",
+      "disabled": false,
+      "rect": {
+        "x": 1230,
+        "y": 415,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "备份",
+      "disabled": false,
+      "rect": {
+        "x": 1050,
+        "y": 480,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "导出",
+      "disabled": false,
+      "rect": {
+        "x": 1110,
+        "y": 480,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "还原",
+      "disabled": false,
+      "rect": {
+        "x": 1170,
+        "y": 480,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "重置",
+      "disabled": false,
+      "rect": {
+        "x": 1230,
+        "y": 480,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "备份",
+      "disabled": false,
+      "rect": {
+        "x": 1050,
+        "y": 545,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "导出",
+      "disabled": false,
+      "rect": {
+        "x": 1110,
+        "y": 545,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "还原",
+      "disabled": false,
+      "rect": {
+        "x": 1170,
+        "y": 545,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "重置",
+      "disabled": false,
+      "rect": {
+        "x": 1230,
+        "y": 545,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "备份",
+      "disabled": false,
+      "rect": {
+        "x": 1050,
+        "y": 610,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "导出",
+      "disabled": false,
+      "rect": {
+        "x": 1110,
+        "y": 610,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "还原",
+      "disabled": false,
+      "rect": {
+        "x": 1170,
+        "y": 610,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "重置",
+      "disabled": false,
+      "rect": {
+        "x": 1230,
+        "y": 610,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "备份",
+      "disabled": false,
+      "rect": {
+        "x": 1050,
+        "y": 675,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "导出",
+      "disabled": false,
+      "rect": {
+        "x": 1110,
+        "y": 675,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "还原",
+      "disabled": false,
+      "rect": {
+        "x": 1170,
+        "y": 675,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "重置",
+      "disabled": false,
+      "rect": {
+        "x": 1230,
+        "y": 675,
+        "width": 60,
+        "height": 32
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [],
+  "modals": [],
+  "pageText": "一键备份一键导出一键还原一键重置查看备份日志查看还原日志 数据名称 数据大小 最后一次保存时间 操作 用户数据 6.14 kB 2026-11-25 23:23:32 备份导出还原重置 席位数据 4.61 kB 2026-11-25 23:23:32 备份导出还原重置 子角色数据 4.61 kB 2026-11-25 23:23:32 备份导出还原重置 软件数据 17.37 kB 2026-11-25 23:23:32 备份导出还原重置 负载均衡 54 B 2026-11-25 23:23:32 备份导出还原重置 服务配置 10.05 kB 2026-11-25 23:23:32 备份导出还原重置 服务镜像 24.7 MB 2026-11-25 23:23:32 备份导出还原重置 业务数据 0 B 2026-11-25 23:23:32 备份导出还原重置",
+  "textLength": 330,
+  "menuItems": [
+    "框架服务",
+    "备份还原",
+    "数据同步",
+    "白名单"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

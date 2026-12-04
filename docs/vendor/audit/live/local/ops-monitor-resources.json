@@ -1,0 +1,140 @@
+{
+  "id": "ops-monitor-resources",
+  "route": "/ops/status-monitor/resources",
+  "env": "local",
+  "requestedUrl": "http://localhost:5173/ops/status-monitor/resources",
+  "capturedAt": "2026-11-25T15:31:34.348Z",
+  "httpStatus": 200,
+  "finalUrl": "http://localhost:5173/ops/status-monitor/resources",
+  "blockingModal": null,
+  "url": "http://localhost:5173/ops/status-monitor/resources",
+  "title": "MSOP · 机动微服务运行框架",
+  "heading": "",
+  "mainRect": {
+    "x": 210,
+    "y": 132,
+    "width": 1230,
+    "height": 768
+  },
+  "headerCount": 0,
+  "headers": [],
+  "tables": [],
+  "tableCount": 0,
+  "tableTop": 132,
+  "rowCount": 0,
+  "empty": false,
+  "toolbarButtons": [],
+  "allButtons": [
+    {
+      "text": "最近1小时",
+      "disabled": false,
+      "rect": {
+        "x": 530.5,
+        "y": 596.5,
+        "width": 79.6,
+        "height": 30
+      }
+    },
+    {
+      "text": "最近6小时",
+      "disabled": false,
+      "rect": {
+        "x": 614.1,
+        "y": 596.5,
+        "width": 81.6,
+        "height": 30
+      }
+    },
+    {
+      "text": "最近24小时",
+      "disabled": false,
+      "rect": {
+        "x": 699.7,
+        "y": 596.5,
+        "width": 88.8,
+        "height": 30
+      }
+    },
+    {
+      "text": "最近7天",
+      "disabled": false,
+      "rect": {
+        "x": 792.5,
+        "y": 596.5,
+        "width": 68.8,
+        "height": 30
+      }
+    },
+    {
+      "text": "最近30天",
+      "disabled": false,
+      "rect": {
+        "x": 865.3,
+        "y": 596.5,
+        "width": 77.1,
+        "height": 30
+      }
+    },
+    {
+      "text": "刷新",
+      "disabled": false,
+      "rect": {
+        "x": 1360,
+        "y": 596.5,
+        "width": 65,
+        "height": 30
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "datetime-local",
+      "placeholder": "自定义日期",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "datetime-local",
+      "placeholder": "自定义日期",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "datetime-local",
+      "placeholder": "自定义日期",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "datetime-local",
+      "placeholder": "自定义日期",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "集群资源分配概况 主机状态 — / — SCHEDULABLE — CPU 分配 0.0 / 0 核 内存分配 0.0 / 0.0 G 容器 0 / 0 RUNNING · PENDING 0 · FAILED 0 集群资源使用情况 CPU UTILIZATION CPU 使用率 0.0% CPU PROMETHEUS 实际水位 MEMORY UTILIZATION 内存使用率 0.0% MEMORY 与上方“分配”口径不同 LOG CAPACITY 日志存储容量 0.00 GiB 告警值 — MB 状态 — LOG RETENTION 日志存储时长 — / — 天 保留策略 — 超期日志由平台治理任务自动清理。 ETCD MONITORING ETCD 监控 最近1小时 最近6小时 最近24小时 最近7天 最近30天 自定义日期 ~ 自定义日期 刷新 Raft 提议（次/秒） APPLIED COMMIT FAILED PENDING 0.0 0.3 0.6 0.9 1.2 数据库大小 DB SIZE 0.0 0.3 0.6 0.9 1.2 客户端流量 IN OUT 0.0 0.3 0.6 0.9 1.2 APISERVER MONITORING APIServer 监控 自定义日期 ~ 自定义日期 请求速率（次/秒） REQUEST RATE 0.0 0.3 0.6 0.9 1.2 请求延迟（毫秒） DELAY AVG 0.0 0.3 0.6 0.9 1.2",
+  "textLength": 515,
+  "menuItems": [
+    "状态监控",
+    "资源概览",
+    "标签管理",
+    "系统服务管理",
+    "框架服务",
+    "平台备份还原",
+    "告警设置",
+    "告警记录",
+    "白名单"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

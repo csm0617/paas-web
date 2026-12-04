@@ -1,0 +1,26 @@
+{
+  "url": "http://172.16.209.170/gaop/ops/status-monitor/sys-service-manage",
+  "route": "/ops/status-monitor/sys-service-manage",
+  "pageId": "ops-monitor-sys-service",
+  "title": "系统服务管理",
+  "capturedAt": "2026-11-22T13:41:13.193Z",
+  "viewport": {
+    "width": 1440,
+    "height": 800
+  },
+  "menu": [
+    "资源概览",
+    "标签管理",
+    "系统服务管理",
+    "框架服务",
+    "白名单"
+  ],
+  "tabs": [],
+  "tables": [],
+  "buttons": [],
+  "inputs": [],
+  "modals": [],
+  "canvases": [],
+  "pagination": "",
+  "pageText": "微服务公共平台 训练模式 admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 状态监控 资源概览 标签管理 系统服务管理 框架服务 平台备份还原 告警设置 告警记录 白名单 Kubernetes基础组件 kube-apiserver-kylin-master 实例数：0 / 0 未运行 kube-controller-manager-kylin-master 实例数：0 / 0 未运行 kube-scheduler-kylin-master 实例数：0 / 0 未运行 网络组件 coredns 实例数：0 / 0 未运行 kube-proxy 实例数：0 / 0 未运行 监控组件 prometheus-kube-state-metrics 实例数：0 / 0 未运行 prometheus-prometheus-pushgateway 实例数：0 / 0 未运行 prometheus-server 实例数：0 / 0 未运行 prometheus-prometheus-node-exporter 实例数：0 / 0 未运行 prometheus-alertmanager 实例数：0 / 0 未运行 cadvisor 实例数：1 / 1 全部运行 日志组件 loki-0 实例数：0 / 0 未运行 loki-promtail 实例数：0 / 0 未运行 其他组件 calico-node 实例数：1 / 1 全部运行 csi-node-driver 实例数：1 / 1 全部运行 kube-proxy 实例数：1 / 1 全部运行 promtail 实例数：1 / 1 全部运行 speaker 实例数：1 / 1 全部运行 node-exporter 实例数：1 / 1 全部运行 calico-apiserver 实例数：2 / 2 全部运行 calico-kube-controllers 实例数：1 / 1 全部运行 calico-typha 实例数：1 / 1 全部运行 minio 实例数：1 / 1 全部运行 hello-world 实例数：1 / 1 全部运行 higress-console 实例数：1 / 1 全部运行 higress-controller 实例数：1 / 1 全部运行 higress-gateway 实例数：2 / 2 全部运行 coredns 实例数：2 / 2 全部运行 docker-registry 实例数：1 / 1 全部运行 metrics-server 实例数：1 / 1 全部运行 controller 实例数：1 / 1 全部运行 openebs-localpv-provisioner 实例数：1 / 1 全部运行 dep-svc 实例数： / 1 全部运行 nopod-s"
+}

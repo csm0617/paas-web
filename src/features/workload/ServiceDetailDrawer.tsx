@@ -96,7 +96,7 @@ export function ServiceDetailDrawer({
       }
     >
       {detail.isError && (
-        <div className="border border-[#7a3b3b] bg-[#2a1414] px-3 py-2 text-[12px] text-[#e08b8b]">
+        <div className="border border-line bg-danger-bg px-3 py-2 text-[12px] text-danger">
           {errorMessage(detail.error)}
         </div>
       )}
@@ -275,7 +275,7 @@ export function ServiceDetailDrawer({
               <div className="mt-2 text-[12px] text-mute">正在读取…</div>
             )}
             {changes.isError && (
-              <div className="mt-2 text-[12px] text-[#e08b8b]">{errorMessage(changes.error)}</div>
+              <div className="mt-2 text-[12px] text-danger">{errorMessage(changes.error)}</div>
             )}
             {changes.data && changes.data.length === 0 && (
               <div className="mt-2 text-[12px] text-mute">

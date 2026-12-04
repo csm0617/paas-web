@@ -1,0 +1,137 @@
+{
+  "id": "storage-local",
+  "route": "/storage/localstorage",
+  "env": "vendor",
+  "requestedUrl": "http://172.16.209.170/gaop/storage/localstorage",
+  "capturedAt": "2026-11-25T15:33:17.414Z",
+  "httpStatus": 200,
+  "finalUrl": "http://172.16.209.170/gaop/storage/localstorage",
+  "blockingModal": null,
+  "url": "http://172.16.209.170/gaop/storage/localstorage",
+  "title": "本地存储",
+  "heading": "",
+  "mainRect": {
+    "x": 200,
+    "y": 132,
+    "width": 1240,
+    "height": 768
+  },
+  "headerCount": 7,
+  "headers": [
+    {
+      "text": "服务",
+      "width": 182.5,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "类型",
+      "width": 182.5,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "存储节点",
+      "width": 183.7,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "宿主机目录",
+      "width": 249.5,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "容器挂载目录",
+      "width": 249.5,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "创建时间",
+      "width": 182.5,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "",
+      "width": 8,
+      "align": "center",
+      "fixed": false
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 188,
+      "colCount": 7,
+      "rowCount": 0,
+      "header": [
+        "服务",
+        "类型",
+        "存储节点",
+        "宿主机目录",
+        "容器挂载目录",
+        "创建时间",
+        ""
+      ]
+    },
+    {
+      "index": 1,
+      "top": 218,
+      "colCount": 6,
+      "rowCount": 5,
+      "header": []
+    }
+  ],
+  "tableCount": 2,
+  "tableTop": 188,
+  "rowCount": 5,
+  "empty": false,
+  "toolbarButtons": [
+    {
+      "text": "刷新",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 82,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "刷新",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 82,
+        "height": 32
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "text",
+      "placeholder": "请输入服务名称搜索",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "刷新 服务 类型 存储节点 宿主机目录 容器挂载目录 创建时间 gaop-be hostPath /var/run /var/run 2026-10-13 23:22:33 gaop-mysql hostPath 172.16.209.25 /data/paas/mysql-data /var/lib/mysql 2026-11-10 03:28:04 test-nginx hostPath 172.16.209.25 /usr/share/zoneinfo /usr/share/zoneinfo 2026-11-10 03:29:38 test2 hostPath 172.16.209.25 /usr/share/zoneinfo /usr/share/zoneinfo 2026-11-21 23:05:54 test3 hostPath 172.16.209.25 /usr/share/zoneinfo /usr/share/zoneinfo 2026-11-21 16:57:11 当前第 1 / 1 页",
+  "textLength": 416,
+  "menuItems": [
+    "本地存储",
+    "持久卷",
+    "持久卷申领"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

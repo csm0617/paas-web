@@ -1,0 +1,323 @@
+{
+  "id": "access-roles",
+  "route": "/usermanage/role",
+  "env": "local",
+  "requestedUrl": "http://localhost:5173/usermanage/role",
+  "capturedAt": "2026-11-25T15:31:09.490Z",
+  "httpStatus": 200,
+  "finalUrl": "http://localhost:5173/usermanage/role",
+  "blockingModal": null,
+  "url": "http://localhost:5173/usermanage/role",
+  "title": "MSOP · 机动微服务运行框架",
+  "heading": "",
+  "mainRect": {
+    "x": 210,
+    "y": 132,
+    "width": 1230,
+    "height": 768
+  },
+  "headerCount": 11,
+  "headers": [
+    {
+      "text": "",
+      "width": 111.8,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "序号",
+      "width": 111.8,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "席位名称",
+      "width": 111.8,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "唯一标识",
+      "width": 111.8,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "关联应用",
+      "width": 111.8,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "关联子角色",
+      "width": 111.8,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "更新时间",
+      "width": 111.8,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "已登录用户",
+      "width": 111.8,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "席位描述",
+      "width": 111.8,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "操作",
+      "width": 111.8,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "",
+      "width": 111.9,
+      "align": "center",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 169,
+      "colCount": 11,
+      "rowCount": 6,
+      "header": [
+        "",
+        "序号",
+        "席位名称",
+        "唯一标识",
+        "关联应用",
+        "关联子角色",
+        "更新时间",
+        "已登录用户",
+        "席位描述",
+        "操作",
+        ""
+      ]
+    }
+  ],
+  "tableCount": 1,
+  "tableTop": 169,
+  "rowCount": 6,
+  "empty": false,
+  "toolbarButtons": [
+    {
+      "text": "新增席位",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "导入席位",
+      "disabled": false,
+      "rect": {
+        "x": 323,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "导出席位",
+      "disabled": true,
+      "rect": {
+        "x": 436,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "下载模板",
+      "disabled": false,
+      "rect": {
+        "x": 549,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除席位",
+      "disabled": true,
+      "rect": {
+        "x": 662,
+        "y": 132,
+        "width": 88,
+        "height": 32
+      }
+    },
+    {
+      "text": "搜索",
+      "disabled": false,
+      "rect": {
+        "x": 1404,
+        "y": 132,
+        "width": 36,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "新增席位",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "导入席位",
+      "disabled": false,
+      "rect": {
+        "x": 323,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "导出席位",
+      "disabled": true,
+      "rect": {
+        "x": 436,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "下载模板",
+      "disabled": false,
+      "rect": {
+        "x": 549,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除席位",
+      "disabled": true,
+      "rect": {
+        "x": 662,
+        "y": 132,
+        "width": 88,
+        "height": 32
+      }
+    },
+    {
+      "text": "搜索",
+      "disabled": false,
+      "rect": {
+        "x": 1404,
+        "y": 132,
+        "width": 36,
+        "height": 32
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "",
+      "placeholder": "请输入席位名搜索",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "全选",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "新增席位 导入席位 导出席位 下载模板 删除席位 序号 席位名称 唯一标识 关联应用 关联子角色 更新时间 已登录用户 席位描述 操作",
+  "textLength": 54,
+  "menuItems": [
+    "用户管理",
+    "席位管理",
+    "子角色管理",
+    "行为审计"
+  ],
+  "dialogTests": [
+    {
+      "n": 1,
+      "buttonText": "新增席位",
+      "opened": true,
+      "dialog": {
+        "kind": "dialog",
+        "title": "新增席位",
+        "labels": [],
+        "placeholders": [
+          "请输入席位名称",
+          "请输入唯一标识"
+        ],
+        "buttons": [
+          {
+            "text": "取消",
+            "disabled": false
+          },
+          {
+            "text": "确定",
+            "disabled": true
+          }
+        ],
+        "text": "新增席位 *席位名称： 英文名称： 法文名称： *唯一标识： 关联子角色： 请选择关联子角色 关联应用： 请选择关联应用 席位描述： 取消 确定"
+      },
+      "closed": true
+    },
+    {
+      "n": 2,
+      "buttonText": "导入席位",
+      "opened": true,
+      "dialog": {
+        "kind": "dialog",
+        "title": "导入席位",
+        "labels": [
+          "覆盖同名席位"
+        ],
+        "placeholders": [],
+        "buttons": [
+          {
+            "text": "单击或拖动文件到该区域以上传 XLS / XLSX",
+            "disabled": false
+          },
+          {
+            "text": "取消",
+            "disabled": false
+          },
+          {
+            "text": "确定",
+            "disabled": true
+          }
+        ],
+        "text": "导入席位 Excel 文件 单击或拖动文件到该区域以上传 XLS / XLSX 覆盖同名席位 模板包含席位名称、唯一标识、描述等列。请先下载模板填写后再上传。 取消 确定"
+      },
+      "closed": true
+    }
+  ],
+  "ok": true
+}

@@ -1,9 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Activity, Plus } from 'lucide-react'
+import { FileArchive } from 'lucide-react'
 import { api, errorMessage } from '@/lib/api'
-import { formatDate } from '@/lib/format'
 import type { ServiceItem } from '@/types'
 import { DataTable, type Column } from '@/components/DataTable'
 import { AreaTrend } from '@/components/charts'
@@ -11,14 +10,13 @@ import { DateTimeRangePicker } from '@/components/DateTimeRangePicker'
 import { ActionMenu, Button, Drawer, Field, PageToolbar, Panel, Select, useConfirm } from '@/components/ui'
 import { toast } from '@/stores/toast'
 import { cn } from '@/lib/utils'
+import { HistoryLogModal } from '@/components/console/HistoryLogModal'
 
 const ServiceConsole = lazy(() =>
   import('@/components/console/ServiceConsole').then((module) => ({ default: module.ServiceConsole })),
 )
 
 const ServiceConfigPanel = lazy(() => import('@/pages/software/ServiceConfigPage'))
-
-const BASE_TYPE = 1
 
 const MONITOR_RANGES = [
   { key: 'ONE_HOURS', label: '最近1小时' },
@@ -132,13 +130,22 @@ function imageOf(service: ServiceItem) {
   return service.deployment?.spec?.template?.spec?.containers?.[0]?.image || '—'
 }
 
+// 厂商镜像展示：仓库:tag-arm64/--（保留 tag 内的架构后缀，尾部补 /--）
 function imageShort(service: ServiceItem) {
-  return (service.deployment?.spec?.template?.spec?.containers ?? [])
-    .map((container) => {
-      const parts = (container.image || '').split('/')
-      return parts[1] || parts[2] ? `${parts[1] || '--'}/${parts[2] || '--'}` : '--'
-    })
-    .join(',')
+  const images = (service.deployment?.spec?.template?.spec?.containers ?? []).map((container) => {
+    const last = (container.image || '').split('/').pop()
+    return last ? `${last}/--` : '--'
+  })
+  return images.length ? images.join(',') : '--'
+}
+
+// 厂商基础服务列表的时间精确到秒
+function formatDateTime(value?: string | number | null) {
+  if (value === undefined || value === null || value === '') return '--'
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return '--'
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`
 }
 
 function statusOf(service: ServiceItem) {
@@ -151,7 +158,7 @@ function statusOf(service: ServiceItem) {
   return { label: '已停止', tone: 'text-mute', ready, desired }
 }
 
-export default function BaseServicesPage() {
+export default function BaseServicesPage({ type = 2 }: { type?: number }) {
   const queryClient = useQueryClient()
   const confirm = useConfirm()
   const navigate = useNavigate()
@@ -159,6 +166,7 @@ export default function BaseServicesPage() {
     service: string
     mode: 'history' | 'logs' | 'terminal'
   } | null>(null)
+  const [historyTarget, setHistoryTarget] = useState<string | null>(null)
   const [versionTarget, setVersionTarget] = useState<ServiceItem | null>(null)
   const [versionImage, setVersionImage] = useState('')
   const [versionTag, setVersionTag] = useState('')
@@ -173,10 +181,10 @@ export default function BaseServicesPage() {
   const [configTarget, setConfigTarget] = useState<ServiceItem | null>(null)
 
   const query = useQuery({
-    queryKey: ['base-services'],
+    queryKey: ['base-services', type],
     queryFn: () =>
       api.get<{ services?: ServiceItem[]; total?: number; count?: number }>('/v1/service/gaop', {
-        type: BASE_TYPE,
+        type,
         page: 1,
         size: 50,
         keyword: '',
@@ -219,7 +227,7 @@ export default function BaseServicesPage() {
       if (!versionTarget) throw new Error('未选择服务')
       if (!versionImage.trim() || !versionTag.trim()) throw new Error('请填写镜像与版本')
       return api.put('/v1/service/rollingUpdate', {
-        name: serviceName(versionTarget),
+        name: k8sName(versionTarget),
         version: `${versionImage.trim()}:${versionTag.trim()}`,
         type: Number(versionStrategy),
       })
@@ -235,7 +243,7 @@ export default function BaseServicesPage() {
   const monitorQuery = useQuery({
     queryKey: [
       'base-service-monitor',
-      monitorTarget ? serviceName(monitorTarget) : '',
+      monitorTarget ? k8sName(monitorTarget) : '',
       monitorCustom ? `${monitorStart}~${monitorEnd}` : monitorRange,
     ],
     queryFn: () =>
@@ -244,14 +252,14 @@ export default function BaseServicesPage() {
         monitorCustom
           ? {
               namespace: monitorTarget?.service?.metadata?.namespace || 'gaop-namespace',
-              name: monitorTarget ? serviceName(monitorTarget) : '',
+              name: monitorTarget ? k8sName(monitorTarget) : '',
               queryTimeType: false,
               start: monitorStart ? new Date(monitorStart).toISOString() : undefined,
               end: monitorEnd ? new Date(monitorEnd).toISOString() : undefined,
             }
           : {
               namespace: monitorTarget?.service?.metadata?.namespace || 'gaop-namespace',
-              name: monitorTarget ? serviceName(monitorTarget) : '',
+              name: monitorTarget ? k8sName(monitorTarget) : '',
               queryTimeType: true,
               timeType: monitorRange,
             },
@@ -343,6 +351,7 @@ export default function BaseServicesPage() {
       header: '序号',
       width: 80,
       align: 'center',
+      fixed: 'left',
       cell: (_row, index) => <span className="text-[14px] text-ink">{index + 1}</span>,
     },
     {
@@ -350,13 +359,16 @@ export default function BaseServicesPage() {
       header: '服务名称',
       width: 120,
       align: 'center',
+      fixed: 'left',
+      tooltip: true,
       cell: (row) => <span className="text-[14px] text-ink">{serviceLabel(row)}</span>,
     },
     {
       key: 'key',
       header: '服务标识',
-      width: 120,
+      width: type === 1 ? 164.1 : 177.3,
       align: 'center',
+      tooltip: true,
       cell: (row) => <span className="text-[14px] text-ink">{k8sName(row)}</span>,
     },
     {
@@ -384,6 +396,7 @@ export default function BaseServicesPage() {
       header: '镜像',
       width: 350,
       align: 'center',
+      tooltip: true,
       cell: (row) => <span className="mx-auto block max-w-[330px] truncate text-[14px] text-ink">{imageShort(row)}</span>,
     },
     {
@@ -391,24 +404,23 @@ export default function BaseServicesPage() {
       header: '创建时间',
       width: 180,
       align: 'center',
+      tooltip: true,
       cell: (row) => (
         <span className="whitespace-nowrap text-[14px] text-ink">
-          {row.deployment?.metadata?.creationTimestamp
-            ? formatDate(row.deployment.metadata.creationTimestamp, true)
-            : '--'}
+          {formatDateTime(row.deployment?.metadata?.creationTimestamp)}
         </span>
       ),
     },
     {
       key: 'updated',
-      header: '更新时间',
+      header: '版本更新时间',
       width: 120,
       align: 'center',
       cell: (row) => {
         const stamp = row.deployment?.spec?.template?.metadata?.annotations?.['gaop/updateTimestamp']
         return (
           <span className="whitespace-nowrap text-[14px] text-ink">
-            {stamp ? formatDate(Number(stamp), true) : '--'}
+            {formatDateTime(stamp ? Number(stamp) : null)}
           </span>
         )
       },
@@ -457,7 +469,7 @@ export default function BaseServicesPage() {
                 { label: '版本切换', onSelect: () => openVersion(row) },
                 {
                   label: '历史日志',
-                  onSelect: () => setConsoleState({ service: k8sName(row), mode: 'history' }),
+                  onSelect: () => setHistoryTarget(k8sName(row)),
                 },
                 { label: '实时日志', onSelect: () => setConsoleState({ service: k8sName(row), mode: 'logs' }) },
                 { label: '终端登录', onSelect: () => setConsoleState({ service: k8sName(row), mode: 'terminal' }) },
@@ -474,9 +486,15 @@ export default function BaseServicesPage() {
   return (
     <div>
       <PageToolbar>
-        <Button size="sm" variant="signal" onClick={() => navigate('/mirror/group')}>
-          <Plus size={12} /> 服务镜像组
-        </Button>
+        {type === 1 && (
+          <Button
+            size="sm"
+            variant="primary"
+            onClick={() => navigate('/ops/base-service/images/system_containers')}
+          >
+            <FileArchive size={11} /> 系统镜像组
+          </Button>
+        )}
       </PageToolbar>
 
       <Panel bodyClassName="p-0">
@@ -485,9 +503,10 @@ export default function BaseServicesPage() {
           rows={services}
           rowKey={(row) => k8sName(row)}
           loading={query.isLoading}
-          pageSize={12}
-          emptyTitle="暂无框架服务"
-          emptyDescription="未检测到平台基础组件，或当前账户无权查看。"
+          pageSize={10}
+          scrollBodyHeight="auto"
+          emptyTitle="暂无基础服务"
+          emptyDescription="未检测到基础服务，或当前账户无权查看。"
         />
       </Panel>
 
@@ -555,7 +574,9 @@ export default function BaseServicesPage() {
       <Drawer
         open={!!monitorTarget}
         onOpenChange={(open) => !open && setMonitorTarget(null)}
+        kicker="SERVICE / MONITORING"
         title={monitorTarget ? `${serviceName(monitorTarget)} 资源监控` : '服务监控'}
+        description="按 Pod 展示 CPU、内存、网络与磁盘 IO 趋势。指标来自 Prometheus，采样间隔约 1 分钟。"
         width={920}
         footer={
           <Button size="sm" onClick={() => setMonitorTarget(null)}>
@@ -563,9 +584,14 @@ export default function BaseServicesPage() {
           </Button>
         }
       >
-        <div className="mb-4 flex flex-wrap items-center">
+        <div className="mb-4 flex flex-wrap items-center gap-2">
+          <span className="text-[14px] text-ink-3">时间范围：</span>
           <button
-            onClick={() => setMonitorCustom(true)}
+            onClick={() => {
+              setMonitorCustom(true)
+              setMonitorStart('')
+              setMonitorEnd('')
+            }}
             className={cn(
               'inline-flex h-7 items-center border px-3 text-[14px] transition-colors',
               monitorCustom ? 'border-signal bg-[#1670c2] text-white' : 'border-[#2f6fa8] text-ink-3 hover:text-ink',
@@ -596,6 +622,8 @@ export default function BaseServicesPage() {
             <DateTimeRangePicker
               start={monitorStart}
               end={monitorEnd}
+              startPlaceholder="起始时间"
+              endPlaceholder="结束时间"
               className="w-[380px]"
               onChange={(start, end) => {
                 setMonitorStart(start)
@@ -616,31 +644,34 @@ export default function BaseServicesPage() {
               onChange={setMonitorPod}
             />
           </div>
-          <div className="flex border border-line">
-            {(
-              [
-                { key: '1', label: '合并显示' },
-                { key: '2', label: '单独显示' },
-              ] as const
-            ).map((item) => (
-              <button
-                key={item.key}
-                onClick={() => setMonitorMode(item.key)}
-                className={cn(
-                  'px-3 py-1 text-[14px] transition-colors',
-                  monitorMode === item.key ? 'bg-[#1670c2] text-white' : 'text-ink-3 hover:text-ink',
-                )}
-              >
-                {item.label}
-              </button>
-            ))}
+          <div className="flex items-center gap-2">
+            <span className="text-[14px] text-ink-3">展示方式：</span>
+            <div className="flex border border-line">
+              {(
+                [
+                  { key: '1', label: '合并显示' },
+                  { key: '2', label: '单独显示' },
+                ] as const
+              ).map((item) => (
+                <button
+                  key={item.key}
+                  onClick={() => setMonitorMode(item.key)}
+                  className={cn(
+                    'px-3 py-1 text-[14px] transition-colors',
+                    monitorMode === item.key ? 'bg-[#1670c2] text-white' : 'text-ink-3 hover:text-ink',
+                  )}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
         <div className="mb-3 text-[14px] text-ink-3">时间间隔：1 分钟</div>
         {monitorCustom && (!monitorStart || !monitorEnd) ? (
-          <div className="py-10 text-center text-[14px] text-mute">请选择起止时间</div>
+          <div className="py-10 text-center text-[12px] text-mute">请选择起止时间</div>
         ) : monitorQuery.isLoading ? (
-          <div className="py-10 text-center text-[14px] text-mute">正在采集服务指标…</div>
+          <div className="py-10 text-center text-[12px] text-mute">正在采集服务指标…</div>
         ) : monitorQuery.data &&
           !monitorQuery.data.cpu?.length &&
           !monitorQuery.data.memory?.length &&
@@ -648,30 +679,27 @@ export default function BaseServicesPage() {
           !monitorQuery.data.outboundNetwork?.length &&
           !monitorQuery.data.diskReadIo?.length &&
           !monitorQuery.data.diskWriteIo?.length ? (
-          <div className="py-10 text-center text-[14px] text-mute">该时间范围内暂无监控数据</div>
+          <div className="py-10 text-center text-[12px] text-mute">该时间范围内暂无监控数据</div>
         ) : (
           <div className="space-y-5">
             <div>
-              <div className="mb-2 text-[14px] text-ink-3">CPU 使用量（m）</div>
+              <div className="label mb-2">CPU 使用量（m）</div>
               <AreaTrend series={cpuSeries} height={170} unit=" m" />
             </div>
             <div>
-              <div className="mb-2 text-[14px] text-ink-3">内存使用量（MB）</div>
+              <div className="label mb-2">内存使用量（MB）</div>
               <AreaTrend series={memorySeries} height={170} unit=" MB" />
             </div>
             <div>
-              <div className="mb-2 text-[14px] text-ink-3">网络吞吐（KB/s）</div>
+              <div className="label mb-2">网络吞吐（KB/s）</div>
               <AreaTrend series={networkSeries} height={170} unit=" KB/s" />
             </div>
             <div>
-              <div className="mb-2 text-[14px] text-ink-3">磁盘 IO（KB/s）</div>
+              <div className="label mb-2">磁盘 IO（KB/s）</div>
               <AreaTrend series={diskSeries} height={170} unit=" KB/s" />
             </div>
           </div>
         )}
-        <div className="mono mt-3 flex items-center gap-2 text-[12px] text-mute">
-          <Activity size={11} /> 指标来自 Prometheus，采样间隔约 1 分钟。
-        </div>
       </Drawer>
 
       {configTarget && (
@@ -680,7 +708,13 @@ export default function BaseServicesPage() {
         </Suspense>
       )}
 
-      <Suspense fallback={null}>
+            <HistoryLogModal
+        open={!!historyTarget}
+        serviceName={historyTarget || ''}
+        onClose={() => setHistoryTarget(null)}
+      />
+
+<Suspense fallback={null}>
         <ServiceConsole
           open={!!consoleState}
           serviceName={consoleState?.service || ''}

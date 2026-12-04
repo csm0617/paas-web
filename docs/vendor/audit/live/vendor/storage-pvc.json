@@ -1,0 +1,99 @@
+{
+  "id": "storage-pvc",
+  "route": "/storage/persistent-volume-claim",
+  "env": "vendor",
+  "requestedUrl": "http://172.16.209.170/gaop/storage/persistent-volume-claim",
+  "capturedAt": "2026-11-25T15:33:37.482Z",
+  "httpStatus": 200,
+  "finalUrl": "http://172.16.209.170/gaop/storage/persistent-volume-claim",
+  "blockingModal": null,
+  "url": "http://172.16.209.170/gaop/storage/persistent-volume-claim",
+  "title": "持久卷申领",
+  "heading": "",
+  "mainRect": {
+    "x": 200,
+    "y": 132,
+    "width": 1240,
+    "height": 768
+  },
+  "headerCount": 6,
+  "headers": [
+    {
+      "text": "序号",
+      "width": 175.7,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "名称",
+      "width": 263.5,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "申领卷",
+      "width": 263.5,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "状态",
+      "width": 263.5,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "创建时间",
+      "width": 263.7,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "",
+      "width": 8,
+      "align": "center",
+      "fixed": false
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 132,
+      "colCount": 6,
+      "rowCount": 0,
+      "header": [
+        "序号",
+        "名称",
+        "申领卷",
+        "状态",
+        "创建时间",
+        ""
+      ]
+    },
+    {
+      "index": 1,
+      "top": 162,
+      "colCount": 5,
+      "rowCount": 0,
+      "header": []
+    }
+  ],
+  "tableCount": 2,
+  "tableTop": 132,
+  "rowCount": 0,
+  "empty": true,
+  "toolbarButtons": [],
+  "allButtons": [],
+  "tabs": [],
+  "inputs": [],
+  "modals": [],
+  "pageText": "序号 名称 申领卷 状态 创建时间 暂无数据",
+  "textLength": 17,
+  "menuItems": [
+    "本地存储",
+    "持久卷",
+    "持久卷申领"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

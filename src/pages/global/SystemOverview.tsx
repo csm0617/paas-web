@@ -1,30 +1,124 @@
-import { useMutation, useQuery } from '@tanstack/react-query'
-import { ArrowUpRight, Plus, RefreshCw, RotateCw, Scale, Server, Cpu, MemoryStick, Boxes } from 'lucide-react'
-import { useEffect, useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query'
+import { ChevronLeft, ChevronRight, Plus, RefreshCw, RotateCw, Scale, Settings, SquareTerminal } from 'lucide-react'
+import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { api, errorMessage } from '@/lib/api'
 import {
   formatNumber,
-  formatPercent,
   nodeAddress,
   nodeCapacityCpu,
   nodeCapacityMemMiB,
-  nodePodCapacity,
   nodeReady,
   parseMilliCores,
   parseMemoryKb,
 } from '@/lib/format'
 import type { ClusterSummary, CockpitData, NodesResponse, NodeSummary } from '@/types'
-import { AreaTrend, Donut, RingGauge, Sparkline } from '@/components/charts'
-import { Badge, Button, Drawer, KV, Meter, Modal, PageHeader, Panel, StatusDot, TabStrip } from '@/components/ui'
+import { ActionMenu, Badge, Button, Modal, TabStrip, Tip, useConfirm } from '@/components/ui'
+import { NodeMonitorDrawer } from '@/pages/global/NodeMonitorDrawer'
+import { AddNodeDrawer } from '@/components/node/AddNodeDrawer'
+import { NodeAlertSettingModal } from '@/components/node/NodeAlertSettingModal'
+import { LogExpiryModal } from '@/components/LogExpiryModal'
+import { useCellTip } from '@/components/DataTable'
 import { toast } from '@/stores/toast'
 import { cn } from '@/lib/utils'
 
-interface Consumption {
-  [node: string]: {
+const NodeTerminalModal = lazy(() =>
+  import('@/components/console/NodeTerminalModal').then((module) => ({ default: module.NodeTerminalModal })),
+)
+
+interface LokiAssertInfo {
+  lokiPodStatus?: boolean
+  deleteStatus?: boolean
+  logRetainDay?: number
+  logRetainMaxDay?: number
+  logRetainDayStatus?: string
+  logMaxMemoryStatus?: string
+  logMaxMemory?: number
+  totalMemory?: number
+}
+
+interface Consumption {  [node: string]: {
     limits?: { cpu?: string; memory?: string }
     requests?: { cpu?: string; memory?: string }
   }
+}
+
+interface NodeUsageEntry {
+  name?: string
+  data?: number
+  alert?: boolean
+}
+
+interface NodeUsage {
+  cpuUsage?: NodeUsageEntry[]
+  memoryUsage?: NodeUsageEntry[]
+  diskUsage?: NodeUsageEntry[]
+}
+
+interface NodeDiskEntry {
+  name?: string
+  size?: number
+}
+
+interface FileStorageItem {
+  ip?: string
+  totalSize?: number
+  freeSize?: number
+  percentMemoryLeft?: number
+  status?: number
+  group?: string
+}
+
+interface ServiceStatusDeployment {
+  metadata?: { name?: string }
+  spec?: { replicas?: number }
+  status?: { readyReplicas?: number; replicas?: number }
+}
+
+interface ServiceStatusData {
+  sysInfo?: Record<string, { version?: string; status?: string | null }>
+  appstatus?: { deployments?: ServiceStatusDeployment[] }
+}
+
+const FILE_STORAGE_URL = 'http://172.16.209.170:19527/v1/pub/file/storage'
+
+function QuestionIcon({ tip }: { tip: ReactNode }) {
+  return (
+    <Tip content={tip} clickable>
+      <button
+        type="button"
+        aria-label={typeof tip === 'string' ? tip : '说明'}
+        className="ml-1 inline-flex h-3 w-3 flex-none cursor-pointer items-center justify-center align-[-1px] transition-colors hover:text-signal"
+      >
+        <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden className="h-3 w-3 flex-none">
+          <circle cx="8" cy="8" r="6.6" fill="none" stroke="currentColor" strokeWidth="1.2" />
+          <path
+            d="M6.2 6.1a1.9 1.9 0 1 1 2.4 2.2c-.4.2-.6.5-.6.9v.3"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.2"
+            strokeLinecap="round"
+          />
+          <circle cx="8" cy="11.4" r="0.75" fill="currentColor" />
+        </svg>
+      </button>
+    </Tip>
+  )
+}
+
+function CheckCircleIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden className="flex-none">
+      <circle cx="8" cy="8" r="7" fill="#33b867" />
+      <path
+        d="M4.6 8.2l2.2 2.2 4.6-4.9"
+        fill="none"
+        stroke="#fff"
+        strokeWidth="1.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  )
 }
 
 interface BalancePod {
@@ -43,16 +137,28 @@ function nodeIp(node: NodesResponse['nodes']['nodes'][number]) {
   return nodeAddress(node)
 }
 
-function isReady(node: NodesResponse['nodes']['nodes'][number]) {
-  return nodeReady(node)
+function fullDate(value?: string | null) {
+  if (!value) return '—'
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return '—'
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(
+    date.getMinutes(),
+  )}:${pad(date.getSeconds())}`
 }
 
 export default function SystemOverviewPage() {
-  const navigate = useNavigate()
-  const [selected, setSelected] = useState<string | null>(null)
+  const queryClient = useQueryClient()
+  const confirm = useConfirm()
+  const [selected, setSelected] = useState<string[]>([])
+  const [page, setPage] = useState(1)
   const [balanceOpen, setBalanceOpen] = useState(false)
   const [balanceNode, setBalanceNode] = useState('')
   const [balanceSelected, setBalanceSelected] = useState<string[]>([])
+  const [monitorNode, setMonitorNode] = useState('')
+  const [terminalNode, setTerminalNode] = useState<{ host: string; name: string } | null>(null)
+  const [addNodeOpen, setAddNodeOpen] = useState(false)
+  const [alertNodeName, setAlertNodeName] = useState('')
 
   const nodesQuery = useQuery({
     queryKey: ['nodes'],
@@ -78,6 +184,27 @@ export default function SystemOverviewPage() {
     queryKey: ['node-consumption'],
     queryFn: () => api.get<Consumption>('/cloud/nodes/resource-consumption'),
     refetchInterval: 30_000,
+  })
+  const serviceStatusQuery = useQuery({
+    queryKey: ['service-status'],
+    queryFn: () => api.get<ServiceStatusData>('/v1/pub/serviceStatus'),
+    refetchInterval: 30_000,
+  })
+  const lokiStatusQuery = useQuery({
+    queryKey: ['system-loki-status'],
+    queryFn: () => api.get<LokiAssertInfo>('/loki/logs/getLogsAssertInfo'),
+    refetchInterval: 30_000,
+  })
+  const fileStorageQuery = useQuery({
+    queryKey: ['file-storage'],
+    queryFn: async () => {
+      const response = await fetch(FILE_STORAGE_URL)
+      if (!response.ok) throw new Error(`HTTP ${response.status}`)
+      const payload = (await response.json()) as { code?: number; data?: FileStorageItem[] }
+      return payload.data ?? []
+    },
+    retry: false,
+    refetchInterval: 60_000,
   })
   const balanceQuery = useQuery({
     queryKey: ['balance-pods'],
@@ -107,115 +234,259 @@ export default function SystemOverviewPage() {
   })
 
   const nodes = nodesQuery.data?.nodes?.nodes ?? []
-  const summary = summaryQuery.data
+  // 终端登录与厂商一致：当前页弹窗打开，不跳转到主机服务页
+  function openTerminal(nodeName: string) {
+    const node = nodes.find((item) => item.objectMeta.name === nodeName)
+    if (!node) {
+      toast.info('未找到节点', '请刷新节点列表后重试')
+      return
+    }
+    setTerminalNode({ host: nodeIp(node), name: nodeName })
+  }
+
+  // 与厂商一致：节点重启在本页确认后下发，不跳转主机服务页
+  const restartNodeMutation = useMutation({
+    mutationFn: (master: boolean) =>
+      api.post('/v1/pub/restartServer', undefined, { worker: !master, master }),
+    onSuccess: () => {
+      toast.success('节点组件重启指令已下发', '操作由平台在节点侧异步执行，请关注节点状态变化')
+      queryClient.invalidateQueries({ queryKey: ['nodes'] })
+    },
+    onError: (error) => toast.error('操作失败', errorMessage(error)),
+  })
+
+  async function restartNode(nodeName: string) {
+    const node = nodes.find((item) => item.objectMeta.name === nodeName)
+    if (!node) {
+      toast.info('未找到节点', '请刷新节点列表后重试')
+      return
+    }
+    const master = node.objectMeta.labels?.['node-role.kubernetes.io/control-plane'] !== undefined
+    const ok = await confirm({
+      title: `您确定要重启节点${nodeIp(node)}？`,
+      description: '重启节点组件期间，该节点上的服务可能短暂不可用。',
+      confirmText: '确定',
+    })
+    if (ok) restartNodeMutation.mutate(master)
+  }
+
+  // 行内「更多」与厂商保持一致：删除节点 / 重启文件系统
+  const removeNodeMutation = useMutation({
+    mutationFn: ({ name, ip }: { name: string; ip: string }) =>
+      api.post('/v1/pub/uninstallNode', undefined, { nodeName: name, ip }),
+    onSuccess: () => {
+      toast.success('节点删除指令已下发', '平台将从集群中移除该节点，请关注节点列表变化')
+      queryClient.invalidateQueries({ queryKey: ['nodes'] })
+    },
+    onError: (error) => toast.error('删除失败', errorMessage(error)),
+  })
+
+  const restartFileSystemMutation = useMutation({
+    mutationFn: (ip: string) => api.post('/v1/pub/restartFdfs', [ip]),
+    onSuccess: () => toast.success('文件系统重启指令已下发'),
+    onError: (error) => toast.error('操作失败', errorMessage(error)),
+  })
+
+  async function removeNode(nodeName: string) {
+    const node = nodes.find((item) => item.objectMeta.name === nodeName)
+    if (!node) return
+    const ok = await confirm({
+      title: `删除节点 ${nodeName}？`,
+      description: '删除会移除该节点上的平台组件并从集群中删除节点，操作不可撤销。',
+      danger: true,
+      confirmText: '删除',
+    })
+    if (ok) removeNodeMutation.mutate({ name: nodeName, ip: nodeIp(node) })
+  }
+
+  async function restartFileSystem(nodeName: string) {
+    const node = nodes.find((item) => item.objectMeta.name === nodeName)
+    if (!node) {
+      toast.info('未找到节点', '请刷新节点列表后重试')
+      return
+    }
+    const ok = await confirm({
+      title: `重启节点${nodeIp(node)}的文件系统？`,
+      description: '将重启该节点的文件存储服务，期间文件读写可能短暂中断。',
+      confirmText: '重启',
+    })
+    if (ok) restartFileSystemMutation.mutate(nodeIp(node))
+  }
+
   const nodeSummary = nodeSummaryQuery.data
   const cockpit = cockpitQuery.data
   const consumption = consumptionQuery.data
 
-  const cpuSeries = useMemo(() => {
-    const node = cockpit?.nodeInfo?.[0]
-    return (node?.nodeCpu ?? []).slice(-30).map((point) => ({
-      label: new Date(point.timestamp).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' }),
-      value: Number(point.floatValue ?? point.value) * 100,
-    }))
-  }, [cockpit])
+  const pageSize = 10
+  const totalPages = Math.max(1, Math.ceil(nodes.length / pageSize))
+  const currentPage = Math.min(page, totalPages)
+  const pageNodes = nodes.slice((currentPage - 1) * pageSize, currentPage * pageSize)
 
-  const memSeries = useMemo(() => {
-    const node = cockpit?.nodeInfo?.[0]
-    return (node?.nodeMemory ?? []).slice(-30).map((point) => ({
-      label: new Date(point.timestamp).toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' }),
-      value: Number(point.floatValue ?? point.value) * 100,
-    }))
-  }, [cockpit])
+  const usageQueries = useQueries({
+    queries: pageNodes.map((node) => {
+      const nodeName = node.objectMeta.name
+      return {
+        queryKey: ['node-usage', nodeName],
+        queryFn: () => api.get<NodeUsage>('/v1/pub/nodeUsage', { nodeName }),
+        refetchInterval: 20_000,
+      }
+    }),
+  })
+  const diskQueries = useQueries({
+    queries: pageNodes.map((node) => {
+      const nodeName = node.objectMeta.name
+      return {
+        queryKey: ['node-disk', nodeName],
+        queryFn: () => api.get<NodeDiskEntry[]>('/v1/pub/nodeDisk', { nodeName }),
+        refetchInterval: 30_000,
+      }
+    }),
+  })
 
-  const trend = useMemo(() => {
-    const source = cpuSeries.length ? cpuSeries : [{ label: '—', value: 0 }]
-    return source.map((point, index) => ({
-      label: point.label,
-      value: point.value,
-      mem: memSeries[index]?.value ?? 0,
-    }))
-  }, [cpuSeries, memSeries])
-
-  const podPhases = summary?.static?.pod ?? {}
-  const podSegments = [
-    { label: 'Running', value: podPhases.Running ?? 0, color: 'var(--color-ok)' },
-    { label: 'Pending', value: podPhases.Pending ?? 0, color: 'var(--color-warn)' },
-    { label: 'Failed', value: podPhases.Failed ?? 0, color: 'var(--color-signal)' },
-    { label: 'Succeeded', value: podPhases.Succeeded ?? 0, color: 'var(--color-info)' },
-    { label: 'Unknown', value: podPhases.Unknown ?? 0, color: 'var(--color-line-strong)' },
-  ].filter((segment) => segment.value > 0)
-
-  const podTotal = podSegments.reduce((sum, item) => sum + item.value, 0)
-  const podCountFallback = (nodesQuery.data?.pod_count ?? []).reduce((sum, item) => sum + (item.count ?? item.podCount ?? 0), 0)
-  const healthRate = cockpit?.podHealthRateInfo?.normalRate ?? null
-  const harbor = cockpit?.harborInfo
-
-  const cpuValue = summary?.dynamic?.useRate?.cpu ?? nodeSummary?.cpu?.[0]?.used ?? null
-  const memValue = summary?.dynamic?.useRate?.mem ?? nodeSummary?.memory?.[0]?.used ?? null
-  const cpuAlloc = summary?.static?.resource
-    ? (summary.static.resource.allocatedCPU / Math.max(1, summary.static.resource.cupSum)) * 100
-    : null
-  const memAlloc = summary?.static?.resource
-    ? (summary.static.resource.allocatedMemByKB / Math.max(1, summary.static.resource.memSumByKB)) * 100
-    : null
   const readyNodes = nodes.filter((node) => nodeReady(node)).length
   const metricsDegraded = nodeSummaryQuery.isError || summaryQuery.isError || cockpitQuery.isError
 
-  const selectedNode = nodes.find((node) => node.objectMeta.name === selected)
-  const selectedIp = selectedNode ? nodeIp(selectedNode) : ''
-  const selectedPods = cockpit?.podHealthRateInfo?.podHealthRateList?.find((n) => n.nodeName === selected)
+  const nodeTotal = nodeSummary?.nodeInfo?.total ?? nodes.length
+  const healthyTotal = nodeSummary?.nodeInfo?.health ?? readyNodes
+  const unhealthyTotal = nodeSummary?.nodeInfo?.unhealth ?? Math.max(0, nodeTotal - healthyTotal)
 
-  const lastUpdated = new Date().toLocaleTimeString('zh-CN', { hour12: false })
+  const deployments = serviceStatusQuery.data?.appstatus?.deployments ?? []
+  const sysInfo = serviceStatusQuery.data?.sysInfo
+  const storage = fileStorageQuery.data?.[0]
+
+  function deploymentStatus(name: string): boolean | null {
+    const deployment = deployments.find((item) => item.metadata?.name === name)
+    if (!deployment) return null
+    const desired = deployment.spec?.replicas ?? 0
+    const ready = deployment.status?.readyReplicas ?? 0
+    return desired > 0 && ready >= desired
+  }
+  function deploymentByKeyword(keyword: string): boolean | null {
+    const deployment = deployments.find((item) =>
+      (item.metadata?.name ?? '').toLowerCase().includes(keyword),
+    )
+    if (!deployment) return null
+    const desired = deployment.spec?.replicas ?? 0
+    const ready = deployment.status?.readyReplicas ?? 0
+    return desired > 0 && ready >= desired
+  }
+  function sysStatus(key: string): boolean | null {
+    const status = sysInfo?.[key]?.status
+    if (!status) return null
+    return status === 'Running'
+  }
+  function fileStorageStatus(): boolean | null {
+    const deployment = deploymentStatus('gaop-fdfs')
+    if (deployment !== true) return deployment
+    return storage ? storage.status === 7 : null
+  }
+  const lokiStatus = lokiStatusQuery.data?.lokiPodStatus
+
+  const statusGroups = [
+    {
+      title: '系统状态',
+      twoColumn: true,
+      items: [
+        { label: 'k8s', ok: sysStatus('k8s') },
+        { label: 'dns', ok: sysStatus('dns') },
+        { label: 'logging（日志）', ok: typeof lokiStatus === 'boolean' ? lokiStatus : null },
+        { label: 'monitor（监控）', ok: sysStatus('monitor') ?? (sysInfo?.monitor?.version ? true : null) },
+        { label: 'apiserver', ok: sysStatus('apiserver') },
+        { label: 'etcd', ok: sysStatus('etcd') },
+        { label: '框架后端', ok: deploymentStatus('gaop-be') },
+        { label: '框架前端', ok: deploymentStatus('gaop-web') },
+        { label: '框架数据库', ok: deploymentStatus('gaop-mysql') },
+        { label: '网关', ok: deploymentStatus('gaop-gateway-auth') },
+        { label: '框架redis', ok: deploymentStatus('gaop-redis') },
+      ],
+    },
+    {
+      title: '基础服务状态',
+      twoColumn: false,
+      items: [
+        { label: '业务数据库', ok: deploymentByKeyword('business') ?? false },
+        { label: '镜像服务', ok: deploymentStatus('gaop-image-uploader') ?? false },
+        { label: '文件存储', ok: fileStorageStatus() ?? false },
+        { label: '业务redis', ok: deploymentStatus('redis') ?? false },
+        { label: 'kafka', ok: deploymentStatus('kafka') ?? false },
+      ],
+    },
+  ]
+  const statusMeta = (ok: boolean | null) =>
+    ok === null
+      ? { text: '未知', color: '#6f8aa5' }
+      : ok
+        ? { text: '正常', color: '#33b867' }
+        : { text: '异常', color: '#f85a59' }
+  const renderStatusItem = (item: { label: string; ok: boolean | null }) => {
+    const meta = statusMeta(item.ok)
+    return (
+      <div key={item.label} className="flex items-center justify-between border-b border-line/60 py-2 leading-[20px] last:border-0">
+        <span className="text-[14px] text-ink-3">{item.label}</span>
+        <span className="flex items-center gap-2">
+          <span className="h-1.5 w-1.5 flex-none rounded-full" style={{ backgroundColor: meta.color }} />
+          <span className="text-[14px]" style={{ color: meta.color }}>
+            {meta.text}
+          </span>
+        </span>
+      </div>
+    )
+  }
+
+  const selectedName = selected[0] ?? ''
+  const allChecked = pageNodes.length > 0 && pageNodes.every((node) => selected.includes(node.objectMeta.name))
+  const { cellTipProps, cellTipLayer } = useCellTip()
 
   return (
-    <div>
-      <PageHeader
-        index="01 / 01"
-        en="GLOBAL · SYSTEM OVERVIEW"
-        title="系统总览"
-        description="集群、节点与核心服务的实时运行态势。数据由平台网关与 Prometheus 采集，自动刷新周期 20 秒。"
-        meta={
-          <>
-            <span className="flex items-center gap-1.5">
-              <StatusDot tone={metricsDegraded ? 'warn' : 'ok'} pulse />
-              <span className="mono text-[12px] tracking-widest text-ink-3">
-                {metricsDegraded ? 'TELEMETRY DEGRADED' : 'TELEMETRY ONLINE'}
-              </span>
-            </span>
-            <span className="mono text-[12px] tracking-widest text-mute">最后刷新 {lastUpdated}</span>
-            <span className="mono text-[12px] tracking-widest text-mute">CLUSTER / {platformName()}</span>
-          </>
-        }
-        actions={
-          <>
-            <Button
-              size="sm"
-              onClick={() => {
-                nodesQuery.refetch()
-                summaryQuery.refetch()
-                nodeSummaryQuery.refetch()
-                cockpitQuery.refetch()
-              }}
-              loading={nodesQuery.isFetching}
-            >
-              <RefreshCw size={11} /> 刷新数据
-            </Button>
-            <Button size="sm" onClick={() => navigate('/global/host-service?action=add')}>
-              <Plus size={11} /> 添加节点
-            </Button>
-            <Button size="sm" onClick={() => navigate('/global/host-service')}>
-              <Server size={11} /> 节点运维
-            </Button>
-            <Button size="sm" onClick={() => setBalanceOpen(true)}>
-              <Scale size={11} /> 资源均衡
-            </Button>
-            <Button size="sm" variant="primary" onClick={() => navigate('/global/cockpit')}>
-              运行驾驶舱 <ArrowUpRight size={11} />
-            </Button>
-          </>
-        }
-      />
+    <div className="global-page flex min-h-[calc(100vh-120px)] flex-col" {...cellTipProps}>
+      {cellTipLayer}
+      <div className="mb-[5px] flex flex-wrap items-center gap-x-5 gap-y-2 py-1 [&_.btn]:h-8 [&_.btn]:px-[15px]">
+        <span className="text-[14px] text-ink-3">
+          节点数量：<span className="text-ink">{nodeTotal}</span>
+        </span>
+        <span className="text-[14px] text-ink-3">
+          正常节点：<span className="text-ok">{healthyTotal}</span>
+        </span>
+        <span className="text-[14px] text-ink-3">
+          异常节点：<span className={unhealthyTotal > 0 ? 'text-signal' : 'text-ink'}>{unhealthyTotal}</span>
+        </span>
+        <div className="global-toolbar ml-auto flex flex-wrap items-center gap-2">
+          <Button size="sm" variant="primary" onClick={() => setAddNodeOpen(true)}>
+            <Plus size={11} /> 添加主机节点
+          </Button>
+          <Button
+            size="sm"
+            variant="primary"
+            onClick={() => {
+              if (!selectedName) {
+                toast.info('请先选择节点', '在表格中勾选目标节点后再打开终端')
+                return
+              }
+              openTerminal(selectedName)
+            }}
+          >
+            <SquareTerminal size={11} /> 终端登录
+          </Button>
+          <Button size="sm" variant="primary" onClick={() => setBalanceOpen(true)}>
+            <Scale size={11} /> 均衡
+          </Button>
+          <Button
+            size="sm"
+            variant="default"
+            disabled={!selectedName}
+            onClick={() => restartNode(selectedName)}
+          >
+            <RotateCw size={11} /> 节点重启
+          </Button>
+          <Button
+            size="sm"
+            variant="primary"
+            onClick={() => setAlertNodeName(selectedName || nodes[0]?.objectMeta.name || '')}
+          >
+            <Settings size={11} /> 节点告警设置
+          </Button>
+        </div>
+      </div>
 
       {metricsDegraded && (
         <div className="mb-4 flex flex-wrap items-center gap-3 border-l-2 border-warn bg-warn/[0.06] px-4 py-2.5">
@@ -236,475 +507,349 @@ export default function SystemOverviewPage() {
         </div>
       )}
 
-      {/* Stat strip */}
-      <section className="panel mb-4 grid grid-cols-2 divide-line md:grid-cols-4 md:divide-x">
-        <div className="px-4 py-4">
-          <div className="flex items-start justify-between">
-            <span className="label">节点健康 / NODES</span>
-            <Server size={13} className="text-mute" />
-          </div>
-          <div className="mt-2 flex items-baseline gap-1.5">
-            <span className="num text-[38px] leading-none text-ink">
-              {nodeSummary?.nodeInfo?.health ?? readyNodes}
-            </span>
-            <span className="num text-[18px] leading-none text-mute">/ {nodeSummary?.nodeInfo?.total ?? nodes.length}</span>
-          </div>
-          <div className="mt-3 flex items-center gap-2">
-            <Meter value={(readyNodes / Math.max(1, nodes.length)) * 100} />
-            <span className="mono text-[12px] text-ok">{readyNodes > 0 ? 'READY' : 'NO READY'}</span>
-          </div>
-        </div>
-
-        <div className="px-4 py-4">
-          <div className="flex items-start justify-between">
-            <span className="label">POD 运行 / PODS</span>
-            <Boxes size={13} className="text-mute" />
-          </div>
-          <div className="mt-2 flex items-baseline gap-1.5">
-            <span className="num text-[38px] leading-none text-ink">
-              {summary ? (podPhases.Running ?? '—') : podCountFallback || '—'}
-            </span>
-            <span className="num text-[18px] leading-none text-mute">/ {summary ? podTotal || '—' : podCountFallback || '—'}</span>
-          </div>
-          <div className="mt-3 flex items-center gap-1.5">
-            {podSegments.map((segment) => (
-              <span
-                key={segment.label}
-                className="h-1.5"
-                style={{ width: `${Math.max(4, (segment.value / Math.max(1, podTotal)) * 100)}%`, background: segment.color }}
-                title={`${segment.label} ${segment.value}`}
-              />
-            ))}
-            {!summary && (
-              <span className="mono text-[12px] tracking-widest text-mute">
-                {podCountFallback ? `${podCountFallback} PODS SCHEDULED` : 'POD METRICS UNAVAILABLE'}
-              </span>
-            )}
-          </div>
-        </div>
-
-        <div className="px-4 py-4">
-          <div className="flex items-start justify-between">
-            <span className="label">CPU 使用率 / CPU</span>
-            <Cpu size={13} className="text-mute" />
-          </div>
-          <div className="mt-2 flex items-end justify-between gap-2">
-            <div className="num text-[38px] leading-none text-ink">
-              {cpuValue === null ? '—' : formatNumber(cpuValue, 1)}
-              <span className="ml-0.5 text-[16px] text-mute">%</span>
-            </div>
-            {trend.length > 1 ? (
-              <Sparkline data={trend.map((point) => point.value)} width={96} height={30} color="var(--color-signal)" />
-            ) : (
-              <span className="mono text-[12px] tracking-widest text-mute">NO SAMPLE</span>
-            )}
-          </div>
-          <div className="mt-3 flex items-center justify-between">
-            <span className="mono text-[12px] text-mute">
-              {summary?.static?.resource
-                ? `ALLOC ${formatNumber(cpuAlloc ?? 0, 1)}% · ${formatNumber(summary.static.resource.cupSum, 1)} CORE`
-                : 'ALLOCATION DATA UNAVAILABLE'}
-            </span>
-          </div>
-        </div>
-
-        <div className="px-4 py-4">
-          <div className="flex items-start justify-between">
-            <span className="label">内存使用率 / MEMORY</span>
-            <MemoryStick size={13} className="text-mute" />
-          </div>
-          <div className="mt-2 flex items-end justify-between gap-2">
-            <div className="num text-[38px] leading-none text-ink">
-              {memValue === null ? '—' : formatNumber(memValue, 1)}
-              <span className="ml-0.5 text-[16px] text-mute">%</span>
-            </div>
-            {(memSeries.length ? memSeries : trend).length > 1 ? (
-              <Sparkline
-                data={(memSeries.length ? memSeries : trend).map((point) => point.value)}
-                width={96}
-                height={30}
-                color="var(--color-ink)"
-              />
-            ) : (
-              <span className="mono text-[12px] tracking-widest text-mute">NO SAMPLE</span>
-            )}
-          </div>
-          <div className="mt-3 flex items-center justify-between">
-            <span className="mono text-[12px] text-mute">
-              {summary?.static?.resource
-                ? `ALLOC ${formatNumber(memAlloc ?? 0, 1)}% · ${formatNumber(summary.static.resource.memSumByKB / 1024 / 1024, 1)} GB`
-                : 'ALLOCATION DATA UNAVAILABLE'}
-            </span>
-          </div>
-        </div>
-      </section>
-
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
-        {/* Node inventory */}
-        <Panel
-          className="xl:col-span-8"
-          kicker="NODE INVENTORY"
-          title="节点清单"
-          actions={
-            <span className="mono text-[12px] tracking-widest text-mute">
-              {nodes.length} NODES · {summary?.static?.node?.schedulable ?? '—'} SCHEDULABLE
-            </span>
-          }
-          bodyClassName="p-0"
-        >
-          <div className="table-scroll">
-            <table className="data-table min-w-max">
-              <thead>
-                <tr>
-                  <th>节点 / NODE</th>
-                  <th>地址</th>
-                  <th>CPU</th>
-                  <th>内存</th>
-                  <th>POD</th>
-                  <th>状态</th>
-                  <th />
-                </tr>
-              </thead>
-              <tbody>
-                {nodesQuery.isLoading &&
-                  Array.from({ length: 3 }).map((_, i) => (
-                    <tr key={i}>
-                      {Array.from({ length: 7 }).map((__, j) => (
-                        <td key={j}>
-                          <div className="h-3 animate-pulse bg-line/60" style={{ width: `${40 + j * 6}%` }} />
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                {nodes.map((node) => {
+      <section className="panel mt-4">
+        <div className="table-scroll">
+          <table className="data-table is-fixed-layout" style={{ width: '100%', minWidth: 1692 }}>
+            <thead>
+              <tr>
+                <th style={{ width: 32 }} className="pl-2 pr-0">
+                  <input
+                    type="checkbox"
+                    className="check"
+                    checked={allChecked}
+                    aria-label="全选"
+                    onChange={(event) => {
+                      const names = pageNodes.map((node) => node.objectMeta.name)
+                      setSelected(
+                        event.target.checked
+                          ? Array.from(new Set([...selected, ...names]))
+                          : selected.filter((name) => !names.includes(name)),
+                      )
+                    }}
+                  />
+                </th>
+                <th style={{ width: 200 }}>名称/IP</th>
+                <th style={{ width: 80 }}>状态</th>
+                <th style={{ width: 80 }}>角色</th>
+                <th style={{ width: 80 }}>容器数量</th>
+                <th style={{ width: 200 }}>CPU</th>
+                <th style={{ width: 200 }}>内存</th>
+                <th style={{ width: 100 }}>调度状态</th>
+                <th style={{ width: 180 }}>磁盘情况</th>
+                <th style={{ width: 190 }}>文件系统</th>
+                <th style={{ width: 190 }}>创建时间</th>
+                <th style={{ width: 160 }} className="is-sticky-right">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              {nodesQuery.isLoading &&
+                Array.from({ length: 3 }).map((_, index) => (
+                  <tr key={index} style={{ height: 104 }}>
+                    {Array.from({ length: 12 }).map((__, cell) => (
+                      <td key={cell}>
+                        <div className="mx-auto h-3 animate-pulse bg-[#1c3a55]" style={{ width: `${40 + cell * 4}%` }} />
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              {!nodesQuery.isLoading &&
+                pageNodes.map((node, index) => {
                   const name = node.objectMeta.name
-                  const cpu = nodeSummary ? nodeSummary.cpu?.find((item) => item.name === name)?.used ?? 0 : null
-                  const mem = nodeSummary ? nodeSummary.memory?.find((item) => item.name === name)?.used ?? 0 : null
+                  const ready = nodeReady(node)
                   const pods = cockpit?.podHealthRateInfo?.podHealthRateList?.find((item) => item.nodeName === name)
-                  const podFallback = nodesQuery.data?.pod_count?.find((item) => (item.name || item.nodeName) === name)?.count
-                  const ready = isReady(node)
-                  const unknown = node.ready === undefined && !node.status?.conditions?.length
-                  const role =
-                    node.objectMeta.labels?.['node-role.kubernetes.io/control-plane'] !== undefined
-                      ? 'CONTROL PLANE'
-                      : 'WORKER'
+                  const podRecord = nodesQuery.data?.pod_count?.find(
+                    (item) => (item.name || item.nodeName) === name,
+                  )
+                  const podCount = podRecord?.count ?? podRecord?.podCount ?? pods?.total ?? null
+                  const role = node.objectMeta.labels?.['node-role.kubernetes.io/control-plane'] !== undefined
+                    ? 'master'
+                    : 'worker'
+                  const cpuCapacity = nodeCapacityCpu(node) * 1000
+                  const cpuAlloc = parseMilliCores(consumption?.[name]?.requests?.cpu) * 1000
+                  const usage = usageQueries[index]?.data
+                  const diskEntry = diskQueries[index]?.data?.[0]
+                  const cpuUsed =
+                    usage?.cpuUsage?.[0]?.data ??
+                    nodeSummary?.cpu?.find((item) => item.name === name)?.used ??
+                    null
+                  const memCapacity = nodeCapacityMemMiB(node) / 1024
+                  const memAlloc = parseMemoryKb(consumption?.[name]?.requests?.memory) / 1024
+                  const memUsed =
+                    usage?.memoryUsage?.[0]?.data ?? nodeSummary?.memory?.find((item) => item.name === name)?.used ?? null
+                  const diskUsageEntry = usage?.diskUsage?.[0]
+                  const diskUsage = diskUsageEntry?.data ?? null
+                  const diskAlert = diskUsageEntry?.alert === true
+                  const diskSizeGb = typeof diskEntry?.size === 'number' ? diskEntry.size / 1024 ** 3 : null
+                  const unschedulable = node.spec?.unschedulable === true || node.schedulable === false
+                  const schedulingOk = !unschedulable
+                  const fsPercent =
+                    typeof storage?.percentMemoryLeft === 'number'
+                      ? (1 - storage.percentMemoryLeft) * 100
+                      : null
+                  const fsUsedGb =
+                    typeof storage?.totalSize === 'number' && typeof storage.freeSize === 'number'
+                      ? Math.ceil((storage.totalSize - storage.freeSize) / 1024)
+                      : null
+                  const fsTotalGb = typeof storage?.totalSize === 'number' ? Math.ceil(storage.totalSize / 1024) : null
+                  const fsOk = storage?.status === 7
+                  const checked = selected.includes(name)
                   return (
-                    <tr key={name} className="cursor-pointer" onClick={() => setSelected(name)}>
+                    <tr key={name} style={{ height: 104 }} className={checked ? 'bg-[#16395a]' : undefined}>
+                      <td className="pl-2 pr-0">
+                        <input
+                          type="checkbox"
+                          className="check"
+                          checked={checked}
+                          aria-label={`选择 ${name}`}
+                          onChange={() =>
+                            setSelected(
+                              checked ? selected.filter((item) => item !== name) : [...selected, name],
+                            )
+                          }
+                        />
+                      </td>
+                      <td data-cell-tip="" data-cell-tip-text="可以正常关机重启">
+                        <span className="font-mono text-[12px] text-ink">
+                          {name} {nodeIp(node)}
+                        </span>
+                      </td>
                       <td>
-                        <div className="flex items-center gap-2">
-                          <StatusDot tone={unknown ? 'idle' : ready ? 'ok' : 'bad'} />
-                          <div>
-                            <div className="font-mono text-[12px] text-ink">{name}</div>
-                            <div className="mono mt-0.5 text-[12px] tracking-widest text-mute">{role}</div>
-                          </div>
+                        <span className="inline-flex items-center justify-center gap-1.5 text-[14px]">
+                          {ready ? (
+                            <>
+                              <CheckCircleIcon />
+                              <span className="text-[#33b867]">运行中</span>
+                            </>
+                          ) : (
+                            <>
+                              <span className="h-1.5 w-1.5 flex-none rounded-full bg-[#f85a59]" />
+                              <span className="text-[#f85a59]">异常</span>
+                            </>
+                          )}
+                        </span>
+                      </td>
+                      <td className="text-[14px]" data-cell-tip="">
+                        {role}
+                      </td>
+                      <td className="text-[14px]" data-cell-tip="">
+                        {podCount ?? '--'}
+                      </td>
+                      <td className="text-[12px] leading-[1.6]">
+                        <div className="whitespace-nowrap">
+                          <span className="text-ink-3">资源总量：</span>
+                          <span className="text-ink">{Math.round(cpuCapacity)} m</span>
+                        </div>
+                        <div className="whitespace-nowrap">
+                          <span className="text-ink-3">系统分配：</span>
+                          <span
+                            style={{
+                              color:
+                                cpuCapacity > 0 && (cpuAlloc / cpuCapacity) * 100 > 80 ? '#d63031' : '#2db7f5',
+                            }}
+                          >
+                            {Math.round(cpuAlloc)} m
+                          </span>
+                        </div>
+                        <div className="whitespace-nowrap">
+                          <span className="text-ink-3">实际使用：</span>
+                          <span className="text-ink">
+                            {cpuUsed === null ? '--' : `${formatNumber(cpuUsed, 2)} %`}
+                          </span>
+                          <QuestionIcon tip="实际使用包含系统分配及节点上其它容器和进程使用的资源" />
                         </div>
                       </td>
-                      <td className="font-mono text-[12px] text-ink-3">{nodeIp(node)}</td>
-                      <td className="w-[130px]">
-                        {cpu === null ? (
-                          <span className="mono text-[12px] text-mute">指标不可用</span>
-                        ) : (
-                          <div className="flex items-center gap-2">
-                            <Meter value={cpu} />
-                            <span className="num w-9 text-right text-[14px] text-ink">{formatNumber(cpu, 1)}</span>
-                          </div>
-                        )}
-                      </td>
-                      <td className="w-[130px]">
-                        {mem === null ? (
-                          <span className="mono text-[12px] text-mute">指标不可用</span>
-                        ) : (
-                          <div className="flex items-center gap-2">
-                            <Meter value={mem} />
-                            <span className="num w-9 text-right text-[14px] text-ink">{formatNumber(mem, 1)}</span>
-                          </div>
-                        )}
-                      </td>
-                      <td className="mono text-[12px] text-ink-3">
-                        {pods ? `${pods.health}/${pods.total}` : podFallback !== undefined ? `${podFallback} SCHEDULED` : '—'}
+                      <td className="text-[12px] leading-[1.6]">
+                        <div className="whitespace-nowrap">
+                          <span className="text-ink-3">资源总量：</span>
+                          <span className="text-ink">{formatNumber(memCapacity, 2)} GB</span>
+                        </div>
+                        <div className="whitespace-nowrap">
+                          <span className="text-ink-3">系统分配：</span>
+                          <span
+                            style={{
+                              color:
+                                memCapacity > 0 && (memAlloc / memCapacity) * 100 > 80 ? '#d63031' : '#2db7f5',
+                            }}
+                          >
+                            {formatNumber(memAlloc, 2)} GB
+                          </span>
+                        </div>
+                        <div className="whitespace-nowrap">
+                          <span className="text-ink-3">实际使用：</span>
+                          <span className="text-ink">
+                            {memUsed === null ? '--' : `${formatNumber(memUsed, 2)} %`}
+                          </span>
+                          <QuestionIcon tip="实际使用包含系统分配及节点上其它容器和进程使用的资源" />
+                        </div>
                       </td>
                       <td>
-                        <Badge tone={unknown ? 'default' : ready ? 'ok' : 'bad'}>
-                          {unknown ? 'UNKNOWN' : ready ? 'READY' : 'NOT READY'}
-                        </Badge>
+                        <div className="flex flex-col items-center gap-1">
+                          <button
+                            type="button"
+                            role="switch"
+                            aria-checked={schedulingOk}
+                            title={`${schedulingOk ? '正常调度' : '暂停调度'}（当前仅展示状态）`}
+                            className={cn(
+                              'relative inline-flex h-4 w-7 cursor-pointer items-center rounded-full transition-colors hover:opacity-90',
+                              schedulingOk ? 'bg-[#177ddc]' : 'bg-white/20',
+                            )}
+                          >
+                            <span
+                              className={cn(
+                                'inline-block h-3 w-3 rounded-full bg-white transition-transform',
+                                schedulingOk ? 'translate-x-3.5' : 'translate-x-0.5',
+                              )}
+                            />
+                          </button>
+                          <span className="flex items-center gap-1 whitespace-nowrap text-[12px] text-ink-3">
+                            {schedulingOk ? '正常调度' : '暂停调度'}
+                            <QuestionIcon tip="允许调度新容器" />
+                          </span>
+                        </div>
                       </td>
-                      <td className="text-right">
-                        <ArrowUpRight size={12} className="inline text-mute" />
+                      <td className="text-[12px] leading-[1.6]">
+                        {diskUsage === null ? (
+                          '--'
+                        ) : (
+                          <>
+                            <div className="whitespace-nowrap">
+                              <span
+                                className={cn(
+                                  'mr-1 inline-block rounded-[2px] px-1 align-middle text-[12px] leading-[16px] text-white',
+                                  diskAlert ? 'bg-[#f85a59]' : 'bg-[#33b867]',
+                                )}
+                              >
+                                {diskAlert ? '异常' : '健康'}
+                              </span>
+                              <span className="text-ink">{formatNumber(diskUsage, 2)} %</span>
+                              <QuestionIcon tip="/data目录磁盘利用率" />
+                            </div>
+                            <div className="whitespace-nowrap">
+                              <span className="text-ink-3">存储容量：</span>
+                              <span className="text-ink">
+                                {diskSizeGb === null ? '--' : `${Math.ceil(diskSizeGb)} GB`}
+                              </span>
+                            </div>
+                          </>
+                        )}
+                      </td>
+                      <td className="text-[12px] leading-[1.6]">
+                        {!storage ? (
+                          '--'
+                        ) : (
+                          <>
+                            <div className="whitespace-nowrap">
+                              <span
+                                className={cn(
+                                  'mr-1 inline-block rounded-[2px] px-1 align-middle text-[12px] leading-[16px] text-white',
+                                  fsOk ? 'bg-[#33b867]' : 'bg-[#f85a59]',
+                                )}
+                              >
+                                {fsOk ? '正常' : '异常'}
+                              </span>
+                              <span className="text-ink">
+                                {fsPercent === null ? '--' : `${formatNumber(fsPercent, 2)} %`}
+                              </span>
+                              <QuestionIcon tip="存储利用率" />
+                            </div>
+                            <div className="whitespace-nowrap">
+                              <span className="text-ink-3">所属组：</span>
+                              <span className="text-ink">{storage.group || '--'}</span>
+                            </div>
+                            <div className="whitespace-nowrap">
+                              <span className="text-ink-3">容量：</span>
+                              <span className="text-ink">
+                                {fsUsedGb === null || fsTotalGb === null
+                                  ? '--'
+                                  : `${fsUsedGb} GB / ${fsTotalGb} GB`}
+                              </span>
+                            </div>
+                          </>
+                        )}
+                      </td>
+                      <td className="whitespace-nowrap text-[14px]" data-cell-tip="">
+                        {fullDate(node.objectMeta.creationTimestamp)}
+                      </td>
+                      <td className="is-sticky-right">
+                        <div className="flex items-center justify-center gap-2">
+                          <button
+                            type="button"
+                            className="global-inline-action"
+                            onClick={() => setMonitorNode(name)}
+                          >
+                            监控
+                          </button>
+                          <span className="global-inline-action">
+                            <ActionMenu
+                              triggerText="更多"
+                              items={[
+                                {
+                                  label: '删除',
+                                  onSelect: () => removeNode(name),
+                                },
+                                {
+                                  label: '重启文件系统',
+                                  onSelect: () => restartFileSystem(name),
+                                },
+                              ]}
+                            />
+                          </span>
+                        </div>
                       </td>
                     </tr>
                   )
                 })}
-              </tbody>
-            </table>
-          </div>
-          {!nodesQuery.isLoading && nodes.length === 0 && (
-            <div className="px-4 py-8 text-center text-[12px] text-mute">未获取到节点数据</div>
-          )}
-          {nodes.length > 0 && (
-            <div className="grid grid-cols-2 divide-x divide-line border-t border-line sm:grid-cols-4">
-              {[
-                ['CPU 容量', `${formatNumber(nodes.reduce((sum, node) => sum + nodeCapacityCpu(node), 0), 1)} CORE`],
-                ['内存容量', `${formatNumber(nodes.reduce((sum, node) => sum + nodeCapacityMemMiB(node), 0) / 1024, 1)} GiB`],
-                ['Pod 容量', `${nodes.reduce((sum, node) => sum + nodePodCapacity(node), 0)} SLOTS`],
-                ['控制面', `${nodes.filter((node) => node.objectMeta.labels?.['node-role.kubernetes.io/control-plane'] !== undefined).length} NODE`],
-              ].map(([label, value], index) => (
-                <div key={label} className={index >= 2 ? 'px-4 py-3 sm:border-t-0' : 'px-4 py-3'}>
-                  <div className="label">{label}</div>
-                  <div className="mono mt-1 text-[14px] text-ink">{value}</div>
-                </div>
-              ))}
-            </div>
-          )}
-        </Panel>
-
-        {/* Cluster health */}
-        <div className="flex flex-col gap-4 xl:col-span-4">
-          <Panel kicker="CLUSTER HEALTH" title="集群健康度" bodyClassName="p-0">
-            <div className="flex items-center gap-4 px-4 py-4">
-              <RingGauge
-                value={healthRate ?? 0}
-                size={128}
-                label="POD HEALTH"
-                display={healthRate === null ? '—' : `${Math.round(healthRate * 100)}%`}
-                color={healthRate === null ? 'var(--color-line-strong)' : 'var(--color-signal)'}
-              />
-              <div className="min-w-0 flex-1 space-y-2.5">
-                <KV k="运行 POD" v={cockpit?.podHealthRateInfo?.running ?? podPhases.Running ?? podCountFallback ?? '—'} />
-                <KV
-                  k="异常 POD"
-                  v={cockpit ? (cockpit.podHealthRateInfo?.podHealthRateList?.reduce((sum, item) => sum + item.unHealth, 0) ?? 0) : '—'}
-                />
-                <KV
-                  k="调度状态"
-                  v={
-                    <Badge tone={summary ? ((summary.static?.node?.schedulable ?? 0) > 0 ? 'ok' : 'warn') : 'default'}>
-                      {summary ? ((summary.static?.node?.schedulable ?? 0) > 0 ? 'SCHEDULABLE' : 'CORDONED') : 'UNKNOWN'}
-                    </Badge>
-                  }
-                />
-              </div>
-            </div>
-            <div className="border-t border-line px-4 py-3">
-              <div className="label mb-2">POD 相位分布</div>
-              {summary ? (
-                <div className="flex items-center gap-4">
-                  <Donut segments={podSegments} size={104} thickness={13} centerValue={String(podTotal)} centerLabel="TOTAL" />
-                  <div className="flex-1 space-y-1.5">
-                    {podSegments.map((segment) => (
-                      <div key={segment.label} className="flex items-center gap-2">
-                        <span className="h-1.5 w-1.5" style={{ background: segment.color }} />
-                        <span className="mono flex-1 text-[12px] uppercase text-mute">{segment.label}</span>
-                        <span className="num text-[14px] text-ink">{segment.value}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                <div className="flex h-[104px] items-center justify-center border border-dashed border-line-strong text-[12px] text-mute">
-                  Pod 相位指标不可用
-                </div>
+              {!nodesQuery.isLoading && nodes.length === 0 && (
+                <tr style={{ height: 104 }}>
+                  <td colSpan={12} className="text-[14px] text-mute">
+                    暂无数据
+                  </td>
+                </tr>
               )}
-            </div>
-          </Panel>
-
-          <Panel kicker="RESOURCE POOL" title="资源与镜像仓库" bodyClassName="p-4">
-            <div className="space-y-3">
-              <div>
-                <div className="mb-1.5 flex justify-between">
-                  <span className="label">CPU 配额占用</span>
-                  <span className="mono text-[12px] text-ink">{cpuAlloc === null ? '—' : formatPercent(cpuAlloc)}</span>
-                </div>
-                <Meter value={cpuAlloc ?? 0} />
-              </div>
-              <div>
-                <div className="mb-1.5 flex justify-between">
-                  <span className="label">内存配额占用</span>
-                  <span className="mono text-[12px] text-ink">{memAlloc === null ? '—' : formatPercent(memAlloc)}</span>
-                </div>
-                <Meter value={memAlloc ?? 0} />
-              </div>
-              <div className="border-t border-line pt-3">
-                <div className="mb-1.5 flex justify-between">
-                  <span className="label">镜像仓库容量</span>
-                  <span className="mono text-[12px] text-ink">
-                    {harbor ? `${formatPercent(harbor.useRate * 100)} · ${harbor.imageNum} IMAGES` : '—'}
-                  </span>
-                </div>
-                <Meter value={(harbor?.useRate ?? 0) * 100} />
-                <div className="mono mt-1.5 flex justify-between text-[12px] tracking-wider text-mute">
-                  <span>{harbor?.projectNum ?? '—'} PROJECTS</span>
-                  <span>{harbor ? `${(harbor.free / 1024 / 1024 / 1024).toFixed(1)} GB FREE` : 'NO DATA'}</span>
-                </div>
-              </div>
-            </div>
-          </Panel>
+            </tbody>
+          </table>
         </div>
+        <div className="flex items-center justify-end gap-3 border-t border-line px-4 py-2.5 text-[14px] text-ink-3">
+          <button
+            type="button"
+            className="inline-flex h-6 w-6 items-center justify-center text-[#8fb4d4] transition-colors hover:text-white disabled:opacity-30"
+            disabled={currentPage <= 1}
+            onClick={() => setPage(currentPage - 1)}
+            aria-label="上一页"
+          >
+            <ChevronLeft size={14} />
+          </button>
+          <span>
+            当前第 {currentPage} / {totalPages} 页
+          </span>
+          <button
+            type="button"
+            className="inline-flex h-6 w-6 items-center justify-center text-[#8fb4d4] transition-colors hover:text-white disabled:opacity-30"
+            disabled={currentPage >= totalPages}
+            onClick={() => setPage(currentPage + 1)}
+            aria-label="下一页"
+          >
+            <ChevronRight size={14} />
+          </button>
+        </div>
+      </section>
+
+      <div className="mt-auto grid grid-cols-1 gap-6 pt-4 lg:grid-cols-2">
+        {statusGroups.map((group) => (
+          <section key={group.title} className="panel">
+            <header className="panel-head h-12">
+              <div className="text-[14px] font-semibold text-ink">{group.title}</div>
+            </header>
+            <div className={cn('px-4 pb-14 pt-0', group.twoColumn && 'grid grid-cols-2 gap-x-6')}>
+              {group.twoColumn
+                ? [group.items.slice(0, 6), group.items.slice(6)].map((column, columnIndex) => (
+                    <div key={columnIndex}>{column.map((item) => renderStatusItem(item))}</div>
+                  ))
+                : group.items.map((item) => renderStatusItem(item))}
+            </div>
+          </section>
+        ))}
       </div>
-
-      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-12">
-        <Panel
-          className="xl:col-span-7"
-          kicker="CORE SERVICES"
-          title="核心系统服务"
-          actions={<span className="mono text-[12px] tracking-widest text-mute">NAMESPACE / SYSTEM</span>}
-          bodyClassName="p-0"
-        >
-          <div className="grid grid-cols-1 divide-y divide-line/70 sm:grid-cols-2 sm:divide-y-0">
-            {(cockpit?.systemService?.serviceList ?? []).slice(0, 12).map((service) => {
-              const healthy = service.normal === service.total
-              return (
-                <div
-                  key={`${service.namespace}-${service.name}`}
-                  className="flex items-center gap-3 border-b border-line/60 px-4 py-2.5 last:border-0"
-                >
-                  <StatusDot tone={healthy ? 'ok' : 'warn'} />
-                  <div className="min-w-0 flex-1">
-                    <div className="truncate font-mono text-[12px] text-ink">{service.name}</div>
-                    <div className="mono mt-0.5 text-[12px] tracking-widest text-mute">{service.namespace} / {service.type}</div>
-                  </div>
-                  <span className={cn('num text-[14px]', healthy ? 'text-ink' : 'text-warn')}>
-                    {service.normal}
-                    <span className="text-[12px] text-mute">/{service.total}</span>
-                  </span>
-                </div>
-              )
-            })}
-            {!cockpit && (
-              <div className="px-4 py-8 text-[12px] text-mute">
-                {cockpitQuery.isError ? '系统服务指标不可用，请在运维监控中查看服务状态。' : '正在获取系统服务…'}
-              </div>
-            )}
-          </div>
-        </Panel>
-
-        <Panel
-          className="xl:col-span-5"
-          kicker="UTILISATION TREND"
-          title="资源水位 · 近 30 采样"
-          actions={<span className="mono text-[12px] tracking-widest text-mute">CPU / MEMORY</span>}
-        >
-          {trend.length > 1 ? (
-            <AreaTrend
-              height={196}
-              unit="%"
-              yMax={100}
-              reference={85}
-              series={[
-                { name: 'CPU', points: trend.map((p) => ({ label: p.label, value: p.value })) },
-                { name: 'MEM', points: trend.map((p) => ({ label: p.label, value: p.mem })), color: 'var(--color-ink)' },
-              ]}
-            />
-          ) : (
-            <div className="empty-chart flex h-[196px] flex-col items-center justify-center gap-2 text-mute">
-              <span className="mono text-[12px] tracking-[0.2em]">NO TELEMETRY SAMPLES</span>
-              <span className="text-[12px]">等待资源采样恢复</span>
-            </div>
-          )}
-        </Panel>
-      </div>
-
-      {/* Node detail dialog */}
-      <Drawer
-        open={!!selected}
-        onOpenChange={(open) => !open && setSelected(null)}
-        kicker="NODE / DETAIL"
-        title={selectedNode?.objectMeta.name || '节点详情'}
-        description={
-          selectedNode
-            ? `内部地址 ${selectedIp} · ${nodeReady(selectedNode) ? 'Ready' : selectedNode.ready === undefined ? '状态未知' : 'Not Ready'}`
-            : undefined
-        }
-        width={680}
-        footer={
-          <>
-            <Button size="sm" onClick={() => setSelected(null)}>
-              关闭
-            </Button>
-            <Button
-              size="sm"
-              onClick={() => navigate(`/global/system-overview/${encodeURIComponent(selected || '')}`)}
-            >
-              节点运维
-            </Button>
-            <Button size="sm" variant="primary" onClick={() => navigate(`/software/application/service?node=${encodeURIComponent(selected || '')}`)}>
-              查看该节点服务 <ArrowUpRight size={11} />
-            </Button>
-          </>
-        }
-      >
-        {selectedNode && (
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <div>
-              <div className="label mb-2">节点规格</div>
-              <KV k="CPU 容量" v={`${formatNumber(nodeCapacityCpu(selectedNode), 1)} CORE`} />
-              <KV k="内存容量" v={`${formatNumber(nodeCapacityMemMiB(selectedNode) / 1024, 1)} GiB`} />
-              <KV k="Pod 上限" v={nodePodCapacity(selectedNode) || '—'} />
-              <KV k="镜像 OS" v={selectedNode.status?.nodeInfo?.osImage ?? selectedNode.versions?.kernel ?? '—'} />
-              <KV k="架构" v={selectedNode.objectMeta.labels?.['kubernetes.io/arch'] ?? selectedNode.status?.nodeInfo?.architecture ?? '—'} />
-              <KV k="Kubelet" v={selectedNode.versions?.kubelet ?? selectedNode.status?.nodeInfo?.kubeletVersion ?? '—'} />
-              <KV k="容器运行时" v={selectedNode.versions?.docker ?? '—'} />
-              <KV k="Pod CIDR" v={selectedNode.spec?.podCIDR ?? selectedNode.objectMeta.annotations?.['projectcalico.org/IPv4IPIPTunnelAddr'] ?? '—'} />
-              <KV k="创建时间" v={selectedNode.objectMeta.creationTimestamp?.slice(0, 19).replace('T', ' ') ?? '—'} />
-            </div>
-            <div>
-              <div className="label mb-2">实时负载</div>
-              <div className="flex items-center justify-around border border-line px-2 py-3">
-                <RingGauge
-                  value={(nodeSummary?.cpu?.find((item) => item.name === selected)?.used ?? 0) / 100}
-                  size={96}
-                  stroke={6}
-                  label="CPU"
-                  display={nodeSummary ? undefined : '—'}
-                  color={nodeSummary ? 'var(--color-signal)' : 'var(--color-line-strong)'}
-                />
-                <RingGauge
-                  value={(nodeSummary?.memory?.find((item) => item.name === selected)?.used ?? 0) / 100}
-                  size={96}
-                  stroke={6}
-                  label="MEM"
-                  display={nodeSummary ? undefined : '—'}
-                  color={nodeSummary ? 'var(--color-ink)' : 'var(--color-line-strong)'}
-                />
-              </div>
-              <div className="mt-4">
-                <div className="label mb-2">资源配额</div>
-                <KV
-                  k="CPU 限额"
-                  v={`${formatNumber(parseMilliCores(consumption?.[selected || '']?.limits?.cpu), 2)} / ${formatNumber(
-                    parseMilliCores(consumption?.[selected || '']?.requests?.cpu),
-                    2,
-                  )} CORE`}
-                />
-                <KV
-                  k="内存限额"
-                  v={`${formatNumber(parseMemoryKb(consumption?.[selected || '']?.limits?.memory) / 1024, 1)} / ${formatNumber(
-                    parseMemoryKb(consumption?.[selected || '']?.requests?.memory) / 1024,
-                    1,
-                  )} GiB`}
-                />
-                <KV
-                  k="POD 数量"
-                  v={
-                    selectedPods
-                      ? `${selectedPods.health} 正常 / ${selectedPods.total} 总数`
-                      : `${nodesQuery.data?.pod_count?.find((item) => (item.name || item.nodeName) === selected)?.count ?? '—'} 已调度`
-                  }
-                />
-              </div>
-              <div className="mt-4">
-                <div className="label mb-2">标签</div>
-                <div className="flex flex-wrap gap-1.5">
-                  {Object.entries(selectedNode.objectMeta.labels ?? {})
-                    .slice(0, 8)
-                    .map(([key, value]) => (
-                      <Badge key={key}>{key.split('/').pop()}{value ? `=${value}` : ''}</Badge>
-                    ))}
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
-      </Drawer>
 
       <Modal
         open={balanceOpen}
@@ -715,12 +860,13 @@ export default function SystemOverviewPage() {
         width={900}
         footer={
           <>
-            <Button size="sm" onClick={() => setBalanceOpen(false)}>
+            <Button size="sm" className="!h-8" onClick={() => setBalanceOpen(false)}>
               关闭
             </Button>
             <Button
               size="sm"
               variant="signal"
+              className="!h-8 !bg-[#177ddc] !border-[#177ddc] disabled:!bg-white/[0.08] disabled:!text-white/30"
               disabled={balanceSelected.length === 0}
               loading={restartPodsMutation.isPending}
               onClick={() => restartPodsMutation.mutate(balanceSelected)}
@@ -856,10 +1002,33 @@ export default function SystemOverviewPage() {
           </div>
         </div>
       </Modal>
+
+      <NodeMonitorDrawer
+        open={!!monitorNode}
+        onOpenChange={(open) => {
+          if (!open) setMonitorNode('')
+        }}
+        nodeName={monitorNode}
+      />
+
+      <Suspense fallback={null}>
+        <NodeTerminalModal
+          open={!!terminalNode}
+          host={terminalNode?.host || ''}
+          nodeName={terminalNode?.name || ''}
+          onClose={() => setTerminalNode(null)}
+        />
+      </Suspense>
+
+      <AddNodeDrawer open={addNodeOpen} onOpenChange={setAddNodeOpen} />
+
+      <NodeAlertSettingModal
+        open={!!alertNodeName}
+        nodeName={alertNodeName}
+        onClose={() => setAlertNodeName('')}
+      />
+
+      <LogExpiryModal />
     </div>
   )
-}
-
-function platformName() {
-  return (import.meta.env.VITE_PLATFORM_HOST as string | undefined) || '172.16.209.170'
 }

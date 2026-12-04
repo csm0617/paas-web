@@ -1,0 +1,264 @@
+{
+  "id": "software-app-base-service",
+  "route": "/software/application/base-service",
+  "env": "local",
+  "requestedUrl": "http://localhost:5173/software/application/base-service",
+  "capturedAt": "2026-11-25T15:30:05.366Z",
+  "httpStatus": 200,
+  "finalUrl": "http://localhost:5173/software/application/base-service",
+  "blockingModal": null,
+  "url": "http://localhost:5173/software/application/base-service",
+  "title": "MSOP · 机动微服务运行框架",
+  "heading": "",
+  "mainRect": {
+    "x": 210,
+    "y": 132,
+    "width": 1230,
+    "height": 768
+  },
+  "headerCount": 8,
+  "headers": [
+    {
+      "text": "序号",
+      "width": 71.8,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "服务名称",
+      "width": 107.8,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "服务标识",
+      "width": 159.2,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "状态",
+      "width": 143.7,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "镜像",
+      "width": 314.3,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "创建时间",
+      "width": 161.7,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "版本更新时间",
+      "width": 107.8,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "操作",
+      "width": 161.7,
+      "align": "center",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 138,
+      "colCount": 8,
+      "rowCount": 5,
+      "header": [
+        "序号",
+        "服务名称",
+        "服务标识",
+        "状态",
+        "镜像",
+        "创建时间",
+        "版本更新时间",
+        "操作"
+      ]
+    }
+  ],
+  "tableCount": 1,
+  "tableTop": 138,
+  "rowCount": 5,
+  "empty": false,
+  "toolbarButtons": [],
+  "allButtons": [
+    {
+      "text": "配置",
+      "disabled": false,
+      "rect": {
+        "x": 1306.1,
+        "y": 206,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "停止",
+      "disabled": false,
+      "rect": {
+        "x": 1344.1,
+        "y": 206,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1382.1,
+        "y": 206,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "配置",
+      "disabled": false,
+      "rect": {
+        "x": 1306.1,
+        "y": 305,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "停止",
+      "disabled": false,
+      "rect": {
+        "x": 1344.1,
+        "y": 305,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1382.1,
+        "y": 305,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "配置",
+      "disabled": false,
+      "rect": {
+        "x": 1306.1,
+        "y": 404,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "停止",
+      "disabled": false,
+      "rect": {
+        "x": 1344.1,
+        "y": 404,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1382.1,
+        "y": 404,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "配置",
+      "disabled": false,
+      "rect": {
+        "x": 1306.1,
+        "y": 503,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "停止",
+      "disabled": false,
+      "rect": {
+        "x": 1344.1,
+        "y": 503,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1382.1,
+        "y": 503,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "配置",
+      "disabled": false,
+      "rect": {
+        "x": 1306.1,
+        "y": 602,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "停止",
+      "disabled": false,
+      "rect": {
+        "x": 1344.1,
+        "y": 602,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1382.1,
+        "y": 602,
+        "width": 28,
+        "height": 22
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [],
+  "modals": [],
+  "pageText": "序号 服务名称 服务标识 状态 镜像 创建时间 版本更新时间 操作 1 Redis redis 运行中 1/1全部运行 已重启 1 次 redis:7.4/-- 2026-11-10 01:45:05 -- 配置 停止 更多 2 kafka kafka 运行中 1/1全部运行 已重启 2 次 kafka:3.8.1/-- 2026-11-10 01:29:57 -- 配置 停止 更多 3 kafka-ui kafka-ui 运行中 1/1全部运行 已重启 1 次 kafka-ui:v0.7.2/-- 2026-11-10 01:29:57 -- 配置 停止 更多 4 文件服务 gaop-fdfs 运行中 1/1全部运行 已重启 1 次 gaop-fdfs:0.0.18-arm64/-- 2026-10-13 23:22:33 -- 配置 停止 更多 5 镜像服务 gaop-image-uploader 运行中 1/1全部运行 已重启 1 次 gaop-image-uploader:0.0.17-20250514-1548-arm64/-- 2026-10-13 23:22:33 -- 配置 停止 更多 当前第 1 / 1 页",
+  "textLength": 433,
+  "menuItems": [
+    "容器概览",
+    "应用配置",
+    "应用",
+    "应用服务",
+    "基础服务",
+    "容器",
+    "服务配置",
+    "服务延迟启动",
+    "自动伸缩策略",
+    "工作负载"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

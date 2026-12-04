@@ -1,0 +1,278 @@
+{
+  "url": "http://172.16.209.170/gaop/usermanage/log",
+  "route": "/usermanage/log",
+  "pageId": "roles-opsadmin-audit",
+  "title": "行为审计",
+  "capturedAt": "2026-11-22T16:13:24.090Z",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "menu": [
+    "用户管理",
+    "席位管理",
+    "子角色管理",
+    "行为审计"
+  ],
+  "tabs": [],
+  "tables": [
+    {
+      "index": 0,
+      "header": [
+        {
+          "text": "序号",
+          "x": 210,
+          "y": 188,
+          "width": 122.2,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "用户名",
+          "x": 332.2,
+          "y": 188,
+          "width": 183.3,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "关联席位",
+          "x": 515.5,
+          "y": 188,
+          "width": 183.3,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "行为",
+          "x": 698.8,
+          "y": 188,
+          "width": 183.3,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "行为类型",
+          "x": 882.1,
+          "y": 188,
+          "width": 183.3,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "主机IP",
+          "x": 1065.4,
+          "y": 188,
+          "width": 184.3,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "行为时间",
+          "x": 1249.7,
+          "y": 188,
+          "width": 183.2,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "",
+          "x": 1432.9,
+          "y": 188,
+          "width": 7.1,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        }
+      ],
+      "headerHeight": 30,
+      "rowHeight": 0,
+      "rowCount": 0,
+      "scroll": {
+        "className": "ant-table ant-table-layout-fixed ant-table-fixed-header ant-table-scroll-horizontal",
+        "scrollWidth": 1230,
+        "clientWidth": 1230
+      },
+      "sampleRows": []
+    },
+    {
+      "index": 1,
+      "header": [],
+      "headerHeight": 0,
+      "rowHeight": 55,
+      "rowCount": 11,
+      "scroll": {
+        "className": "ant-table-body",
+        "scrollWidth": 1222,
+        "clientWidth": 1222
+      },
+      "sampleRows": [
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "1",
+          "qaopadmin",
+          "运维管理员",
+          "登录",
+          "用户",
+          "172.16.209.25",
+          "2026-11-23 00:10:52"
+        ],
+        [
+          "2",
+          "admin",
+          "运维管理员",
+          "注销",
+          "用户",
+          "172.16.209.25",
+          "2026-11-23 00:10:24"
+        ],
+        [
+          "3",
+          "admin",
+          "运维管理员",
+          "登录",
+          "用户",
+          "172.16.209.25",
+          "2026-11-23 00:08:01"
+        ],
+        [
+          "4",
+          "qaopadmin",
+          "运维管理员",
+          "注销",
+          "用户",
+          "172.16.209.25",
+          "2026-11-23 00:07:35"
+        ]
+      ]
+    }
+  ],
+  "buttons": [
+    {
+      "text": "导出",
+      "disabled": false,
+      "x": 210,
+      "y": 132,
+      "width": 82,
+      "height": 32,
+      "align": "center",
+      "position": "relative",
+      "zIndex": "auto",
+      "bg": "rgb(23, 125, 220)",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    }
+  ],
+  "inputs": [
+    {
+      "tag": "DIV",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "x": 606,
+      "y": 133,
+      "width": 140,
+      "height": 30
+    },
+    {
+      "tag": "INPUT",
+      "type": "search",
+      "placeholder": "",
+      "value": "",
+      "x": 618,
+      "y": 134,
+      "width": 102,
+      "height": 30
+    },
+    {
+      "tag": "INPUT",
+      "type": "",
+      "placeholder": "开始日期",
+      "value": "",
+      "x": 774,
+      "y": 137,
+      "width": 94,
+      "height": 22
+    },
+    {
+      "tag": "INPUT",
+      "type": "",
+      "placeholder": "结束日期",
+      "value": "",
+      "x": 900,
+      "y": 137,
+      "width": 94,
+      "height": 22
+    },
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "placeholder": "请输入用户名搜索",
+      "value": "",
+      "x": 1040,
+      "y": 132,
+      "width": 354,
+      "height": 32
+    }
+  ],
+  "modals": [],
+  "canvases": [],
+  "pagination": "",
+  "pageText": "微服务公共平台 训练模式 qaopadmin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 用户管理 席位管理 子角色管理 行为审计 导出 请选择行为类型 序号 用户名 关联席位 行为 行为类型 主机IP 行为时间 1 qaopadmin 运维管理员 登录 用户 172.16.209.25 2026-11-23 00:10:52 2 admin 运维管理员 注销 用户 172.16.209.25 2026-11-23 00:10:24 3 admin 运维管理员 登录 用户 172.16.209.25 2026-11-23 00:08:01 4 qaopadmin 运维管理员 注销 用户 172.16.209.25 2026-11-23 00:07:35 5 qaopadmin 运维管理员 登录 用户 172.16.209.25 2026-11-23 00:06:48 6 admin 运维管理员 注销 用户 172.16.209.25 2026-11-23 00:05:47 7 admin 运维管理员 创建 用户 100.116.59.69 2026-11-23 00:04:36 8 admin 运维管理员 创建 用户 100.116.59.69 2026-11-23 00:04:33 9 admin 运维管理员 登录 用户 172.16.209.25 2026-11-23 00:04:22 10 wangwu 席位操作员 注销 用户 172.16.209.25 2026-11-23 00:03:11 当前第 1 / 85 页"
+}

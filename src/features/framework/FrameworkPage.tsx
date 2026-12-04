@@ -1,7 +1,17 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useState } from 'react'
-import { ChevronDown, ChevronRight, RefreshCw, RotateCcw } from 'lucide-react'
-import { Button, PageHeader, StatusDot } from '@/components/ui'
+import {
+  Boxes,
+  ChevronDown,
+  ChevronRight,
+  CircleCheck,
+  Layers,
+  RefreshCw,
+  RotateCcw,
+  TriangleAlert,
+} from 'lucide-react'
+import { Sparkline } from '@/components/charts'
+import { Button, PageHeader } from '@/components/ui'
 import { errorMessage } from '@/shared/api/http'
 import { observabilityApi } from '../observability/api'
 import { frameworkApi, type FrameworkComponent, type FrameworkStatus } from './api'
@@ -17,11 +27,18 @@ import { frameworkApi, type FrameworkComponent, type FrameworkStatus } from './a
  *
  * @author lyra-cloud
  */
-const KINDS: Array<{ key: string; label: string; note: string }> = [
-  { key: 'Deployment', label: '无状态服务', note: '副本可水平扩展' },
-  { key: 'DaemonSet', label: '节点代理', note: '每个节点一个实例' },
-  { key: 'StatefulSet', label: '有状态服务', note: '固定标识与存储' },
+const KINDS: Array<{ key: string; label: string }> = [
+  { key: 'Deployment', label: '无状态服务' },
+  { key: 'DaemonSet', label: '节点代理' },
+  { key: 'StatefulSet', label: '有状态服务' },
 ]
+
+const STATUS_TEXT: Record<FrameworkStatus, string> = {
+  RUNNING: 'text-ok',
+  DEGRADED: 'text-warn',
+  STOPPED: 'text-mute',
+  MISSING: 'text-danger',
+}
 
 const STATUS: Record<FrameworkStatus, { tone: 'ok' | 'warn' | 'bad' | 'idle'; label: string }> = {
   RUNNING: { tone: 'ok', label: '运行中' },
@@ -58,7 +75,6 @@ export default function FrameworkPage() {
     <div className="p-5">
       <PageHeader
         title="框架服务"
-        description="平台自身组件与中间件，确认它们是否在正常运行"
         actions={
           <Button size="sm" onClick={() => components.refetch()} loading={components.isFetching}>
             <RefreshCw size={13} /> 刷新
@@ -67,22 +83,33 @@ export default function FrameworkPage() {
       />
 
       {components.isError && (
-        <div className="mt-4 border border-[#7a3b3b] bg-[#2a1414] px-4 py-3 text-sm text-[#e08b8b]">
+        <div className="mt-4 border border-line bg-danger-bg px-4 py-3 text-sm text-danger">
           {errorMessage(components.error)}
         </div>
       )}
       {message && (
-        <div className="mt-4 border border-[#7a3b3b] bg-[#2a1414] px-4 py-3 text-sm text-[#e08b8b]">
+        <div className="mt-4 border border-line bg-danger-bg px-4 py-3 text-sm text-danger">
           {message}
         </div>
       )}
 
-      {/* 统计压成一行：这里只有四个数字，四张卡会白占掉首屏三分之一 */}
-      <div className="mt-5 flex items-center gap-10 border-b border-line pb-4">
-        <Metric label="组件" value={list.length} />
-        <Metric label="运行中" value={running} />
-        <Metric label="异常" value={abnormal} emphasis={abnormal > 0} />
+      {/* 指标块带图标，数字为主角：纯文字的数字条读起来像报表，图形能让人先看到状态 */}
+      <div className="mt-5 grid grid-cols-4 gap-3 border-b border-line pb-5">
+        <Metric icon={<Boxes size={16} />} label="组件" value={list.length} />
         <Metric
+          icon={<CircleCheck size={16} />}
+          label="运行中"
+          value={running}
+          tone="ok"
+        />
+        <Metric
+          icon={<TriangleAlert size={16} />}
+          label="异常"
+          value={abnormal}
+          tone={abnormal > 0 ? 'bad' : 'idle'}
+        />
+        <Metric
+          icon={<Layers size={16} />}
           label="节点代理"
           value={list.filter((item) => item.kind === 'DaemonSet').length}
         />
@@ -100,19 +127,18 @@ export default function FrameworkPage() {
           <section key={kind.key} className="mt-8">
             <div className="flex items-baseline gap-3">
               <h2 className="text-sm font-medium text-ink">{kind.label}</h2>
-              <span className="text-xs text-mute">{kind.note}</span>
-              <span className="ml-auto text-xs text-mute">{items.length} 个</span>
+              <span className="num text-sm text-mute">{items.length}</span>
             </div>
 
             <table className="mt-2 w-full border-collapse">
               <thead>
                 <tr className="border-b border-line text-left text-xs text-mute">
-                  <th className="py-2 pl-1 pr-4 font-normal">名称</th>
-                  <th className="px-4 py-2 font-normal">命名空间</th>
-                  <th className="w-[80px] px-4 py-2 font-normal">副本</th>
-                  <th className="w-[110px] px-4 py-2 font-normal">状态</th>
-                  <th className="w-[210px] px-4 py-2 font-normal">版本</th>
-                  <th className="w-[110px] py-2 pl-4 pr-1 text-right font-normal">操作</th>
+                  <th className="w-[240px] py-2 pl-1 pr-4 font-normal">名称</th>
+                  <th className="w-[170px] px-4 py-2 font-normal">命名空间</th>
+                  <th className="w-[130px] px-4 py-2 font-normal">副本</th>
+                  <th className="w-[120px] px-4 py-2 font-normal">状态</th>
+                  <th className="px-4 py-2 font-normal">版本</th>
+                  <th className="w-[100px] py-2 pl-4 pr-1 text-right font-normal">操作</th>
                 </tr>
               </thead>
               <tbody>
@@ -139,13 +165,36 @@ export default function FrameworkPage() {
   )
 }
 
-function Metric({ label, value, emphasis }: { label: string; value: number; emphasis?: boolean }) {
+const TONE_BG: Record<string, string> = {
+  ok: 'bg-ok-bg text-ok',
+  bad: 'bg-danger-bg text-danger',
+  idle: 'bg-paper-3 text-mute',
+}
+
+function Metric({
+  icon,
+  label,
+  value,
+  tone = 'neutral',
+}: {
+  icon: React.ReactNode
+  label: string
+  value: number
+  tone?: 'ok' | 'bad' | 'idle' | 'neutral'
+}) {
   return (
-    <div className="flex items-baseline gap-2">
-      <span className="text-xs text-mute">{label}</span>
-      <span className={`num text-xl font-medium ${emphasis ? 'text-[#c9734f]' : 'text-ink'}`}>
-        {value}
+    <div className="flex items-center gap-3">
+      <span
+        className={`flex h-9 w-9 flex-none items-center justify-center ${
+          tone === 'neutral' ? 'bg-paper-3 text-ink-3' : TONE_BG[tone]
+        }`}
+      >
+        {icon}
       </span>
+      <div className="min-w-0">
+        <div className="num text-[22px] font-medium leading-none text-ink">{value}</div>
+        <div className="mt-1 text-xs text-mute">{label}</div>
+      </div>
     </div>
   )
 }
@@ -175,19 +224,46 @@ function Row({
             <span className="w-3 flex-none text-mute">
               {clickable && (open ? <ChevronDown size={13} /> : <ChevronRight size={13} />)}
             </span>
-            <div className="min-w-0">
-              <div className="truncate text-sm text-ink">{item.name}</div>
-              <div className="mono truncate text-xs text-mute">{item.resource}</div>
-            </div>
+            <div className="min-w-0 truncate text-sm text-ink">{item.name}</div>
           </div>
         </td>
         <td className="mono px-4 py-3 text-xs text-ink-3">{item.namespace}</td>
-        <td className="num px-4 py-3 text-sm text-ink-3">
-          {item.replicas > 0 ? `${item.readyReplicas}/${item.replicas}` : '—'}
+        <td className="px-4 py-3">
+          {item.replicas > 0 ? (
+            <div className="flex items-center gap-2">
+              <div className="h-1 w-10 flex-none bg-paper-3">
+                <div
+                  className="h-full"
+                  style={{
+                    width: `${Math.min(100, (item.readyReplicas / item.replicas) * 100)}%`,
+                    backgroundColor:
+                      item.readyReplicas >= item.replicas
+                        ? '#5fae7d'
+                        : item.readyReplicas > 0
+                          ? '#d3a05e'
+                          : '#c9734f',
+                  }}
+                />
+              </div>
+              <span className="num text-sm text-ink-3">
+                {item.readyReplicas}/{item.replicas}
+              </span>
+            </div>
+          ) : (
+            <span className="text-sm text-mute">—</span>
+          )}
         </td>
         <td className="px-4 py-3">
-          <span className="flex items-center gap-2 text-sm text-ink-3">
-            <StatusDot tone={meta.tone} pulse={item.status === 'DEGRADED'} />
+          <span className={`flex items-center gap-1.5 text-sm ${STATUS_TEXT[item.status]}`}>
+            {item.status === 'RUNNING' ? (
+              <CircleCheck size={14} />
+            ) : item.status === 'DEGRADED' ? (
+              <TriangleAlert size={14} />
+            ) : item.status === 'MISSING' ? (
+              <TriangleAlert size={14} />
+            ) : (
+              <span className="inline-block h-2 w-2 rounded-full bg-current" />
+            )}
             {meta.label}
           </span>
         </td>
@@ -237,10 +313,35 @@ function Detail({ item }: { item: FrameworkComponent }) {
 
   return (
     <div className="grid grid-cols-2 gap-x-12 gap-y-3">
+      <Field label="资源名" value={`${item.kind} / ${item.resource}`} mono />
       <Field label="镜像" value={item.image || '—'} mono />
       <Field label="集群 IP" value={item.clusterIp || '—'} mono />
-      <Field label="CPU" value={cpuValue === null ? '—' : `${cpuValue.toFixed(2)} 核`} mono />
-      <Field label="内存" value={memoryValue === null ? '—' : `${memoryValue.toFixed(0)} MiB`} mono />
+      <Field
+        label="CPU"
+        value={cpuValue === null ? '—' : `${cpuValue.toFixed(2)} 核`}
+        mono
+        extra={
+          <Sparkline
+            data={(cpu.data?.series?.[0]?.points ?? []).map((point) => point.value)}
+            width={96}
+            height={24}
+            color="#5fa8c9"
+          />
+        }
+      />
+      <Field
+        label="内存"
+        value={memoryValue === null ? '—' : `${memoryValue.toFixed(0)} MiB`}
+        mono
+        extra={
+          <Sparkline
+            data={(memory.data?.series?.[0]?.points ?? []).map((point) => point.value)}
+            width={96}
+            height={24}
+            color="#6fbf8b"
+          />
+        }
+      />
 
       <div className="col-span-2 mt-1">
         <div className="mb-2 text-xs text-mute">容器实例</div>
@@ -251,16 +352,20 @@ function Detail({ item }: { item: FrameworkComponent }) {
             <tbody>
               {item.pods.map((pod) => (
                 <tr key={pod.name} className="border-t border-line/60">
-                  <td className="mono py-2 pr-4 text-xs text-ink-3">{pod.name}</td>
-                  <td className="w-[100px] py-2 pr-4 text-xs text-ink-3">
-                    <span className="flex items-center gap-2">
-                      <StatusDot tone={pod.ready ? 'ok' : 'warn'} />
+                  <td className="mono py-1.5 pr-4 text-xs text-ink-3">{pod.name}</td>
+                  <td className="w-[100px] py-1.5 pr-4 text-xs">
+                    <span
+                      className={`flex items-center gap-1.5 ${
+                        pod.ready ? 'text-ok' : 'text-warn'
+                      }`}
+                    >
+                      {pod.ready ? <CircleCheck size={12} /> : <TriangleAlert size={12} />}
                       {pod.phase || '—'}
                     </span>
                   </td>
-                  <td className="mono w-[130px] py-2 pr-4 text-xs text-mute">{pod.node || '—'}</td>
-                  <td className="w-[90px] py-2 text-right text-xs text-mute">
-                    {pod.restarts > 0 ? `重启 ${pod.restarts}` : '—'}
+                  <td className="mono w-[120px] py-1.5 text-xs text-mute">{pod.node || '—'}</td>
+                  <td className="w-[70px] py-1.5 text-right text-xs text-mute">
+                    {pod.restarts > 0 ? pod.restarts : ''}
                   </td>
                 </tr>
               ))}
@@ -272,13 +377,24 @@ function Detail({ item }: { item: FrameworkComponent }) {
   )
 }
 
-function Field({ label, value, mono }: { label: string; value: string; mono?: boolean }) {
+function Field({
+  label,
+  value,
+  mono,
+  extra,
+}: {
+  label: string
+  value: string
+  mono?: boolean
+  extra?: React.ReactNode
+}) {
   return (
-    <div className="flex gap-3">
+    <div className="flex items-center gap-3">
       <span className="w-[60px] flex-none text-xs text-mute">{label}</span>
-      <span className={`min-w-0 flex-1 break-all text-sm text-ink-3 ${mono ? 'mono' : ''}`}>
+      <span className={`min-w-0 flex-1 truncate text-sm text-ink-3 ${mono ? 'mono' : ''}`}>
         {value}
       </span>
+      {extra && <span className="flex-none">{extra}</span>}
     </div>
   )
 }

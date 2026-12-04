@@ -1,0 +1,523 @@
+{
+  "meta": {
+    "id": "registry-build",
+    "module": "02-registry",
+    "route": "/mirror/build",
+    "title": "镜像构建",
+    "entry": "侧边菜单：镜像管理 / 镜像构建",
+    "status": "documented",
+    "breadcrumb": [
+      "镜像管理",
+      "镜像构建"
+    ]
+  },
+  "permissions": {
+    "visibleRoles": [
+      "运维管理员"
+    ],
+    "rules": [
+      {
+        "target": "任务列表",
+        "condition": "POST /v1/pub/cicdList 携带当前登录用户 userId，仅展示该用户创建的构建任务",
+        "evidence": "src/pages/mirror/ContinuousIntegration.tsx"
+      },
+      {
+        "target": "创建 / 修改任务「确定」",
+        "condition": "仓库组、镜像名称、dockerfile 均非空才可提交",
+        "evidence": "src/pages/mirror/ContinuousIntegration.tsx"
+      },
+      {
+        "target": "执行工作「确定」",
+        "condition": "必须先选择镜像包文件（.tar / .tar.gz / .gz）",
+        "evidence": "src/pages/mirror/ContinuousIntegration.tsx"
+      },
+      {
+        "target": "删除任务",
+        "condition": "二次确认后执行，仅删除任务记录，不删除已推送镜像",
+        "evidence": "src/pages/mirror/ContinuousIntegration.tsx"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      {
+        "id": "toolbar",
+        "description": "顶部工具栏：左侧「创建任务」+ 图标刷新，右侧搜索框",
+        "position": "top",
+        "height": "32px"
+      },
+      {
+        "id": "table",
+        "description": "构建任务列表：序号、仓库组、镜像名称、镜像标签、状态、创建/最后执行时间、描述、右侧固定操作列",
+        "position": "center",
+        "height": "auto"
+      }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "视口 1440×800；表格数据总宽 1510px、可视宽 1222px，出现横向滚动；操作列 sticky right，宽 300px，另有 8px 右侧占位。"
+  },
+  "toolbar": [
+    {
+      "id": "search",
+      "label": "请输入镜像名搜索",
+      "kind": "search",
+      "icon": "search",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "按镜像名过滤任务列表（本地前端过滤，接口同时接收 keyword）"
+    },
+    {
+      "id": "create",
+      "label": "创建任务",
+      "kind": "button",
+      "icon": "plus",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "打开「创建任务」弹窗",
+      "dialog": "task-form"
+    },
+    {
+      "id": "refresh",
+      "label": "刷新",
+      "kind": "button",
+      "icon": "refresh",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "重新请求构建任务列表（本地为图标按钮，aria-label=刷新）"
+    }
+  ],
+  "tables": [
+    {
+      "id": "main",
+      "selectable": false,
+      "pageSize": 10,
+      "rowHeight": 167,
+      "headerHeight": 30,
+      "emptyText": "暂无数据",
+      "pagination": "无分页（空态表格）",
+      "columns": [
+        {
+          "key": "index",
+          "title": "序号",
+          "width": 80,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "number",
+          "format": "行号，从 1 递增"
+        },
+        {
+          "key": "storage",
+          "title": "仓库组",
+          "width": 150,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "镜像仓库项目名，如 library"
+        },
+        {
+          "key": "name",
+          "title": "镜像名称",
+          "width": 220,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "link",
+          "format": "点击打开镜像详情抽屉"
+        },
+        {
+          "key": "tag",
+          "title": "镜像标签",
+          "width": 220,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "tagList",
+          "format": "单标签或多标签；空值显示 --"
+        },
+        {
+          "key": "status",
+          "title": "状态",
+          "width": 120,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "statusDot",
+          "format": "执行完成=绿 / 执行失败=红 / 运行中=蓝；未知状态不显示文字"
+        },
+        {
+          "key": "createdAt",
+          "title": "创建时间",
+          "width": 120,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "dateTime",
+          "format": "YYYY-MM-DD HH:mm:ss；无效值显示 --"
+        },
+        {
+          "key": "updatedAt",
+          "title": "最后执行时间",
+          "width": 120,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "dateTime",
+          "format": "取 updateAt，缺失时回退 createAt；无效值显示 --"
+        },
+        {
+          "key": "desc",
+          "title": "描述",
+          "width": 180,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "超长截断，空值 --"
+        },
+        {
+          "key": "actions",
+          "title": "操作",
+          "width": 300,
+          "align": "center",
+          "fixed": "right",
+          "renderer": "buttonGroup",
+          "format": "修改 / 执行 / 查看日志（蓝）+ 删除（红）"
+        }
+      ]
+    }
+  ],
+  "rowActions": [
+    {
+      "id": "edit",
+      "label": "修改",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用",
+      "action": "打开「修改任务」弹窗并回填仓库组、镜像名称、描述、dockerfile",
+      "dialog": "task-form"
+    },
+    {
+      "id": "execute",
+      "label": "执行",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用",
+      "action": "打开「执行工作」弹窗，选择镜像包并填写标签后上传",
+      "dialog": "exec-task"
+    },
+    {
+      "id": "logs",
+      "label": "查看日志",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用",
+      "action": "打开构建日志弹窗（1200px 居中），通过 SockJS /logs 长连接实时输出构建 Pod 日志；无 Pod 时提示暂无日志"
+    },
+    {
+      "id": "delete",
+      "label": "删除",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用",
+      "action": "DELETE /v1/pub/delete，body {id}",
+      "confirm": "仅删除构建任务记录，不会删除已推送的镜像。"
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "task-form",
+      "title": "创建任务 / 修改任务",
+      "width": 920,
+      "titleAlign": "left",
+      "fields": [
+        {
+          "key": "imageStorage",
+          "label": "仓库组",
+          "type": "select",
+          "required": true,
+          "default": "首个仓库组",
+          "placeholder": "请选择仓库组",
+          "optionsSource": "GET /v1/image/projectList?page=1&size=999",
+          "validation": "必选",
+          "disabledWhen": ""
+        },
+        {
+          "key": "imageName",
+          "label": "镜像名称",
+          "type": "input",
+          "required": true,
+          "default": "",
+          "placeholder": "请输入镜像名称",
+          "optionsSource": "GET /v1/image/repositories?storage=<imageStorage>&page=1&size=100&keyword=（作为 datalist 建议）",
+          "validation": "非空",
+          "disabledWhen": ""
+        },
+        {
+          "key": "desc",
+          "label": "镜像描述",
+          "type": "textarea",
+          "required": false,
+          "default": "",
+          "placeholder": "",
+          "optionsSource": "",
+          "validation": "",
+          "disabledWhen": ""
+        },
+        {
+          "key": "dockerfile",
+          "label": "dockerfile",
+          "type": "textarea",
+          "required": true,
+          "default": "FROM nginx:1.22.0\nCOPY dist/ /usr/share/nginx/html/\n",
+          "placeholder": "请输入Dockerfile文件内容",
+          "optionsSource": "",
+          "validation": "非空",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "创建：/v1/pub/task；修改：/v1/pub/updateTask",
+        "body": "创建：{\"imageStorage\":\"<storage>\",\"imageName\":\"<name>\",\"desc\":\"<desc>\",\"dockerfile\":\"<content>\",\"userId\":<userId>}；修改追加 \"id\":\"<taskId>\"",
+        "successToast": "任务已创建 / 任务已修改",
+        "refreshAfter": "invalidate ['ci-builds']"
+      },
+      "evidence": "src/pages/mirror/ContinuousIntegration.tsx"
+    },
+    {
+      "id": "exec-task",
+      "title": "执行工作",
+      "width": 560,
+      "titleAlign": "left",
+      "fields": [
+        {
+          "key": "file",
+          "label": "镜像包",
+          "type": "file",
+          "required": true,
+          "default": "",
+          "placeholder": "单击或拖动文件到该区域以上传",
+          "optionsSource": ".tar / .tar.gz / .gz",
+          "validation": "必选文件",
+          "disabledWhen": ""
+        },
+        {
+          "key": "tag",
+          "label": "镜像标签",
+          "type": "input",
+          "required": false,
+          "default": "任务当前 tag",
+          "placeholder": "请输入镜像标签",
+          "optionsSource": "",
+          "validation": "",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "/v1/image/upload",
+        "body": "multipart/form-data：file=<tar 包>，name=<imageName>，userId=<userId>，tag=<tag>",
+        "successToast": "任务执行中",
+        "refreshAfter": "invalidate ['ci-builds']"
+      },
+      "evidence": "src/pages/mirror/ContinuousIntegration.tsx"
+    }
+  ],
+  "states": {
+    "loading": "表格显示加载骨架；提交按钮显示 loading，执行上传时展示上传状态",
+    "empty": "任务为空时表格显示「暂无数据」；构建日志无 Pod 时提示「该任务尚未产生构建 Pod，暂无日志。」",
+    "error": "列表 / 提交 / 删除失败时 toast 提示错误信息；日志连接失败状态显示「已断开」",
+    "disabled": "创建任务「确定」在仓库组 / 镜像名称 / dockerfile 为空时禁用；执行工作「确定」在未选择文件时禁用"
+  },
+  "api": [
+    {
+      "id": "ci-list",
+      "method": "POST",
+      "path": "/v1/pub/cicdList",
+      "query": "",
+      "body": "{\"keyword\":\"<keyword>\",\"userId\":<userId>}",
+      "responseKeys": [
+        "list[].id",
+        "list[].imageStorage",
+        "list[].imageName",
+        "list[].imageTag",
+        "list[].tag",
+        "list[].jobStatus",
+        "list[].createAt",
+        "list[].updateAt",
+        "list[].description",
+        "list[].desc",
+        "list[].dockerfileContent",
+        "list[].dockerfile",
+        "list[].pod.podName",
+        "list[].pod.namespace",
+        "list[].pod.container",
+        "total"
+      ],
+      "refreshAfter": "每 5 秒自动刷新"
+    },
+    {
+      "id": "project-list",
+      "method": "GET",
+      "path": "/v1/image/projectList",
+      "query": "page=1&size=999",
+      "body": "",
+      "responseKeys": [
+        "list[].project_id",
+        "list[].name",
+        "total"
+      ],
+      "refreshAfter": "查询接口"
+    },
+    {
+      "id": "repository-names",
+      "method": "GET",
+      "path": "/v1/image/repositories",
+      "query": "storage=<imageStorage>&page=1&size=100&keyword=",
+      "body": "",
+      "responseKeys": [
+        "list[].name",
+        "total"
+      ],
+      "refreshAfter": "选择仓库组后查询（打开弹窗且已选仓库组时启用）"
+    },
+    {
+      "id": "task-create",
+      "method": "POST",
+      "path": "/v1/pub/task",
+      "query": "",
+      "body": "{\"imageStorage\":\"<storage>\",\"imageName\":\"<name>\",\"desc\":\"<desc>\",\"dockerfile\":\"<content>\",\"userId\":<userId>}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['ci-builds']"
+    },
+    {
+      "id": "task-update",
+      "method": "POST",
+      "path": "/v1/pub/updateTask",
+      "query": "",
+      "body": "{\"id\":\"<taskId>\",\"imageStorage\":\"<storage>\",\"imageName\":\"<name>\",\"desc\":\"<desc>\",\"dockerfile\":\"<content>\"}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['ci-builds']"
+    },
+    {
+      "id": "task-delete",
+      "method": "DELETE",
+      "path": "/v1/pub/delete",
+      "query": "",
+      "body": "{\"id\":\"<taskId>\"}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['ci-builds']"
+    },
+    {
+      "id": "task-execute",
+      "method": "POST",
+      "path": "/v1/image/upload",
+      "query": "",
+      "body": "multipart/form-data：file，name，userId，tag",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['ci-builds']"
+    },
+    {
+      "id": "build-logs",
+      "method": "GET",
+      "path": "/logs",
+      "query": "pod=<podName>&container=<container>&namespace=<namespace>",
+      "body": "",
+      "responseKeys": [
+        "SockJS 文本日志流（ANSI 转义已在前端移除）"
+      ],
+      "refreshAfter": "SockJS 长连接，无轮询"
+    },
+    {
+      "id": "image-tags",
+      "method": "GET",
+      "path": "/v1/image/tags",
+      "query": "name=<imageName>",
+      "body": "",
+      "responseKeys": [
+        "[].name",
+        "[].push_time",
+        "[].workLoad"
+      ],
+      "refreshAfter": "镜像详情抽屉打开时每 30 秒刷新"
+    },
+    {
+      "id": "tag-delete",
+      "method": "DELETE",
+      "path": "/v1/image",
+      "query": "name=<imageName>&tag=<tag1,tag2>",
+      "body": "",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['image-tags', imageName]"
+    },
+    {
+      "id": "image-download",
+      "method": "GET",
+      "path": "/v1/image/download",
+      "query": "name=<imageName>&tag=<tag>&token=<token>",
+      "body": "",
+      "responseKeys": [
+        "二进制 tar 流"
+      ],
+      "refreshAfter": "无"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/registry-build.png",
+    "metrics": "evidence/metrics/registry-build.json",
+    "capturedAt": "2026-11-22T13:39:06.021Z",
+    "sourceUrl": "http://172.16.209.170/gaop/mirror/build",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "列顺序 / 列宽 / 右固定操作列",
+      "localFile": "src/pages/mirror/ContinuousIntegration.tsx",
+      "status": "aligned",
+      "detail": "序号 80 / 仓库组 150 / 镜像名称 220 / 镜像标签 220 / 状态 120 / 创建时间 120 / 最后执行时间 120 / 描述 180 / 操作 300 且 fixed right；列宽合计 1510px，超过可视宽时横向滚动，与厂商 metrics 一致。"
+    },
+    {
+      "item": "行操作集合",
+      "localFile": "src/pages/mirror/ContinuousIntegration.tsx",
+      "status": "aligned",
+      "detail": "修改 / 执行 / 查看日志 / 删除；删除仅删除任务记录，不删除镜像。"
+    },
+    {
+      "item": "创建 / 修改任务弹窗",
+      "localFile": "src/pages/mirror/ContinuousIntegration.tsx",
+      "status": "aligned",
+      "detail": "Modal 920px；仓库组下拉来自 projectList，镜像名称带仓库已有名称 datalist，dockerfile 默认 FROM nginx:1.22.0。"
+    },
+    {
+      "item": "执行工作弹窗",
+      "localFile": "src/pages/mirror/ContinuousIntegration.tsx",
+      "status": "aligned",
+      "detail": "Modal 560px；支持拖拽/选择单个镜像包，Multipart 上传并刷新任务列表。"
+    },
+    {
+      "item": "构建日志",
+      "localFile": "src/pages/mirror/ContinuousIntegration.tsx",
+      "status": "aligned",
+      "detail": "SockJS /logs 长连接，去除 ANSI 转义，最多保留 120000 字符；无构建 Pod 时提示暂无日志。"
+    },
+    {
+      "item": "刷新按钮形态",
+      "localFile": "src/pages/mirror/ContinuousIntegration.tsx",
+      "status": "unknown",
+      "detail": "厂商 metrics 未采集到刷新按钮文本/形态，无法确认是否图标按钮；本地保留无文字图标按钮。"
+    }
+  ],
+  "notes": [
+    "metrics 将表头（tables[0]）与表体（tables[1]）拆成两张表，规格已合并为 main 表。",
+    "厂商表体为空，显示「暂无数据」；rowHeight 167 为空态高度。",
+    "表格总宽 1510px、可视宽 1222px，横向滚动；操作列 sticky right，宽 300px，另有 8px 右侧占位。",
+    "创建 / 修改任务弹窗宽 920px；执行工作弹窗宽 560px；构建日志弹窗宽 1200px、标题居中。",
+    "任务列表每 5 秒轮询；仓库组与镜像名称选项来自镜像仓库接口。",
+    "构建日志通过 SockJS 长连接读取，不属于普通 HTTP 轮询接口。"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "registry-group",
+  "route": "/mirror/group",
+  "env": "vendor",
+  "requestedUrl": "http://172.16.209.170/gaop/mirror/group",
+  "capturedAt": "2026-11-25T15:30:54.241Z",
+  "httpStatus": 200,
+  "finalUrl": "http://172.16.209.170/gaop/mirror/group",
+  "blockingModal": null,
+  "url": "http://172.16.209.170/gaop/mirror/group",
+  "title": "镜像仓库",
+  "heading": "",
+  "mainRect": {
+    "x": 0,
+    "y": 0,
+    "width": 1440,
+    "height": 900
+  },
+  "headerCount": 0,
+  "headers": [],
+  "tables": [],
+  "tableCount": 0,
+  "tableTop": 0,
+  "rowCount": 0,
+  "empty": false,
+  "toolbarButtons": [],
+  "allButtons": [],
+  "tabs": [],
+  "inputs": [],
+  "modals": [],
+  "pageText": "微服务公共平台 训练模式 admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 镜像构建 镜像仓库 library gaop 新增仓库组",
+  "textLength": 77,
+  "menuItems": [
+    "镜像构建",
+    "library",
+    "gaop",
+    "新增仓库组"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

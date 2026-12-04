@@ -1,27 +1,16 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Boxes, Hammer, Plus, RefreshCw, TerminalSquare, Trash2 } from 'lucide-react'
+import { Plus, RefreshCw, UploadCloud } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import SockJS from 'sockjs-client'
-import { api, errorMessage } from '@/lib/api'
-import { formatDate } from '@/lib/format'
+import { api, API_BASE, errorMessage } from '@/lib/api'
 import { useAuthStore } from '@/stores/auth'
 import { toast } from '@/stores/toast'
+import type { ImageProject } from '@/types'
 import { DataTable, type Column } from '@/components/DataTable'
-import {
-  ActionMenu,
-  Badge,
-  Button,
-  Drawer,
-  Field,
-  Modal,
-  PageHeader,
-  Panel,
-  StatusDot,
-  useConfirm,
-} from '@/components/ui'
-import { cn } from '@/lib/utils'
+import { LogViewer } from '@/components/LogViewer'
+import { Button, Field, FormRow, Modal, PageToolbar, Panel, Select, useConfirm } from '@/components/ui'
+import { ImageDetailDrawer } from './MirrorPage'
 
-const API_BASE = (import.meta.env.VITE_API_BASE as string | undefined) || '/api/gaop'
 const ANSI_RE = /\u001b(?:[@-Z\\-_]|\[[0-?]*[ -/]*[@-~])/g
 type SockJsClient = InstanceType<typeof SockJS>
 
@@ -41,30 +30,26 @@ interface BuildTask {
   pod?: { podName?: string; namespace?: string; container?: string } | null
 }
 
-interface StorageInfo {
-  free?: number
-  total?: number
-}
-
 const emptyForm = {
-  imageStorage: '172.16.209.25:1080/gaop',
+  imageStorage: '',
   imageName: '',
-  tag: 'latest',
   desc: '',
   dockerfile: 'FROM nginx:1.22.0\nCOPY dist/ /usr/share/nginx/html/\n',
 }
 
-function statusOf(status?: number | null) {
-  if (status === 1) return { label: 'SUCCESS', tone: 'ok' as const }
-  if (status === 0) return { label: 'FAILED', tone: 'bad' as const }
-  if (status === 2) return { label: 'BUILDING', tone: 'warn' as const }
-  return { label: 'IDLE', tone: 'default' as const }
+function formatDateTime(value?: number | string | null) {
+  if (value === undefined || value === null || value === '') return '--'
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return '--'
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`
 }
 
-function formatBytes(value?: number) {
-  if (!value) return '—'
-  const gb = value / 1024 / 1024 / 1024
-  return `${gb.toFixed(1)} GiB`
+function statusOf(status?: number | null) {
+  if (status === 1) return { label: '执行完成', className: 'text-[#31c48d]' }
+  if (status === 0) return { label: '执行失败', className: 'text-[#ff7b7b]' }
+  if (status === 2) return { label: '运行中', className: 'text-[#52a8ff]' }
+  return { label: '', className: 'text-ink' }
 }
 
 export default function ContinuousIntegrationPage() {
@@ -78,36 +63,67 @@ export default function ContinuousIntegrationPage() {
   const [logTarget, setLogTarget] = useState<BuildTask | null>(null)
   const [logText, setLogText] = useState('')
   const [logState, setLogState] = useState<'idle' | 'connecting' | 'open' | 'closed'>('idle')
-  const logRef = useRef<HTMLPreElement | null>(null)
+  const [execTarget, setExecTarget] = useState<BuildTask | null>(null)
+  const [execFile, setExecFile] = useState<File | null>(null)
+  const [execTag, setExecTag] = useState('')
+  const [execUploading, setExecUploading] = useState(false)
+  const [detailName, setDetailName] = useState<string | null>(null)
+  const [imageNameOpen, setImageNameOpen] = useState(false)
+  const imageNameRef = useRef<HTMLDivElement | null>(null)
 
   const listQuery = useQuery({
     queryKey: ['ci-builds', keyword],
     queryFn: () =>
       api.post<{ list: BuildTask[]; total: number }>('/v1/pub/cicdList', {
+        size: 10,
+        page: 1,
         keyword,
         userId: user?.id ?? null,
       }),
     refetchInterval: 5_000,
   })
-  const storageQuery = useQuery({
-    queryKey: ['ci-storage'],
-    queryFn: () => api.get<StorageInfo>('/v1/service/imageStorage'),
-    refetchInterval: 60_000,
+
+  const projectsQuery = useQuery({
+    queryKey: ['image-projects'],
+    queryFn: () => api.get<{ list: ImageProject[]; total: number }>('/v1/image/projectList', { page: 1, size: 999 }),
+  })
+
+  const imageNamesQuery = useQuery({
+    queryKey: ['image-names', form.imageStorage],
+    queryFn: () =>
+      api.get<{ list: Array<{ name: string }>; total: number }>('/v1/image/repositories', {
+        storage: form.imageStorage,
+        page: 1,
+        size: 100,
+        keyword: '',
+      }),
+    enabled: formOpen && !!form.imageStorage,
   })
 
   const tasks = listQuery.data?.list ?? []
-  const storage = storageQuery.data
-  const used = (storage?.total ?? 0) - (storage?.free ?? 0)
-  const usedPercent = storage?.total ? Math.round((used / storage.total) * 100) : 0
+  const projects = projectsQuery.data?.list ?? []
+  const imageNames = (imageNamesQuery.data?.list ?? []).map((item) =>
+    item.name.replace(`${form.imageStorage}/`, ''),
+  )
+  const imageNameOptions = useMemo(
+    () => imageNames.filter((name) => name.toLowerCase().includes(form.imageName.trim().toLowerCase())),
+    [imageNames, form.imageName],
+  )
 
-  const running = tasks.filter((task) => task.jobStatus === 2).length
+  useEffect(() => {
+    if (!imageNameOpen) return
+    const onDown = (event: MouseEvent) => {
+      if (!imageNameRef.current?.contains(event.target as Node)) setImageNameOpen(false)
+    }
+    document.addEventListener('mousedown', onDown)
+    return () => document.removeEventListener('mousedown', onDown)
+  }, [imageNameOpen])
 
   const saveMutation = useMutation({
     mutationFn: () => {
       const payload = {
         imageStorage: form.imageStorage.trim(),
         imageName: form.imageName.trim(),
-        tag: form.tag.trim(),
         desc: form.desc.trim(),
         dockerfile: form.dockerfile,
       }
@@ -115,7 +131,7 @@ export default function ContinuousIntegrationPage() {
       return api.post('/v1/pub/task', { ...payload, userId: user?.id ?? null })
     },
     onSuccess: () => {
-      toast.success(editing ? '构建任务已更新' : '构建任务已提交')
+      toast.success(editing ? '任务已修改' : '任务已创建')
       setFormOpen(false)
       setEditing(null)
       setForm(emptyForm)
@@ -127,7 +143,7 @@ export default function ContinuousIntegrationPage() {
   const deleteMutation = useMutation({
     mutationFn: (id: string) => api.del('/v1/pub/delete', { id }),
     onSuccess: () => {
-      toast.success('构建任务已删除')
+      toast.success('任务已删除')
       queryClient.invalidateQueries({ queryKey: ['ci-builds'] })
     },
     onError: (error) => toast.error('删除失败', errorMessage(error)),
@@ -165,207 +181,231 @@ export default function ContinuousIntegrationPage() {
     }
   }, [logTarget])
 
-  useEffect(() => {
-    const node = logRef.current
-    if (node) node.scrollTop = node.scrollHeight
-  }, [logText])
-
   function openCreate() {
     setEditing(null)
-    setForm(emptyForm)
+    setForm({ ...emptyForm, imageStorage: projects[0]?.name || '' })
     setFormOpen(true)
   }
 
   function openEdit(task: BuildTask) {
     setEditing(task)
     setForm({
-      imageStorage: task.imageStorage || emptyForm.imageStorage,
+      imageStorage: task.imageStorage || projects[0]?.name || '',
       imageName: task.imageName || '',
-      tag: task.imageTag || task.tag || 'latest',
       desc: task.description || task.desc || '',
       dockerfile: task.dockerfileContent || task.dockerfile || emptyForm.dockerfile,
     })
     setFormOpen(true)
   }
 
+  function openExec(task: BuildTask) {
+    setExecTarget(task)
+    setExecFile(null)
+    setExecTag(task.imageTag || task.tag || '')
+  }
+
+  async function submitExec() {
+    if (!execTarget || !execFile) return
+    const formData = new FormData()
+    formData.append('file', execFile)
+    formData.append('name', execTarget.imageName || '')
+    formData.append('userId', user?.id ? String(user.id) : '')
+    formData.append('tag', execTag.trim())
+    setExecUploading(true)
+    try {
+      const token = useAuthStore.getState().token
+      const response = await fetch(`${API_BASE}/v1/image/upload`, {
+        method: 'POST',
+        credentials: 'include',
+        headers: token ? { token } : undefined,
+        body: formData,
+      })
+      const payload = await response.json().catch(() => null)
+      if (
+        !response.ok ||
+        (payload && typeof payload === 'object' && 'code' in payload && Number(payload.code) !== 0)
+      ) {
+        throw new Error(
+          (payload && typeof payload === 'object' && 'msg' in payload ? String(payload.msg) : '') ||
+            `执行失败 (${response.status})`,
+        )
+      }
+      toast.success('任务执行中')
+      setExecTarget(null)
+      setExecFile(null)
+      setExecTag('')
+      queryClient.invalidateQueries({ queryKey: ['ci-builds'] })
+    } catch (error) {
+      toast.error('执行失败', errorMessage(error))
+    } finally {
+      setExecUploading(false)
+    }
+  }
+
   async function remove(task: BuildTask) {
     const ok = await confirm({
-      title: `删除构建任务「${task.imageName}:${task.imageTag || task.tag || 'latest'}」？`,
+      title: `删除任务「${task.imageName || '--'}」？`,
       description: '仅删除构建任务记录，不会删除已推送的镜像。',
       danger: true,
-      confirmText: '删除任务',
+      confirmText: '删除',
     })
     if (ok) deleteMutation.mutate(task.id)
   }
 
   const columns: Array<Column<BuildTask>> = [
     {
-      key: 'image',
-      header: '镜像 / IMAGE',
-      cell: (task) => (
-        <div className="flex items-center gap-2.5">
-          <Boxes size={13} className="text-mute" />
-          <div className="min-w-0">
-            <div className="truncate font-mono text-[12px] text-ink">{task.imageName || '—'}</div>
-            <div className="mono mt-0.5 truncate text-[12px] tracking-wider text-mute">
-              {task.imageStorage || '—'}
-            </div>
-          </div>
-        </div>
-      ),
+      key: 'index',
+      header: '序号',
+      width: 80,
+      align: 'center',
+      cell: (_row, index) => <span className="text-[14px] text-ink">{index + 1}</span>,
+    },
+    {
+      key: 'storage',
+      header: '仓库组',
+      width: 150,
+      cell: (row) => <span className="text-[14px] text-ink">{row.imageStorage || '--'}</span>,
+    },
+    {
+      key: 'name',
+      header: '镜像名称',
+      width: 220,
+      cell: (row) =>
+        row.imageName ? (
+          <button
+            type="button"
+            className="text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+            onClick={() => setDetailName(`${row.imageStorage || ''}/${row.imageName}`)}
+          >
+            {row.imageName}
+          </button>
+        ) : (
+          <span className="text-[14px] text-ink">--</span>
+        ),
     },
     {
       key: 'tag',
-      header: '标签',
-      cell: (task) => <Badge tone="info">{task.imageTag || task.tag || 'latest'}</Badge>,
+      header: '镜像标签',
+      width: 220,
+      cell: (row) => <span className="text-[14px] text-ink">{row.imageTag || row.tag || '--'}</span>,
     },
     {
       key: 'status',
       header: '状态',
-      cell: (task) => {
-        const status = statusOf(task.jobStatus)
-        return (
-          <span className="flex items-center gap-1.5">
-            <StatusDot tone={status.tone === 'bad' ? 'bad' : status.tone === 'warn' ? 'warn' : 'ok'} pulse={status.tone === 'warn'} />
-            <span className="mono text-[12px] tracking-widest text-ink-3">{status.label}</span>
-          </span>
-        )
+      width: 120,
+      align: 'center',
+      cell: (row) => {
+        const status = statusOf(row.jobStatus)
+        return <span className={`text-[14px] ${status.className}`}>{status.label}</span>
       },
     },
     {
       key: 'created',
       header: '创建时间',
-      sortValue: (task) => Number(task.createAt ?? 0),
-      cell: (task) => <span className="mono text-[12px] text-ink-3">{formatDate(task.createAt, false)}</span>,
+      width: 120,
+      cell: (row) => <span className="whitespace-nowrap text-[14px] text-ink">{formatDateTime(row.createAt)}</span>,
     },
     {
       key: 'updated',
-      header: '最近执行',
-      sortValue: (task) => Number(task.updateAt ?? 0),
-      cell: (task) => <span className="mono text-[12px] text-mute">{formatDate(task.updateAt ?? task.createAt, false)}</span>,
+      header: '最后执行时间',
+      width: 120,
+      cell: (row) => (
+        <span className="whitespace-nowrap text-[14px] text-ink">{formatDateTime(row.updateAt || row.createAt)}</span>
+      ),
     },
     {
       key: 'desc',
       header: '描述',
-      cell: (task) => (
-        <span className="line-clamp-2 block max-w-[220px] text-[12px] leading-relaxed text-ink-3">
-          {task.description || task.desc || '—'}
-        </span>
-      ),
+      width: 180,
+      cell: (row) => <span className="block max-w-[260px] truncate text-[14px] text-ink">{row.description || row.desc || '--'}</span>,
     },
     {
       key: 'actions',
-      header: '',
-      align: 'right',
-      cell: (task) => (
-        <div className="flex items-center justify-end gap-1.5">
-          <Button size="sm" onClick={() => setLogTarget(task)}>
-            <TerminalSquare size={10} /> 日志
-          </Button>
-          <ActionMenu
-            items={[
-              { label: '编辑任务', onSelect: () => openEdit(task) },
-              { label: '删除任务', danger: true, icon: <Trash2 size={12} />, onSelect: () => remove(task) },
-            ]}
-          />
+      header: '操作',
+      width: 300,
+      align: 'center',
+      fixed: 'right',
+      cell: (row) => (
+        <div className="flex items-center justify-center gap-3 text-[14px]">
+          <button
+            type="button"
+            className="text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+            onClick={() => openEdit(row)}
+          >
+            修改
+          </button>
+          <button
+            type="button"
+            className="text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+            onClick={() => openExec(row)}
+          >
+            执行
+          </button>
+          <button
+            type="button"
+            className="text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+            onClick={() => setLogTarget(row)}
+          >
+            查看日志
+          </button>
+          <button
+            type="button"
+            className="text-[#ff7b7b] transition-colors hover:text-[#ff9a9a]"
+            onClick={() => remove(row)}
+          >
+            删除
+          </button>
         </div>
       ),
     },
   ]
 
-  const logTitle = useMemo(() => {
-    if (!logTarget) return '构建日志'
-    return `构建日志 · ${logTarget.imageName || '—'}:${logTarget.imageTag || logTarget.tag || 'latest'}`
-  }, [logTarget])
-
   return (
     <div>
-      <PageHeader
-        index="03 / 03"
-        en="REGISTRY · CONTINUOUS INTEGRATION"
-        title="持续集成"
-        description="提交 Dockerfile 构建任务，由平台在集群内完成构建并推送至镜像仓库。构建过程可实时查看日志。"
-        meta={
-          <>
-            <span className="flex items-center gap-1.5">
-              <StatusDot tone={running ? 'warn' : 'ok'} pulse={running > 0} />
-              <span className="mono text-[12px] tracking-widest text-ink-3">
-                {tasks.length} TASKS · {running} RUNNING
-              </span>
-            </span>
-            <span className="mono text-[12px] tracking-widest text-mute">
-              STORAGE {formatBytes(storage?.free)} FREE
-            </span>
-          </>
-        }
-        search={{ value: keyword, onChange: setKeyword, placeholder: '搜索镜像 / 描述' }}
-        actions={
-          <>
-            <Button size="sm" loading={listQuery.isFetching} onClick={() => listQuery.refetch()}>
-              <RefreshCw size={11} /> 刷新
-            </Button>
-            <Button size="sm" variant="signal" onClick={openCreate}>
-              <Plus size={11} /> 新建构建
-            </Button>
-          </>
-        }
-      />
+      <PageToolbar
+        search={{ value: keyword, onChange: setKeyword, placeholder: '请输入镜像名搜索', width: 349 }}
+      >
+        <Button size="sm" variant="signal" onClick={openCreate}>
+          <Plus size={11} /> 创建任务
+        </Button>
+        <button
+          type="button"
+          aria-label="刷新"
+          onClick={() => listQuery.refetch()}
+          className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-[#1e3d5a] bg-[#10293f] text-[#8fb4d4] transition-colors hover:text-white"
+        >
+          <RefreshCw size={12} className={listQuery.isFetching ? 'animate-spin' : undefined} />
+        </button>
+      </PageToolbar>
 
-      <div className="mb-4 grid grid-cols-1 gap-4 md:grid-cols-3">
-        <Panel bodyClassName="px-4 py-3.5">
-          <div className="label">构建任务</div>
-          <div className="num mt-1.5 text-[28px] leading-none text-ink">{tasks.length}</div>
-          <div className="mono mt-2 text-[12px] tracking-[0.14em] text-mute">TOTAL TASKS</div>
-        </Panel>
-        <Panel bodyClassName="px-4 py-3.5">
-          <div className="label">运行中</div>
-          <div className="num mt-1.5 text-[28px] leading-none text-ink">{running}</div>
-          <div className="mono mt-2 text-[12px] tracking-[0.14em] text-mute">IN PROGRESS</div>
-        </Panel>
-        <Panel bodyClassName="px-4 py-3.5">
-          <div className="flex items-center justify-between">
-            <div className="label">镜像仓库容量</div>
-            <span className="mono text-[12px] text-ink-3">{usedPercent}% USED</span>
-          </div>
-          <div className="mt-2 h-[6px] w-full bg-paper-2">
-            <div className="h-full bg-signal" style={{ width: `${Math.min(usedPercent, 100)}%` }} />
-          </div>
-          <div className="mono mt-2 flex justify-between text-[12px] tracking-wider text-mute">
-            <span>{formatBytes(used)} USED</span>
-            <span>{formatBytes(storage?.total)} TOTAL</span>
-          </div>
-        </Panel>
-      </div>
-
-      <Panel kicker="BUILD QUEUE" title="构建任务" bodyClassName="p-0">
+      <Panel bodyClassName="p-0">
         <DataTable
           columns={columns}
           rows={tasks}
-          rowKey={(task) => task.id}
+          rowKey={(row) => row.id}
           loading={listQuery.isLoading}
           pageSize={10}
-          emptyTitle="暂无构建任务"
-          emptyDescription="提交 Dockerfile 后，平台将创建构建 Pod 并推送镜像至仓库。"
-          emptyAction={
-            <Button size="sm" variant="signal" onClick={openCreate}>
-              <Plus size={11} /> 新建构建
-            </Button>
-          }
+          scrollBodyHeight="auto"
+          emptyTitle="暂无数据"
         />
       </Panel>
 
-      <Drawer
+      <Modal
         open={formOpen}
         onOpenChange={(open) => {
           setFormOpen(open)
-          if (!open) setEditing(null)
+          if (!open) {
+            setEditing(null)
+            setImageNameOpen(false)
+          }
         }}
-        kicker={editing ? 'CI / EDIT BUILD' : 'CI / NEW BUILD'}
-        title={editing ? `编辑构建 · ${editing.imageName}` : '新建构建任务'}
-        description="构建任务提交后立即进入队列执行。镜像地址需包含仓库主机与项目路径。"
-        width={680}
+        title={editing ? '修改任务' : '创建任务'}
+        titleAlign="center"
+        width={920}
+        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        bodyStyle={{ padding: 20 }}
         footer={
-          <>
+          <div className="flex w-full justify-center gap-2">
             <Button size="sm" onClick={() => setFormOpen(false)}>
               取消
             </Button>
@@ -373,100 +413,164 @@ export default function ContinuousIntegrationPage() {
               size="sm"
               variant="signal"
               loading={saveMutation.isPending}
-              disabled={!form.imageName.trim() || !form.tag.trim() || !form.dockerfile.trim()}
+              disabled={!form.imageStorage || !form.imageName.trim() || !form.dockerfile.trim()}
               onClick={() => saveMutation.mutate()}
             >
-              {editing ? '保存任务' : '提交构建'}
+              确定
+            </Button>
+          </div>
+        }
+      >
+        <div className="space-y-2.5">
+          <FormRow label="仓库组" required labelWidth={140}>
+            <Select
+              value={form.imageStorage}
+              placeholder="请选择仓库组"
+              options={projects.map((project) => ({ value: project.name, label: project.name }))}
+              onChange={(value) => setForm({ ...form, imageStorage: value, imageName: '' })}
+            />
+          </FormRow>
+          <FormRow label="镜像名称" required labelWidth={140}>
+            <div ref={imageNameRef} className="relative">
+              <input
+                className="field font-mono text-[12px]"
+                value={form.imageName}
+                onChange={(event) => {
+                  setForm({ ...form, imageName: event.target.value })
+                  setImageNameOpen(true)
+                }}
+                onFocus={() => setImageNameOpen(true)}
+                placeholder="请输入镜像名称"
+              />
+              {imageNameOpen && (
+                <div className="absolute left-0 right-0 top-full z-30 mt-0.5 max-h-[200px] overflow-auto rounded border border-line-strong bg-paper-2 py-1 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+                  {imageNameOptions.length > 0 ? (
+                    imageNameOptions.map((name) => (
+                      <button
+                        key={name}
+                        type="button"
+                        onMouseDown={(event) => event.preventDefault()}
+                        onClick={() => {
+                          setForm({ ...form, imageName: name })
+                          setImageNameOpen(false)
+                        }}
+                        className="block w-full px-2 py-1.5 text-left font-mono text-[12px] text-ink-3 transition-colors hover:bg-line/40 hover:text-ink"
+                      >
+                        {name}
+                      </button>
+                    ))
+                  ) : (
+                    <div className="px-2 py-1.5 text-[12px] text-mute">无匹配项</div>
+                  )}
+                </div>
+              )}
+            </div>
+          </FormRow>
+          <FormRow label="镜像描述" labelWidth={140}>
+            <textarea
+              className="field resize-y"
+              rows={2}
+              value={form.desc}
+              onChange={(event) => setForm({ ...form, desc: event.target.value })}
+            />
+          </FormRow>
+          <FormRow label="dockerfile" required labelWidth={140}>
+            <textarea
+              className="field min-h-[320px] resize-y font-mono text-[12px] leading-relaxed"
+              value={form.dockerfile}
+              onChange={(event) => setForm({ ...form, dockerfile: event.target.value })}
+              placeholder="请输入Dockerfile文件内容"
+              spellCheck={false}
+            />
+          </FormRow>
+        </div>
+      </Modal>
+
+      <Modal
+        open={!!execTarget}
+        onOpenChange={(open) => {
+          if (!open) {
+            setExecTarget(null)
+            setExecFile(null)
+          }
+        }}
+        title="执行工作"
+        width={560}
+        footer={
+          <>
+            <Button size="sm" onClick={() => setExecTarget(null)}>
+              取消
+            </Button>
+            <Button
+              size="sm"
+              variant="signal"
+              disabled={!execFile}
+              loading={execUploading}
+              onClick={submitExec}
+            >
+              确定
             </Button>
           </>
         }
       >
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <Field label="镜像仓库" required>
+        <div className="space-y-3">
+          <div className="text-[12px] text-ink-3">镜像包</div>
+          <label
+            onDragOver={(event) => event.preventDefault()}
+            onDrop={(event) => {
+              event.preventDefault()
+              setExecFile(event.dataTransfer.files[0] ?? null)
+            }}
+            className="flex min-h-[180px] cursor-pointer flex-col items-center justify-center gap-3 border border-dashed border-line-strong px-4 py-8 text-mute transition-colors hover:border-signal hover:text-signal"
+          >
+            <UploadCloud size={28} strokeWidth={1.3} />
+            <span className="text-[14px]">{execFile ? execFile.name : '单击或拖动文件到该区域以上传'}</span>
+            <input
+              type="file"
+              accept=".tar,.tar.gz,.gz"
+              className="hidden"
+              onChange={(event) => {
+                setExecFile(event.target.files?.[0] ?? null)
+                event.target.value = ''
+              }}
+            />
+          </label>
+          <Field label="镜像标签">
             <input
               className="field font-mono text-[12px]"
-              value={form.imageStorage}
-              onChange={(event) => setForm({ ...form, imageStorage: event.target.value })}
-              placeholder="172.16.209.25:1080/gaop"
-            />
-          </Field>
-          <Field label="镜像名称" required>
-            <input
-              className="field font-mono text-[12px]"
-              value={form.imageName}
-              onChange={(event) => setForm({ ...form, imageName: event.target.value })}
-              placeholder="situation-map"
-            />
-          </Field>
-          <Field label="标签" required>
-            <input
-              className="field font-mono text-[12px]"
-              value={form.tag}
-              onChange={(event) => setForm({ ...form, tag: event.target.value })}
-              placeholder="latest"
-            />
-          </Field>
-          <Field label="描述">
-            <input
-              className="field"
-              value={form.desc}
-              onChange={(event) => setForm({ ...form, desc: event.target.value })}
-              placeholder="构建用途说明"
-            />
-          </Field>
-          <Field label="Dockerfile" required className="sm:col-span-2" hint="构建上下文由平台提供，可直接 COPY dist/">
-            <textarea
-              className="field min-h-[220px] resize-y font-mono text-[12px] leading-relaxed"
-              value={form.dockerfile}
-              onChange={(event) => setForm({ ...form, dockerfile: event.target.value })}
-              spellCheck={false}
+              value={execTag}
+              onChange={(event) => setExecTag(event.target.value)}
+              placeholder="请输入镜像标签"
             />
           </Field>
         </div>
-        <div className="mt-3 flex items-start gap-2 border border-line bg-paper-2/40 px-3 py-2">
-          <Hammer size={12} className="mt-0.5 text-mute" />
-          <p className="mono text-[12px] leading-relaxed tracking-wider text-mute">
-            TARGET / {form.imageStorage}/{form.imageName}:{form.tag}
-          </p>
-        </div>
-      </Drawer>
+      </Modal>
 
       <Modal
         open={!!logTarget}
         onOpenChange={(open) => {
           if (!open) setLogTarget(null)
         }}
-        kicker="CI / BUILD LOG"
-        title={logTitle}
-        description="构建 Pod 的实时输出，关闭后连接断开。"
-        width={820}
-        footer={
-          <Button size="sm" onClick={() => setLogTarget(null)}>
-            关闭
-          </Button>
-        }
+        title={logTarget ? `构建日志 · ${logTarget.imageName || '--'}` : '构建日志'}
+        titleAlign="center"
+        width={1200}
       >
         <div className="mb-2 flex items-center gap-2">
-          <Badge tone={logState === 'open' ? 'ok' : logState === 'connecting' ? 'warn' : 'default'}>
-            {logState === 'open' ? 'STREAMING' : logState === 'connecting' ? 'CONNECTING' : 'CLOSED'}
-          </Badge>
-          <span className="mono text-[12px] tracking-widest text-mute">
-            {logTarget?.pod?.podName || 'NO POD'} / {logTarget?.pod?.namespace || '—'}
+          <span className="text-[14px] text-ink-3">
+            {logState === 'open' ? '日志接收中' : logState === 'connecting' ? '连接中…' : '已断开'}
           </span>
-          <button
-            className={cn('mono ml-auto text-[12px] tracking-widest text-ink-3 hover:text-signal')}
-            onClick={() => setLogText('')}
-          >
-            清空
-          </button>
+          <span className="ml-auto text-[14px] text-mute">
+            {logTarget?.pod?.podName || 'NO POD'} / {logTarget?.pod?.namespace || '--'}
+          </span>
         </div>
-        <pre
-          ref={logRef}
-          className="h-[420px] overflow-auto border border-line bg-[#14171a] p-3 font-mono text-[12px] leading-relaxed text-[#d9dcdd]"
-        >
-          {logText || '等待日志输出…'}
-        </pre>
+        <LogViewer value={logText || '等待日志输出…'} />
       </Modal>
+
+      <ImageDetailDrawer
+        open={!!detailName}
+        imageName={detailName || ''}
+        onOpenChange={(open) => !open && setDetailName(null)}
+      />
     </div>
   )
 }

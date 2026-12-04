@@ -1,0 +1,198 @@
+{
+  "meta": {
+    "id": "ops-sync",
+    "module": "08-operations",
+    "route": "/ops/Backup-sync/sync",
+    "title": "平台备份还原 / 数据同步",
+    "entry": "侧边菜单：运维管理 / 平台备份还原 / 数据同步",
+    "status": "documented",
+    "breadcrumb": [
+      "运维管理",
+      "平台备份还原 / 数据同步"
+    ]
+  },
+  "permissions": {
+    "visibleRoles": [
+      "运维管理员"
+    ],
+    "rules": [
+      {
+        "target": "开始同步",
+        "condition": "源服务器 IP 合法、至少勾选 1 类数据、连接测试通过且当前无同步任务时才可用",
+        "evidence": "evidence/metrics/ops-sync.json"
+      },
+      {
+        "target": "覆盖同步",
+        "condition": "选择「覆盖同步」时点击开始同步需二次确认后才提交",
+        "evidence": "evidence/metrics/ops-sync.json"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      {
+        "id": "source-form",
+        "description": "源服务器表单：标签「源服务器IP」、IP 输入框（宽 514.3、高 32）与「连接测试」按钮（88×32）；下方红色提示「提示：源服务器的数据将同步到本服务器」",
+        "position": "top",
+        "height": "96px"
+      },
+      {
+        "id": "sync-mode",
+        "description": "同步数据模式：两个单选项「增量同步」（value=0）与「覆盖同步」（value=1），默认增量同步",
+        "position": "center",
+        "height": "48px"
+      },
+      {
+        "id": "sync-targets",
+        "description": "同步数据多选区：3 列网格共 10 个复选框（席位、用户、子角色、应用、镜像、客户端应用包、服务、配置组、网络配置、数据库）",
+        "position": "center",
+        "height": "132px"
+      },
+      {
+        "id": "submit",
+        "description": "「开始同步」按钮（88×32），初始禁用；同步进行中页面整体蒙层并显示「同步中，请稍候（current / total）」",
+        "position": "bottom",
+        "height": "48px"
+      }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "表单整体居中，最大宽度 760px；页脚无表格、无分页。实测「连接测试」「开始同步」均为禁用态（未填写 IP / 未连接）。"
+  },
+  "toolbar": [
+    {
+      "id": "source-ip",
+      "label": "请输入源服务器IP，例如：192.168.2.11",
+      "kind": "search",
+      "icon": "",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "输入源服务器地址；变更后重置连接状态，非 IPv4 时「连接测试」禁用"
+    },
+    {
+      "id": "connect-test",
+      "label": "连接测试",
+      "kind": "button",
+      "icon": "",
+      "enabledWhen": "IP 符合 IPv4 格式且未在请求中",
+      "visibleWhen": "始终可见",
+      "action": "先 GET /v1/pub/ping?url=<ip>，再 GET /v1/sync/database/exist?url=<ip>；成功 toast「连接成功」，若源端无数据库则自动取消勾选「数据库数据」"
+    },
+    {
+      "id": "sync-mode",
+      "label": "增量同步 / 覆盖同步",
+      "kind": "segment",
+      "icon": "",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "增量同步（0）只补差异；覆盖同步（1）以源端数据覆盖本端，提交前确认「覆盖同步会以源服务器数据覆盖本服务器对应数据，请确认后继续。」"
+    },
+    {
+      "id": "sync-targets",
+      "label": "同步数据（多选 10 类）",
+      "kind": "select",
+      "icon": "",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "勾选需要同步的数据类别：席位数据、用户数据、子角色数据、应用数据、镜像数据、客户端应用包、服务数据、配置组数据、网络配置、数据库数据"
+    },
+    {
+      "id": "start-sync",
+      "label": "开始同步",
+      "kind": "button",
+      "icon": "",
+      "enabledWhen": "IP 合法、已连接、至少选 1 类数据且无进行中的同步任务",
+      "visibleWhen": "始终可见",
+      "action": "POST /v1/sync，body {\"baseUrl\":\"<ip>\",\"sync\":<0|1>,\"data\":[\"<key>\"],\"userName\":\"<当前用户>\"}；成功后轮询同步状态"
+    }
+  ],
+  "tables": [],
+  "rowActions": [],
+  "dialogs": [],
+  "states": {
+    "loading": "连接测试按钮显示 loading；同步开始后页面内容透明度 40% 并覆盖旋转图标",
+    "empty": "未填写 IP 或未勾选数据时按钮保持禁用，无额外空态",
+    "error": "连接失败 toast「连接失败」并复位连接标记；同步失败 toast「同步失败」；均附带接口错误信息",
+    "disabled": "IP 非法、未连接、未勾选数据、同步进行中时「开始同步」禁用；未填合法 IP 时「连接测试」禁用"
+  },
+  "api": [
+    {
+      "id": "ping",
+      "method": "GET",
+      "path": "/v1/pub/ping",
+      "query": "url=<源服务器IP>",
+      "body": "",
+      "responseKeys": [
+        "boolean（是否连通）"
+      ],
+      "refreshAfter": "点击连接测试时请求"
+    },
+    {
+      "id": "database-exist",
+      "method": "GET",
+      "path": "/v1/sync/database/exist",
+      "query": "url=<源服务器IP>",
+      "body": "",
+      "responseKeys": [
+        "boolean（源端是否存在可同步数据库）"
+      ],
+      "refreshAfter": "连接测试通过后请求"
+    },
+    {
+      "id": "sync-start",
+      "method": "POST",
+      "path": "/v1/sync",
+      "query": "",
+      "body": "{\"baseUrl\":\"<ip>\",\"sync\":<0|1>,\"data\":[\"role\",\"user\",\"sub_role\",\"software\",\"mirror\",\"client\",\"service\",\"configmap\",\"network\",\"database\"],\"userName\":\"<当前登录用户名>\"}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "启动后轮询 /v1/sync/status"
+    },
+    {
+      "id": "sync-status",
+      "method": "GET",
+      "path": "/v1/sync/status",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "syncing",
+        "current",
+        "total"
+      ],
+      "refreshAfter": "3s 轮询"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/ops-sync.png",
+    "metrics": "evidence/metrics/ops-sync.json",
+    "capturedAt": "2026-11-22T13:41:31.358Z",
+    "sourceUrl": "http://172.16.209.170/gaop/ops/Backup-sync/sync",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "同步数据选项",
+      "localFile": "src/pages/ops/BackupSync.tsx",
+      "status": "aligned",
+      "detail": "本地 10 项 key 与实测 checkbox value 完全一致：role/user/sub_role/software/mirror/client/service/configmap/network/database"
+    },
+    {
+      "item": "按钮禁用条件",
+      "localFile": "src/pages/ops/BackupSync.tsx",
+      "status": "aligned",
+      "detail": "实测连接测试与开始同步均为禁用态，本地同样在 IP 非法/未连接/未选数据时禁用"
+    },
+    {
+      "item": "同步进度浮层",
+      "localFile": "src/pages/ops/BackupSync.tsx",
+      "status": "unknown",
+      "detail": "本地同步中显示全屏蒙层与 current/total 进度；厂商实测未触发同步，未见该浮层"
+    }
+  ],
+  "notes": [
+    "实测 inputs：1 个文本输入（源服务器 IP）、2 个单选框（value=0/1）、10 个复选框（role、user、sub_role、software、mirror、client、service、configmap、network、database）。",
+    "默认同步模式为增量同步；覆盖同步为破坏性操作，需确认。",
+    "连接测试在源端无数据库时会自动取消勾选 database 选项（本地实现）。"
+  ]
+}

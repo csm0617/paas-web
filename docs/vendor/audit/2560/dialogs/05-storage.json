@@ -1,0 +1,17 @@
+[
+  {
+    "id": "storage-local",
+    "route": "/storage/localstorage",
+    "dialogs": []
+  },
+  {
+    "id": "storage-pv",
+    "route": "/storage/persistent-volume",
+    "dialogs": []
+  },
+  {
+    "id": "storage-pvc",
+    "route": "/storage/persistent-volume-claim",
+    "dialogs": []
+  }
+]

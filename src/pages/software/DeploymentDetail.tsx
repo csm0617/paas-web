@@ -458,7 +458,7 @@ export default function DeploymentDetailPage() {
         kicker="DEPLOYMENT / SCALE"
         title="调整副本数"
         description="变更将通过 Deployment 滚动更新下发。"
-        width={400}
+        width={420}
         footer={
           <>
             <Button size="sm" onClick={() => setScaleOpen(false)}>

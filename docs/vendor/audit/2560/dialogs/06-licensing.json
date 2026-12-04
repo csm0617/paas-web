@@ -1,0 +1,7 @@
+[
+  {
+    "id": "licensing-service-auth",
+    "route": "/auth-manager",
+    "dialogs": []
+  }
+]

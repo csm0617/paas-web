@@ -1,0 +1,78 @@
+{
+  "id": "global-cockpit",
+  "route": "/global/cockpit",
+  "env": "local",
+  "requestedUrl": "http://localhost:5173/global/cockpit",
+  "capturedAt": "2026-11-25T15:29:33.136Z",
+  "httpStatus": 200,
+  "finalUrl": "http://localhost:5173/global/cockpit",
+  "blockingModal": null,
+  "url": "http://localhost:5173/global/cockpit",
+  "title": "MSOP · 机动微服务运行框架",
+  "heading": "",
+  "mainRect": {
+    "x": 210,
+    "y": 132,
+    "width": 1230,
+    "height": 768
+  },
+  "headerCount": 4,
+  "headers": [
+    {
+      "text": "对象",
+      "width": 170,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "策略",
+      "width": 170,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "内容",
+      "width": 170,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "时间",
+      "width": 170,
+      "align": "center",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 152,
+      "colCount": 4,
+      "rowCount": 0,
+      "header": [
+        "对象",
+        "策略",
+        "内容",
+        "时间"
+      ]
+    }
+  ],
+  "tableCount": 1,
+  "tableTop": 152,
+  "rowCount": 0,
+  "empty": true,
+  "toolbarButtons": [],
+  "allButtons": [],
+  "tabs": [],
+  "inputs": [],
+  "modals": [],
+  "pageText": "请求 CPU 最多服务 Pod CPU 使用率排行 请求内存最多服务 Pod 内存使用率排行 CPU 内存 网络 应用 运行中 2 个 离线 0 个 全部 2 个 服务 运行中 0 个 离线 0 个 全部 0 个 容器 运行中 0 个 离线 0 个 全部 0 个 资源告警（5分钟内） 对象 策略 内容 时间 暂无数据 集群节点状态 正常&开启调度 正常&禁止调度 异常 镜像仓库服务 -- 存储容量（--） 仓库组：-- 镜像：-- 集群系统服务 运行中 异常 服务 0/0 -- 运行中 暂无数据 容器健康率 -- 暂无数据",
+  "textLength": 197,
+  "menuItems": [
+    "系统概览",
+    "资源统计",
+    "驾驶舱"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

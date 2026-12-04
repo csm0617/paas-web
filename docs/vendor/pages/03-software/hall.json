@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "id": "software-hall",
+    "module": "03-software",
+    "route": "/operate/home",
+    "title": "应用大厅",
+    "entry": "席位操作员登录后的默认落地页；运维管理员访问会被重定向到 /global/system-overview",
+    "status": "documented",
+    "breadcrumb": ["应用大厅"]
+  },
+  "permissions": {
+    "visibleRoles": ["席位操作员"],
+    "rules": [
+      { "target": "页面访问", "condition": "席位操作员登录后自动进入 /operate/home；运维管理员被重定向到系统概览", "evidence": "evidence/screenshots/software-hall.png" },
+      { "target": "应用卡片", "condition": "仅展示当前登录席位绑定的应用（本次为 paas、test2）" }
+    ]
+  },
+  "layout": {
+    "regions": [
+      { "id": "header", "description": "无管理顶栏；仅右上角退出登录图标（32×32，top 10px / right 20px）", "position": "top", "height": "0px" },
+      { "id": "apps", "description": "应用卡片/入口区：展示席位绑定应用（paas、test2），卡片 200×120、间距 30px", "position": "center", "height": "120px" },
+      { "id": "contacts", "description": "通讯录区域：无数据时显示「暂无通讯录信息」", "position": "center", "height": "auto" }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "席位操作员视角无左侧管理菜单；页面顶部为席位名 + 用户名，内容区为应用入口与通讯录空态。"
+  },
+  "toolbar": [],
+  "tables": [],
+  "rowActions": [],
+  "dialogs": [],
+  "states": {
+    "loading": "应用卡片加载中（待补充截图）",
+    "empty": "通讯录为空时显示「暂无通讯录信息」",
+    "error": "待取证",
+    "disabled": "待取证"
+  },
+  "api": [
+    { "id": "hall-software", "method": "GET", "path": "/v1/software", "query": "page=1&size=200", "body": "", "responseKeys": ["data.softwareList[].id", "data.softwareList[].name", "data.softwareList[].key", "data.softwareList[].type"], "refreshAfter": "查询接口（推测，与席位绑定应用一致）" }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/software-hall.png",
+    "metrics": "evidence/metrics/software-hall.json",
+    "capturedAt": "2026-11-22T14:03:01.161Z",
+    "sourceUrl": "http://172.16.209.170/gaop/operate/home",
+    "additional": []
+  },
+  "knownDeltas": [
+    { "item": "应用大厅页面结构", "localFile": "src/pages/software/AppPortal.tsx", "status": "aligned", "detail": "已调整为厂商结构：左侧席位面板（席位名、用户、暂无通讯录信息），右侧应用卡片（paas/test2 等），无搜索/筛选/刷新等管理菜单，卡片仍可点击进入。" },
+    { "item": "科幻背景与全息动画", "localFile": "src/pages/software/AppPortal.tsx", "status": "aligned", "detail": "已使用厂商同款 menhudating 背景图（100% 100%）、左侧 u176 边框、应用卡 u192 边框、右侧 u197 全息图；内容区固定 1336×620 居中，与厂商 1440/2560 布局一致。" },
+    { "item": "顶部栏形态", "localFile": "src/components/layout/AppShell.tsx", "status": "aligned", "detail": "席位操作员门户改为全屏渲染，不再显示平台顶栏；仅保留右上角退出图标，退出后回到登录页。管理端 AppShell 不受影响。" },
+    { "item": "点击无入口应用提示", "localFile": "src/pages/software/AppPortal.tsx", "status": "aligned", "detail": "BS 应用缺少入口（routerKey 为空或 web!=1）时，顶部居中提示「该BS应用未设置入口」，3 秒后消失。" },
+    { "item": "日志存储到期提示", "localFile": "src/components/LogExpiryModal.tsx", "status": "aligned", "detail": "门户与系统概览共用 LogExpiryModal，按 logRetainDayStatus 在会话内提示一次。" },
+    { "item": "登录后默认落地页", "localFile": "src/pages/Login.tsx", "status": "aligned", "detail": "已实现按角色落地：席位操作员登录后进入 /operate/home；运维管理员进入系统概览（或 r 参数页），访问 /operate/home 会被重定向。" }
+  ],
+  "notes": [
+    "使用 wangwu / 123456 / 门户「测试席位」登录实测：URL /operate/home，标题「应用大厅-MSOP平台」。",
+    "页面文本：测试席位 / wangwu / 暂无通讯录信息 / paas / test2。",
+    "登录后同样弹出全局提示「日志存储0天后到期，请及时处理！」。",
+    "已用 wangwu 登录 Playwright 会话补采 1440×900 截图 software-hall.png。"
+  ]
+}

@@ -1,0 +1,418 @@
+{
+  "meta": {
+    "id": "software-app-autoscale",
+    "module": "03-software",
+    "route": "/software/application/autoscale",
+    "title": "应用配置 / 自动伸缩策略",
+    "entry": "侧边菜单：应用管理 / 应用配置 / 自动伸缩策略",
+    "status": "documented",
+    "breadcrumb": [
+      "应用管理",
+      "应用配置 / 自动伸缩策略"
+    ]
+  },
+  "permissions": {
+    "visibleRoles": [
+      "运维管理员"
+    ],
+    "rules": [
+      {
+        "target": "「更多」菜单内「启用 / 停用」",
+        "condition": "scaleTargetRef.name 含 -disabled 时显示「启用」，否则显示「停用」"
+      },
+      {
+        "target": "「更多」菜单内「删除」",
+        "condition": "始终可用，红色 danger，需二次确认"
+      },
+      {
+        "target": "创建策略弹窗阈值行「删除」",
+        "condition": "仅剩 1 条阈值时禁用；「添加阈值」在 CPU/内存均已存在时禁用"
+      },
+      {
+        "target": "搜索框",
+        "condition": "本地按策略名称与服务标识过滤"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      {
+        "id": "toolbar",
+        "description": "顶部工具栏：创建策略，右侧策略/服务名称搜索框",
+        "position": "top",
+        "height": "56px"
+      },
+      {
+        "id": "table",
+        "description": "策略清单表格：无勾选、操作列宽 291px、无横向滚动、底部分页",
+        "position": "center",
+        "height": "auto"
+      },
+      {
+        "id": "pager",
+        "description": "右下角分页：首页 / 上一页 / 当前第 N / M 页 / 下一页 / 末页",
+        "position": "bottom",
+        "height": "44px"
+      }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "视口 1440×800。表格总宽与可视宽同为 1222px，无横向滚动；操作列 291px，含「伸缩事件」「编辑」「更多」三个入口。面板标题「策略清单」由本地实现，厂商 metrics 未显示面板标题。"
+  },
+  "toolbar": [
+    {
+      "id": "search",
+      "label": "请输入策略或服务名称搜索",
+      "kind": "search",
+      "icon": "search",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "按策略名称/服务标识本地过滤"
+    },
+    {
+      "id": "create",
+      "label": "创建策略",
+      "kind": "button",
+      "icon": "plus",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "打开「创建自动伸缩策略」弹窗（重置表单）",
+      "dialog": "autoscale-form"
+    }
+  ],
+  "tables": [
+    {
+      "id": "main",
+      "selectable": false,
+      "pageSize": 10,
+      "rowHeight": 99,
+      "headerHeight": 30,
+      "emptyText": "暂无伸缩策略",
+      "pagination": "当前第 1 / 1 页（首页/上一页/下一页/末页）",
+      "columns": [
+        {
+          "key": "index",
+          "title": "序号",
+          "width": 93.1,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "number",
+          "format": "从 1 递增"
+        },
+        {
+          "key": "name",
+          "title": "策略名称",
+          "width": 139.7,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "metadata.name"
+        },
+        {
+          "key": "target",
+          "title": "服务标识",
+          "width": 139.7,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "scaleTargetRef.name 去除 -disabled 后缀"
+        },
+        {
+          "key": "enabled",
+          "title": "开启状态",
+          "width": 139.7,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "statusDot",
+          "format": "target 含 -disabled → 已禁用（红）；否则已启用（绿）"
+        },
+        {
+          "key": "threshold",
+          "title": "阈值",
+          "width": 139.7,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "每个 Resource 指标一行：CPU: 当前% / 目标%；内存: 当前% / 目标%"
+        },
+        {
+          "key": "min",
+          "title": "最小实例数",
+          "width": 139.7,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "number",
+          "format": "spec.minReplicas"
+        },
+        {
+          "key": "max",
+          "title": "最大实例数",
+          "width": 139.7,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "number",
+          "format": "spec.maxReplicas"
+        },
+        {
+          "key": "actions",
+          "title": "操作",
+          "width": 291,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "buttonGroup",
+          "format": "伸缩事件（蓝）+ 编辑（蓝）+ 更多（下拉：启用/停用、删除）"
+        }
+      ]
+    }
+  ],
+  "rowActions": [
+    {
+      "id": "events",
+      "label": "伸缩事件",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用",
+      "action": "打开「{策略名} 伸缩事件」弹窗，按 fieldSelector 加载 HPA 事件",
+      "dialog": "hpa-events"
+    },
+    {
+      "id": "edit",
+      "label": "编辑",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用",
+      "action": "打开「修改自动伸缩策略」弹窗并回填名称/服务/副本数/阈值",
+      "dialog": "autoscale-form"
+    },
+    {
+      "id": "toggle",
+      "label": "启用 / 停用",
+      "visibleWhen": "「更多」菜单内",
+      "enabledWhen": "始终可用",
+      "action": "PUT HPA 资源，切换 scaleTargetRef.name 的 -disabled 后缀"
+    },
+    {
+      "id": "delete",
+      "label": "删除",
+      "visibleWhen": "「更多」菜单内",
+      "enabledWhen": "始终可用",
+      "action": "确认后 DELETE HPA 资源",
+      "confirm": "删除后该服务将不再自动伸缩，当前副本数保持不变。"
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "autoscale-form",
+      "title": "创建自动伸缩策略 / 修改自动伸缩策略",
+      "width": 560,
+      "titleAlign": "center",
+      "headerStyle": "background:#28538f; border-bottom:0",
+      "fields": [
+        {
+          "key": "name",
+          "label": "策略名称",
+          "type": "input",
+          "required": true,
+          "default": "",
+          "placeholder": "",
+          "optionsSource": "",
+          "validation": "非空",
+          "disabledWhen": ""
+        },
+        {
+          "key": "service",
+          "label": "服务标识",
+          "type": "select",
+          "required": true,
+          "default": "",
+          "placeholder": "输入服务标识或关键字搜索",
+          "optionsSource": "GET /v1/service?page=1&size=100，取 deployment.metadata.name / service.metadata.name",
+          "validation": "必选；编辑时允许保留当前不在列表中的值",
+          "disabledWhen": ""
+        },
+        {
+          "key": "min",
+          "label": "最小实例数",
+          "type": "number",
+          "required": true,
+          "default": "1",
+          "placeholder": "",
+          "optionsSource": "",
+          "validation": "≥ 1",
+          "disabledWhen": ""
+        },
+        {
+          "key": "max",
+          "label": "最大实例数",
+          "type": "number",
+          "required": true,
+          "default": "2",
+          "placeholder": "",
+          "optionsSource": "",
+          "validation": "≥ 1",
+          "disabledWhen": ""
+        },
+        {
+          "key": "thresholds",
+          "label": "阈值",
+          "type": "input",
+          "required": true,
+          "default": "CPU 80",
+          "placeholder": "CPU阈值 / 内存阈值 + 百分比",
+          "optionsSource": "指标类型：cpu / memory；百分比 1~100；可添加/删除阈值行",
+          "validation": "至少一条且每条值非空；CPU 与内存各最多一条",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "新增：POST /k8s/apis/autoscaling/v2/namespaces/gaop-namespace/horizontalpodautoscalers；同名编辑：PUT .../horizontalpodautoscalers/{name}；改名：DELETE 旧资源后 POST 新资源",
+        "body": "{\"apiVersion\":\"autoscaling/v2\",\"kind\":\"HorizontalPodAutoscaler\",\"metadata\":{\"name\":\"<策略名>\",\"namespace\":\"gaop-namespace\"},\"spec\":{\"scaleTargetRef\":{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"name\":\"<服务标识>\"},\"minReplicas\":<最小实例数>,\"maxReplicas\":<最大实例数>,\"metrics\":[{\"type\":\"Resource\",\"resource\":{\"name\":\"cpu|memory\",\"target\":{\"type\":\"Utilization\",\"averageUtilization\":<百分比>}}}]}}",
+        "successToast": "伸缩策略已创建 / 伸缩策略已更新",
+        "refreshAfter": "invalidate ['hpa-list']"
+      },
+      "evidence": ""
+    },
+    {
+      "id": "hpa-events",
+      "title": "{策略名} 伸缩事件",
+      "width": 1000,
+      "titleAlign": "left",
+      "headerStyle": "",
+      "fields": [
+        {
+          "key": "events",
+          "label": "事件列表",
+          "type": "textarea",
+          "required": false,
+          "default": "",
+          "placeholder": "",
+          "optionsSource": "GET /k8s/api/v1/namespaces/gaop-namespace/events?fieldSelector=involvedObject.kind=HorizontalPodAutoscaler,involvedObject.name={策略名}，按 reason/message/lastTimestamp 展示",
+          "validation": "",
+          "disabledWhen": "只读"
+        }
+      ],
+      "submit": {
+        "method": "GET",
+        "path": "/k8s/api/v1/namespaces/gaop-namespace/events",
+        "body": "query: pretty=true&fieldSelector=involvedObject.kind=HorizontalPodAutoscaler,involvedObject.name={策略名}",
+        "successToast": "无（只读弹窗）",
+        "refreshAfter": "打开弹窗时查询"
+      },
+      "evidence": ""
+    }
+  ],
+  "states": {
+    "loading": "表格显示加载骨架；事件弹窗加载中显示空白，加载完无数据显示「暂无事件」",
+    "empty": "无数据时显示 EmptyState「暂无伸缩策略」，描述「为关键服务创建基于 CPU 的伸缩策略，以应对流量波峰。」",
+    "error": "保存失败 toast「保存失败」；删除失败「删除失败」；启停失败「操作失败」",
+    "disabled": "仅一条阈值时该行删除按钮禁用；无可添加指标时「添加阈值」禁用；保存中确定按钮 loading"
+  },
+  "api": [
+    {
+      "id": "hpa-list",
+      "method": "GET",
+      "path": "/k8s/apis/autoscaling/v2/namespaces/gaop-namespace/horizontalpodautoscalers",
+      "query": "pretty=true",
+      "body": "",
+      "responseKeys": [
+        "data.items[].metadata.name",
+        "data.items[].metadata.creationTimestamp",
+        "data.items[].spec.scaleTargetRef.name",
+        "data.items[].spec.minReplicas",
+        "data.items[].spec.maxReplicas",
+        "data.items[].spec.metrics[]",
+        "data.items[].status.currentMetrics[]"
+      ],
+      "refreshAfter": "每 30 秒轮询；创建/编辑/启停/删除后 invalidate"
+    },
+    {
+      "id": "autoscale-service-options",
+      "method": "GET",
+      "path": "/v1/service",
+      "query": "page=1&size=100",
+      "body": "",
+      "responseKeys": ["data.services[].deployment.metadata.name", "data.services[].service.metadata.name", "data.total"],
+      "refreshAfter": "打开创建策略弹窗时查询"
+    },
+    {
+      "id": "hpa-create",
+      "method": "POST",
+      "path": "/k8s/apis/autoscaling/v2/namespaces/gaop-namespace/horizontalpodautoscalers",
+      "query": "",
+      "body": "见 autoscale-form.submit.body",
+      "responseKeys": ["code", "msg"],
+      "refreshAfter": "invalidate ['hpa-list']"
+    },
+    {
+      "id": "hpa-update",
+      "method": "PUT",
+      "path": "/k8s/apis/autoscaling/v2/namespaces/gaop-namespace/horizontalpodautoscalers/{name}",
+      "query": "",
+      "body": "见 autoscale-form.submit.body；启停时仅修改 scaleTargetRef.name 后缀",
+      "responseKeys": ["code", "msg"],
+      "refreshAfter": "invalidate ['hpa-list']"
+    },
+    {
+      "id": "hpa-delete",
+      "method": "DELETE",
+      "path": "/k8s/apis/autoscaling/v2/namespaces/gaop-namespace/horizontalpodautoscalers/{name}",
+      "query": "",
+      "body": "",
+      "responseKeys": ["code", "msg"],
+      "refreshAfter": "invalidate ['hpa-list']"
+    },
+    {
+      "id": "hpa-events",
+      "method": "GET",
+      "path": "/k8s/api/v1/namespaces/gaop-namespace/events",
+      "query": "pretty=true&fieldSelector=involvedObject.kind=HorizontalPodAutoscaler,involvedObject.name={策略名}",
+      "body": "",
+      "responseKeys": ["data.items[].reason", "data.items[].message", "data.items[].lastTimestamp", "data.items[].type"],
+      "refreshAfter": "打开伸缩事件弹窗时查询"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/software-app-autoscale.png",
+    "metrics": "evidence/metrics/software-app-autoscale.json",
+    "capturedAt": "2026-11-22T13:39:56.710Z",
+    "sourceUrl": "http://172.16.209.170/gaop/software/application/autoscale",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "列顺序与居中",
+      "localFile": "src/pages/software/AutoscalePage.tsx",
+      "status": "aligned",
+      "detail": "序号/策略名称/服务标识/开启状态/阈值/最小实例数/最大实例数/操作，全部居中"
+    },
+    {
+      "item": "列宽与行高",
+      "localFile": "src/pages/software/AutoscalePage.tsx",
+      "status": "aligned",
+      "detail": "已按厂商实测调整为 93.1 / 139.7×6 / 291，行高 99，pageSize 10"
+    },
+    {
+      "item": "面板标题「策略清单」",
+      "localFile": "src/pages/software/AutoscalePage.tsx",
+      "status": "unknown",
+      "detail": "本地 Panel 标题为「策略清单」，厂商 metrics 页面文案未见该标题，需确认是否真实存在"
+    },
+    {
+      "item": "启用/停用实现方式",
+      "localFile": "src/pages/software/AutoscalePage.tsx",
+      "status": "aligned",
+      "detail": "通过 scaleTargetRef.name 追加/移除 -disabled 后缀实现启停"
+    },
+    {
+      "item": "阈值展示格式",
+      "localFile": "src/pages/software/AutoscalePage.tsx",
+      "status": "aligned",
+      "detail": "已改为单行展示「CPU：x% / y% 内存:x% / y%」，与厂商示例一致"
+    }
+  ],
+  "notes": [
+    "metrics 表头末尾 8px 空白列未计入；操作列 291px 内含三个入口。",
+    "行高 99px 由阈值多行文本撑开；仅 1 条策略时表格仍占满。",
+    "HPA 资源名即策略名称；服务标识取自 scaleTargetRef.name，展示时去掉 -disabled 后缀。",
+    "阈值由 autoscaling/v2 的 Resource 指标组成，平均利用率（averageUtilization）为百分比。",
+    "编辑时若策略名称变更，本地实现为「先 DELETE 旧资源再 POST 新资源」。"
+  ]
+}

@@ -1,0 +1,213 @@
+{
+  "id": "software-app-service-config",
+  "route": "/software/application/service-config",
+  "env": "vendor",
+  "requestedUrl": "http://172.16.209.170/gaop/software/application/service-config",
+  "capturedAt": "2026-11-25T15:32:15.341Z",
+  "httpStatus": 200,
+  "finalUrl": "http://172.16.209.170/gaop/software/application/service-config",
+  "blockingModal": null,
+  "url": "http://172.16.209.170/gaop/software/application/service-config",
+  "title": "服务配置",
+  "heading": "",
+  "mainRect": {
+    "x": 200,
+    "y": 132,
+    "width": 1240,
+    "height": 768
+  },
+  "headerCount": 0,
+  "headers": [],
+  "tables": [],
+  "tableCount": 0,
+  "tableTop": 132,
+  "rowCount": 0,
+  "empty": false,
+  "toolbarButtons": [],
+  "allButtons": [
+    {
+      "text": "创建配置组",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 124,
+        "height": 32
+      }
+    },
+    {
+      "text": "导出配置组",
+      "disabled": false,
+      "rect": {
+        "x": 339,
+        "y": 132,
+        "width": 124,
+        "height": 32
+      }
+    },
+    {
+      "text": "导入配置组",
+      "disabled": false,
+      "rect": {
+        "x": 468,
+        "y": 132,
+        "width": 124,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除配置组",
+      "disabled": true,
+      "rect": {
+        "x": 597,
+        "y": 132,
+        "width": 124,
+        "height": 32
+      }
+    },
+    {
+      "text": "gaop-mysql-init-script 配置文件1个 2026-11-10 03:28:04 创建配置文件",
+      "disabled": false,
+      "rect": {
+        "x": 211,
+        "y": 189,
+        "width": 1228,
+        "height": 42
+      }
+    },
+    {
+      "text": "创建配置文件",
+      "disabled": false,
+      "rect": {
+        "x": 1124,
+        "y": 194,
+        "width": 138,
+        "height": 32
+      }
+    },
+    {
+      "text": "paas-web-preview-conf 配置文件1个 2026-11-08 10:16:08 创建配置文件",
+      "disabled": false,
+      "rect": {
+        "x": 211,
+        "y": 245,
+        "width": 1228,
+        "height": 42
+      }
+    },
+    {
+      "text": "创建配置文件",
+      "disabled": false,
+      "rect": {
+        "x": 1124,
+        "y": 250,
+        "width": 138,
+        "height": 32
+      }
+    },
+    {
+      "text": "vip-daemon-config 配置文件1个 2026-11-10 00:06:13 创建配置文件",
+      "disabled": false,
+      "rect": {
+        "x": 211,
+        "y": 301,
+        "width": 1228,
+        "height": 42
+      }
+    },
+    {
+      "text": "创建配置文件",
+      "disabled": false,
+      "rect": {
+        "x": 1124,
+        "y": 306,
+        "width": 138,
+        "height": 32
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "text",
+      "placeholder": "请输入配置组名搜索",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "创建配置组导出配置组导入配置组删除配置组 gaop-mysql-init-script 配置文件1个 2026-11-10 03:28:04 创建配置文件 paas-web-preview-conf 配置文件1个 2026-11-08 10:16:08 创建配置文件 vip-daemon-config 配置文件1个 2026-11-10 00:06:13 创建配置文件",
+  "textLength": 170,
+  "menuItems": [
+    "容器概览",
+    "应用",
+    "应用服务",
+    "基础服务",
+    "容器",
+    "服务配置",
+    "服务延迟启动",
+    "自动伸缩策略"
+  ],
+  "dialogTests": [
+    {
+      "n": 1,
+      "buttonText": "创建配置组",
+      "opened": true,
+      "dialog": {
+        "kind": "ant-modal",
+        "title": "创建配置组",
+        "labels": [
+          "配置组名称",
+          "配置组名称"
+        ],
+        "placeholders": [],
+        "buttons": [
+          {
+            "text": "Close",
+            "disabled": false
+          },
+          {
+            "text": "取 消",
+            "disabled": false
+          },
+          {
+            "text": "确 定",
+            "disabled": false
+          }
+        ],
+        "text": "创建配置组 配置组名称 取 消 确 定"
+      },
+      "closed": true
+    },
+    {
+      "n": 2,
+      "buttonText": "导入配置组",
+      "opened": true,
+      "dialog": {
+        "kind": "ant-modal",
+        "title": "导入配置组",
+        "labels": [],
+        "placeholders": [],
+        "buttons": [
+          {
+            "text": "Close",
+            "disabled": false
+          },
+          {
+            "text": "取 消",
+            "disabled": false
+          },
+          {
+            "text": "确 定",
+            "disabled": true
+          }
+        ],
+        "text": "导入配置组 单击或拖动文件到该区域以上传 取 消 确 定"
+      },
+      "closed": true
+    }
+  ],
+  "ok": true
+}

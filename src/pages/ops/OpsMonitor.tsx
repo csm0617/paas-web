@@ -625,9 +625,9 @@ export default function OpsMonitorPage() {
         open={deleteOpen}
         onOpenChange={setDeleteOpen}
         title="清理历史日志"
-        kicker="LOKI · LOG PURGE"
-        description="删除所选时间点之前的全部历史日志，操作不可撤销。"
+        titleAlign="center"
         width={440}
+        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
         footer={
           <>
             <Button size="sm" variant="ghost" onClick={() => setDeleteOpen(false)}>

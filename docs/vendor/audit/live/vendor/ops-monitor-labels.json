@@ -1,0 +1,94 @@
+{
+  "id": "ops-monitor-labels",
+  "route": "/ops/status-monitor/labels",
+  "env": "vendor",
+  "requestedUrl": "http://172.16.209.170/gaop/ops/status-monitor/labels",
+  "capturedAt": "2026-11-25T15:34:46.666Z",
+  "httpStatus": 200,
+  "finalUrl": "http://172.16.209.170/gaop/ops/status-monitor/labels",
+  "blockingModal": null,
+  "url": "http://172.16.209.170/gaop/ops/status-monitor/labels",
+  "title": "标签管理",
+  "heading": "",
+  "mainRect": {
+    "x": 200,
+    "y": 132,
+    "width": 1240,
+    "height": 768
+  },
+  "headerCount": 5,
+  "headers": [
+    {
+      "text": "标签键",
+      "width": 466.6,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "属性",
+      "width": 254.5,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "标签值",
+      "width": 254.5,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "绑定实例",
+      "width": 254.5,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "",
+      "width": 8,
+      "align": "center",
+      "fixed": false
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 132,
+      "colCount": 5,
+      "rowCount": 0,
+      "header": [
+        "标签键",
+        "属性",
+        "标签值",
+        "绑定实例",
+        ""
+      ]
+    },
+    {
+      "index": 1,
+      "top": 162,
+      "colCount": 4,
+      "rowCount": 7,
+      "header": []
+    }
+  ],
+  "tableCount": 2,
+  "tableTop": 132,
+  "rowCount": 7,
+  "empty": false,
+  "toolbarButtons": [],
+  "allButtons": [],
+  "tabs": [],
+  "inputs": [],
+  "modals": [],
+  "pageText": "标签键 属性 标签值 绑定实例 beta.kubernetes.io/arch 系统创建 arm64 1 个 beta.kubernetes.io/os 系统创建 linux 1 个 kubernetes.io/arch 系统创建 arm64 1 个 kubernetes.io/hostname 系统创建 k8s-master 1 个 kubernetes.io/os 系统创建 linux 1 个 node-role.kubernetes.io/control-plane 系统创建 1 个 node.kubernetes.io/exclude-from-external-load-balancers 系统创建 1 个",
+  "textLength": 276,
+  "menuItems": [
+    "资源概览",
+    "标签管理",
+    "系统服务管理",
+    "框架服务",
+    "白名单"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

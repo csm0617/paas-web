@@ -1,0 +1,253 @@
+{
+  "id": "registry-group",
+  "route": "/mirror/group",
+  "env": "local",
+  "requestedUrl": "http://localhost:5173/mirror/group",
+  "capturedAt": "2026-11-25T15:29:42.832Z",
+  "httpStatus": 200,
+  "finalUrl": "http://localhost:5173/mirror/group/library",
+  "blockingModal": null,
+  "url": "http://localhost:5173/mirror/group/library",
+  "title": "MSOP · 机动微服务运行框架",
+  "heading": "",
+  "mainRect": {
+    "x": 210,
+    "y": 132,
+    "width": 1230,
+    "height": 768
+  },
+  "headerCount": 10,
+  "headers": [
+    {
+      "text": "",
+      "width": 36,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "序号",
+      "width": 70,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "镜像名称",
+      "width": 151.9,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "所属服务",
+      "width": 151.9,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "版本数量",
+      "width": 151.9,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "最新版本",
+      "width": 151.9,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "上传用户",
+      "width": 151.9,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "更新时间",
+      "width": 151.9,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "描述",
+      "width": 92.8,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "操作",
+      "width": 120,
+      "align": "center",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 210,
+      "colCount": 10,
+      "rowCount": 6,
+      "header": [
+        "",
+        "序号",
+        "镜像名称",
+        "所属服务",
+        "版本数量",
+        "最新版本",
+        "上传用户",
+        "更新时间",
+        "描述",
+        "操作"
+      ]
+    }
+  ],
+  "tableCount": 1,
+  "tableTop": 210,
+  "rowCount": 6,
+  "empty": false,
+  "toolbarButtons": [
+    {
+      "text": "上传镜像包",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 107,
+        "height": 26
+      }
+    },
+    {
+      "text": "删除镜像包",
+      "disabled": true,
+      "rect": {
+        "x": 325,
+        "y": 132,
+        "width": 107,
+        "height": 26
+      }
+    },
+    {
+      "text": "上传记录",
+      "disabled": false,
+      "rect": {
+        "x": 440,
+        "y": 132,
+        "width": 76,
+        "height": 26
+      }
+    },
+    {
+      "text": "搜索",
+      "disabled": false,
+      "rect": {
+        "x": 1404,
+        "y": 168,
+        "width": 36,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "上传镜像包",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 107,
+        "height": 26
+      }
+    },
+    {
+      "text": "删除镜像包",
+      "disabled": true,
+      "rect": {
+        "x": 325,
+        "y": 132,
+        "width": 107,
+        "height": 26
+      }
+    },
+    {
+      "text": "上传记录",
+      "disabled": false,
+      "rect": {
+        "x": 440,
+        "y": 132,
+        "width": 76,
+        "height": 26
+      }
+    },
+    {
+      "text": "搜索",
+      "disabled": false,
+      "rect": {
+        "x": 1404,
+        "y": 168,
+        "width": 36,
+        "height": 32
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "",
+      "placeholder": "请输入镜像名搜索",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "全选",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "上传镜像包 删除镜像包 上传记录 存储容量（41 G / 96 G） 42.71% 镜像数量：0 序号 镜像名称 所属服务 版本数量 最新版本 上传用户 更新时间 描述 操作",
+  "textLength": 69,
+  "menuItems": [
+    "镜像构建",
+    "镜像仓库",
+    "library",
+    "gaop",
+    "新增仓库组"
+  ],
+  "dialogTests": [
+    {
+      "n": 1,
+      "buttonText": "上传镜像包",
+      "opened": true,
+      "dialog": {
+        "kind": "dialog",
+        "title": "上传镜像包",
+        "labels": [
+          "单击或拖动文件到该区域以上传"
+        ],
+        "placeholders": [],
+        "buttons": [
+          {
+            "text": "取消",
+            "disabled": false
+          },
+          {
+            "text": "确定",
+            "disabled": true
+          }
+        ],
+        "text": "上传镜像包 单击或拖动文件到该区域以上传 取消 确定"
+      },
+      "closed": true
+    },
+    {
+      "n": 2,
+      "buttonText": "上传记录",
+      "opened": false,
+      "navigatedTo": "http://localhost:5173/mirror/record"
+    }
+  ],
+  "ok": true
+}

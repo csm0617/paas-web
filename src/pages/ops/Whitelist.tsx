@@ -1,17 +1,18 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Plus, RefreshCw, ShieldOff, Trash2 } from 'lucide-react'
+import { PlusSquare } from 'lucide-react'
 import { useState } from 'react'
 import { api, errorMessage } from '@/lib/api'
-import { formatDate } from '@/lib/format'
 import type { WhitelistItem } from '@/types'
 import { DataTable, type Column } from '@/components/DataTable'
-import { Badge, Button, EmptyState, PageHeader, Panel, StatusDot, useConfirm } from '@/components/ui'
+import { Button, FormRow, Modal, Panel, useConfirm } from '@/components/ui'
 import { toast } from '@/stores/toast'
 
 export default function WhitelistPage() {
   const queryClient = useQueryClient()
   const confirm = useConfirm()
   const [path, setPath] = useState('')
+  const [error, setError] = useState<string | null>(null)
+  const [open, setOpen] = useState(false)
 
   const query = useQuery({
     queryKey: ['whitelist'],
@@ -21,151 +22,152 @@ export default function WhitelistPage() {
   const list = query.data?.list ?? []
 
   const addMutation = useMutation({
-    mutationFn: () => api.post('/v1/white_list', undefined, { path: path.trim() }),
+    mutationFn: (value: string) => api.post('/v1/white_list', undefined, { path: value }),
     onSuccess: () => {
-      toast.success('放行路径已添加')
+      toast.success('白名单已添加')
+      setOpen(false)
       setPath('')
       queryClient.invalidateQueries({ queryKey: ['whitelist'] })
     },
-    onError: (error) => toast.error('添加失败', errorMessage(error)),
+    onError: (err) => setError(errorMessage(err)),
   })
 
   const deleteMutation = useMutation({
     mutationFn: (id: string) => api.del('/v1/white_list', undefined, { pathId: id }),
     onSuccess: () => {
-      toast.success('放行路径已移除')
+      toast.success('白名单已删除')
       queryClient.invalidateQueries({ queryKey: ['whitelist'] })
     },
-    onError: (error) => toast.error('移除失败', errorMessage(error)),
+    onError: (err) => toast.error('删除失败', errorMessage(err)),
   })
 
   async function remove(item: WhitelistItem) {
     const ok = await confirm({
-      title: '移除该放行路径？',
-      description: `移除后访问 ${item.path} 将重新经过网关鉴权。`,
+      title: '删除白名单',
+      description: `确认删除路径「${item.path}」？删除后该路径将重新经过网关鉴权。`,
       danger: true,
-      confirmText: '移除',
+      confirmText: '删除',
     })
     if (ok) deleteMutation.mutate(item.id)
   }
 
+  function submit() {
+    const value = path.trim()
+    if (!value) {
+      setError('请输入路径')
+      return
+    }
+    if (!value.startsWith('/')) {
+      setError('路径必须以 / 开头')
+      return
+    }
+    if (!/^\/[a-zA-Z0-9\-/*]*$/.test(value)) {
+      setError('路径只能包含数字、字母、中划线、/ 和 *')
+      return
+    }
+    setError(null)
+    addMutation.mutate(value)
+  }
+
+  // 厂商白名单表格三列等宽：序号 / 路径 / 操作
   const columns: Array<Column<WhitelistItem>> = [
     {
+      key: 'index',
+      header: '序号',
+      width: 407,
+      align: 'center',
+      cell: (_row, index) => <span className="text-[14px] text-ink">{index + 1}</span>,
+    },
+    {
       key: 'path',
-      header: '放行路径 / PATH',
-      cell: (row) => (
-        <div className="flex items-center gap-2">
-          <StatusDot tone="ok" />
-          <span className="font-mono text-[12px] text-ink">{row.path}</span>
-        </div>
-      ),
-    },
-    {
-      key: 'id',
-      header: '标识',
-      cell: (row) => <span className="mono text-[12px] text-mute">{row.id}</span>,
-    },
-    {
-      key: 'time',
-      header: '创建时间',
-      sortValue: (row) => row.createdAt ?? 0,
-      cell: (row) => <span className="mono text-[12px] text-ink-3">{formatDate(row.createdAt)}</span>,
+      header: '路径',
+      width: 407,
+      align: 'center',
+      cell: (row) => <span className="text-[14px] text-ink">{row.path}</span>,
     },
     {
       key: 'actions',
-      header: '',
-      align: 'right',
+      header: '操作',
+      width: 406,
+      align: 'center',
       cell: (row) => (
-        <Button size="sm" variant="danger" onClick={() => remove(row)}>
-          <Trash2 size={10} /> 移除
-        </Button>
+        <button
+          type="button"
+          className="text-[14px] text-[#ff7b7b] transition-colors hover:text-[#ff9a9a]"
+          onClick={() => remove(row)}
+        >
+          删除
+        </button>
       ),
     },
   ]
 
   return (
     <div>
-      <PageHeader
-        index="04 / 05"
-        en="OPERATIONS · GATEWAY ALLOWLIST"
-        title="白名单"
-        description="配置无需身份校验即可访问的网关路径。请仅放行静态资源、健康检查等低风险端点。"
-        meta={
-          <>
-            <span className="flex items-center gap-1.5">
-              <StatusDot tone={list.length ? 'warn' : 'ok'} />
-              <span className="mono text-[12px] tracking-widest text-ink-3">{list.length} ALLOWED PATHS</span>
-            </span>
-            <span className="mono text-[12px] tracking-widest text-mute">GATEWAY POLICY</span>
-          </>
-        }
-        actions={
-          <Button size="sm" loading={query.isFetching} onClick={() => query.refetch()}>
-            <RefreshCw size={11} /> 刷新
-          </Button>
-        }
-      />
+      <div className="mb-2.5 flex flex-wrap items-center gap-2 [&_.btn]:h-8">
+        <Button size="sm" variant="primary" onClick={() => setOpen(true)}>
+          <PlusSquare size={11} /> 新增白名单
+        </Button>
+      </div>
 
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
-        <Panel className="xl:col-span-8" kicker="ALLOWLIST" title="放行路径" bodyClassName="p-0">
-          <div className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-3">
-            <input
-              className="field h-9 flex-1 text-[14px]"
-              placeholder="输入需要放行的路径，例如 /v1/pub/health"
-              value={path}
-              onChange={(event) => setPath(event.target.value)}
-              onKeyDown={(event) => {
-                if (event.key === 'Enter' && path.trim()) addMutation.mutate()
-              }}
-            />
-            <Button
-              size="sm"
-              variant="signal"
-              disabled={!path.trim()}
-              loading={addMutation.isPending}
-              onClick={() => addMutation.mutate()}
-            >
-              <Plus size={11} /> 添加路径
+      <Panel bodyClassName="p-0">
+        <DataTable
+          columns={columns}
+          rows={list}
+          rowKey={(row) => row.id}
+          loading={query.isLoading}
+          pageSize={10}
+          scrollBodyHeight="auto"
+          emptyTitle="暂无数据"
+        />
+      </Panel>
+
+      <Modal
+        open={open}
+        onOpenChange={(next) => {
+          setOpen(next)
+          if (!next) {
+            setPath('')
+            setError(null)
+          }
+        }}
+        title="新增白名单"
+        titleAlign="center"
+        width={400}
+        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        bodyStyle={{ padding: 20 }}
+        footer={
+          <div className="flex w-full justify-center gap-2">
+            <Button size="sm" onClick={() => setOpen(false)}>
+              取消
+            </Button>
+            <Button size="sm" variant="primary" loading={addMutation.isPending} onClick={submit}>
+              确定
             </Button>
           </div>
-          <DataTable
-            columns={columns}
-            rows={list}
-            rowKey={(row) => row.id}
-            loading={query.isLoading}
-            pageSize={12}
-            emptyTitle="白名单为空"
-            emptyDescription="当前所有请求均需通过网关鉴权，未配置任何匿名放行路径。"
+        }
+      >
+        <FormRow label="路径" required>
+          <input
+            className="field"
+            placeholder="以 / 开头，由数字、字母和中划线组成"
+            value={path}
+            onChange={(event) => {
+              setPath(event.target.value)
+              setError(null)
+            }}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter') submit()
+            }}
           />
-        </Panel>
-
-        <div className="flex flex-col gap-4 xl:col-span-4">
-          <Panel kicker="SECURITY NOTICE" title="风险提示">
-            <div className="flex items-start gap-3">
-              <ShieldOff size={20} className="mt-0.5 flex-none text-signal" />
-              <div className="space-y-2 text-[12px] leading-relaxed text-ink-3">
-                <p>放行路径将跳过平台 Token 校验，直接由后端服务处理。</p>
-                <p>请勿放行包含业务数据、配置写入或用户信息的接口。</p>
-                <p>新增路径后建议立即验证鉴权边界，并记录变更原因。</p>
-              </div>
-            </div>
-          </Panel>
-          <Panel kicker="POLICY SUMMARY" title="策略概览" bodyClassName="px-4 py-3">
-            <div className="flex items-center justify-between border-b border-line py-2">
-              <span className="label">放行路径</span>
-              <span className="num text-[20px] text-ink">{list.length}</span>
-            </div>
-            <div className="flex items-center justify-between border-b border-line py-2">
-              <span className="label">鉴权模式</span>
-              <Badge tone="ok">TOKEN</Badge>
-            </div>
-            <div className="flex items-center justify-between py-2">
-              <span className="label">网关</span>
-              <span className="mono text-[12px] text-ink-3">ISTIO / ENVOY</span>
-            </div>
-          </Panel>
+        </FormRow>
+        <div className="mt-1 pl-[92px] text-[14px] leading-[22px] text-ink-3">
+          <div className="text-[#ff5c5c]">例如：</div>
+          <div>/xx/**，表示网关对xx应用下,所有服务放行</div>
+          <div>/xx/yy/**，表示网关对xx应用下的yy服务的所有路径放行</div>
         </div>
-      </div>
+        {error && <div className="mt-2 pl-[92px] text-[14px] text-[#ff5c5c]">{error}</div>}
+      </Modal>
     </div>
   )
 }

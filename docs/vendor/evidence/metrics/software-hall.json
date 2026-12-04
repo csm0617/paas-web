@@ -1,0 +1,55 @@
+{
+  "url": "http://172.16.209.170/gaop/operate/home",
+  "route": "/operate/home",
+  "pageId": "software-hall",
+  "title": "应用大厅-MSOP平台",
+  "capturedAt": "2026-11-22T14:03:01.161Z",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "menu": [],
+  "tabs": [],
+  "tables": [],
+  "buttons": [
+    {
+      "text": "确 定",
+      "disabled": false,
+      "x": 697.7,
+      "y": 203.2,
+      "width": 64.7,
+      "height": 32,
+      "align": "center",
+      "position": "relative",
+      "zIndex": "auto",
+      "bg": "rgb(40, 132, 216)",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    }
+  ],
+  "inputs": [],
+  "modals": [
+    {
+      "title": "提示",
+      "x": 512,
+      "y": 100,
+      "width": 416,
+      "height": 181.2,
+      "labels": [],
+      "buttons": [
+        {
+          "text": "确 定",
+          "x": 697.7,
+          "y": 203.2,
+          "width": 64.7,
+          "height": 32
+        }
+      ],
+      "inputs": []
+    }
+  ],
+  "canvases": [],
+  "pagination": "",
+  "pageText": "测试席位 wangwu 暂无通讯录信息 paas test2 提示 日志存储0天后到期，请及时处理！ 确 定"
+}

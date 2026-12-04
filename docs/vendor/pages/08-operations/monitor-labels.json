@@ -1,0 +1,260 @@
+{
+  "meta": {
+    "id": "ops-monitor-labels",
+    "module": "08-operations",
+    "route": "/ops/status-monitor/labels",
+    "title": "标签管理",
+    "entry": "侧边菜单：运维管理 / 标签管理",
+    "status": "documented",
+    "breadcrumb": [
+      "运维管理",
+      "标签管理"
+    ]
+  },
+  "permissions": {
+    "visibleRoles": [
+      "运维管理员"
+    ],
+    "rules": [
+      {
+        "target": "维护标签按钮 / 保存标签",
+        "condition": "仅运维管理员可进入；页面提示 kubernetes.io 等系统标签可能影响调度与存储",
+        "evidence": "evidence/metrics/ops-monitor-labels.json"
+      },
+      {
+        "target": "标签清单",
+        "condition": "系统标签与用户自定义标签均展示，通过「属性」列区分「系统创建」/「用户创建」"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      {
+        "id": "header",
+        "description": "页头：标题「节点标签」、标签总数 / 节点数、用户自定义数量、搜索框、维护标签与刷新按钮",
+        "position": "top",
+        "height": "88px"
+      },
+      {
+        "id": "stat-cards",
+        "description": "四张统计卡：标签总数、系统标签、自定义标签、节点数",
+        "position": "center",
+        "height": "104px"
+      },
+      {
+        "id": "table",
+        "description": "标签清单表格：标签键、属性（系统创建/用户创建）、标签值、绑定实例；表头 30px、行高 55px，无固定列",
+        "position": "center",
+        "height": "auto"
+      },
+      {
+        "id": "pager",
+        "description": "底部分页：本地每页 14 条",
+        "position": "bottom",
+        "height": "44px"
+      }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "实测表格总宽 1230px，可视宽 1222px，滚动宽度与可视宽度一致，无横向滚动；列宽 463.6 / 252.8 / 252.8 / 252.8。实测 8 行数据（首行为空占位行）。"
+  },
+  "toolbar": [
+    {
+      "id": "search",
+      "label": "搜索标签键 / 值",
+      "kind": "search",
+      "icon": "search",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "按标签键或标签值本地过滤列表"
+    },
+    {
+      "id": "maintain",
+      "label": "维护标签",
+      "kind": "button",
+      "icon": "pencil",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "打开「维护节点标签」抽屉，选择节点后编辑 metadata.labels",
+      "dialog": "maintain-labels"
+    },
+    {
+      "id": "refresh",
+      "label": "刷新",
+      "kind": "button",
+      "icon": "refresh",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "重新请求 GET /cloud/label-summary"
+    }
+  ],
+  "tables": [
+    {
+      "id": "main",
+      "selectable": false,
+      "pageSize": 14,
+      "rowHeight": 55,
+      "headerHeight": 30,
+      "emptyText": "暂无数据",
+      "pagination": "当前第 1 / 1 页（本地每页 14 条）",
+      "columns": [
+        {
+          "key": "key",
+          "title": "标签键",
+          "width": 463.6,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "等宽字体，如 beta.kubernetes.io/arch"
+        },
+        {
+          "key": "source",
+          "title": "属性",
+          "width": 252.8,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "tag",
+          "format": "系统创建 / 用户创建"
+        },
+        {
+          "key": "value",
+          "title": "标签值",
+          "width": 252.8,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "空值显示 --，如 arm64 / linux / k8s-master"
+        },
+        {
+          "key": "targets",
+          "title": "绑定实例",
+          "width": 252.8,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "如「1 个」；本地展示作用节点标签，超过 4 个折叠为 +N"
+        }
+      ]
+    }
+  ],
+  "rowActions": [],
+  "dialogs": [
+    {
+      "id": "maintain-labels",
+      "title": "维护节点标签",
+      "width": 680,
+      "titleAlign": "left",
+      "headerStyle": "",
+      "fields": [
+        {
+          "key": "node",
+          "label": "目标节点",
+          "type": "select",
+          "required": true,
+          "default": "首个节点",
+          "placeholder": "请选择节点",
+          "optionsSource": "GET /cloud/label-summary → data.nodes 的键集合",
+          "validation": "必选；无节点时提示「暂无节点」",
+          "disabledWhen": ""
+        },
+        {
+          "key": "labels",
+          "label": "标签键值",
+          "type": "textarea",
+          "required": true,
+          "default": "按所选节点现有标签回填",
+          "placeholder": "key=value，每行一条",
+          "optionsSource": "",
+          "validation": "至少保留一个标签；标签键不可重复；写入节点 metadata.labels",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "PUT",
+        "path": "/k8s/api/v1/nodes/{node}",
+        "body": "完整 Node manifest，metadata.labels 替换为编辑后的键值对象",
+        "successToast": "节点标签已更新（节点 {node} 的标签变更已提交至集群）",
+        "refreshAfter": "invalidate ['label-summary'] 与 ['nodes']"
+      },
+      "evidence": ""
+    }
+  ],
+  "states": {
+    "loading": "表格显示加载骨架",
+    "empty": "无标签时显示「暂无节点标签」，说明「当前集群节点尚未暴露标签，或接口暂不可用。」",
+    "error": "接口失败时表格空态，保留搜索关键字；保存失败 toast「标签更新失败」",
+    "disabled": "保存按钮在未选择节点或提交中禁用；抽屉内可删除单行标签，但至少保留一条"
+  },
+  "api": [
+    {
+      "id": "label-summary",
+      "method": "GET",
+      "path": "/cloud/label-summary",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "nodes[<节点名>][<标签键>]",
+        "summary[<key=value>].key",
+        "summary[<key=value>].value",
+        "summary[<key=value>].isUserDefined",
+        "summary[<key=value>].targets[]"
+      ],
+      "refreshAfter": "60s 轮询"
+    },
+    {
+      "id": "node-manifest",
+      "method": "GET",
+      "path": "/k8s/api/v1/nodes/{node}",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "metadata",
+        "metadata.labels"
+      ],
+      "refreshAfter": "保存前读取"
+    },
+    {
+      "id": "node-update",
+      "method": "PUT",
+      "path": "/k8s/api/v1/nodes/{node}",
+      "query": "",
+      "body": "Node manifest（含替换后的 metadata.labels）",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['label-summary']、['nodes']"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/ops-monitor-labels.png",
+    "metrics": "evidence/metrics/ops-monitor-labels.json",
+    "capturedAt": "2026-11-22T13:41:10.165Z",
+    "sourceUrl": "http://172.16.209.170/gaop/ops/status-monitor/labels",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "列定义与顺序",
+      "localFile": "src/pages/ops/LabelsPage.tsx",
+      "status": "aligned",
+      "detail": "已改为 标签键 / 属性 / 标签值 / 绑定实例；属性渲染为「系统创建 / 用户创建」，绑定实例沿用本地节点标签展示（超过 4 个折叠为 +N）"
+    },
+    {
+      "item": "列宽",
+      "localFile": "src/pages/ops/LabelsPage.tsx",
+      "status": "aligned",
+      "detail": "已按实测设置列宽 463.6 / 252.8 / 252.8 / 252.8"
+    },
+    {
+      "item": "编辑方式",
+      "localFile": "src/pages/ops/LabelsPage.tsx",
+      "status": "aligned",
+      "detail": "本地以抽屉维护节点 metadata.labels，支持新增/删除标签行并保存到 Node manifest"
+    }
+  ],
+  "notes": [
+    "metrics 将表格拆为表头 table（index=0）与表体 table（index=1），规格已合并。",
+    "表体 8 行数据依次为 beta.kubernetes.io/arch=arm64、beta.kubernetes.io/os=linux、kubernetes.io/arch=arm64、kubernetes.io/hostname=k8s-master 等，均为系统创建。",
+    "厂商无操作列，标签维护通过页头「维护标签」入口完成；本地一致。"
+  ]
+}

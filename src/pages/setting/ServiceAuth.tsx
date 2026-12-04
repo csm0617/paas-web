@@ -1,489 +1,553 @@
+import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { BadgeCheck, Copy, Download, KeyRound, RefreshCw, ShieldCheck, ShieldOff, Timer, Upload } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { Copy, Filter, Upload } from 'lucide-react'
+import { useMemo, useRef, useState } from 'react'
 import { api, errorMessage } from '@/lib/api'
-import { formatDate } from '@/lib/format'
-import type { ServiceItem, ServiceList } from '@/types'
-import { toast } from '@/stores/toast'
-import {
-  ActionMenu,
-  Badge,
-  Button,
-  Drawer,
-  Field,
-  PageHeader,
-  Panel,
-  Select,
-  StatusDot,
-  useConfirm,
-} from '@/components/ui'
+import type { ServiceItem } from '@/types'
 import { DataTable, type Column } from '@/components/DataTable'
-import { cn } from '@/lib/utils'
+import { Button, Field, Modal, PageToolbar, Panel, Select, useConfirm } from '@/components/ui'
+import { toast } from '@/stores/toast'
 
-interface ServiceAuthInfo {
-  serviceId?: string
-  auth?: boolean | number
+interface AuthInfo {
+  auth?: number | null
   authType?: number | null
-  authTime?: number | null
   authInterval?: number | null
-  authCode?: string | null
+  createdAt?: number | null
+  authTime?: number | null
 }
 
 interface AuthService extends ServiceItem {
-  serviceAuth?: ServiceAuthInfo | null
+  serviceAuth?: AuthInfo | null
 }
 
-const intervals = [
-  { value: 7, label: '7 天' },
-  { value: 30, label: '30 天' },
-  { value: 90, label: '90 天' },
-  { value: 365, label: '365 天' },
+interface AuthList {
+  services: AuthService[]
+  total: number
+}
+
+const intervalLabels: Record<number, string> = {
+  600000: '10分钟',
+  3600000: '1小时',
+  86400000: '24小时',
+}
+
+const authFilters = [
+  { value: '', label: '全部' },
+  { value: '1', label: '已授权' },
+  { value: '0', label: '未授权' },
+  { value: '2', label: '已过期' },
+  { value: '3', label: '授权中' },
+  { value: '4', label: '授权失败' },
 ]
 
-function nameOf(service: AuthService) {
-  return service.nameUs || service.nameFr
+function formatDateTime(value?: number | null) {
+  if (value === undefined || value === null) return '--'
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return '--'
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`
+}
+
+function serviceKey(service: AuthService) {
+  return service.deployment?.metadata?.name || service.nameFr || service.nameUs
+}
+
+function serviceName(service: AuthService) {
+  return service.nameFr || service.nameUs || '--'
+}
+
+function serviceType(service: AuthService) {
+  const appType = service.service?.metadata?.labels?.['system/appType']
+  if (appType === 'business') return '后台服务'
+  if (appType === 'front') return '前台服务'
+  return '--'
+}
+
+function authStatus(service: AuthService) {
+  const auth = service.serviceAuth?.auth
+  if (auth === 1) return { label: '已授权', className: 'text-[#31c48d]' }
+  if (auth === 2) return { label: '已过期', className: 'text-[#e6a23c]' }
+  if (auth === 3) return { label: '授权中', className: 'text-[#52a8ff]' }
+  if (auth === 4) return { label: '授权失败', className: 'text-[#ff7b7b]' }
+  return { label: '未授权', className: 'text-ink' }
+}
+
+function authMethod(service: AuthService) {
+  const info = service.serviceAuth
+  if (!info) return '--'
+  if (info.authType === 1) return '一次性授权'
+  const interval = intervalLabels[info.authInterval ?? 0]
+  return interval ? `定时授权 ${interval}` : '定时授权'
 }
 
 export default function ServiceAuthPage() {
   const queryClient = useQueryClient()
   const confirm = useConfirm()
-  const [codeOpen, setCodeOpen] = useState(false)
-  const [importOpen, setImportOpen] = useState(false)
-  const [intervalOpen, setIntervalOpen] = useState<AuthService | null>(null)
-  const [intervalValue, setIntervalValue] = useState(30)
+  const [keyword, setKeyword] = useState('')
+  const [authFilter, setAuthFilter] = useState('')
   const [selected, setSelected] = useState<string[]>([])
+  const [codeOpen, setCodeOpen] = useState(false)
   const [code, setCode] = useState('')
+  const [importOpen, setImportOpen] = useState(false)
   const [token, setToken] = useState('')
-  const [results, setResults] = useState<Array<{ serviceId?: string; result?: boolean }>>([])
+  const fileRef = useRef<HTMLInputElement | null>(null)
+  const [settingOpen, setSettingOpen] = useState(false)
+  const [settingRow, setSettingRow] = useState<AuthService | null>(null)
+  const [settingType, setSettingType] = useState<'one' | 'schedule'>('one')
+  const [settingInterval, setSettingInterval] = useState<number | null>(null)
 
   const query = useQuery({
     queryKey: ['service-auth'],
-    queryFn: () => api.get<ServiceList>('/v1/service/serviceAuth', { page: 1, size: 200 }),
-    refetchInterval: 60_000,
+    queryFn: () =>
+      api.get<AuthList>('/v1/service/serviceAuth', {
+        page: 1,
+        size: 200,
+        keyword: '',
+        authType: '',
+        serviceType: 1,
+      }),
+    refetchInterval: 5_000,
   })
 
-  const services = (query.data?.services ?? []) as AuthService[]
+  const services = query.data?.services ?? []
 
-  const authorized = useMemo(
-    () => services.filter((service) => Number(service.serviceAuth?.auth) === 1),
-    [services],
-  )
+  const filtered = useMemo(() => {
+    const text = keyword.trim().toLowerCase()
+    return services.filter((service) => {
+      if (text) {
+        const hit = [serviceName(service), serviceKey(service)].some((value) =>
+          (value || '').toLowerCase().includes(text),
+        )
+        if (!hit) return false
+      }
+      if (!authFilter) return true
+      const status = service.serviceAuth?.auth ?? 0
+      return String(status) === authFilter
+    })
+  }, [services, keyword, authFilter])
 
   const generateMutation = useMutation({
     mutationFn: () => api.post<string>('/auth/gene_identifier', { serviceIdList: selected }),
     onSuccess: (data) => {
       setCode(typeof data === 'string' ? data : JSON.stringify(data))
-      toast.success('机器码已生成')
+      setCodeOpen(true)
     },
-    onError: (error) => toast.error('生成失败', errorMessage(error)),
+    onError: (error) => toast.error('获取申请码失败', errorMessage(error)),
   })
 
-  const adminAuthMutation = useMutation({
-    mutationFn: (names: string) =>
-      api.post<Array<{ serviceId?: string; result?: boolean }>>('/auth/admin/auth', undefined, {
-        serviceIdList: names,
-      }),
+  const importMutation = useMutation({
+    mutationFn: () =>
+      api.post<Array<{ serviceId?: string; result?: boolean }>>('/v1/pub/authing', { authToken: token.trim() }),
     onSuccess: (data) => {
-      const failed = (data ?? []).filter((item) => !item.result).map((item) => item.serviceId)
-      if (failed.length) toast.warn('部分服务授权失败', failed.join(', '))
-      else toast.success('授权已生效')
+      const success = (data ?? []).filter((item) => item.result).map((item) => item.serviceId).filter(Boolean)
+      if (success.length) toast.success('授权成功', success.join(', '))
+      else toast.warn('授权未匹配到服务')
+      setImportOpen(false)
+      setToken('')
+      setSelected([])
       queryClient.invalidateQueries({ queryKey: ['service-auth'] })
     },
     onError: (error) => toast.error('授权失败', errorMessage(error)),
   })
 
   const cancelMutation = useMutation({
-    mutationFn: (name: string) => api.post('/auth/cancelAuth', [name]),
+    mutationFn: () => api.post('/auth/cancelAuth', selected),
     onSuccess: () => {
-      toast.success('授权已取消')
+      toast.success('取消授权成功')
+      setSelected([])
       queryClient.invalidateQueries({ queryKey: ['service-auth'] })
     },
-    onError: (error) => toast.error('取消失败', errorMessage(error)),
+    onError: (error) => toast.error('取消授权失败', errorMessage(error)),
   })
 
-  const intervalMutation = useMutation({
-    mutationFn: () => {
-      if (!intervalOpen) throw new Error('未选择服务')
-      return api.post('/auth/updateAuthInfo', {
-        serviceId: nameOf(intervalOpen),
-        auth: true,
-        authType: 2,
-        authInterval: intervalValue,
-      })
-    },
+  const updateMutation = useMutation({
+    mutationFn: ({ serviceId, authType, authInterval }: { serviceId: string; authType: number; authInterval: number | null }) =>
+      api.post('/auth/updateAuthInfo', { serviceId, auth: true, authType, authInterval }),
     onSuccess: () => {
-      toast.success('授权周期已更新')
-      setIntervalOpen(null)
+      toast.success('授权设置成功')
       queryClient.invalidateQueries({ queryKey: ['service-auth'] })
     },
-    onError: (error) => toast.error('更新失败', errorMessage(error)),
+    onError: (error) => toast.error('授权设置失败', errorMessage(error)),
   })
 
-  const importMutation = useMutation({
-    mutationFn: () => api.post<Array<{ serviceId?: string; result?: boolean }>>('/v1/pub/authing', { authToken: token.trim() }),
-    onSuccess: (data) => {
-      setResults(data ?? [])
-      const ok = (data ?? []).filter((item) => item.result).length
-      if (ok) toast.success(`授权导入成功：${ok} 个服务`)
-      else toast.warn('授权未匹配到服务')
-      queryClient.invalidateQueries({ queryKey: ['service-auth'] })
-    },
-    onError: (error) => toast.error('导入失败', errorMessage(error)),
-  })
-
-  async function cancelAuth(service: AuthService) {
+  async function setAuth(service: AuthService, interval: number | null) {
     const ok = await confirm({
-      title: `取消「${nameOf(service)}」的服务授权？`,
-      description: '取消后该服务将受授权策略限制，可能需要重新导入授权码。',
-      danger: true,
-      confirmText: '取消授权',
+      title: '服务授权',
+      description: '您是否确认修改服务授权？修改后，已授权服务将自动重启。',
+      confirmText: '确认',
     })
-    if (ok) cancelMutation.mutate(nameOf(service))
+    if (!ok) return
+    updateMutation.mutate({
+      serviceId: serviceKey(service),
+      authType: interval === null ? 1 : 2,
+      authInterval: interval,
+    })
   }
+
+  async function cancelAuth() {
+    if (selected.length === 0) return
+    const ok = await confirm({
+      title: '取消授权',
+      description: '您是否确认取消服务授权？取消授权后，会自动重启服务。',
+      confirmText: '确认',
+    })
+    if (ok) cancelMutation.mutate()
+  }
+
+  function exportCode() {
+    const blob = new Blob([code], { type: 'text/plain;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = url
+    link.download = '申请码.txt'
+    link.click()
+    URL.revokeObjectURL(url)
+  }
+
+  async function copyCode() {
+    await navigator.clipboard.writeText(code)
+    toast.success('申请码已复制')
+  }
+
+  async function pickAuthFile(files: FileList | null) {
+    const file = files?.[0]
+    if (!file) return
+    setToken(await file.text())
+  }
+
+  const statusHeader = (
+    <DropdownMenu.Root>
+      <DropdownMenu.Trigger asChild>
+        <button type="button" className="inline-flex items-center gap-1 text-[14px] text-ink-3 hover:text-white">
+          授权状态
+          <Filter size={10} />
+        </button>
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Portal>
+        <DropdownMenu.Content
+          align="center"
+          sideOffset={4}
+          className="z-[75] min-w-[120px] rounded border border-line bg-paper-2 py-1 shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
+        >
+          {authFilters.map((item) => (
+            <DropdownMenu.Item
+              key={item.value || 'all'}
+              onSelect={() => setAuthFilter(item.value)}
+              className="cursor-pointer px-3 py-1.5 text-[14px] text-ink-3 outline-none data-[highlighted]:bg-[#16304a] data-[highlighted]:text-white"
+            >
+              {item.label}
+            </DropdownMenu.Item>
+          ))}
+        </DropdownMenu.Content>
+      </DropdownMenu.Portal>
+    </DropdownMenu.Root>
+  )
 
   const columns: Array<Column<AuthService>> = [
     {
-      key: 'name',
-      header: '服务 / SERVICE',
-      sortValue: (row) => nameOf(row),
-      cell: (row) => (
-        <div className="flex items-center gap-2.5">
-          <StatusDot tone={Number(row.serviceAuth?.auth) === 1 ? 'ok' : 'warn'} />
-          <div>
-            <div className="font-mono text-[12px] text-ink">{nameOf(row)}</div>
-            <div className="mono mt-0.5 text-[12px] tracking-wider text-mute">
-              {row.deployment?.status?.readyReplicas ?? 0}/{row.deployment?.spec?.replicas ?? 0} REPLICAS
-            </div>
-          </div>
-        </div>
-      ),
+      key: 'index',
+      header: '序号',
+      width: 150,
+      align: 'center',
+      fixed: 'left',
+      cell: (_row, index) => <span className="text-[14px] text-ink">{index + 1}</span>,
     },
     {
-      key: 'auth',
-      header: '授权状态',
-      cell: (row) => {
-        const info = row.serviceAuth
-        const ok = Number(info?.auth) === 1
-        return <Badge tone={ok ? 'ok' : 'warn'}>{ok ? 'AUTHORIZED' : 'UNAUTHORIZED'}</Badge>
-      },
+      key: 'name',
+      header: '服务名称',
+      width: 150,
+      align: 'center',
+      fixed: 'left',
+      cell: (row) => <span className="text-[14px] text-ink">{serviceName(row)}</span>,
+    },
+    {
+      key: 'key',
+      header: '服务标识',
+      width: 150,
+      align: 'center',
+      cell: (row) => <span className="text-[14px] text-ink">{serviceKey(row)}</span>,
     },
     {
       key: 'type',
-      header: '授权类型',
+      header: '服务类型',
+      width: 150,
+      align: 'center',
+      cell: (row) => <span className="text-[14px] text-ink">{serviceType(row)}</span>,
+    },
+    {
+      key: 'auth',
+      header: statusHeader,
+      width: 150,
+      align: 'center',
       cell: (row) => {
-        const info = row.serviceAuth
-        if (Number(info?.auth) !== 1) return <span className="text-[12px] text-mute">—</span>
-        if (info?.authType === 2) return <Badge tone="info">周期 · {info.authInterval || 0} 天</Badge>
-        return <Badge tone="info">管理员授权</Badge>
+        const status = authStatus(row)
+        return <span className={`text-[14px] ${status.className}`}>{status.label}</span>
       },
     },
     {
-      key: 'expire',
+      key: 'method',
+      header: '认证方式',
+      width: 150,
+      align: 'center',
+      cell: (row) => <span className="text-[14px] text-ink">{authMethod(row)}</span>,
+    },
+    {
+      key: 'authTime',
       header: '授权时间',
-      sortValue: (row) => row.serviceAuth?.authTime ?? 0,
+      width: 150,
+      align: 'center',
       cell: (row) => (
-        <span className="mono text-[12px] text-ink-3">{row.serviceAuth?.authTime ? formatDate(row.serviceAuth.authTime) : '—'}</span>
+        <span className="whitespace-nowrap text-[14px] text-ink">{formatDateTime(row.serviceAuth?.createdAt)}</span>
       ),
     },
     {
-      key: 'code',
-      header: '授权码',
-      cell: (row) => {
-        const value = row.serviceAuth?.authCode
-        if (!value) return <span className="text-mute">—</span>
-        return (
-          <button
-            className="mono flex items-center gap-1 text-[12px] tracking-wider text-ink-3 hover:text-signal"
-            onClick={() => {
-              navigator.clipboard?.writeText(value)
-              toast.success('授权码已复制')
-            }}
-          >
-            {value.slice(0, 18)}… <Copy size={9} />
-          </button>
-        )
-      },
+      key: 'expire',
+      header: '过期时间',
+      width: 150,
+      align: 'center',
+      cell: (row) => (
+        <span className="whitespace-nowrap text-[14px] text-ink">{formatDateTime(row.serviceAuth?.authTime)}</span>
+      ),
     },
     {
       key: 'actions',
-      header: '',
-      align: 'right',
+      header: '操作',
+      width: 150,
+      align: 'center',
+      fixed: 'right',
       cell: (row) => (
-        <ActionMenu
-          items={[
-            {
-              label: '管理员授权',
-              icon: <ShieldCheck size={12} />,
-              onSelect: () => adminAuthMutation.mutate(nameOf(row)),
-            },
-            { label: '设置授权周期', icon: <Timer size={12} />, onSelect: () => setIntervalOpen(row) },
-            {
-              label: '取消授权',
-              danger: true,
-              icon: <ShieldOff size={12} />,
-              disabled: Number(row.serviceAuth?.auth) !== 1,
-              onSelect: () => cancelAuth(row),
-            },
-          ]}
-        />
+        <button
+          type="button"
+          className="text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+          onClick={() => {
+            const info = row.serviceAuth
+            setSettingRow(row)
+            if (info?.authType === 2) {
+              setSettingType('schedule')
+              setSettingInterval(info.authInterval ?? 3600000)
+            } else {
+              setSettingType('one')
+              setSettingInterval(null)
+            }
+            setSettingOpen(true)
+          }}
+        >
+          授权设置
+        </button>
       ),
     },
   ]
 
   return (
     <div>
-      <PageHeader
-        index="09 / 02"
-        en="PLATFORM · SERVICE AUTHORIZATION"
-        title="服务授权"
-        description="为业务服务签发与导入授权。机器码用于离线申请授权文件，授权码可批量导入并绑定服务。"
-        meta={
-          <>
-            <span className="flex items-center gap-1.5">
-              <StatusDot tone="ok" />
-              <span className="mono text-[12px] tracking-widest text-ink-3">
-                {authorized.length}/{services.length} AUTHORIZED
-              </span>
-            </span>
-            <span className="mono text-[12px] tracking-widest text-mute">LICENSE / SERVICE</span>
-          </>
-        }
-        actions={
-          <>
-            <Button
-              size="sm"
-              loading={query.isFetching}
-              onClick={() => query.refetch()}
-            >
-              <RefreshCw size={11} /> 刷新
-            </Button>
-            <Button
-              size="sm"
-              onClick={() => {
-                setCode('')
-                setSelected(services.filter((s) => Number(s.serviceAuth?.auth) !== 1).map(nameOf))
-                setCodeOpen(true)
-              }}
-            >
-              <KeyRound size={11} /> 生成机器码
-            </Button>
-            <Button
-              size="sm"
-              variant="signal"
-              onClick={() => {
-                setToken('')
-                setResults([])
-                setImportOpen(true)
-              }}
-            >
-              <Upload size={11} /> 导入授权码
-            </Button>
-          </>
-        }
-      />
+      <PageToolbar search={{ value: keyword, onChange: setKeyword, placeholder: '请输入服务名/服务标识搜索', width: 349 }}>
+        <Button
+          size="sm"
+          variant="signal"
+          loading={generateMutation.isPending}
+          disabled={selected.length === 0}
+          onClick={() => generateMutation.mutate()}
+        >
+          获取申请码
+        </Button>
+        <Button
+          size="sm"
+          loading={cancelMutation.isPending}
+          disabled={selected.length === 0}
+          onClick={cancelAuth}
+        >
+          取消授权
+        </Button>
+        <Button
+          size="sm"
+          variant="signal"
+          onClick={() => {
+            if (selected.length === 0) {
+              toast.warn('请先选择服务')
+              return
+            }
+            setToken('')
+            setImportOpen(true)
+          }}
+        >
+          授权服务
+        </Button>
+      </PageToolbar>
 
-      <div className="mb-4 grid grid-cols-2 gap-4 md:grid-cols-4">
-        {[
-          ['服务总数', services.length, 'SERVICES'],
-          ['已授权', authorized.length, 'AUTHORIZED'],
-          ['未授权', services.length - authorized.length, 'PENDING'],
-          ['周期授权', services.filter((s) => s.serviceAuth?.authType === 2).length, 'INTERVAL'],
-        ].map(([label, value, hint]) => (
-          <Panel key={label} bodyClassName="px-4 py-3.5">
-            <div className="label">{label}</div>
-            <div className="num mt-1.5 text-[28px] leading-none text-ink">{value}</div>
-            <div className="mono mt-2 text-[12px] tracking-[0.14em] text-mute">{hint}</div>
-          </Panel>
-        ))}
-      </div>
-
-      <Panel kicker="SERVICE LICENSE" title="授权清单" bodyClassName="p-0">
+      <Panel bodyClassName="p-0">
         <DataTable
           columns={columns}
-          rows={services}
-          rowKey={(row) => nameOf(row)}
+          rows={filtered}
+          rowKey={(row) => serviceKey(row)}
           loading={query.isLoading}
-          pageSize={12}
-          emptyTitle="暂无服务"
-          emptyDescription="创建服务后可在此签发授权。"
+          pageSize={10}
+          scrollBodyHeight="auto"
+          selectable
+          selectionWidth={80}
+          selectionHeader="全选"
+          selectedKeys={selected}
+          onSelectionChange={setSelected}
+          emptyTitle="暂无数据"
         />
       </Panel>
 
-      <Drawer
+      <Modal
         open={codeOpen}
         onOpenChange={setCodeOpen}
-        kicker="LICENSE / MACHINE CODE"
-        title="生成机器码"
-        description="选择需要授权的服务，平台将生成包含机器标识的申请码，用于离线申请授权文件。"
-        width={720}
+        title="申请码"
+        width={660}
         footer={
           <>
             <Button size="sm" onClick={() => setCodeOpen(false)}>
-              关闭
-            </Button>
-            <Button
-              size="sm"
-              variant="signal"
-              disabled={!selected.length}
-              loading={generateMutation.isPending}
-              onClick={() => generateMutation.mutate()}
-            >
-              <BadgeCheck size={11} /> 生成
-            </Button>
-          </>
-        }
-      >
-        <div className="space-y-3">
-          <div className="max-h-[180px] overflow-y-auto border border-line">
-            {services.map((service) => {
-              const name = nameOf(service)
-              const checked = selected.includes(name)
-              return (
-                <button
-                  key={name}
-                  onClick={() =>
-                    setSelected((current) =>
-                      current.includes(name) ? current.filter((item) => item !== name) : [...current, name],
-                    )
-                  }
-                  className={cn(
-                    'flex w-full items-center gap-2 border-b border-line/60 px-3 py-2 text-left last:border-0',
-                    checked ? 'bg-signal text-white' : 'hover:bg-paper-2/60',
-                  )}
-                >
-                  <span
-                    className={cn(
-                      'flex h-3.5 w-3.5 items-center justify-center border',
-                      checked ? 'border-signal bg-signal' : 'border-line-strong',
-                    )}
-                  >
-                    {checked && <span className="h-1.5 w-1.5 bg-paper" />}
-                  </span>
-                  <span className="min-w-0 flex-1 truncate font-mono text-[12px]">{name}</span>
-                  <span className={cn('mono text-[12px]', checked ? 'text-white/70' : 'text-mute')}>
-                    {Number(service.serviceAuth?.auth) === 1 ? 'AUTHORIZED' : 'PENDING'}
-                  </span>
-                </button>
-              )
-            })}
-          </div>
-          {code && (
-            <div>
-              <div className="mb-1 flex items-center justify-between">
-                <span className="label">机器码</span>
-                <div className="flex gap-1.5">
-                  <Button
-                    size="sm"
-                    onClick={() => {
-                      navigator.clipboard?.writeText(code)
-                      toast.success('机器码已复制')
-                    }}
-                  >
-                    <Copy size={10} /> 复制
-                  </Button>
-                  <Button
-                    size="sm"
-                    onClick={() => {
-                      const blob = new Blob([code], { type: 'text/plain;charset=utf-8' })
-                      const url = URL.createObjectURL(blob)
-                      const link = document.createElement('a')
-                      link.href = url
-                      link.download = `${window.location.hostname}-service-code.txt`
-                      link.click()
-                      URL.revokeObjectURL(url)
-                    }}
-                  >
-                    <Download size={10} /> 下载
-                  </Button>
-                </div>
-              </div>
-              <textarea
-                readOnly
-                className="field h-[110px] resize-none font-mono text-[12px] leading-relaxed"
-                value={code}
-              />
-            </div>
-          )}
-        </div>
-      </Drawer>
-
-      <Drawer
-        open={importOpen}
-        onOpenChange={setImportOpen}
-        kicker="LICENSE / IMPORT"
-        title="导入授权码"
-        description="粘贴授权文件内容，平台将校验签名并绑定到对应服务。"
-        width={640}
-        footer={
-          <>
-            <Button size="sm" onClick={() => setImportOpen(false)}>
-              关闭
-            </Button>
-            <Button
-              size="sm"
-              variant="signal"
-              disabled={!token.trim()}
-              loading={importMutation.isPending}
-              onClick={() => importMutation.mutate()}
-            >
-              <Upload size={11} /> 导入
-            </Button>
-          </>
-        }
-      >
-        <div className="space-y-3">
-          <Field label="授权码" required>
-            <textarea
-              className="field h-[150px] resize-none font-mono text-[12px] leading-relaxed"
-              value={token}
-              onChange={(event) => setToken(event.target.value)}
-              placeholder="粘贴授权码"
-            />
-          </Field>
-          {results.length > 0 && (
-            <div className="border border-line">
-              <div className="label border-b border-line bg-paper-2/40 px-3 py-1.5">导入结果</div>
-              <div className="max-h-[140px] overflow-y-auto">
-                {results.map((item) => (
-                  <div key={item.serviceId} className="flex items-center justify-between border-b border-line/60 px-3 py-1.5 last:border-0">
-                    <span className="mono text-[12px] text-ink">{item.serviceId || '—'}</span>
-                    <Badge tone={item.result ? 'ok' : 'bad'}>{item.result ? 'SUCCESS' : 'FAILED'}</Badge>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      </Drawer>
-
-      <Drawer
-        open={!!intervalOpen}
-        onOpenChange={(open) => {
-          if (!open) setIntervalOpen(null)
-        }}
-        kicker="LICENSE / INTERVAL"
-        title={`设置授权周期 · ${intervalOpen ? nameOf(intervalOpen) : ''}`}
-        description="周期授权到期后服务将受授权策略限制，需重新签发。"
-        width={480}
-        footer={
-          <>
-            <Button size="sm" onClick={() => setIntervalOpen(null)}>
               取消
             </Button>
-            <Button size="sm" variant="signal" loading={intervalMutation.isPending} onClick={() => intervalMutation.mutate()}>
-              保存
+            <Button size="sm" variant="signal" onClick={() => setCodeOpen(false)}>
+              确认
             </Button>
           </>
         }
       >
-        <Field label="授权周期">
-          <Select
-            value={String(intervalValue)}
-            options={intervals.map((item) => ({ value: String(item.value), label: item.label }))}
-            onChange={(value) => setIntervalValue(Number(value))}
+        <div className="space-y-3">
+          <div className="flex items-center gap-3">
+            <Button size="sm" variant="signal" onClick={exportCode}>
+              导出申请码文件
+            </Button>
+            <span className="text-[14px] text-ink-3">复制以下内容</span>
+            <button
+              type="button"
+              aria-label="复制"
+              className="text-mute transition-colors hover:text-signal"
+              onClick={copyCode}
+            >
+              <Copy size={13} />
+            </button>
+          </div>
+          <div className="max-h-[260px] overflow-y-auto break-all border border-line bg-paper-2/40 px-3 py-2 font-mono text-[12px] leading-relaxed text-ink">
+            {code || '--'}
+          </div>
+        </div>
+      </Modal>
+
+      <Modal
+        open={importOpen}
+        onOpenChange={(open) => {
+          setImportOpen(open)
+          if (!open) setToken('')
+        }}
+        title="服务授权"
+        width={600}
+        footer={
+          <div className="flex w-full items-center justify-between gap-2">
+            <input
+              ref={fileRef}
+              type="file"
+              accept=".txt,.lic,.license,.dat"
+              className="hidden"
+              onChange={(event) => {
+                pickAuthFile(event.target.files)
+                event.target.value = ''
+              }}
+            />
+            <Button size="sm" variant="signal" onClick={() => fileRef.current?.click()}>
+              <Upload size={11} /> 上传授权码文件
+            </Button>
+            <div className="flex items-center gap-2">
+              <Button size="sm" onClick={() => setImportOpen(false)}>
+                取消
+              </Button>
+              <Button
+                size="sm"
+                variant="signal"
+                disabled={!token.trim()}
+                loading={importMutation.isPending}
+                onClick={() => importMutation.mutate()}
+              >
+                授权
+              </Button>
+            </div>
+          </div>
+        }
+      >
+        <Field label="授权码" required>
+          <textarea
+            className="field h-[300px] resize-none font-mono text-[12px] leading-relaxed"
+            value={token}
+            onChange={(event) => setToken(event.target.value)}
+            placeholder="请输入授权码"
           />
         </Field>
-      </Drawer>
+      </Modal>
+
+      <Modal
+        open={settingOpen}
+        onOpenChange={(open) => {
+          setSettingOpen(open)
+          if (!open) setSettingRow(null)
+        }}
+        title="授权设置"
+        width={420}
+        footer={
+          <>
+            <Button size="sm" onClick={() => setSettingOpen(false)}>
+              取消
+            </Button>
+            <Button
+              size="sm"
+              variant="signal"
+              disabled={settingType === 'schedule' && !settingInterval}
+              loading={updateMutation.isPending}
+              onClick={async () => {
+                if (!settingRow) return
+                setSettingOpen(false)
+                await setAuth(settingRow, settingType === 'one' ? null : settingInterval)
+              }}
+            >
+              确定
+            </Button>
+          </>
+        }
+      >
+        <div className="space-y-4">
+          <Field label="授权方式" required>
+            <div className="flex items-center gap-4 pt-1">
+              <label className="flex cursor-pointer items-center gap-1.5 text-[13px] text-ink-3">
+                <input
+                  type="radio"
+                  name="auth-type"
+                  className="accent-[var(--color-signal)]"
+                  checked={settingType === 'one'}
+                  onChange={() => {
+                    setSettingType('one')
+                    setSettingInterval(null)
+                  }}
+                />
+                一次性授权
+              </label>
+              <label className="flex cursor-pointer items-center gap-1.5 text-[13px] text-ink-3">
+                <input
+                  type="radio"
+                  name="auth-type"
+                  className="accent-[var(--color-signal)]"
+                  checked={settingType === 'schedule'}
+                  onChange={() => setSettingType('schedule')}
+                />
+                定时授权
+              </label>
+            </div>
+          </Field>
+          {settingType === 'schedule' && (
+            <Field label="授权周期" required>
+              <Select
+                value={settingInterval != null ? String(settingInterval) : ''}
+                onChange={(value) => setSettingInterval(value ? Number(value) : null)}
+                options={Object.entries(intervalLabels).map(([v, l]) => ({ value: v, label: l }))}
+                placeholder="请选择定时授权周期"
+                className="w-full"
+              />
+            </Field>
+          )}
+        </div>
+      </Modal>
     </div>
   )
 }

@@ -1,0 +1,887 @@
+{
+  "meta": {
+    "id": "software-app-service",
+    "module": "03-software",
+    "route": "/software/application/service",
+    "title": "应用配置 / 应用服务",
+    "entry": "侧边菜单：应用管理 / 应用配置 / 应用服务",
+    "status": "documented",
+    "breadcrumb": [
+      "应用管理",
+      "应用配置 / 应用服务"
+    ]
+  },
+  "permissions": {
+    "visibleRoles": [
+      "运维管理员"
+    ],
+    "rules": [
+      {
+        "target": "工具栏「删除服务」",
+        "condition": "未勾选任何行时置灰禁用；勾选后可用"
+      },
+      {
+        "target": "工具栏批量操作菜单（批量启动/停止/重启）",
+        "condition": "未勾选任何行时各菜单项禁用"
+      },
+      {
+        "target": "操作列启动/停止",
+        "condition": "状态为 RUNNING 或 PENDING 显示红色「停止」，否则显示蓝色「启动」"
+      },
+      {
+        "target": "状态列",
+        "condition": "PENDING→启动中；RUNNING 且 ready<desired→滚动发布中；RUNNING→运行中；否则已停止"
+      },
+      {
+        "target": "搜索框",
+        "condition": "本地按服务名称、服务标识、镜像、所属应用过滤，提交时额外 refetch"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      {
+        "id": "toolbar",
+        "description": "顶部工具栏：创建服务、配置导入、删除服务、批量操作下拉，右侧搜索框",
+        "position": "top",
+        "height": "56px"
+      },
+      {
+        "id": "table",
+        "description": "服务列表：可选行、服务名称可点击打开详情、操作列右固定、横向滚动、底部分页",
+        "position": "center",
+        "height": "auto"
+      },
+      {
+        "id": "pager",
+        "description": "右下角分页：首页 / 上一页 / 当前第 N / M 页 / 下一页 / 末页",
+        "position": "bottom",
+        "height": "44px"
+      }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "视口 1440×800。表格总宽 1854px，可视宽 1222px，出现横向滚动；操作列 position=sticky 固定右侧。服务名称列点击打开「服务详情」抽屉（kicker SERVICE / INSPECT，含概览/监控/事件/日志等）。"
+  },
+  "toolbar": [
+    {
+      "id": "search",
+      "label": "请输入服务名/服务标识搜索",
+      "kind": "search",
+      "icon": "search",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "本地过滤列表，回车/提交时 refetch /v1/service"
+    },
+    {
+      "id": "create",
+      "label": "创建服务",
+      "kind": "button",
+      "icon": "plus",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "打开「创建服务」弹窗（每次打开重置为空表单，自动预填 _SERVICE_NAME 环境变量）",
+      "dialog": "service-create"
+    },
+    {
+      "id": "import",
+      "label": "配置导入",
+      "kind": "button",
+      "icon": "upload",
+      "enabledWhen": "导入中禁用",
+      "visibleWhen": "始终可见",
+      "action": "选择 JSON 文件后直接 PUT /v1/service/patch（整包配置），无弹窗"
+    },
+    {
+      "id": "batch-delete",
+      "label": "删除服务",
+      "kind": "button",
+      "icon": "trash",
+      "enabledWhen": "已选中至少 1 行",
+      "visibleWhen": "始终可见",
+      "action": "确认后 DELETE /v1/service，body 为勾选的服务标识数组"
+    },
+    {
+      "id": "batch-menu",
+      "label": "批量操作",
+      "kind": "button",
+      "icon": "",
+      "enabledWhen": "已选中至少 1 行",
+      "visibleWhen": "始终可见（厂商 metrics 未截取到该下拉触发器，本地实现为下拉菜单）",
+      "action": "下拉：批量启动 / 批量停止 / 批量重启，分别 PUT /v1/service/start|stop|reStart"
+    }
+  ],
+  "tables": [
+    {
+      "id": "main",
+      "selectable": true,
+      "pageSize": 10,
+      "rowHeight": 95.8,
+      "headerHeight": 30,
+      "emptyText": "没有匹配的服务",
+      "pagination": "当前第 1 / 1 页（首页/上一页/下一页/末页）",
+      "columns": [
+        {
+          "key": "select",
+          "title": "选择",
+          "width": 32,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "custom",
+          "format": "行选择复选框"
+        },
+        {
+          "key": "index",
+          "title": "序号",
+          "width": 80,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "number",
+          "format": "从 1 递增"
+        },
+        {
+          "key": "name",
+          "title": "服务名称",
+          "width": 200,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "link",
+          "format": "点击打开服务详情抽屉；最大宽 180px 截断"
+        },
+        {
+          "key": "key",
+          "title": "服务标识",
+          "width": 200,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "空值显示 —"
+        },
+        {
+          "key": "serviceType",
+          "title": "服务类型",
+          "width": 120,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "system/appType=business→前台服务；其他值→后台服务；无标签→—"
+        },
+        {
+          "key": "apps",
+          "title": "所属应用",
+          "width": 202,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "tagList",
+          "format": "softwareNameList 逐个渲染绿色标签；为空显示「暂未关联应用」/—"
+        },
+        {
+          "key": "status",
+          "title": "状态",
+          "width": 140,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "statusDot",
+          "format": "三行：状态文案（带 ℹ 查看事件）/ ready/desired + 全部运行|部分运行|全部停止 / 已重启 N 次（带 ℹ 查看重启记录）"
+        },
+        {
+          "key": "image",
+          "title": "镜像",
+          "width": 200,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "最大宽 200px 单行截断，hover 显示完整镜像"
+        },
+        {
+          "key": "authStatus",
+          "title": "授权状态",
+          "width": 120,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "serviceAuth.auth=1→已授权（绿）；否则未授权（灰）；无数据→—"
+        },
+        {
+          "key": "updatedAt",
+          "title": "版本更新时间",
+          "width": 180,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "dateTime",
+          "format": "取 deployment.metadata.creationTimestamp，YYYY-MM-DD HH:mm:ss"
+        },
+        {
+          "key": "createdAt",
+          "title": "创建时间",
+          "width": 180,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "dateTime",
+          "format": "取 service.metadata.creationTimestamp，YYYY-MM-DD HH:mm:ss"
+        },
+        {
+          "key": "actions",
+          "title": "操作",
+          "width": 200,
+          "align": "center",
+          "fixed": "right",
+          "renderer": "buttonGroup",
+          "format": "配置（蓝）+ 停止（红）/启动（蓝）+ 删除（红）+ 更多（下拉）"
+        }
+      ]
+    }
+  ],
+  "rowActions": [
+    {
+      "id": "config",
+      "label": "配置",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用",
+      "action": "打开服务配置面板（ServiceConfigPage），按服务标识加载配置项"
+    },
+    {
+      "id": "toggle",
+      "label": "停止 / 启动",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "RUNNING/PENDING 显示停止；其他状态显示启动",
+      "action": "PUT /v1/service/stop 或 /v1/service/start，body 为 [服务标识]"
+    },
+    {
+      "id": "delete",
+      "label": "删除",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用",
+      "action": "确认后 DELETE /v1/service，body 为 [服务标识]",
+      "confirm": "删除服务将从集群移除对应的工作负载与 Service 对象，此操作不可恢复。"
+    },
+    {
+      "id": "version-switch",
+      "label": "版本切换",
+      "visibleWhen": "「更多」菜单内",
+      "enabledWhen": "镜像地址可解析",
+      "action": "打开「版本切换」弹窗",
+      "dialog": "version-switch"
+    },
+    {
+      "id": "monitor",
+      "label": "监控",
+      "visibleWhen": "「更多」菜单内",
+      "enabledWhen": "始终可用",
+      "action": "打开服务资源监控抽屉（CPU/内存/网络/磁盘 IO 趋势）"
+    },
+    {
+      "id": "restart",
+      "label": "重启",
+      "visibleWhen": "「更多」菜单内",
+      "enabledWhen": "始终可用",
+      "action": "PUT /v1/service/reStart，body 为 [服务标识]；菜单项为红色 danger"
+    },
+    {
+      "id": "more-logs",
+      "label": "历史日志 / 实时日志 / 终端登录",
+      "visibleWhen": "「更多」菜单内",
+      "enabledWhen": "始终可用",
+      "action": "打开 ServiceConsole 抽屉，分别进入 history / logs / terminal 模式"
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "service-create",
+      "title": "创建服务",
+      "width": 1000,
+      "titleAlign": "center",
+      "headerStyle": "background:#28538f; border-bottom:0",
+      "fields": [
+        {
+          "key": "serviceName",
+          "label": "服务名称",
+          "type": "input",
+          "required": true,
+          "default": "",
+          "placeholder": "",
+          "optionsSource": "",
+          "validation": "非空且不能以数字开头",
+          "disabledWhen": ""
+        },
+        {
+          "key": "nameUs",
+          "label": "英文名称",
+          "type": "input",
+          "required": false,
+          "default": "",
+          "placeholder": "",
+          "optionsSource": "",
+          "validation": "",
+          "disabledWhen": ""
+        },
+        {
+          "key": "nameFr",
+          "label": "法文名称",
+          "type": "input",
+          "required": false,
+          "default": "",
+          "placeholder": "",
+          "optionsSource": "",
+          "validation": "",
+          "disabledWhen": ""
+        },
+        {
+          "key": "serviceKey",
+          "label": "服务标识",
+          "type": "input",
+          "required": true,
+          "default": "",
+          "placeholder": "小写字母、数字、中划线，字母开头",
+          "optionsSource": "",
+          "validation": "^[a-z][a-z0-9-]{1,43}[a-z0-9]$（3~45 位）；变更时同步 _SERVICE_NAME 环境变量",
+          "disabledWhen": ""
+        },
+        {
+          "key": "serviceType",
+          "label": "服务类型",
+          "type": "radio",
+          "required": false,
+          "default": "后台服务",
+          "placeholder": "",
+          "optionsSource": "后台服务 / 前台服务",
+          "validation": "",
+          "disabledWhen": ""
+        },
+        {
+          "key": "serverKeys",
+          "label": "所属可操作服务",
+          "type": "multiSelect",
+          "required": false,
+          "default": "[]",
+          "placeholder": "",
+          "optionsSource": "GET /v1/pub/serviceKeyList?name=&serviceName=",
+          "validation": "",
+          "disabledWhen": ""
+        },
+        {
+          "key": "imageName",
+          "label": "镜像选择",
+          "type": "select",
+          "required": true,
+          "default": "",
+          "placeholder": "请选择包",
+          "optionsSource": "GET /v1/image/imageList?page=1&size=300，按项目前缀过滤",
+          "validation": "必须同时选择镜像与版本",
+          "disabledWhen": "读取中"
+        },
+        {
+          "key": "imageTagName",
+          "label": "镜像版本",
+          "type": "select",
+          "required": true,
+          "default": "自动取第一个版本",
+          "placeholder": "请选择镜像版本",
+          "optionsSource": "GET /v1/image/tagInfo?imageName={project}/{image}&page=1&size=100",
+          "validation": "必选",
+          "disabledWhen": ""
+        },
+        {
+          "key": "priority",
+          "label": "资源优先级",
+          "type": "select",
+          "required": false,
+          "default": "",
+          "placeholder": "",
+          "optionsSource": "GET /k8s/apis/scheduling.k8s.io/v1/priorityclasses",
+          "validation": "",
+          "disabledWhen": ""
+        },
+        {
+          "key": "env",
+          "label": "环境变量",
+          "type": "input",
+          "required": false,
+          "default": "首行 _SERVICE_NAME",
+          "placeholder": "变量名 / 类型（普通变量|Pod类型）/ 变量值",
+          "optionsSource": "GET /v1/image/image_env?tag=&name= 自动填充（PATH 除外）；Pod 类型可选 fieldRef 字段",
+          "validation": "变量名不可重复；_SERVICE_NAME 行不可编辑/删除",
+          "disabledWhen": ""
+        },
+        {
+          "key": "arch",
+          "label": "资源分配",
+          "type": "radio",
+          "required": false,
+          "default": "1",
+          "placeholder": "",
+          "optionsSource": "1=X86计算；2=高性能计算GPU（可填 GPU 数量）+ 预设规格/自定义内存与 CPU 上下限",
+          "validation": "",
+          "disabledWhen": ""
+        },
+        {
+          "key": "ports",
+          "label": "访问方式",
+          "type": "input",
+          "required": true,
+          "default": "按镜像 expose 自动填充",
+          "placeholder": "容器端口 / 协议（TCP|UDP）",
+          "optionsSource": "GET /v1/image/expose?tag=&name=",
+          "validation": "至少填写一个大于 0 的容器端口",
+          "disabledWhen": ""
+        },
+        {
+          "key": "entryMode",
+          "label": "进入点",
+          "type": "radio",
+          "required": false,
+          "default": "default",
+          "placeholder": "",
+          "optionsSource": "镜像默认 / 自定义",
+          "validation": "",
+          "disabledWhen": ""
+        },
+        {
+          "key": "commandMode",
+          "label": "启动命令",
+          "type": "radio",
+          "required": false,
+          "default": "default",
+          "placeholder": "自定义时输入启动命令",
+          "optionsSource": "镜像默认 / 自定义",
+          "validation": "",
+          "disabledWhen": ""
+        },
+        {
+          "key": "files",
+          "label": "文件映射",
+          "type": "input",
+          "required": false,
+          "default": "[]",
+          "placeholder": "挂载目录 / 配置组 / 配置文件",
+          "optionsSource": "配置组来自 GET /v1/config_map",
+          "validation": "",
+          "disabledWhen": ""
+        },
+        {
+          "key": "nodePort",
+          "label": "NodePort",
+          "type": "radio",
+          "required": false,
+          "default": "0",
+          "placeholder": "",
+          "optionsSource": "0=禁用；1=启用（Service type=NodePort）",
+          "validation": "",
+          "disabledWhen": ""
+        },
+        {
+          "key": "scheduleMode",
+          "label": "节点调度",
+          "type": "radio",
+          "required": false,
+          "default": "default",
+          "placeholder": "",
+          "optionsSource": "系统默认调度 / 指定主机名及IP上运行（主机列表来自 GET /cloud/nodes）",
+          "validation": "",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "/v1/service",
+        "body": "{\"name\":\"<服务标识>\",\"key\":\"<服务标识>\",\"nameUs\":\"<英文名>\",\"nameFr\":\"<法文名>\",\"template\":\"<Deployment+Service YAML 模板>\",\"service\":{\"tpye\":\"NodePort|ClusterIP\"}}",
+        "successToast": "服务创建任务已下发（可在列表中查看启动进度）",
+        "refreshAfter": "invalidate ['services']"
+      },
+      "evidence": ""
+    },
+    {
+      "id": "service-scale",
+      "title": "调整「{服务名称}」副本数",
+      "width": 420,
+      "titleAlign": "left",
+      "headerStyle": "",
+      "fields": [
+        {
+          "key": "scale",
+          "label": "目标副本数",
+          "type": "number",
+          "required": true,
+          "default": "当前副本数",
+          "placeholder": "",
+          "optionsSource": "0~50，可点 − / + 调整",
+          "validation": "0~50",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "PUT",
+        "path": "/v1/service/scale",
+        "body": "query: serviceName=<服务标识>&scale=<副本数>；body: 无",
+        "successToast": "副本数已更新",
+        "refreshAfter": "invalidate ['services']"
+      },
+      "evidence": ""
+    },
+    {
+      "id": "version-switch",
+      "title": "版本切换",
+      "width": 620,
+      "titleAlign": "center",
+      "headerStyle": "",
+      "fields": [
+        {
+          "key": "strategy",
+          "label": "滚动策略",
+          "type": "select",
+          "required": true,
+          "default": "2",
+          "placeholder": "",
+          "optionsSource": "2=先停止旧服务，再启动新服务；1=先启动新服务，再停止旧服务",
+          "validation": "",
+          "disabledWhen": ""
+        },
+        {
+          "key": "tag",
+          "label": "目标版本",
+          "type": "select",
+          "required": true,
+          "default": "",
+          "placeholder": "请选择目标版本",
+          "optionsSource": "GET /v1/image/tagInfo?imageName=<镜像仓库路径>&page=1&size=200，当前版本置灰并标记「当前」",
+          "validation": "必选且不能与当前版本相同",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "PUT",
+        "path": "/v1/service/rollingUpdate",
+        "body": "{\"name\":\"<Deployment 名>\",\"version\":\"<镜像:tag>\",\"type\":<1|2>}",
+        "successToast": "镜像版本已切换（Deployment 将触发滚动更新）",
+        "refreshAfter": "invalidate ['services']"
+      },
+      "evidence": ""
+    }
+  ],
+  "states": {
+    "loading": "表格显示加载骨架；创建弹窗内镜像/版本/环境变量下拉显示「读取中…」",
+    "empty": "无数据时显示 EmptyState「没有匹配的服务」，描述「调整筛选条件，或新建微服务。」",
+    "error": "操作失败 toast「操作失败 / 扩缩容失败 / 创建失败 / 配置导入失败」，并保留表单内容",
+    "disabled": "删除服务与批量操作在未选中时禁用；读取中的下拉禁用；版本切换确定按钮在未选版本时禁用"
+  },
+  "api": [
+    {
+      "id": "service-list",
+      "method": "GET",
+      "path": "/v1/service",
+      "query": "page=1&size=100",
+      "body": "",
+      "responseKeys": [
+        "data.services[].nameUs",
+        "data.services[].nameFr",
+        "data.services[].softwareNameList[]",
+        "data.services[].serviceAuth",
+        "data.services[].restartCount",
+        "data.services[].deployment.metadata",
+        "data.services[].deployment.status",
+        "data.services[].deployment.spec",
+        "data.services[].service.metadata",
+        "data.services[].service.spec",
+        "data.services[].imageInfo",
+        "data.total"
+      ],
+      "refreshAfter": "查询接口；创建/停止/启动/重启/删除/扩缩容后 invalidate"
+    },
+    {
+      "id": "service-create",
+      "method": "POST",
+      "path": "/v1/service",
+      "query": "",
+      "body": "见 service-create.submit.body",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['services']"
+    },
+    {
+      "id": "service-delete",
+      "method": "DELETE",
+      "path": "/v1/service",
+      "query": "",
+      "body": "[\"<服务标识>\", ...]",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['services']"
+    },
+    {
+      "id": "service-start",
+      "method": "PUT",
+      "path": "/v1/service/start",
+      "query": "",
+      "body": "[\"<服务标识>\", ...]",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['services']"
+    },
+    {
+      "id": "service-stop",
+      "method": "PUT",
+      "path": "/v1/service/stop",
+      "query": "",
+      "body": "[\"<服务标识>\", ...]",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['services']"
+    },
+    {
+      "id": "service-restart",
+      "method": "PUT",
+      "path": "/v1/service/reStart",
+      "query": "",
+      "body": "[\"<服务标识>\", ...]",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['services']"
+    },
+    {
+      "id": "service-scale",
+      "method": "PUT",
+      "path": "/v1/service/scale",
+      "query": "serviceName=<服务标识>&scale=<副本数>",
+      "body": "",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['services']"
+    },
+    {
+      "id": "service-patch",
+      "method": "PUT",
+      "path": "/v1/service/patch",
+      "query": "",
+      "body": "<导入的 JSON 配置对象>",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['services']"
+    },
+    {
+      "id": "service-rolling-update",
+      "method": "PUT",
+      "path": "/v1/service/rollingUpdate",
+      "query": "",
+      "body": "{\"name\":\"<Deployment 名>\",\"version\":\"<镜像:tag>\",\"type\":<1|2>}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['services']"
+    },
+    {
+      "id": "image-projects",
+      "method": "GET",
+      "path": "/v1/image/projectList",
+      "query": "page=1&size=100",
+      "body": "",
+      "responseKeys": [
+        "data.list[].name",
+        "data.total"
+      ],
+      "refreshAfter": "打开创建服务弹窗时查询"
+    },
+    {
+      "id": "image-list",
+      "method": "GET",
+      "path": "/v1/image/imageList",
+      "query": "page=1&size=300",
+      "body": "",
+      "responseKeys": [
+        "data.list[].name",
+        "data.list[].lastVersion",
+        "data.total"
+      ],
+      "refreshAfter": "打开创建服务弹窗时查询"
+    },
+    {
+      "id": "image-tags",
+      "method": "GET",
+      "path": "/v1/image/tagInfo",
+      "query": "imageName=<项目/镜像>&page=1&size=100|200",
+      "body": "",
+      "responseKeys": [
+        "data.list[].name",
+        "data.total"
+      ],
+      "refreshAfter": "选择镜像或打开版本切换时查询"
+    },
+    {
+      "id": "image-env",
+      "method": "GET",
+      "path": "/v1/image/image_env",
+      "query": "tag=<版本>&name=<项目/镜像>",
+      "body": "",
+      "responseKeys": [
+        "data[].name",
+        "data[].value"
+      ],
+      "refreshAfter": "选定镜像版本后自动查询并填充环境变量"
+    },
+    {
+      "id": "image-expose",
+      "method": "GET",
+      "path": "/v1/image/expose",
+      "query": "tag=<版本>&name=<项目/镜像>",
+      "body": "",
+      "responseKeys": [
+        "data.list[].port",
+        "data.list[].protocol"
+      ],
+      "refreshAfter": "选定镜像版本后自动查询并填充端口"
+    },
+    {
+      "id": "nodes",
+      "method": "GET",
+      "path": "/cloud/nodes",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "data.items[].objectMeta.name"
+      ],
+      "refreshAfter": "打开创建服务弹窗时查询"
+    },
+    {
+      "id": "priority-classes",
+      "method": "GET",
+      "path": "/k8s/apis/scheduling.k8s.io/v1/priorityclasses",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "data.items[].metadata.name"
+      ],
+      "refreshAfter": "打开创建服务弹窗时查询"
+    },
+    {
+      "id": "service-keys",
+      "method": "GET",
+      "path": "/v1/pub/serviceKeyList",
+      "query": "name=&serviceName=",
+      "body": "",
+      "responseKeys": [
+        "data[]"
+      ],
+      "refreshAfter": "打开创建服务弹窗时查询"
+    },
+    {
+      "id": "config-maps",
+      "method": "GET",
+      "path": "/v1/config_map",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "data.items[].metadata.name"
+      ],
+      "refreshAfter": "打开创建服务弹窗时查询"
+    },
+    {
+      "id": "service-event",
+      "method": "GET",
+      "path": "/v1/service/event",
+      "query": "name=<服务标识>",
+      "body": "",
+      "responseKeys": [
+        "data[].reason",
+        "data[].message",
+        "data[].lastTimestamp",
+        "data[].type"
+      ],
+      "refreshAfter": "点击状态列 ℹ 时查询"
+    },
+    {
+      "id": "service-restart-info",
+      "method": "GET",
+      "path": "/v1/service/restartInfo",
+      "query": "serviceName=<服务名称>",
+      "body": "",
+      "responseKeys": [
+        "data[].podName",
+        "data[].createTime",
+        "data[].restartCount"
+      ],
+      "refreshAfter": "点击已重启 ℹ 时查询"
+    },
+    {
+      "id": "service-monitor",
+      "method": "GET",
+      "path": "/v1/pub/serviceMonitor",
+      "query": "namespace=gaop-namespace&name=<服务标识>&queryTimeType=true&timeType=ONE_HOURS|SIX_HOURS|TWENTY_FOUR_HOURS|SEVEN_DAY|THIRTY_DAY；自定义时 queryTimeType=false&start&end",
+      "body": "",
+      "responseKeys": [
+        "data.cpu[]",
+        "data.memory[]",
+        "data.outboundNetwork[]",
+        "data.inboundNetwork[]",
+        "data.diskReadIo[]",
+        "data.diskWriteIo[]"
+      ],
+      "refreshAfter": "打开监控抽屉/切换时间范围时查询"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/software-app-service.png",
+    "metrics": "evidence/metrics/software-app-service.json",
+    "capturedAt": "2026-11-22T13:39:31.868Z",
+    "sourceUrl": "http://172.16.209.170/gaop/software/application/service",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "列表列顺序、列宽、操作列右固定",
+      "localFile": "src/pages/software/ServiceManage.tsx",
+      "status": "aligned",
+      "detail": "32（勾选）/80/200/200/120/202/140/200/120/180/180/200，操作列 fixed right"
+    },
+    {
+      "item": "状态列三行展示",
+      "localFile": "src/pages/software/ServiceManage.tsx",
+      "status": "aligned",
+      "detail": "状态文案 + ready/desired 全部运行|部分运行|全部停止 + 已重启 N 次，事件与重启记录均有 ℹ 入口"
+    },
+    {
+      "item": "配置导入交互",
+      "localFile": "src/pages/software/ServiceManage.tsx",
+      "status": "aligned",
+      "detail": "按钮文案为「配置导入」，隐藏 file input 保留；选中 JSON 后直接 PUT /v1/service/patch（整包配置），无弹窗，与厂商一致"
+    },
+    {
+      "item": "批量启动/停止/重启下拉",
+      "localFile": "src/pages/software/ServiceManage.tsx",
+      "status": "unknown",
+      "detail": "本地实现为批量操作下拉，vendor metrics 只捕获到 3 个按钮，触发器可能为未渲染的图标按钮，需确认"
+    },
+    {
+      "item": "授权状态列",
+      "localFile": "src/pages/software/ServiceManage.tsx",
+      "status": "aligned",
+      "detail": "已在「镜像」与「版本更新时间」之间补齐「授权状态」列（width 120、居中），按 serviceAuth.auth 映射：1 已授权(#31c48d)、2 已过期(#e6a23c)、3 授权中(#52a8ff)、4 授权失败(#ff7b7b)、其余未授权（默认文字色）。"
+    },
+    {
+      "item": "行内「配置」打开的页面",
+      "localFile": "src/pages/software/ServiceManage.tsx",
+      "status": "aligned",
+      "detail": "复用 ServiceConfigPage（即 /software/application/service-params）作为配置面板"
+    }
+  ],
+  "notes": [
+    "metrics 表头末尾 8px 空白列与 32px 勾选列已拆分为独立列定义。",
+    "metrics 中「配置导入」同时出现静态文本与按钮两个节点，属于按钮内部内容，合并为一个按钮。",
+    "状态列行高 95.8px 由三行文本撑开；序号列在厂商实测为 80px（本地为 56px）。",
+    "「创建服务」body 中的 template 为 Deployment + Service 的 YAML 模板，service.tpye 字段名沿用厂商拼写。",
+    "服务详情抽屉（kicker SERVICE / INSPECT）包含 yaml/监控/日志/事件 等页签，属于本页附属抽屉。",
+    "监控抽屉支持最近 1/6/24 小时、7 天、30 天及自定义时间范围，采样间隔约 1 分钟。"
+  ]
+}

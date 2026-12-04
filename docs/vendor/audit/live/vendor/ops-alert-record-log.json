@@ -1,0 +1,182 @@
+{
+  "id": "ops-alert-record-log",
+  "route": "/ops/alert-record/log",
+  "env": "vendor",
+  "requestedUrl": "http://172.16.209.170/gaop/ops/alert-record/log",
+  "capturedAt": "2026-11-25T15:35:34.521Z",
+  "httpStatus": 200,
+  "finalUrl": "http://172.16.209.170/gaop/ops/alert-record/log",
+  "blockingModal": null,
+  "url": "http://172.16.209.170/gaop/ops/alert-record/log",
+  "title": "日志告警",
+  "heading": "",
+  "mainRect": {
+    "x": 200,
+    "y": 132,
+    "width": 1240,
+    "height": 768
+  },
+  "headerCount": 8,
+  "headers": [
+    {
+      "text": "",
+      "width": 47.3,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "序号",
+      "width": 118.3,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "策略名称",
+      "width": 177.4,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "告警对象",
+      "width": 177.4,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "告警时间",
+      "width": 177.4,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "状态",
+      "width": 177.4,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "告警规则",
+      "width": 177.4,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "告警当前值",
+      "width": 177.5,
+      "align": "center",
+      "fixed": false
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 230,
+      "colCount": 8,
+      "rowCount": 0,
+      "header": [
+        "",
+        "序号",
+        "策略名称",
+        "告警对象",
+        "告警时间",
+        "状态",
+        "告警规则",
+        "告警当前值"
+      ]
+    }
+  ],
+  "tableCount": 1,
+  "tableTop": 230,
+  "rowCount": 0,
+  "empty": true,
+  "toolbarButtons": [
+    {
+      "text": "立即查询",
+      "disabled": false,
+      "rect": {
+        "x": 1042,
+        "y": 174,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除记录",
+      "disabled": true,
+      "rect": {
+        "x": 1167,
+        "y": 174,
+        "width": 110,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "立即查询",
+      "disabled": false,
+      "rect": {
+        "x": 1042,
+        "y": 174,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除记录",
+      "disabled": true,
+      "rect": {
+        "x": 1167,
+        "y": 174,
+        "width": 110,
+        "height": 32
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "search",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "search",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "",
+      "placeholder": "请选择起始日期",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "",
+      "placeholder": "请选择结束日期",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "输入策略名搜索 输入服务名搜索 状态 立即查询 删除记录 序号 策略名称 告警对象 告警时间 状态 告警规则 告警当前值 暂无数据",
+  "textLength": 53,
+  "menuItems": [
+    "框架服务",
+    "资源告警",
+    "日志告警",
+    "白名单"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

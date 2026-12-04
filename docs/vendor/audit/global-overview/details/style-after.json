@@ -1,0 +1,113 @@
+{
+  "system-overview": {
+    "url": "/global/system-overview",
+    "contentStart": {
+      "x": 24,
+      "y": 16,
+      "pagePadding": "4px 12px",
+      "mainPadding": "12px"
+    },
+    "btnInfo": {
+      "text": "添加主机节点",
+      "height": 32,
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "backgroundColor": "rgb(23, 125, 220)",
+      "color": "rgb(255, 255, 255)"
+    },
+    "disabledInfo": {
+      "text": "节点重启",
+      "height": 32,
+      "backgroundColor": "rgba(255, 255, 255, 0.08)",
+      "borderColor": "rgba(0, 0, 0, 0)",
+      "color": "rgba(255, 255, 255, 0.3)"
+    },
+    "thInfo": {
+      "text": "",
+      "height": 30,
+      "backgroundColor": "rgb(29, 51, 93)",
+      "color": "rgba(255, 255, 255, 0.85)",
+      "fontSize": "14px",
+      "fontWeight": "600"
+    },
+    "toolbarInfo": {
+      "columnGap": "15px",
+      "gap": "8px 15px",
+      "buttonCount": 5,
+      "gaps": [
+        15,
+        15,
+        15,
+        15
+      ]
+    }
+  },
+  "host-service": {
+    "url": "/global/host-service",
+    "contentStart": {
+      "x": 24,
+      "y": 16,
+      "pagePadding": "4px 12px",
+      "mainPadding": "12px"
+    },
+    "btnInfo": {
+      "text": "告警设置",
+      "height": 32,
+      "fontSize": "14px",
+      "fontWeight": "400",
+      "backgroundColor": "rgb(23, 125, 220)",
+      "color": "rgb(255, 255, 255)"
+    },
+    "disabledInfo": null,
+    "thInfo": {
+      "text": "序号",
+      "height": 30,
+      "backgroundColor": "rgb(29, 51, 93)",
+      "color": "rgba(255, 255, 255, 0.85)",
+      "fontSize": "14px",
+      "fontWeight": "600"
+    },
+    "toolbarInfo": {
+      "columnGap": "15px",
+      "gap": "8px 15px",
+      "buttonCount": 2,
+      "gaps": [
+        15
+      ]
+    }
+  },
+  "cockpit": {
+    "url": "/global/cockpit",
+    "contentStart": {
+      "x": 24,
+      "y": 16,
+      "pagePadding": "4px 12px",
+      "mainPadding": "12px"
+    },
+    "btnInfo": null,
+    "disabledInfo": null,
+    "thInfo": {
+      "text": "对象",
+      "height": 30,
+      "backgroundColor": "rgb(29, 51, 93)",
+      "color": "rgba(255, 255, 255, 0.85)",
+      "fontSize": "14px",
+      "fontWeight": "600"
+    },
+    "toolbarInfo": null
+  },
+  "non-global": {
+    "url": "/usermanage/account",
+    "btnInfo": {
+      "text": "新增用户",
+      "height": 32,
+      "backgroundColor": "rgb(22, 112, 194)"
+    },
+    "thInfo": {
+      "text": "",
+      "height": 30,
+      "backgroundColor": "rgb(20, 41, 62)",
+      "color": "rgb(157, 180, 202)"
+    }
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "id": "storage-pv",
+  "route": "/storage/persistent-volume",
+  "env": "local",
+  "requestedUrl": "http://localhost:5173/storage/persistent-volume",
+  "capturedAt": "2026-11-25T15:30:52.024Z",
+  "httpStatus": 200,
+  "finalUrl": "http://localhost:5173/storage/persistent-volume",
+  "blockingModal": null,
+  "url": "http://localhost:5173/storage/persistent-volume",
+  "title": "MSOP · 机动微服务运行框架",
+  "heading": "",
+  "mainRect": {
+    "x": 210,
+    "y": 132,
+    "width": 1230,
+    "height": 768
+  },
+  "headerCount": 6,
+  "headers": [
+    {
+      "text": "序号",
+      "width": 149.5,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "卷名称",
+      "width": 224.2,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "申领卷",
+      "width": 224.2,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "存储路径",
+      "width": 224.2,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "状态",
+      "width": 224.2,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "创建时间",
+      "width": 183.7,
+      "align": "center",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 132,
+      "colCount": 6,
+      "rowCount": 0,
+      "header": [
+        "序号",
+        "卷名称",
+        "申领卷",
+        "存储路径",
+        "状态",
+        "创建时间"
+      ]
+    }
+  ],
+  "tableCount": 1,
+  "tableTop": 132,
+  "rowCount": 0,
+  "empty": true,
+  "toolbarButtons": [],
+  "allButtons": [],
+  "tabs": [],
+  "inputs": [],
+  "modals": [],
+  "pageText": "序号 卷名称 申领卷 存储路径 状态 创建时间 暂无数据",
+  "textLength": 22,
+  "menuItems": [
+    "本地存储",
+    "持久卷",
+    "持久卷申领"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

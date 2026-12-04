@@ -1,0 +1,306 @@
+{
+  "id": "access-subroles",
+  "route": "/usermanage/subrole",
+  "env": "local",
+  "requestedUrl": "http://localhost:5173/usermanage/subrole",
+  "capturedAt": "2026-11-25T15:31:20.280Z",
+  "httpStatus": 200,
+  "finalUrl": "http://localhost:5173/usermanage/subrole",
+  "blockingModal": null,
+  "url": "http://localhost:5173/usermanage/subrole",
+  "title": "MSOP · 机动微服务运行框架",
+  "heading": "",
+  "mainRect": {
+    "x": 210,
+    "y": 132,
+    "width": 1230,
+    "height": 768
+  },
+  "headerCount": 9,
+  "headers": [
+    {
+      "text": "",
+      "width": 56.7,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "序号",
+      "width": 76.9,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "子角色名",
+      "width": 115.4,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "唯一标识",
+      "width": 115.4,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "关联用户",
+      "width": 192.3,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "关联席位",
+      "width": 192.3,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "描述",
+      "width": 115.4,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "更新时间",
+      "width": 173.1,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "操作",
+      "width": 192.4,
+      "align": "center",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 169,
+      "colCount": 9,
+      "rowCount": 6,
+      "header": [
+        "",
+        "序号",
+        "子角色名",
+        "唯一标识",
+        "关联用户",
+        "关联席位",
+        "描述",
+        "更新时间",
+        "操作"
+      ]
+    }
+  ],
+  "tableCount": 1,
+  "tableTop": 169,
+  "rowCount": 6,
+  "empty": false,
+  "toolbarButtons": [
+    {
+      "text": "新增子角色",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 119,
+        "height": 32
+      }
+    },
+    {
+      "text": "导入子角色",
+      "disabled": false,
+      "rect": {
+        "x": 337,
+        "y": 132,
+        "width": 119,
+        "height": 32
+      }
+    },
+    {
+      "text": "导出子角色",
+      "disabled": true,
+      "rect": {
+        "x": 464,
+        "y": 132,
+        "width": 119,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除角色",
+      "disabled": true,
+      "rect": {
+        "x": 591,
+        "y": 132,
+        "width": 88,
+        "height": 32
+      }
+    },
+    {
+      "text": "下载模板",
+      "disabled": false,
+      "rect": {
+        "x": 687,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "搜索",
+      "disabled": false,
+      "rect": {
+        "x": 1404,
+        "y": 132,
+        "width": 36,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "新增子角色",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 119,
+        "height": 32
+      }
+    },
+    {
+      "text": "导入子角色",
+      "disabled": false,
+      "rect": {
+        "x": 337,
+        "y": 132,
+        "width": 119,
+        "height": 32
+      }
+    },
+    {
+      "text": "导出子角色",
+      "disabled": true,
+      "rect": {
+        "x": 464,
+        "y": 132,
+        "width": 119,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除角色",
+      "disabled": true,
+      "rect": {
+        "x": 591,
+        "y": 132,
+        "width": 88,
+        "height": 32
+      }
+    },
+    {
+      "text": "下载模板",
+      "disabled": false,
+      "rect": {
+        "x": 687,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "搜索",
+      "disabled": false,
+      "rect": {
+        "x": 1404,
+        "y": 132,
+        "width": 36,
+        "height": 32
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "",
+      "placeholder": "请输入子角色名搜索",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "全选",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "新增子角色 导入子角色 导出子角色 删除角色 下载模板 序号 子角色名 唯一标识 关联用户 关联席位 描述 更新时间 操作",
+  "textLength": 49,
+  "menuItems": [
+    "用户管理",
+    "席位管理",
+    "子角色管理",
+    "行为审计"
+  ],
+  "dialogTests": [
+    {
+      "n": 1,
+      "buttonText": "新增子角色",
+      "opened": true,
+      "dialog": {
+        "kind": "dialog",
+        "title": "新增子角色",
+        "labels": [],
+        "placeholders": [],
+        "buttons": [
+          {
+            "text": "取消",
+            "disabled": false
+          },
+          {
+            "text": "确定",
+            "disabled": true
+          }
+        ],
+        "text": "新增子角色 *唯一标识： *子角色名： 关联用户： 请选择关联用户 英文名称： 法文名称： 描述： 取消 确定"
+      },
+      "closed": true
+    },
+    {
+      "n": 2,
+      "buttonText": "导入子角色",
+      "opened": true,
+      "dialog": {
+        "kind": "dialog",
+        "title": "导入子角色",
+        "labels": [
+          "覆盖同名子角色"
+        ],
+        "placeholders": [],
+        "buttons": [
+          {
+            "text": "单击或拖动文件到该区域以上传 XLS / XLSX",
+            "disabled": false
+          },
+          {
+            "text": "取消",
+            "disabled": false
+          },
+          {
+            "text": "确定",
+            "disabled": true
+          }
+        ],
+        "text": "导入子角色 Excel 文件 单击或拖动文件到该区域以上传 XLS / XLSX 覆盖同名子角色 模板包含子角色名称、唯一标识、描述等列。请先下载模板填写后再上传。 取消 确定"
+      },
+      "closed": true
+    }
+  ],
+  "ok": true
+}

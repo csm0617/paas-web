@@ -1,0 +1,169 @@
+{
+  "id": "ops-whitelist",
+  "route": "/ops/whitelist",
+  "env": "vendor",
+  "requestedUrl": "http://172.16.209.170/gaop/ops/whitelist",
+  "capturedAt": "2026-11-25T15:35:52.808Z",
+  "httpStatus": 200,
+  "finalUrl": "http://172.16.209.170/gaop/ops/whitelist",
+  "blockingModal": null,
+  "url": "http://172.16.209.170/gaop/ops/whitelist",
+  "title": "白名单",
+  "heading": "",
+  "mainRect": {
+    "x": 200,
+    "y": 132,
+    "width": 1240,
+    "height": 768
+  },
+  "headerCount": 4,
+  "headers": [
+    {
+      "text": "序号",
+      "width": 410,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "路径",
+      "width": 410,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "操作",
+      "width": 410,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "",
+      "width": 8,
+      "align": "center",
+      "fixed": false
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 174,
+      "colCount": 4,
+      "rowCount": 0,
+      "header": [
+        "序号",
+        "路径",
+        "操作",
+        ""
+      ]
+    },
+    {
+      "index": 1,
+      "top": 204,
+      "colCount": 3,
+      "rowCount": 3,
+      "header": []
+    }
+  ],
+  "tableCount": 2,
+  "tableTop": 174,
+  "rowCount": 3,
+  "empty": false,
+  "toolbarButtons": [
+    {
+      "text": "新增白名单",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 124,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "新增白名单",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 124,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1205,
+        "y": 221,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1205,
+        "y": 286,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1205,
+        "y": 351,
+        "width": 60,
+        "height": 32
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [],
+  "modals": [],
+  "pageText": "新增白名单 序号 路径 操作 1 /test2/** 删除 2 /api/** 删除 3 /paas/** 删除 当前第 1 / 1 页",
+  "textLength": 51,
+  "menuItems": [
+    "框架服务",
+    "白名单"
+  ],
+  "dialogTests": [
+    {
+      "n": 1,
+      "buttonText": "新增白名单",
+      "opened": true,
+      "dialog": {
+        "kind": "ant-modal",
+        "title": "新增白名单",
+        "labels": [
+          "路径",
+          "路径"
+        ],
+        "placeholders": [
+          "以 / 开头，由数字、字母和中划线组成"
+        ],
+        "buttons": [
+          {
+            "text": "Close",
+            "disabled": false
+          },
+          {
+            "text": "取 消",
+            "disabled": false
+          },
+          {
+            "text": "确 定",
+            "disabled": false
+          }
+        ],
+        "text": "新增白名单 路径 例如: /xx/**，表示网关对xx应用下,所有服务放行 /xx/yy/**，表示网关对xx应用下的yy服务的所有路径放行 取 消 确 定"
+      },
+      "closed": true
+    }
+  ],
+  "ok": true
+}

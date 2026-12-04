@@ -1,0 +1,155 @@
+{
+  "id": "ops-alert-resource",
+  "route": "/ops/alert-setting/resource",
+  "env": "local",
+  "requestedUrl": "http://localhost:5173/ops/alert-setting/resource",
+  "capturedAt": "2026-11-25T15:32:02.369Z",
+  "httpStatus": 200,
+  "finalUrl": "http://localhost:5173/ops/alert-setting/resource",
+  "blockingModal": null,
+  "url": "http://localhost:5173/ops/alert-setting/resource",
+  "title": "MSOP · 机动微服务运行框架",
+  "heading": "",
+  "mainRect": {
+    "x": 210,
+    "y": 132,
+    "width": 1230,
+    "height": 768
+  },
+  "headerCount": 7,
+  "headers": [
+    {
+      "text": "序号",
+      "width": 112.1,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "策略名称",
+      "width": 167.6,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "告警对象",
+      "width": 167.6,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "状态",
+      "width": 167.6,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "告警周期",
+      "width": 167.6,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "创建时间",
+      "width": 167.6,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "操作",
+      "width": 279.8,
+      "align": "center",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 169,
+      "colCount": 7,
+      "rowCount": 0,
+      "header": [
+        "序号",
+        "策略名称",
+        "告警对象",
+        "状态",
+        "告警周期",
+        "创建时间",
+        "操作"
+      ]
+    }
+  ],
+  "tableCount": 1,
+  "tableTop": 169,
+  "rowCount": 0,
+  "empty": true,
+  "toolbarButtons": [
+    {
+      "text": "创建策略",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "搜索",
+      "disabled": false,
+      "rect": {
+        "x": 1404,
+        "y": 132,
+        "width": 36,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "创建策略",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "搜索",
+      "disabled": false,
+      "rect": {
+        "x": 1404,
+        "y": 132,
+        "width": 36,
+        "height": 32
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "",
+      "placeholder": "请输入策略或服务名称搜索",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "创建策略 序号 策略名称 告警对象 状态 告警周期 创建时间 操作 暂无数据",
+  "textLength": 30,
+  "menuItems": [
+    "状态监控",
+    "框架服务",
+    "平台备份还原",
+    "告警设置",
+    "资源告警",
+    "日志告警",
+    "告警记录",
+    "白名单"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

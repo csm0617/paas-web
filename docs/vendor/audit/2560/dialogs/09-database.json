@@ -1,0 +1,96 @@
+[
+  {
+    "id": "database-info",
+    "route": "/database-setting/database-info",
+    "dialogs": [
+      {
+        "trigger": "新建数据库",
+        "title": "新建数据库",
+        "labels": [],
+        "buttons": [
+          "点击上传",
+          "取消",
+          "确定"
+        ],
+        "inputs": [
+          {
+            "ph": "请输入数据库名",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "请输入所属服务",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "file",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "text",
+            "label": ""
+          }
+        ],
+        "w": 530,
+        "h": 292,
+        "text": "新建数据库*数据库名：*所属服务：初始化SQL文件：点击上传描述：取消确定"
+      },
+      {
+        "trigger": "数据容灾备份",
+        "title": "数据容灾备份",
+        "labels": [],
+        "buttons": [
+          "取消",
+          "开始备份"
+        ],
+        "inputs": [],
+        "w": 620,
+        "h": 1296,
+        "text": "DATABASE / BUSINESS BACKUP数据容灾备份选择需要备份的业务数据库，平台将导出表结构与数据，用于迁移或灾难恢复。备份数据库正在读取业务数据库…取消开始备份"
+      }
+    ]
+  },
+  {
+    "id": "database-users",
+    "route": "/database-setting/user-info",
+    "dialogs": [
+      {
+        "trigger": "新增用户",
+        "title": "新增数据库用户",
+        "labels": [],
+        "buttons": [
+          "取消",
+          "确定"
+        ],
+        "inputs": [
+          {
+            "ph": "请输入用户名",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "请输入密码",
+            "type": "password",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "text",
+            "label": ""
+          }
+        ],
+        "w": 400,
+        "h": 236,
+        "text": "新增数据库用户*用户名：*密码：描述：取消确定"
+      }
+    ]
+  },
+  {
+    "id": "database-sql-log",
+    "route": "/database-setting/sql-log",
+    "dialogs": []
+  }
+]

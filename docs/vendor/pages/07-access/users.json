@@ -1,0 +1,738 @@
+{
+  "meta": {
+    "id": "access-users",
+    "module": "07-access",
+    "route": "/usermanage/account",
+    "title": "用户管理",
+    "entry": "侧边菜单：权限管理 / 用户管理",
+    "status": "documented",
+    "breadcrumb": [
+      "权限管理",
+      "用户管理"
+    ]
+  },
+  "permissions": {
+    "visibleRoles": [
+      "运维管理员"
+    ],
+    "rules": [
+      {
+        "target": "关联席位 / 关联子角色列内的「添加」按钮",
+        "condition": "belongUsers 含「席位操作员」时始终显示；已有标签时按钮仍保留并可继续追加",
+        "evidence": "evidence/screenshots/access-users.png"
+      },
+      {
+        "target": "关联角色列",
+        "condition": "优先展示 belongUsers；为空时回退展示 roles 名称"
+      },
+      {
+        "target": "内置 admin 行（username=admin）",
+        "condition": "禁用/启用开关禁用；删除置灰；编辑可用，但编辑弹窗「关联角色」下拉禁用（昵称/密码/席位/子角色仍可编辑）",
+        "evidence": "evidence/screenshots/access-users-admin-rows.png、evidence/screenshots/access-users-edit-admin-dialog.png"
+      },
+      {
+        "target": "普通运维管理员登录时的运维管理员行（含自身）",
+        "condition": "目标行 belongUsers 含「运维管理员」时，开关/删除/编辑全部置灰；只有内置 admin 可操作其他运维管理员",
+        "evidence": "evidence/screenshots/access-users-opsadmin-rows.png"
+      },
+      {
+        "target": "席位操作员行",
+        "condition": "始终可操作（开关/删除/编辑），内置 admin 与普通运维管理员登录时一致",
+        "evidence": "evidence/screenshots/access-users-admin-rows.png、evidence/screenshots/access-users-opsadmin-rows.png"
+      },
+      {
+        "target": "删除（自身保护）",
+        "condition": "当前登录用户不可删除（删除按钮置灰）"
+      },
+      {
+        "target": "编辑弹窗的关联角色下拉",
+        "condition": "admin / dev / 当前登录用户禁用切换"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      {
+        "id": "toolbar",
+        "description": "顶部工具栏：左侧操作按钮组，右侧搜索框",
+        "position": "top",
+        "height": "56px"
+      },
+      {
+        "id": "table",
+        "description": "用户列表：可选行、左右固定列、横向滚动、底部分页",
+        "position": "center",
+        "height": "auto"
+      },
+      {
+        "id": "pager",
+        "description": "右下角分页：首页 / 上一页 / 当前第 N / M 页 / 下一页 / 末页",
+        "position": "bottom",
+        "height": "44px"
+      }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "表格总宽 1658px，可视宽 1222px，出现横向滚动；左侧固定勾选/序号/用户名，右侧固定操作列。"
+  },
+  "toolbar": [
+    {
+      "id": "create",
+      "label": "新增用户",
+      "kind": "button",
+      "icon": "plus",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "打开「新增用户」弹窗",
+      "dialog": "user-form"
+    },
+    {
+      "id": "import",
+      "label": "导入用户",
+      "kind": "button",
+      "icon": "upload",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "打开「导入用户」弹窗",
+      "dialog": "import-users"
+    },
+    {
+      "id": "export",
+      "label": "导出用户",
+      "kind": "button",
+      "icon": "download",
+      "enabledWhen": "列表非空",
+      "visibleWhen": "始终可见",
+      "action": "POST /v1/user/backup（当前筛选结果 id 数组），下载 users.xls"
+    },
+    {
+      "id": "delete",
+      "label": "删除用户",
+      "kind": "button",
+      "icon": "",
+      "enabledWhen": "已选中至少 1 行",
+      "visibleWhen": "始终可见",
+      "action": "打开删除确认弹窗，确认后 DELETE /v1/user/{id}"
+    },
+    {
+      "id": "template",
+      "label": "下载模板",
+      "kind": "button",
+      "icon": "file-down",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "GET /v1/user/import/template，下载 user-import-template.xls"
+    },
+    {
+      "id": "search",
+      "label": "请输入用户名搜索",
+      "kind": "search",
+      "icon": "search",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "按用户名/昵称/邮箱本地过滤列表"
+    }
+  ],
+  "tables": [
+    {
+      "id": "main",
+      "selectable": true,
+      "pageSize": 10,
+      "rowHeight": 65,
+      "headerHeight": 30,
+      "emptyText": "暂无数据",
+      "pagination": "当前第 1 / 1 页（底部右侧，含已选数量）",
+      "columns": [
+        {
+          "key": "index",
+          "title": "序号",
+          "width": 80,
+          "align": "center",
+          "fixed": "left",
+          "renderer": "number",
+          "format": "行号，从 1 递增"
+        },
+        {
+          "key": "username",
+          "title": "用户名",
+          "width": 150,
+          "align": "center",
+          "fixed": "left",
+          "renderer": "text"
+        },
+        {
+          "key": "nickname",
+          "title": "用户昵称",
+          "width": 150,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "空值显示 --"
+        },
+        {
+          "key": "roles",
+          "title": "关联角色",
+          "width": 202,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "tag",
+          "format": "蓝色标签：#12354f 背景，边框 #2b6ea8，文字 #7cc4ff"
+        },
+        {
+          "key": "seats",
+          "title": "关联席位",
+          "width": 202,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "tagList",
+          "persistentAction": "添加席位",
+          "format": "标签在上、+ 添加席位按钮在下；两者均居中"
+        },
+        {
+          "key": "subRoles",
+          "title": "关联子角色",
+          "width": 202,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "tagList",
+          "persistentAction": "添加子角色",
+          "format": "标签在上、+ 添加子角色按钮在下；两者均居中"
+        },
+        {
+          "key": "desc",
+          "title": "描述",
+          "width": 120,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "单行截断"
+        },
+        {
+          "key": "updated",
+          "title": "更新时间",
+          "width": 200,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "dateTime",
+          "format": "YYYY-MM-DD HH:mm:ss"
+        },
+        {
+          "key": "status",
+          "title": "禁用/启用",
+          "width": 120,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "switch",
+          "format": "启用=#177ddc 蓝底；禁用=rgba(0,0,0,0.25) 灰底（厂商 metrics 实测）"
+        },
+        {
+          "key": "actions",
+          "title": "操作",
+          "width": 200,
+          "align": "center",
+          "fixed": "right",
+          "renderer": "buttonGroup",
+          "format": "编辑 #177ddc + 删除 #a61d24（厂商 metrics 实测）"
+        }
+      ]
+    }
+  ],
+  "rowActions": [
+    {
+      "id": "edit",
+      "label": "编辑",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用",
+      "action": "打开「编辑用户」弹窗并回填用户数据",
+      "dialog": "user-form"
+    },
+    {
+      "id": "delete",
+      "label": "删除",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "username 非 admin 且非当前登录用户",
+      "action": "删除确认后 DELETE /v1/user/{id}",
+      "confirm": "删除后该账户将无法登录，相关审计记录仍会保留。"
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "user-form",
+      "title": "新增用户 / 编辑用户",
+      "width": 550,
+      "titleAlign": "center",
+      "headerStyle": "background:#28538f; border-bottom-color:#28538f",
+      "fields": [
+        {
+          "key": "avatar",
+          "label": "头像",
+          "type": "image",
+          "required": false,
+          "default": "默认头像",
+          "optionsSource": "",
+          "validation": "",
+          "disabledWhen": ""
+        },
+        {
+          "key": "username",
+          "label": "用户名",
+          "type": "input",
+          "required": true,
+          "default": "",
+          "placeholder": "请输入用户名",
+          "optionsSource": "",
+          "validation": "仅字母与数字；编辑时隐藏且不可修改",
+          "disabledWhen": "编辑模式隐藏"
+        },
+        {
+          "key": "nickname",
+          "label": "用户昵称",
+          "type": "input",
+          "required": true,
+          "default": "",
+          "placeholder": "请输入用户昵称",
+          "optionsSource": "",
+          "validation": "非空",
+          "disabledWhen": ""
+        },
+        {
+          "key": "password",
+          "label": "密码",
+          "type": "password",
+          "required": true,
+          "default": "",
+          "placeholder": "编辑时不输入表示不修改密码",
+          "optionsSource": "",
+          "validation": "新增必填，长度 ≥ 6；编辑可留空",
+          "disabledWhen": ""
+        },
+        {
+          "key": "roleKey",
+          "label": "关联角色",
+          "type": "select",
+          "required": true,
+          "default": "",
+          "placeholder": "请选择关联角色",
+          "optionsSource": "GET /v1/role/switchRole?type=2",
+          "validation": "新增必填",
+          "disabledWhen": "admin / dev / 当前登录用户"
+        },
+        {
+          "key": "seatKeys",
+          "label": "关联席位",
+          "type": "multiSelect",
+          "required": false,
+          "default": "[]",
+          "placeholder": "请选择关联席位",
+          "optionsSource": "GET /v1/role/switchRole?type=1",
+          "validation": "",
+          "disabledWhen": ""
+        },
+        {
+          "key": "subRoleIds",
+          "label": "关联子角色",
+          "type": "multiSelect",
+          "required": false,
+          "default": "[]",
+          "placeholder": "请选择关联子角色",
+          "optionsSource": "GET /v1/sub_role/switchRole",
+          "validation": "",
+          "disabledWhen": ""
+        },
+        {
+          "key": "desc",
+          "label": "描述",
+          "type": "textarea",
+          "required": false,
+          "default": "",
+          "placeholder": "",
+          "optionsSource": "",
+          "validation": "",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "新增：/v1/user；编辑：PUT /v1/user/{id}",
+        "body": "{\"nickname\":\"<nickname>\",\"userList\":\"<门户角色名>\",\"desc\":\"<desc>\",\"roleListKey\":[\"<席位key>\"],\"userListKey\":[\"<门户角色key>\"],\"avatar\":\"<base64 或空>\",\"username\":\"<新增时>\",\"password\":\"<新增时/修改时>\",\"status\":1,\"subRoleListId\":[\"<子角色id>\"]}",
+        "successToast": "用户已创建 / 用户信息已更新",
+        "refreshAfter": "invalidate ['users']"
+      },
+      "evidence": ""
+    },
+    {
+      "id": "add-seat",
+      "title": "新增关联席位",
+      "width": 450,
+      "titleAlign": "center",
+      "headerStyle": "background:#28538f; border-bottom-color:#28538f",
+      "fields": [
+        {
+          "key": "roleId",
+          "label": "关联席位",
+          "type": "select",
+          "required": true,
+          "default": "",
+          "placeholder": "请选择席位",
+          "optionsSource": "GET /v1/role/switchRole?type=1，过滤已绑定席位",
+          "validation": "必选",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "/v1/user/userToRole",
+        "body": "{\"userId\":\"<userId>\",\"roleIdList\":[\"<原门户角色id>\",\"<已绑定席位id>\",\"<新席位id>\"]}",
+        "successToast": "席位已关联",
+        "refreshAfter": "invalidate ['users']"
+      },
+      "evidence": ""
+    },
+    {
+      "id": "add-subrole",
+      "title": "新增关联子角色",
+      "width": 450,
+      "titleAlign": "center",
+      "headerStyle": "background:#28538f; border-bottom-color:#28538f",
+      "fields": [
+        {
+          "key": "subRoleId",
+          "label": "关联子角色",
+          "type": "select",
+          "required": true,
+          "default": "",
+          "placeholder": "请选择子角色",
+          "optionsSource": "GET /v1/sub_role/switchRole，过滤已绑定子角色",
+          "validation": "必选",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "/v1/sub_role/userAddRole/{userId}",
+        "body": "{\"subRoleIdList\":[\"<已绑定子角色id>\",\"<新子角色id>\"]}",
+        "successToast": "子角色已关联",
+        "refreshAfter": "invalidate ['users']"
+      },
+      "evidence": ""
+    },
+    {
+      "id": "import-users",
+      "title": "导入用户",
+      "width": 520,
+      "titleAlign": "center",
+      "headerStyle": "background:#28538f; border-bottom-color:#28538f",
+      "fields": [
+        {
+          "key": "file",
+          "label": "Excel 文件",
+          "type": "file",
+          "required": true,
+          "default": "",
+          "placeholder": "点击选择 Excel 文件",
+          "optionsSource": ".xls / .xlsx",
+          "validation": "必选文件",
+          "disabledWhen": ""
+        },
+        {
+          "key": "isCover",
+          "label": "覆盖同名用户",
+          "type": "checkbox",
+          "required": false,
+          "default": "false",
+          "placeholder": "",
+          "optionsSource": "",
+          "validation": "",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "/v1/user/import?isCover=<true|false>",
+        "body": "multipart/form-data：file=<xls>",
+        "successToast": "用户导入成功",
+        "refreshAfter": "invalidate ['users']"
+      },
+      "evidence": ""
+    }
+  ],
+  "states": {
+    "loading": "表格区域显示骨架屏（每列随机宽度占位条）",
+    "empty": "无数据时表格下方显示「暂无数据」空态",
+    "error": "接口失败时 toast 提示错误信息，保留筛选条件",
+    "disabled": "批量删除按钮在未选中置灰；admin/当前用户行删除置灰；禁用用户显示灰色「禁用」开关"
+  },
+  "api": [
+    {
+      "id": "user-list",
+      "method": "GET",
+      "path": "/v1/user/info",
+      "query": "page=1&size=200",
+      "body": "",
+      "responseKeys": [
+        "data.list[].id",
+        "data.list[].username",
+        "data.list[].nickname",
+        "data.list[].status",
+        "data.list[].desc",
+        "data.list[].updatedAt",
+        "data.list[].createdAt",
+        "data.list[].belongUsers[]",
+        "data.list[].roles[]",
+        "data.list[].subRoles[]",
+        "data.total"
+      ],
+      "refreshAfter": "查询接口"
+    },
+    {
+      "id": "user-create",
+      "method": "POST",
+      "path": "/v1/user",
+      "query": "",
+      "body": "见 user-form.submit.body（新增）",
+      "responseKeys": [
+        "code",
+        "msg",
+        "data.id"
+      ],
+      "refreshAfter": "invalidate ['users']"
+    },
+    {
+      "id": "user-update",
+      "method": "PUT",
+      "path": "/v1/user/{id}",
+      "query": "",
+      "body": "{\"status\":<0|1>,\"username\":null,\"password\":null,\"roleListKey\":[\"<席位key>\"],\"userListKey\":[\"<门户角色key>\"]}（状态开关）或 user-form.submit.body（编辑）",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['users']"
+    },
+    {
+      "id": "user-delete",
+      "method": "DELETE",
+      "path": "/v1/user/{id}",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['users']"
+    },
+    {
+      "id": "user-to-role",
+      "method": "POST",
+      "path": "/v1/user/userToRole",
+      "query": "",
+      "body": "{\"userId\":\"<id>\",\"roleIdList\":[\"<门户角色id>\",\"<席位id>\",\"<新席位id>\"]}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['users']"
+    },
+    {
+      "id": "user-add-subrole",
+      "method": "POST",
+      "path": "/v1/sub_role/userAddRole/{userId}",
+      "query": "",
+      "body": "{\"subRoleIdList\":[\"<子角色id>\"]}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['users']"
+    },
+    {
+      "id": "role-portal-options",
+      "method": "GET",
+      "path": "/v1/role/switchRole",
+      "query": "type=2&size=300",
+      "body": "",
+      "responseKeys": [
+        "data.list[].id",
+        "data.list[].key",
+        "data.list[].name"
+      ],
+      "refreshAfter": "查询接口"
+    },
+    {
+      "id": "seat-options",
+      "method": "GET",
+      "path": "/v1/role/switchRole",
+      "query": "type=1&size=300",
+      "body": "",
+      "responseKeys": [
+        "data.list[].id",
+        "data.list[].key",
+        "data.list[].name"
+      ],
+      "refreshAfter": "查询接口"
+    },
+    {
+      "id": "subrole-options",
+      "method": "GET",
+      "path": "/v1/sub_role/switchRole",
+      "query": "page=1&size=300",
+      "body": "",
+      "responseKeys": [
+        "data.list[].id",
+        "data.list[].name"
+      ],
+      "refreshAfter": "查询接口"
+    },
+    {
+      "id": "user-detail",
+      "method": "GET",
+      "path": "/v1/user/detailByUserId",
+      "query": "userId=<id>",
+      "body": "",
+      "responseKeys": [
+        "data.id",
+        "data.nickname",
+        "data.desc",
+        "data.avatar",
+        "data.belongRole[]",
+        "data.roles[]",
+        "data.subRoles[]"
+      ],
+      "refreshAfter": "查询接口（打开编辑弹窗时）"
+    },
+    {
+      "id": "user-backup",
+      "method": "POST",
+      "path": "/v1/user/backup",
+      "query": "",
+      "body": "[\"<userId>\", ...]",
+      "responseKeys": [
+        "二进制 xls 流"
+      ],
+      "refreshAfter": "无"
+    },
+    {
+      "id": "user-import",
+      "method": "POST",
+      "path": "/v1/user/import",
+      "query": "isCover=<true|false>",
+      "body": "multipart/form-data：file",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['users']"
+    },
+    {
+      "id": "user-import-template",
+      "method": "GET",
+      "path": "/v1/user/import/template",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "二进制 xls 流"
+      ],
+      "refreshAfter": "无"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/access-users.png",
+    "metrics": "evidence/metrics/access-users.json",
+    "capturedAt": "2026-11-22T13:34:15.742Z",
+    "sourceUrl": "http://172.16.209.170/gaop/usermanage/account",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "列顺序、列宽、居中、左右固定列",
+      "localFile": "src/pages/access/Users.tsx",
+      "status": "aligned",
+      "detail": "80/150/150/202/202/202/120/200/120/200，左固定 3 列、右固定操作列"
+    },
+    {
+      "item": "关联席位/子角色标签与添加按钮并存",
+      "localFile": "src/pages/access/Users.tsx",
+      "status": "aligned",
+      "detail": "席位操作员始终显示添加按钮"
+    },
+    {
+      "item": "admin 行开关与删除保护",
+      "localFile": "src/pages/access/Users.tsx",
+      "status": "aligned",
+      "detail": "username=admin 的开关禁用、删除置灰，编辑仍可用；对齐厂商 access-users-admin-rows.png",
+      "evidence": "evidence/screenshots/access-users-admin-rows.png"
+    },
+    {
+      "item": "ops-admin 行保护",
+      "localFile": "src/pages/access/Users.tsx",
+      "status": "aligned",
+      "detail": "普通运维管理员登录时，所有运维管理员行（含自身）开关/删除/编辑全部置灰，席位操作员行可操作；对齐 access-users-opsadmin-rows.png",
+      "evidence": "evidence/screenshots/access-users-opsadmin-rows.png"
+    },
+    {
+      "item": "编辑弹窗关联角色下拉",
+      "localFile": "src/pages/access/Users.tsx",
+      "status": "aligned",
+      "detail": "admin / dev / 当前登录用户的关联角色下拉禁用；对齐 access-users-edit-admin-dialog.png",
+      "evidence": "evidence/screenshots/access-users-edit-admin-dialog.png"
+    },
+    {
+      "item": "全局提示弹窗「日志存储 0 天后到期」",
+      "localFile": "src/components/layout/AppShell.tsx",
+      "status": "unknown",
+      "detail": "厂商登录后弹出，本地未实现，需确认触发条件"
+    },
+    {
+      "item": "行高规则",
+      "localFile": "src/pages/access/Users.tsx",
+      "status": "aligned",
+      "detail": "沿用 DataTable 默认基础行高 65px；含标签/按钮或标签+按钮两行的单元格由内容自然撑高，未写死 99px，与厂商「基础 65 / 标签或按钮 88 / 标签+按钮双行 99」的自然撑高规则一致。"
+    },
+    {
+      "item": "标签色值",
+      "localFile": "src/pages/access/Users.tsx",
+      "status": "unknown",
+      "detail": "文档色 #12354f/#2b6ea8/#7cc4ff；截图采样偏暗（约 #111d2c/#2e71aa），需重新取色确认。"
+    },
+    {
+      "item": "行操作与开关色",
+      "localFile": "src/pages/access/Users.tsx",
+      "status": "aligned",
+      "detail": "编辑 #177ddc、删除 #a61d24；开关启用 #177ddc、禁用 rgba(0,0,0,0.25)，与厂商 metrics 实测一致。"
+    },
+    {
+      "item": "勾选列与滚动条槽位",
+      "localFile": "src/components/DataTable.tsx",
+      "status": "unknown",
+      "detail": "厂商勾选列 32px、表格右缘 8px 滚动条槽位；本地 DataTable 勾选列固定 36px（w-9）且无右缘槽位，已接近但需改 DataTable，本次不重构，仅对齐 User 页列配置。"
+    },
+    {
+      "item": "空昵称渲染",
+      "localFile": "src/pages/access/Users.tsx",
+      "status": "unknown",
+      "detail": "规格约定空值显示 --；截图 admin 行昵称为空白，需复核例外。"
+    },
+    {
+      "item": "席位操作员访问权限管理页",
+      "localFile": "src/App.tsx",
+      "status": "aligned",
+      "detail": "已实现角色路由守卫：席位操作员仅可访问 /operate/home 与 /no-auth，直达 /usermanage/account 等管理页跳转 /no-auth 显示 403；已被 AppShell 隐藏管理栏与左侧菜单。",
+      "evidence": "evidence/screenshots/roles-seat-no-auth.png"
+    },
+    {
+      "item": "席位操作员登录落地页",
+      "localFile": "src/pages/Login.tsx",
+      "status": "aligned",
+      "detail": "登录成功及已登录访问登录页时按角色落地：席位操作员 → /operate/home（应用大厅极简 Shell，无管理菜单）；运维管理员 → r 参数页或 /global/system-overview。",
+      "evidence": "evidence/screenshots/software-hall.png"
+    }
+  ],
+  "notes": [
+    "metrics 中表格被拆为表头 table 与表体 table，规格已合并。",
+    "行高 99px 由「标签 + 添加按钮」两行内容撑开。",
+    "厂商在用户管理页弹出全局提示「日志存储0天后到期，请及时处理！」，见 metrics.modals。",
+    "行高：基础 65px；含标签/按钮 88px；标签+按钮双行 99px（内容撑高）。",
+    "勾选列宽 32px，表格右缘 8px 为滚动条槽位。",
+    "分页仅在已选>0 时追加「· 已选 N」。",
+    "toolbar 数组顺序为视觉从左到右，搜索框固定在最右。"
+  ]
+}

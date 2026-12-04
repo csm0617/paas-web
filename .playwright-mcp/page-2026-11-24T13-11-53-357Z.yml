@@ -1,0 +1,32 @@
+- generic [ref=f1e112]:
+  - generic [ref=f1e113]:
+    - generic [ref=f1e114]:
+      - generic [ref=f1e116]: 微服务公共平台
+      - generic [ref=f1e117]: 训练模式
+      - generic [ref=f1e118]: admin
+      - img "setting" [ref=f1e119]
+      - img "signOutIcon" [ref=f1e122]
+    - generic [ref=f1e124]:
+      - generic [ref=f1e125]: 全局概览
+      - generic [ref=f1e128]: 镜像管理
+      - generic [ref=f1e131]: 应用管理
+      - generic [ref=f1e134]: 网络管理
+      - generic [ref=f1e137]: 存储管理
+      - generic [ref=f1e140]: 授权管理
+      - generic [ref=f1e143]: 权限管理
+      - generic [ref=f1e146]: 运维管理
+      - generic [ref=f1e149]: 数据库管理
+  - generic [ref=f1e152]:
+    - complementary [ref=f1e153]:
+      - menu [ref=f1e156]:
+        - menuitem "cluster 系统概览" [ref=f1e157] [cursor=pointer]:
+          - img "cluster" [ref=f1e158]
+          - generic [ref=f1e161]: 系统概览
+        - menuitem "stock 资源统计" [ref=f1e162] [cursor=pointer]:
+          - img "stock" [ref=f1e163]
+          - generic [ref=f1e166]: 资源统计
+        - menuitem "car 驾驶舱" [ref=f1e167] [cursor=pointer]:
+          - img "car" [ref=f1e168]
+          - generic [ref=f1e171]: 驾驶舱
+      - img "menu-unfold" [ref=f1e173] [cursor=pointer]
+    - generic [ref=f1e176]: 页面加载中...

@@ -2,6 +2,11 @@ import { useAuthStore } from '@/stores/auth'
 
 export const API_BASE = (import.meta.env.VITE_API_BASE as string | undefined) || '/api/gaop'
 
+/** 文件服务（厂商独立端口 19527）：开发环境走 Vite 代理，生产环境同厂商按主机名访问 */
+export const FILE_API_BASE =
+  (import.meta.env.VITE_FILE_BASE as string | undefined) ||
+  (import.meta.env.DEV ? '/file-service' : `http://${window.location.hostname}:19527`)
+
 export class ApiError extends Error {
   code: number
   payload: unknown
@@ -26,7 +31,8 @@ export interface RequestOptions {
 }
 
 function buildUrl(path: string, params?: Query) {
-  const url = `${API_BASE}${path.startsWith('/') ? path : `/${path}`}`
+  const external = /^https?:\/\//.test(path) || path.startsWith(`${FILE_API_BASE}/`)
+  const url = external ? path : `${API_BASE}${path.startsWith('/') ? path : `/${path}`}`
   if (!params) return url
   const search = new URLSearchParams()
   Object.entries(params).forEach(([key, value]) => {

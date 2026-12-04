@@ -1,0 +1,93 @@
+{
+  "meta": {
+    "id": "database-table-size",
+    "module": "09-database",
+    "route": "/database-setting/table-size",
+    "title": "表容量",
+    "entry": "侧边菜单：数据库管理 / 表容量（厂商菜单未展示，仅能通过直链进入）",
+    "status": "partial",
+    "breadcrumb": ["数据库管理", "表容量"]
+  },
+  "permissions": {
+    "visibleRoles": ["运维管理员"],
+    "rules": [
+      {
+        "target": "菜单入口",
+        "condition": "厂商侧边菜单「数据库管理」下仅有数据库信息 / 数据库用户 / SQL日志，无「表容量」；本地该项为 hidden: true 的隐藏 Tab，可通过 /database-setting/table-size 直链访问",
+        "evidence": "evidence/metrics/database-table-size.json"
+      },
+      {
+        "target": "页面内容可见性",
+        "condition": "实测 metrics 的 tables / buttons / inputs / modals 全为空，pageText 仅含全局导航与 3 个数据库菜单，无法确认是未渲染、无数据还是权限拦截",
+        "evidence": "evidence/metrics/database-table-size.json"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      { "id": "page-header", "description": "页面标题「表容量」+ 说明「按数据库与数据表统计占用空间，用于容量规划与历史数据清理。」+ 统计「N DATABASES · X MB」+ 刷新按钮（本地实现；metrics 未捕获）", "position": "top", "height": "72px" },
+      { "id": "table-size-list", "description": "按数据库分组展示：组头为库名 + 「N TABLES」标签 + 库总容量；组内每行为表名、容量占比进度条、容量 MB；无分页", "position": "center", "height": "auto" }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "视口 1440×800；实测页面主体为空，以下布局与表结构来自本地源码 src/pages/database/DatabasePage.tsx，非厂商实测。"
+  },
+  "toolbar": [],
+  "tables": [
+    {
+      "id": "table-size-list",
+      "selectable": false,
+      "pageSize": 10,
+      "rowHeight": 26,
+      "headerHeight": 34,
+      "emptyText": "暂无表容量数据",
+      "pagination": "无分页：按数据库分组一次性渲染全部数据表",
+      "columns": [
+        { "key": "table", "title": "数据表", "width": 480, "align": "left", "fixed": "none", "renderer": "text", "format": "表名，font-mono 12px，过长截断；宽度为 1fr 自适应列的占位值" },
+        { "key": "usage", "title": "容量占比", "width": 120, "align": "left", "fixed": "none", "renderer": "progress", "format": "以当前数据库最大表容量为 100% 计算进度条宽度，条高 4px" },
+        { "key": "size", "title": "容量", "width": 90, "align": "right", "fixed": "none", "renderer": "text", "format": "保留 2 位小数，单位 MB" }
+      ]
+    }
+  ],
+  "rowActions": [],
+  "dialogs": [],
+  "states": {
+    "loading": "列表区域显示「正在统计表容量…」",
+    "empty": "无任何数据库数据时显示「暂无表容量数据」；某数据库下无数据表时显示「该数据库暂无数据表」",
+    "error": "接口失败时 toast 提示错误信息，页面保留标题与刷新入口",
+    "disabled": "无行级操作；刷新按钮在请求中进入 loading 并禁用重复点击"
+  },
+  "api": [
+    {
+      "id": "database-table-size",
+      "method": "GET",
+      "path": "/v1/database/table_size",
+      "query": "",
+      "body": "",
+      "responseKeys": ["data[].name", "data[].size", "data[].children[].name", "data[].children[].size"],
+      "refreshAfter": "切换到「表容量」Tab 时请求；刷新按钮重新请求"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/database-table-size.png",
+    "metrics": "evidence/metrics/database-table-size.json",
+    "capturedAt": "2026-11-22T13:42:21.198Z",
+    "sourceUrl": "http://172.16.209.170/gaop/database-setting/table-size",
+    "additional": []
+  },
+  "knownDeltas": [
+    { "item": "页面实测内容", "localFile": "src/pages/database/DatabasePage.tsx", "status": "unknown", "detail": "metrics 的 tables/buttons/inputs/modals 全为空，pageText 仅含全局导航与菜单，无法确认厂商页面结构、是否有数据或是否被拦截" },
+    { "item": "入口与可见性", "localFile": "src/pages/database/DatabasePage.tsx", "status": "aligned", "detail": "导航中保持 hidden: true，直链 /database-setting/table-size 仍可独立访问；厂商菜单无「表容量」" },
+    { "item": "布局形式", "localFile": "src/pages/database/DatabasePage.tsx", "status": "unknown", "detail": "本地为「数据库分组 + 表级进度条」列表，非标准表格；厂商布局未知" },
+    { "item": "容量精度与单位", "localFile": "src/pages/database/DatabasePage.tsx", "status": "aligned", "detail": "本地统一按 MB 展示并保留 2 位小数（toFixed(2)），与接口 size 字段对应" },
+    { "item": "刷新与统计头", "localFile": "src/pages/database/DatabasePage.tsx", "status": "unknown", "detail": "本地 PageHeader 显示数据库数量与总容量并带刷新按钮；厂商实测未捕获任何按钮或文本" },
+    { "item": "表结构", "localFile": "src/pages/database/DatabasePage.tsx", "status": "unknown", "detail": "规格中的 columns（数据表 / 容量占比 / 容量）为本地分组列表的抽象，并非厂商实测表头" },
+    { "item": "页面组织方式", "localFile": "src/pages/database/DatabasePage.tsx", "status": "aligned", "detail": "已由单页第 4 个 Tab 改为独立路由页面 /database-setting/table-size，直链访问正常，导航保持 hidden" }
+  ],
+  "notes": [
+    "实测 metrics：tables / buttons / inputs / modals / pagination 均为空，pageText 仅包含「微服务公共平台 训练模式 admin 全局概览 … 数据库管理 数据库信息 数据库用户 SQL日志」，页面主体未捕获。",
+    "因实测无内容，meta.status 标记为 partial；页面结构按本地源码记录，待有数据或更高权限时补测。",
+    "本地以单个 Tab 承载 4 个页面（数据库 / 数据库用户 / SQL日志 / 表容量），表容量 Tab 隐藏；厂商为 3 个独立菜单，无表容量入口。",
+    "本地分组头展示：库名 + 「N TABLES」+ 库总容量；组内无表时显示「该数据库暂无数据表」。",
+    "evidence/screenshots/database-table-size.png 在本地不存在（screenshots 目录无 database-* 文件），截图证据缺失，本规格以 metrics 与本地源码为准。"
+  ]
+}

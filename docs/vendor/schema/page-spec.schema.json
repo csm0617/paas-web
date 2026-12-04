@@ -1,0 +1,280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://paas-front.local/docs/vendor/schema/page-spec.schema.json",
+  "title": "Vendor Page Spec",
+  "description": "厂商前端单页可复刻规格。JSON 为唯一事实源，字段枚举固定，AI 依此生成实现。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "meta",
+    "permissions",
+    "layout",
+    "toolbar",
+    "tables",
+    "rowActions",
+    "dialogs",
+    "states",
+    "api",
+    "evidence",
+    "knownDeltas",
+    "notes"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "module", "route", "title", "entry", "status", "breadcrumb"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+        "module": { "type": "string", "enum": ["01-global", "02-registry", "03-software", "04-network", "05-storage", "06-licensing", "07-access", "08-operations", "09-database"] },
+        "route": { "type": "string", "pattern": "^/" },
+        "title": { "type": "string", "minLength": 1 },
+        "entry": { "type": "string", "description": "进入路径（菜单 / 页面内按钮 / 直接 URL）" },
+        "status": { "type": "string", "enum": ["documented", "partial", "blocked"] },
+        "breadcrumb": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "permissions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["visibleRoles", "rules"],
+      "properties": {
+        "visibleRoles": { "type": "array", "items": { "type": "string" } },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["target", "condition"],
+            "properties": {
+              "target": { "type": "string" },
+              "condition": { "type": "string" },
+              "evidence": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["regions", "pagePadding", "notes"],
+      "properties": {
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "description", "position"],
+            "properties": {
+              "id": { "type": "string" },
+              "description": { "type": "string" },
+              "position": { "type": "string", "description": "如 top / center / bottom / left / right" },
+              "height": { "type": "string" }
+            }
+          }
+        },
+        "pagePadding": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "toolbar": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "kind", "enabledWhen", "visibleWhen", "action"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "icon": { "type": "string" },
+          "kind": { "type": "string", "enum": ["button", "search", "select", "tabs", "link", "segment", "switch"] },
+          "enabledWhen": { "type": "string" },
+          "visibleWhen": { "type": "string" },
+          "action": { "type": "string" },
+          "dialog": { "type": "string" }
+        }
+      }
+    },
+    "tables": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "selectable", "pageSize", "rowHeight", "headerHeight", "emptyText", "pagination", "columns"],
+        "properties": {
+          "id": { "type": "string" },
+          "selectable": { "type": "boolean" },
+          "pageSize": { "type": "integer", "minimum": 1 },
+          "rowHeight": { "type": "number", "minimum": 0 },
+          "headerHeight": { "type": "number", "minimum": 0 },
+          "emptyText": { "type": "string" },
+          "pagination": { "type": "string" },
+          "columns": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["key", "title", "width", "align", "fixed", "renderer"],
+              "properties": {
+                "key": { "type": "string" },
+                "title": { "type": "string" },
+                "width": { "type": "number", "exclusiveMinimum": 0 },
+                "align": { "type": "string", "enum": ["left", "center", "right"] },
+                "fixed": { "type": "string", "enum": ["none", "left", "right"] },
+                "renderer": {
+                  "type": "string",
+                  "enum": [
+                    "text",
+                    "tag",
+                    "tagList",
+                    "switch",
+                    "link",
+                    "buttonGroup",
+                    "statusDot",
+                    "progress",
+                    "code",
+                    "dateTime",
+                    "number",
+                    "image",
+                    "json",
+                    "custom"
+                  ]
+                },
+                "format": { "type": "string" },
+                "persistentAction": { "type": "string", "description": "列内常驻按钮文案（如 添加席位）" },
+                "visibleWhen": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "rowActions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label", "visibleWhen", "enabledWhen", "action"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" },
+          "visibleWhen": { "type": "string" },
+          "enabledWhen": { "type": "string" },
+          "action": { "type": "string" },
+          "dialog": { "type": "string" },
+          "confirm": { "type": "string" }
+        }
+      }
+    },
+    "dialogs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "width", "titleAlign", "fields", "submit"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "width": { "type": "number", "exclusiveMinimum": 0 },
+          "titleAlign": { "type": "string", "enum": ["left", "center"] },
+          "headerStyle": { "type": "string" },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["key", "label", "type", "required"],
+              "properties": {
+                "key": { "type": "string" },
+                "label": { "type": "string" },
+                "type": {
+                  "type": "string",
+                  "enum": ["input", "password", "textarea", "select", "multiSelect", "number", "switch", "file", "checkbox", "radio", "date", "image"]
+                },
+                "required": { "type": "boolean" },
+                "default": { "type": "string" },
+                "placeholder": { "type": "string" },
+                "optionsSource": { "type": "string" },
+                "validation": { "type": "string" },
+                "disabledWhen": { "type": "string" }
+              }
+            }
+          },
+          "submit": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["method", "path", "body", "successToast", "refreshAfter"],
+            "properties": {
+              "method": { "type": "string", "enum": ["GET", "POST", "PUT", "DELETE", "PATCH"] },
+              "path": { "type": "string" },
+              "body": { "type": "string" },
+              "successToast": { "type": "string" },
+              "refreshAfter": { "type": "string" }
+            }
+          },
+          "evidence": { "type": "string" }
+        }
+      }
+    },
+    "states": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["loading", "empty", "error", "disabled"],
+      "properties": {
+        "loading": { "type": "string" },
+        "empty": { "type": "string" },
+        "error": { "type": "string" },
+        "disabled": { "type": "string" }
+      }
+    },
+    "api": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "method", "path", "query", "body", "responseKeys", "refreshAfter"],
+        "properties": {
+          "id": { "type": "string" },
+          "method": { "type": "string", "enum": ["GET", "POST", "PUT", "DELETE", "PATCH"] },
+          "path": { "type": "string" },
+          "query": { "type": "string" },
+          "body": { "type": "string" },
+          "responseKeys": { "type": "array", "items": { "type": "string" } },
+          "refreshAfter": { "type": "string" }
+        }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["screenshot", "metrics", "capturedAt", "sourceUrl"],
+      "properties": {
+        "screenshot": { "type": "string" },
+        "metrics": { "type": "string" },
+        "capturedAt": { "type": "string" },
+        "sourceUrl": { "type": "string" },
+        "additional": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "knownDeltas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["item", "localFile", "status"],
+        "properties": {
+          "item": { "type": "string" },
+          "localFile": { "type": "string" },
+          "status": { "type": "string", "enum": ["aligned", "diff", "todo", "unknown"] },
+          "detail": { "type": "string" }
+        }
+      }
+    },
+    "notes": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

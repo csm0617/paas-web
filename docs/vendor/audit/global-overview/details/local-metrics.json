@@ -1,0 +1,4142 @@
+{
+  "capturedAt": "2026-11-23T14:47:28.134Z",
+  "baseUrl": "http://localhost:5173",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "pages": {
+    "system-overview": {
+      "url": "/global/system-overview",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "main": {
+        "rect": {
+          "x": 168,
+          "y": 103,
+          "width": 1272,
+          "height": 797
+        },
+        "padding": "12px",
+        "paddingTop": "12px",
+        "paddingRight": "12px",
+        "paddingBottom": "12px",
+        "paddingLeft": "12px",
+        "scrollTop": 0
+      },
+      "groups": [
+        {
+          "index": 0,
+          "count": 3,
+          "gapCss": "12px",
+          "gaps": [
+            12,
+            25
+          ],
+          "texts": [
+            "搜索功能",
+            "admin",
+            "平台设置"
+          ]
+        },
+        {
+          "index": 1,
+          "count": 9,
+          "gapCss": "4px",
+          "gaps": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "texts": [
+            "全局概览",
+            "镜像管理",
+            "应用管理",
+            "网络管理",
+            "存储管理",
+            "授权管理",
+            "权限管理",
+            "运维管理",
+            "数据库管理"
+          ]
+        },
+        {
+          "index": 2,
+          "count": 1,
+          "gapCss": "normal",
+          "gaps": [],
+          "texts": [
+            "退出登录"
+          ]
+        },
+        {
+          "index": 3,
+          "count": 5,
+          "gapCss": "8px",
+          "gaps": [
+            8,
+            8,
+            8,
+            8
+          ],
+          "texts": [
+            "添加主机节点",
+            "终端登录",
+            "均衡",
+            "节点重启",
+            "节点告警设置"
+          ]
+        },
+        {
+          "index": 4,
+          "count": 2,
+          "gapCss": "8px",
+          "gaps": [
+            8
+          ],
+          "texts": [
+            "监控",
+            "更多"
+          ]
+        },
+        {
+          "index": 5,
+          "count": 2,
+          "gapCss": "12px",
+          "gaps": [
+            111.98
+          ],
+          "texts": [
+            "上一页",
+            "下一页"
+          ]
+        },
+        {
+          "index": 6,
+          "count": 1,
+          "gapCss": "normal",
+          "gaps": [],
+          "texts": [
+            "检索 ⌘K"
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "text": "搜索功能",
+          "className": "hidden h-7 w-7 items-center justify-center rounded text-[#7f9ab4] transition-colors hover:bg-white/5 hover:text-white sm:flex",
+          "disabled": false,
+          "group": 0,
+          "rect": {
+            "x": 1270.61,
+            "y": 7.5,
+            "width": 28,
+            "height": 28
+          },
+          "height": 28,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(127, 154, 180)",
+          "padding": "0px",
+          "borderRadius": "4px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "admin",
+          "className": "flex h-7 items-center gap-1.5 rounded px-1 text-[14px] text-[#c8d8e8] outline-none transition-colors hover:text-white",
+          "disabled": false,
+          "group": 0,
+          "rect": {
+            "x": 1310.61,
+            "y": 7.5,
+            "width": 64.39,
+            "height": 28
+          },
+          "height": 28,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(200, 216, 232)",
+          "padding": "0px 4px",
+          "borderRadius": "4px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "平台设置",
+          "className": "flex h-7 w-7 items-center justify-center rounded text-[#4aa3f0] transition-colors hover:bg-white/5 hover:text-white",
+          "disabled": false,
+          "group": 0,
+          "rect": {
+            "x": 1400,
+            "y": 7.5,
+            "width": 28,
+            "height": 28
+          },
+          "height": 28,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(74, 163, 240)",
+          "padding": "0px",
+          "borderRadius": "4px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "全局概览",
+          "className": "flex h-[46px] w-[88px] flex-none flex-col items-center justify-center gap-1 rounded-[3px] border text-[14px] transition-colors border-[#2f7ec4] bg-[#15395b] text-white",
+          "disabled": false,
+          "group": 1,
+          "rect": {
+            "x": 8,
+            "y": 50,
+            "width": 88,
+            "height": 46
+          },
+          "height": 46,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgb(21, 57, 91)",
+          "color": "rgb(255, 255, 255)",
+          "padding": "0px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "镜像管理",
+          "className": "flex h-[46px] w-[88px] flex-none flex-col items-center justify-center gap-1 rounded-[3px] border text-[14px] transition-colors border-transparent text-[#a9c1d8] hover:border-[#1e3d5a] hover:bg-[#10293f] hover:text-white",
+          "disabled": false,
+          "group": 1,
+          "rect": {
+            "x": 100,
+            "y": 50,
+            "width": 88,
+            "height": 46
+          },
+          "height": 46,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(169, 193, 216)",
+          "padding": "0px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "应用管理",
+          "className": "flex h-[46px] w-[88px] flex-none flex-col items-center justify-center gap-1 rounded-[3px] border text-[14px] transition-colors border-transparent text-[#a9c1d8] hover:border-[#1e3d5a] hover:bg-[#10293f] hover:text-white",
+          "disabled": false,
+          "group": 1,
+          "rect": {
+            "x": 192,
+            "y": 50,
+            "width": 88,
+            "height": 46
+          },
+          "height": 46,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(169, 193, 216)",
+          "padding": "0px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "网络管理",
+          "className": "flex h-[46px] w-[88px] flex-none flex-col items-center justify-center gap-1 rounded-[3px] border text-[14px] transition-colors border-transparent text-[#a9c1d8] hover:border-[#1e3d5a] hover:bg-[#10293f] hover:text-white",
+          "disabled": false,
+          "group": 1,
+          "rect": {
+            "x": 284,
+            "y": 50,
+            "width": 88,
+            "height": 46
+          },
+          "height": 46,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(169, 193, 216)",
+          "padding": "0px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "存储管理",
+          "className": "flex h-[46px] w-[88px] flex-none flex-col items-center justify-center gap-1 rounded-[3px] border text-[14px] transition-colors border-transparent text-[#a9c1d8] hover:border-[#1e3d5a] hover:bg-[#10293f] hover:text-white",
+          "disabled": false,
+          "group": 1,
+          "rect": {
+            "x": 376,
+            "y": 50,
+            "width": 88,
+            "height": 46
+          },
+          "height": 46,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(169, 193, 216)",
+          "padding": "0px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "授权管理",
+          "className": "flex h-[46px] w-[88px] flex-none flex-col items-center justify-center gap-1 rounded-[3px] border text-[14px] transition-colors border-transparent text-[#a9c1d8] hover:border-[#1e3d5a] hover:bg-[#10293f] hover:text-white",
+          "disabled": false,
+          "group": 1,
+          "rect": {
+            "x": 468,
+            "y": 50,
+            "width": 88,
+            "height": 46
+          },
+          "height": 46,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(169, 193, 216)",
+          "padding": "0px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "权限管理",
+          "className": "flex h-[46px] w-[88px] flex-none flex-col items-center justify-center gap-1 rounded-[3px] border text-[14px] transition-colors border-transparent text-[#a9c1d8] hover:border-[#1e3d5a] hover:bg-[#10293f] hover:text-white",
+          "disabled": false,
+          "group": 1,
+          "rect": {
+            "x": 560,
+            "y": 50,
+            "width": 88,
+            "height": 46
+          },
+          "height": 46,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(169, 193, 216)",
+          "padding": "0px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "运维管理",
+          "className": "flex h-[46px] w-[88px] flex-none flex-col items-center justify-center gap-1 rounded-[3px] border text-[14px] transition-colors border-transparent text-[#a9c1d8] hover:border-[#1e3d5a] hover:bg-[#10293f] hover:text-white",
+          "disabled": false,
+          "group": 1,
+          "rect": {
+            "x": 652,
+            "y": 50,
+            "width": 88,
+            "height": 46
+          },
+          "height": 46,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(169, 193, 216)",
+          "padding": "0px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "数据库管理",
+          "className": "flex h-[46px] w-[88px] flex-none flex-col items-center justify-center gap-1 rounded-[3px] border text-[14px] transition-colors border-transparent text-[#a9c1d8] hover:border-[#1e3d5a] hover:bg-[#10293f] hover:text-white",
+          "disabled": false,
+          "group": 1,
+          "rect": {
+            "x": 744,
+            "y": 50,
+            "width": 88,
+            "height": 46
+          },
+          "height": 46,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(169, 193, 216)",
+          "padding": "0px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "退出登录",
+          "className": "flex w-full items-center gap-2 rounded px-2 py-1.5 text-[14px] text-[#7f9ab4] transition-colors hover:bg-white/5 hover:text-white",
+          "disabled": false,
+          "group": 2,
+          "rect": {
+            "x": 8,
+            "y": 859,
+            "width": 151,
+            "height": 33
+          },
+          "height": 33,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(127, 154, 180)",
+          "padding": "6px 8px",
+          "borderRadius": "4px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "添加主机节点",
+          "className": "btn btn-primary btn-sm",
+          "disabled": false,
+          "group": 3,
+          "rect": {
+            "x": 843,
+            "y": 115,
+            "width": 133,
+            "height": 32
+          },
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgb(22, 112, 194)",
+          "color": "rgb(255, 255, 255)",
+          "padding": "0px 15px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "终端登录",
+          "className": "btn btn-primary btn-sm",
+          "disabled": false,
+          "group": 3,
+          "rect": {
+            "x": 984,
+            "y": 115,
+            "width": 105,
+            "height": 32
+          },
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgb(22, 112, 194)",
+          "color": "rgb(255, 255, 255)",
+          "padding": "0px 15px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "均衡",
+          "className": "btn btn-primary btn-sm",
+          "disabled": false,
+          "group": 3,
+          "rect": {
+            "x": 1097,
+            "y": 115,
+            "width": 77,
+            "height": 32
+          },
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgb(22, 112, 194)",
+          "color": "rgb(255, 255, 255)",
+          "padding": "0px 15px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "节点重启",
+          "className": "btn btn-primary btn-sm",
+          "disabled": true,
+          "group": 3,
+          "rect": {
+            "x": 1182,
+            "y": 115,
+            "width": 105,
+            "height": 32
+          },
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgb(18, 36, 52)",
+          "color": "rgb(79, 106, 130)",
+          "padding": "0px 15px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "节点告警设置",
+          "className": "btn btn-primary btn-sm",
+          "disabled": false,
+          "group": 3,
+          "rect": {
+            "x": 1295,
+            "y": 115,
+            "width": 133,
+            "height": 32
+          },
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgb(22, 112, 194)",
+          "color": "rgb(255, 255, 255)",
+          "padding": "0px 15px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "监控",
+          "className": "text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]",
+          "disabled": false,
+          "group": 4,
+          "rect": {
+            "x": 1315,
+            "y": 240,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(74, 163, 240)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "更多",
+          "className": "text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]",
+          "disabled": false,
+          "group": 4,
+          "rect": {
+            "x": 1351,
+            "y": 240,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(74, 163, 240)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "上一页",
+          "className": "inline-flex h-6 w-6 items-center justify-center text-[#8fb4d4] transition-colors hover:text-white disabled:opacity-30",
+          "disabled": true,
+          "group": 5,
+          "rect": {
+            "x": 1251.02,
+            "y": 325,
+            "width": 24,
+            "height": 24
+          },
+          "height": 24,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(143, 180, 212)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "下一页",
+          "className": "inline-flex h-6 w-6 items-center justify-center text-[#8fb4d4] transition-colors hover:text-white disabled:opacity-30",
+          "disabled": true,
+          "group": 5,
+          "rect": {
+            "x": 1387,
+            "y": 325,
+            "width": 24,
+            "height": 24
+          },
+          "height": 24,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(143, 180, 212)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "检索 ⌘K",
+          "className": "inline-flex h-8 w-8 items-center justify-center rounded border border-line-strong bg-paper-2 text-ink-3 transition-colors hover:border-signal hover:text-[#7cc4ff]",
+          "disabled": false,
+          "group": 6,
+          "rect": {
+            "x": 1396,
+            "y": 852,
+            "width": 32,
+            "height": 32
+          },
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgb(15, 33, 51)",
+          "color": "rgb(157, 180, 202)",
+          "padding": "0px",
+          "borderRadius": "4px",
+          "border": "1px solid rgb(27, 53, 80)"
+        }
+      ],
+      "tables": [
+        {
+          "index": 0,
+          "width": 1692,
+          "headers": [
+            {
+              "text": "",
+              "rect": {
+                "x": 181,
+                "y": 158,
+                "width": 32,
+                "height": 30
+              },
+              "height": 30,
+              "backgroundColor": "rgb(20, 41, 62)",
+              "color": "rgb(157, 180, 202)",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "position": "sticky",
+              "zIndex": "2",
+              "padding": "2px 0px 2px 8px"
+            },
+            {
+              "text": "名称/IP",
+              "rect": {
+                "x": 213,
+                "y": 158,
+                "width": 200,
+                "height": 30
+              },
+              "height": 30,
+              "backgroundColor": "rgb(20, 41, 62)",
+              "color": "rgb(157, 180, 202)",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "position": "sticky",
+              "zIndex": "2",
+              "padding": "2px 8px"
+            },
+            {
+              "text": "状态",
+              "rect": {
+                "x": 413,
+                "y": 158,
+                "width": 80,
+                "height": 30
+              },
+              "height": 30,
+              "backgroundColor": "rgb(20, 41, 62)",
+              "color": "rgb(157, 180, 202)",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "position": "sticky",
+              "zIndex": "2",
+              "padding": "2px 8px"
+            },
+            {
+              "text": "角色",
+              "rect": {
+                "x": 493,
+                "y": 158,
+                "width": 80,
+                "height": 30
+              },
+              "height": 30,
+              "backgroundColor": "rgb(20, 41, 62)",
+              "color": "rgb(157, 180, 202)",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "position": "sticky",
+              "zIndex": "2",
+              "padding": "2px 8px"
+            },
+            {
+              "text": "容器数量",
+              "rect": {
+                "x": 573,
+                "y": 158,
+                "width": 80,
+                "height": 30
+              },
+              "height": 30,
+              "backgroundColor": "rgb(20, 41, 62)",
+              "color": "rgb(157, 180, 202)",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "position": "sticky",
+              "zIndex": "2",
+              "padding": "2px 8px"
+            },
+            {
+              "text": "CPU",
+              "rect": {
+                "x": 653,
+                "y": 158,
+                "width": 200,
+                "height": 30
+              },
+              "height": 30,
+              "backgroundColor": "rgb(20, 41, 62)",
+              "color": "rgb(157, 180, 202)",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "position": "sticky",
+              "zIndex": "2",
+              "padding": "2px 8px"
+            },
+            {
+              "text": "内存",
+              "rect": {
+                "x": 853,
+                "y": 158,
+                "width": 200,
+                "height": 30
+              },
+              "height": 30,
+              "backgroundColor": "rgb(20, 41, 62)",
+              "color": "rgb(157, 180, 202)",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "position": "sticky",
+              "zIndex": "2",
+              "padding": "2px 8px"
+            },
+            {
+              "text": "调度状态",
+              "rect": {
+                "x": 1053,
+                "y": 158,
+                "width": 100,
+                "height": 30
+              },
+              "height": 30,
+              "backgroundColor": "rgb(20, 41, 62)",
+              "color": "rgb(157, 180, 202)",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "position": "sticky",
+              "zIndex": "2",
+              "padding": "2px 8px"
+            },
+            {
+              "text": "磁盘情况",
+              "rect": {
+                "x": 1153,
+                "y": 158,
+                "width": 180,
+                "height": 30
+              },
+              "height": 30,
+              "backgroundColor": "rgb(20, 41, 62)",
+              "color": "rgb(157, 180, 202)",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "position": "sticky",
+              "zIndex": "2",
+              "padding": "2px 8px"
+            },
+            {
+              "text": "文件系统",
+              "rect": {
+                "x": 1333,
+                "y": 158,
+                "width": 190,
+                "height": 30
+              },
+              "height": 30,
+              "backgroundColor": "rgb(20, 41, 62)",
+              "color": "rgb(157, 180, 202)",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "position": "sticky",
+              "zIndex": "2",
+              "padding": "2px 8px"
+            },
+            {
+              "text": "创建时间",
+              "rect": {
+                "x": 1523,
+                "y": 158,
+                "width": 190,
+                "height": 30
+              },
+              "height": 30,
+              "backgroundColor": "rgb(20, 41, 62)",
+              "color": "rgb(157, 180, 202)",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "position": "sticky",
+              "zIndex": "2",
+              "padding": "2px 8px"
+            },
+            {
+              "text": "操作",
+              "rect": {
+                "x": 1267,
+                "y": 158,
+                "width": 160,
+                "height": 30
+              },
+              "height": 30,
+              "backgroundColor": "rgb(20, 41, 62)",
+              "color": "rgb(157, 180, 202)",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "position": "sticky",
+              "zIndex": "3",
+              "padding": "2px 8px"
+            }
+          ],
+          "rows": [
+            {
+              "height": 126,
+              "cellCount": 12,
+              "text": "k8s-master 172.16.209.25 运行中 master 56 资源总量：4,000 m 系统分配：30,800 m 实际使用"
+            }
+          ],
+          "scroll": {
+            "clientWidth": 1246,
+            "scrollWidth": 1692,
+            "offsetHeight": 156,
+            "clientHeight": 156,
+            "scrollbarHeight": 0
+          }
+        }
+      ],
+      "panels": [
+        {
+          "index": 0,
+          "rect": {
+            "x": 180,
+            "y": 157,
+            "width": 1248,
+            "height": 203
+          },
+          "headText": "",
+          "headRect": null,
+          "headPadding": null,
+          "headBackground": null,
+          "bodyRows": [
+            156
+          ]
+        },
+        {
+          "index": 1,
+          "rect": {
+            "x": 180,
+            "y": 376,
+            "width": 616,
+            "height": 296
+          },
+          "headText": "系统状态",
+          "headRect": {
+            "x": 181,
+            "y": 377,
+            "width": 614,
+            "height": 42
+          },
+          "headPadding": "10px 14px",
+          "headBackground": "rgba(0, 0, 0, 0)",
+          "bodyRows": [
+            38,
+            38,
+            38,
+            38,
+            38,
+            38,
+            38,
+            38,
+            38,
+            38,
+            38,
+            38
+          ]
+        },
+        {
+          "index": 2,
+          "rect": {
+            "x": 812,
+            "y": 376,
+            "width": 616,
+            "height": 296
+          },
+          "headText": "基础服务状态",
+          "headRect": {
+            "x": 813,
+            "y": 377,
+            "width": 614,
+            "height": 42
+          },
+          "headPadding": "10px 14px",
+          "headBackground": "rgba(0, 0, 0, 0)",
+          "bodyRows": [
+            38,
+            38,
+            38,
+            38,
+            37
+          ]
+        }
+      ]
+    },
+    "host-service": {
+      "url": "/global/host-service",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "main": {
+        "rect": {
+          "x": 168,
+          "y": 103,
+          "width": 1272,
+          "height": 797
+        },
+        "padding": "12px",
+        "paddingTop": "12px",
+        "paddingRight": "12px",
+        "paddingBottom": "12px",
+        "paddingLeft": "12px",
+        "scrollTop": 0
+      },
+      "groups": [
+        {
+          "index": 0,
+          "count": 3,
+          "gapCss": "12px",
+          "gaps": [
+            12,
+            25
+          ],
+          "texts": [
+            "搜索功能",
+            "admin",
+            "平台设置"
+          ]
+        },
+        {
+          "index": 1,
+          "count": 9,
+          "gapCss": "4px",
+          "gaps": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "texts": [
+            "全局概览",
+            "镜像管理",
+            "应用管理",
+            "网络管理",
+            "存储管理",
+            "授权管理",
+            "权限管理",
+            "运维管理",
+            "数据库管理"
+          ]
+        },
+        {
+          "index": 2,
+          "count": 1,
+          "gapCss": "normal",
+          "gaps": [],
+          "texts": [
+            "退出登录"
+          ]
+        },
+        {
+          "index": 3,
+          "count": 2,
+          "gapCss": "8px",
+          "gaps": [
+            8
+          ],
+          "texts": [
+            "告警设置",
+            "刷新"
+          ]
+        },
+        {
+          "index": 4,
+          "count": 1,
+          "gapCss": "normal",
+          "gaps": [],
+          "texts": [
+            "搜索"
+          ]
+        },
+        {
+          "index": 5,
+          "count": 3,
+          "gapCss": "8px",
+          "gaps": [
+            8,
+            8
+          ],
+          "texts": [
+            "配置",
+            "停止",
+            "更多"
+          ]
+        },
+        {
+          "index": 6,
+          "count": 3,
+          "gapCss": "8px",
+          "gaps": [
+            8,
+            8
+          ],
+          "texts": [
+            "配置",
+            "停止",
+            "更多"
+          ]
+        },
+        {
+          "index": 7,
+          "count": 3,
+          "gapCss": "8px",
+          "gaps": [
+            8,
+            8
+          ],
+          "texts": [
+            "配置",
+            "停止",
+            "更多"
+          ]
+        },
+        {
+          "index": 8,
+          "count": 3,
+          "gapCss": "8px",
+          "gaps": [
+            8,
+            8
+          ],
+          "texts": [
+            "配置",
+            "停止",
+            "更多"
+          ]
+        },
+        {
+          "index": 9,
+          "count": 3,
+          "gapCss": "8px",
+          "gaps": [
+            8,
+            8
+          ],
+          "texts": [
+            "配置",
+            "停止",
+            "更多"
+          ]
+        },
+        {
+          "index": 10,
+          "count": 3,
+          "gapCss": "8px",
+          "gaps": [
+            8,
+            8
+          ],
+          "texts": [
+            "配置",
+            "停止",
+            "更多"
+          ]
+        },
+        {
+          "index": 11,
+          "count": 3,
+          "gapCss": "8px",
+          "gaps": [
+            8,
+            8
+          ],
+          "texts": [
+            "配置",
+            "停止",
+            "更多"
+          ]
+        },
+        {
+          "index": 12,
+          "count": 3,
+          "gapCss": "8px",
+          "gaps": [
+            8,
+            8
+          ],
+          "texts": [
+            "配置",
+            "停止",
+            "更多"
+          ]
+        },
+        {
+          "index": 13,
+          "count": 3,
+          "gapCss": "8px",
+          "gaps": [
+            8,
+            8
+          ],
+          "texts": [
+            "配置",
+            "停止",
+            "更多"
+          ]
+        },
+        {
+          "index": 14,
+          "count": 3,
+          "gapCss": "8px",
+          "gaps": [
+            8,
+            8
+          ],
+          "texts": [
+            "配置",
+            "停止",
+            "更多"
+          ]
+        },
+        {
+          "index": 15,
+          "count": 2,
+          "gapCss": "12px",
+          "gaps": [
+            113.95
+          ],
+          "texts": [
+            "上一页",
+            "下一页"
+          ]
+        },
+        {
+          "index": 16,
+          "count": 1,
+          "gapCss": "normal",
+          "gaps": [],
+          "texts": [
+            "检索 ⌘K"
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "text": "搜索功能",
+          "className": "hidden h-7 w-7 items-center justify-center rounded text-[#7f9ab4] transition-colors hover:bg-white/5 hover:text-white sm:flex",
+          "disabled": false,
+          "group": 0,
+          "rect": {
+            "x": 1270.61,
+            "y": 7.5,
+            "width": 28,
+            "height": 28
+          },
+          "height": 28,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(127, 154, 180)",
+          "padding": "0px",
+          "borderRadius": "4px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "admin",
+          "className": "flex h-7 items-center gap-1.5 rounded px-1 text-[14px] text-[#c8d8e8] outline-none transition-colors hover:text-white",
+          "disabled": false,
+          "group": 0,
+          "rect": {
+            "x": 1310.61,
+            "y": 7.5,
+            "width": 64.39,
+            "height": 28
+          },
+          "height": 28,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(200, 216, 232)",
+          "padding": "0px 4px",
+          "borderRadius": "4px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "平台设置",
+          "className": "flex h-7 w-7 items-center justify-center rounded text-[#4aa3f0] transition-colors hover:bg-white/5 hover:text-white",
+          "disabled": false,
+          "group": 0,
+          "rect": {
+            "x": 1400,
+            "y": 7.5,
+            "width": 28,
+            "height": 28
+          },
+          "height": 28,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(74, 163, 240)",
+          "padding": "0px",
+          "borderRadius": "4px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "全局概览",
+          "className": "flex h-[46px] w-[88px] flex-none flex-col items-center justify-center gap-1 rounded-[3px] border text-[14px] transition-colors border-[#2f7ec4] bg-[#15395b] text-white",
+          "disabled": false,
+          "group": 1,
+          "rect": {
+            "x": 8,
+            "y": 50,
+            "width": 88,
+            "height": 46
+          },
+          "height": 46,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgb(21, 57, 91)",
+          "color": "rgb(255, 255, 255)",
+          "padding": "0px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "镜像管理",
+          "className": "flex h-[46px] w-[88px] flex-none flex-col items-center justify-center gap-1 rounded-[3px] border text-[14px] transition-colors border-transparent text-[#a9c1d8] hover:border-[#1e3d5a] hover:bg-[#10293f] hover:text-white",
+          "disabled": false,
+          "group": 1,
+          "rect": {
+            "x": 100,
+            "y": 50,
+            "width": 88,
+            "height": 46
+          },
+          "height": 46,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(169, 193, 216)",
+          "padding": "0px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "应用管理",
+          "className": "flex h-[46px] w-[88px] flex-none flex-col items-center justify-center gap-1 rounded-[3px] border text-[14px] transition-colors border-transparent text-[#a9c1d8] hover:border-[#1e3d5a] hover:bg-[#10293f] hover:text-white",
+          "disabled": false,
+          "group": 1,
+          "rect": {
+            "x": 192,
+            "y": 50,
+            "width": 88,
+            "height": 46
+          },
+          "height": 46,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(169, 193, 216)",
+          "padding": "0px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "网络管理",
+          "className": "flex h-[46px] w-[88px] flex-none flex-col items-center justify-center gap-1 rounded-[3px] border text-[14px] transition-colors border-transparent text-[#a9c1d8] hover:border-[#1e3d5a] hover:bg-[#10293f] hover:text-white",
+          "disabled": false,
+          "group": 1,
+          "rect": {
+            "x": 284,
+            "y": 50,
+            "width": 88,
+            "height": 46
+          },
+          "height": 46,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(169, 193, 216)",
+          "padding": "0px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "存储管理",
+          "className": "flex h-[46px] w-[88px] flex-none flex-col items-center justify-center gap-1 rounded-[3px] border text-[14px] transition-colors border-transparent text-[#a9c1d8] hover:border-[#1e3d5a] hover:bg-[#10293f] hover:text-white",
+          "disabled": false,
+          "group": 1,
+          "rect": {
+            "x": 376,
+            "y": 50,
+            "width": 88,
+            "height": 46
+          },
+          "height": 46,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(169, 193, 216)",
+          "padding": "0px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "授权管理",
+          "className": "flex h-[46px] w-[88px] flex-none flex-col items-center justify-center gap-1 rounded-[3px] border text-[14px] transition-colors border-transparent text-[#a9c1d8] hover:border-[#1e3d5a] hover:bg-[#10293f] hover:text-white",
+          "disabled": false,
+          "group": 1,
+          "rect": {
+            "x": 468,
+            "y": 50,
+            "width": 88,
+            "height": 46
+          },
+          "height": 46,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(169, 193, 216)",
+          "padding": "0px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "权限管理",
+          "className": "flex h-[46px] w-[88px] flex-none flex-col items-center justify-center gap-1 rounded-[3px] border text-[14px] transition-colors border-transparent text-[#a9c1d8] hover:border-[#1e3d5a] hover:bg-[#10293f] hover:text-white",
+          "disabled": false,
+          "group": 1,
+          "rect": {
+            "x": 560,
+            "y": 50,
+            "width": 88,
+            "height": 46
+          },
+          "height": 46,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(169, 193, 216)",
+          "padding": "0px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "运维管理",
+          "className": "flex h-[46px] w-[88px] flex-none flex-col items-center justify-center gap-1 rounded-[3px] border text-[14px] transition-colors border-transparent text-[#a9c1d8] hover:border-[#1e3d5a] hover:bg-[#10293f] hover:text-white",
+          "disabled": false,
+          "group": 1,
+          "rect": {
+            "x": 652,
+            "y": 50,
+            "width": 88,
+            "height": 46
+          },
+          "height": 46,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(169, 193, 216)",
+          "padding": "0px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "数据库管理",
+          "className": "flex h-[46px] w-[88px] flex-none flex-col items-center justify-center gap-1 rounded-[3px] border text-[14px] transition-colors border-transparent text-[#a9c1d8] hover:border-[#1e3d5a] hover:bg-[#10293f] hover:text-white",
+          "disabled": false,
+          "group": 1,
+          "rect": {
+            "x": 744,
+            "y": 50,
+            "width": 88,
+            "height": 46
+          },
+          "height": 46,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(169, 193, 216)",
+          "padding": "0px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "退出登录",
+          "className": "flex w-full items-center gap-2 rounded px-2 py-1.5 text-[14px] text-[#7f9ab4] transition-colors hover:bg-white/5 hover:text-white",
+          "disabled": false,
+          "group": 2,
+          "rect": {
+            "x": 8,
+            "y": 859,
+            "width": 151,
+            "height": 33
+          },
+          "height": 33,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(127, 154, 180)",
+          "padding": "6px 8px",
+          "borderRadius": "4px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "告警设置",
+          "className": "btn btn-primary btn-sm",
+          "disabled": false,
+          "group": 3,
+          "rect": {
+            "x": 180,
+            "y": 115,
+            "width": 105,
+            "height": 32
+          },
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgb(22, 112, 194)",
+          "color": "rgb(255, 255, 255)",
+          "padding": "0px 15px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "刷新",
+          "className": "btn btn-primary btn-sm",
+          "disabled": false,
+          "group": 3,
+          "rect": {
+            "x": 293,
+            "y": 115,
+            "width": 77,
+            "height": 32
+          },
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgb(22, 112, 194)",
+          "color": "rgb(255, 255, 255)",
+          "padding": "0px 15px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "搜索",
+          "className": "flex w-9 items-center justify-center rounded-r-[3px] border border-l-0 border-[#1a7ad1] bg-[#1670c2] text-white transition-colors hover:bg-[#1a82dd]",
+          "disabled": false,
+          "group": 4,
+          "rect": {
+            "x": 1392,
+            "y": 115,
+            "width": 36,
+            "height": 32
+          },
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgb(22, 112, 194)",
+          "color": "rgb(255, 255, 255)",
+          "padding": "0px",
+          "borderRadius": "0px 3px 3px 0px",
+          "border": ""
+        },
+        {
+          "text": "配置",
+          "className": "text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]",
+          "disabled": false,
+          "group": 5,
+          "rect": {
+            "x": 1287,
+            "y": 226,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(74, 163, 240)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "停止",
+          "className": "text-[14px] transition-colors text-[#a61d24] hover:text-[#d4383f]",
+          "disabled": false,
+          "group": 5,
+          "rect": {
+            "x": 1323,
+            "y": 226,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(166, 29, 36)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "更多",
+          "className": "text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]",
+          "disabled": false,
+          "group": 5,
+          "rect": {
+            "x": 1359,
+            "y": 226,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(74, 163, 240)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "配置",
+          "className": "text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]",
+          "disabled": false,
+          "group": 6,
+          "rect": {
+            "x": 1287,
+            "y": 325,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(74, 163, 240)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "停止",
+          "className": "text-[14px] transition-colors text-[#a61d24] hover:text-[#d4383f]",
+          "disabled": false,
+          "group": 6,
+          "rect": {
+            "x": 1323,
+            "y": 325,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(166, 29, 36)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "更多",
+          "className": "text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]",
+          "disabled": false,
+          "group": 6,
+          "rect": {
+            "x": 1359,
+            "y": 325,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(74, 163, 240)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "配置",
+          "className": "text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]",
+          "disabled": false,
+          "group": 7,
+          "rect": {
+            "x": 1287,
+            "y": 424,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(74, 163, 240)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "停止",
+          "className": "text-[14px] transition-colors text-[#a61d24] hover:text-[#d4383f]",
+          "disabled": false,
+          "group": 7,
+          "rect": {
+            "x": 1323,
+            "y": 424,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(166, 29, 36)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "更多",
+          "className": "text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]",
+          "disabled": false,
+          "group": 7,
+          "rect": {
+            "x": 1359,
+            "y": 424,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(74, 163, 240)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "配置",
+          "className": "text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]",
+          "disabled": false,
+          "group": 8,
+          "rect": {
+            "x": 1287,
+            "y": 523,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(74, 163, 240)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "停止",
+          "className": "text-[14px] transition-colors text-[#a61d24] hover:text-[#d4383f]",
+          "disabled": false,
+          "group": 8,
+          "rect": {
+            "x": 1323,
+            "y": 523,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(166, 29, 36)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "更多",
+          "className": "text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]",
+          "disabled": false,
+          "group": 8,
+          "rect": {
+            "x": 1359,
+            "y": 523,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(74, 163, 240)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "配置",
+          "className": "text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]",
+          "disabled": false,
+          "group": 9,
+          "rect": {
+            "x": 1287,
+            "y": 622,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(74, 163, 240)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "停止",
+          "className": "text-[14px] transition-colors text-[#a61d24] hover:text-[#d4383f]",
+          "disabled": false,
+          "group": 9,
+          "rect": {
+            "x": 1323,
+            "y": 622,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(166, 29, 36)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "更多",
+          "className": "text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]",
+          "disabled": false,
+          "group": 9,
+          "rect": {
+            "x": 1359,
+            "y": 622,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(74, 163, 240)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "配置",
+          "className": "text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]",
+          "disabled": false,
+          "group": 10,
+          "rect": {
+            "x": 1287,
+            "y": 721,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(74, 163, 240)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "停止",
+          "className": "text-[14px] transition-colors text-[#a61d24] hover:text-[#d4383f]",
+          "disabled": false,
+          "group": 10,
+          "rect": {
+            "x": 1323,
+            "y": 721,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(166, 29, 36)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "更多",
+          "className": "text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]",
+          "disabled": false,
+          "group": 10,
+          "rect": {
+            "x": 1359,
+            "y": 721,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(74, 163, 240)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "配置",
+          "className": "text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]",
+          "disabled": false,
+          "group": 11,
+          "rect": {
+            "x": 1287,
+            "y": 820,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(74, 163, 240)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "停止",
+          "className": "text-[14px] transition-colors text-[#a61d24] hover:text-[#d4383f]",
+          "disabled": false,
+          "group": 11,
+          "rect": {
+            "x": 1323,
+            "y": 820,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(166, 29, 36)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "更多",
+          "className": "text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]",
+          "disabled": false,
+          "group": 11,
+          "rect": {
+            "x": 1359,
+            "y": 820,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(74, 163, 240)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "配置",
+          "className": "text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]",
+          "disabled": false,
+          "group": 12,
+          "rect": {
+            "x": 1287,
+            "y": 919,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(74, 163, 240)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "停止",
+          "className": "text-[14px] transition-colors text-[#a61d24] hover:text-[#d4383f]",
+          "disabled": false,
+          "group": 12,
+          "rect": {
+            "x": 1323,
+            "y": 919,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(166, 29, 36)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "更多",
+          "className": "text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]",
+          "disabled": false,
+          "group": 12,
+          "rect": {
+            "x": 1359,
+            "y": 919,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(74, 163, 240)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "配置",
+          "className": "text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]",
+          "disabled": false,
+          "group": 13,
+          "rect": {
+            "x": 1287,
+            "y": 1018,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(74, 163, 240)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "停止",
+          "className": "text-[14px] transition-colors text-[#a61d24] hover:text-[#d4383f]",
+          "disabled": false,
+          "group": 13,
+          "rect": {
+            "x": 1323,
+            "y": 1018,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(166, 29, 36)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "更多",
+          "className": "text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]",
+          "disabled": false,
+          "group": 13,
+          "rect": {
+            "x": 1359,
+            "y": 1018,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(74, 163, 240)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "配置",
+          "className": "text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]",
+          "disabled": false,
+          "group": 14,
+          "rect": {
+            "x": 1287,
+            "y": 1117,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(74, 163, 240)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "停止",
+          "className": "text-[14px] transition-colors text-[#a61d24] hover:text-[#d4383f]",
+          "disabled": false,
+          "group": 14,
+          "rect": {
+            "x": 1323,
+            "y": 1117,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(166, 29, 36)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "更多",
+          "className": "text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]",
+          "disabled": false,
+          "group": 14,
+          "rect": {
+            "x": 1359,
+            "y": 1117,
+            "width": 28,
+            "height": 22
+          },
+          "height": 22,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(74, 163, 240)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "上一页",
+          "className": "inline-flex h-6 w-6 items-center justify-center text-[#8fb4d4] transition-colors hover:text-white disabled:opacity-30",
+          "disabled": true,
+          "group": 15,
+          "rect": {
+            "x": 1249.05,
+            "y": 1188,
+            "width": 24,
+            "height": 24
+          },
+          "height": 24,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(143, 180, 212)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "下一页",
+          "className": "inline-flex h-6 w-6 items-center justify-center text-[#8fb4d4] transition-colors hover:text-white disabled:opacity-30",
+          "disabled": false,
+          "group": 15,
+          "rect": {
+            "x": 1387,
+            "y": 1188,
+            "width": 24,
+            "height": 24
+          },
+          "height": 24,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(143, 180, 212)",
+          "padding": "0px",
+          "borderRadius": "0px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "检索 ⌘K",
+          "className": "inline-flex h-8 w-8 items-center justify-center rounded border border-line-strong bg-paper-2 text-ink-3 transition-colors hover:border-signal hover:text-[#7cc4ff]",
+          "disabled": false,
+          "group": 16,
+          "rect": {
+            "x": 1396,
+            "y": 852,
+            "width": 32,
+            "height": 32
+          },
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgb(15, 33, 51)",
+          "color": "rgb(157, 180, 202)",
+          "padding": "0px",
+          "borderRadius": "4px",
+          "border": "1px solid rgb(27, 53, 80)"
+        }
+      ],
+      "tables": [
+        {
+          "index": 0,
+          "width": 2227.5,
+          "headers": [
+            {
+              "text": "序号",
+              "rect": {
+                "x": 181,
+                "y": 158,
+                "width": 80,
+                "height": 30
+              },
+              "height": 30,
+              "backgroundColor": "rgb(20, 41, 62)",
+              "color": "rgb(157, 180, 202)",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "position": "sticky",
+              "zIndex": "2",
+              "padding": "2px 8px"
+            },
+            {
+              "text": "服务名称",
+              "rect": {
+                "x": 261,
+                "y": 158,
+                "width": 200,
+                "height": 30
+              },
+              "height": 30,
+              "backgroundColor": "rgb(20, 41, 62)",
+              "color": "rgb(157, 180, 202)",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "position": "sticky",
+              "zIndex": "2",
+              "padding": "2px 8px"
+            },
+            {
+              "text": "节点",
+              "rect": {
+                "x": 461,
+                "y": 158,
+                "width": 200,
+                "height": 30
+              },
+              "height": 30,
+              "backgroundColor": "rgb(20, 41, 62)",
+              "color": "rgb(157, 180, 202)",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "position": "sticky",
+              "zIndex": "2",
+              "padding": "2px 8px"
+            },
+            {
+              "text": "服务标识",
+              "rect": {
+                "x": 661,
+                "y": 158,
+                "width": 200,
+                "height": 30
+              },
+              "height": 30,
+              "backgroundColor": "rgb(20, 41, 62)",
+              "color": "rgb(157, 180, 202)",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "position": "sticky",
+              "zIndex": "2",
+              "padding": "2px 8px"
+            },
+            {
+              "text": "状态",
+              "rect": {
+                "x": 861,
+                "y": 158,
+                "width": 140,
+                "height": 30
+              },
+              "height": 30,
+              "backgroundColor": "rgb(20, 41, 62)",
+              "color": "rgb(157, 180, 202)",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "position": "sticky",
+              "zIndex": "2",
+              "padding": "2px 8px"
+            },
+            {
+              "text": "镜像",
+              "rect": {
+                "x": 1001,
+                "y": 158,
+                "width": 367.5,
+                "height": 30
+              },
+              "height": 30,
+              "backgroundColor": "rgb(20, 41, 62)",
+              "color": "rgb(157, 180, 202)",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "position": "sticky",
+              "zIndex": "2",
+              "padding": "2px 8px"
+            },
+            {
+              "text": "内存限制",
+              "rect": {
+                "x": 1368.5,
+                "y": 158,
+                "width": 260,
+                "height": 30
+              },
+              "height": 30,
+              "backgroundColor": "rgb(20, 41, 62)",
+              "color": "rgb(157, 180, 202)",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "position": "sticky",
+              "zIndex": "2",
+              "padding": "2px 8px"
+            },
+            {
+              "text": "CPU配置",
+              "rect": {
+                "x": 1628.5,
+                "y": 158,
+                "width": 200,
+                "height": 30
+              },
+              "height": 30,
+              "backgroundColor": "rgb(20, 41, 62)",
+              "color": "rgb(157, 180, 202)",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "position": "sticky",
+              "zIndex": "2",
+              "padding": "2px 8px"
+            },
+            {
+              "text": "GPU配置",
+              "rect": {
+                "x": 1828.5,
+                "y": 158,
+                "width": 200,
+                "height": 30
+              },
+              "height": 30,
+              "backgroundColor": "rgb(20, 41, 62)",
+              "color": "rgb(157, 180, 202)",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "position": "sticky",
+              "zIndex": "2",
+              "padding": "2px 8px"
+            },
+            {
+              "text": "版本更新时间",
+              "rect": {
+                "x": 2028.5,
+                "y": 158,
+                "width": 200,
+                "height": 30
+              },
+              "height": 30,
+              "backgroundColor": "rgb(20, 41, 62)",
+              "color": "rgb(157, 180, 202)",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "position": "sticky",
+              "zIndex": "2",
+              "padding": "2px 8px"
+            },
+            {
+              "text": "操作",
+              "rect": {
+                "x": 1247,
+                "y": 158,
+                "width": 180,
+                "height": 30
+              },
+              "height": 30,
+              "backgroundColor": "rgb(20, 41, 62)",
+              "color": "rgb(157, 180, 202)",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "position": "sticky",
+              "zIndex": "3",
+              "padding": "2px 8px"
+            }
+          ],
+          "rows": [
+            {
+              "height": 99,
+              "cellCount": 11,
+              "text": "1 test2 k8s-master test2 运行中 1/1全部运行 已重启 0 次 gaop/nginx:alpine-arm64 1"
+            },
+            {
+              "height": 99,
+              "cellCount": 11,
+              "text": "2 test3 k8s-master test3 运行中 1/1全部运行 已重启 0 次 gaop/nginx:alpine-arm64 1"
+            },
+            {
+              "height": 99,
+              "cellCount": 11,
+              "text": "3 test-nginx k8s-master test-nginx 运行中 1/1全部运行 已重启 0 次 gaop/nginx:alpi"
+            },
+            {
+              "height": 99,
+              "cellCount": 11,
+              "text": "4 Redis k8s-master redis 运行中 1/1全部运行 已重启 1 次 redis:7.4 128M~256M 最低4.2"
+            },
+            {
+              "height": 99,
+              "cellCount": 11,
+              "text": "5 Autorisation de la plateforme k8s-master gaop-auth 运行中 1/1全部运行 已重启 1"
+            },
+            {
+              "height": 99,
+              "cellCount": 11,
+              "text": "6 Backend de la plateforme k8s-master gaop-be 运行中 1/1全部运行 已重启 27 次 sys"
+            }
+          ],
+          "scroll": {
+            "clientWidth": 1246,
+            "scrollWidth": 2228,
+            "offsetHeight": 1019,
+            "clientHeight": 1019,
+            "scrollbarHeight": 0
+          }
+        }
+      ],
+      "panels": [
+        {
+          "index": 0,
+          "rect": {
+            "x": 180,
+            "y": 157,
+            "width": 1248,
+            "height": 1066
+          },
+          "headText": "",
+          "headRect": null,
+          "headPadding": null,
+          "headBackground": null,
+          "bodyRows": [
+            1019
+          ]
+        }
+      ]
+    },
+    "cockpit": {
+      "url": "/global/cockpit",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "main": {
+        "rect": {
+          "x": 168,
+          "y": 103,
+          "width": 1272,
+          "height": 797
+        },
+        "padding": "12px",
+        "paddingTop": "12px",
+        "paddingRight": "12px",
+        "paddingBottom": "12px",
+        "paddingLeft": "12px",
+        "scrollTop": 0
+      },
+      "groups": [
+        {
+          "index": 0,
+          "count": 3,
+          "gapCss": "12px",
+          "gaps": [
+            12,
+            25
+          ],
+          "texts": [
+            "搜索功能",
+            "admin",
+            "平台设置"
+          ]
+        },
+        {
+          "index": 1,
+          "count": 9,
+          "gapCss": "4px",
+          "gaps": [
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          "texts": [
+            "全局概览",
+            "镜像管理",
+            "应用管理",
+            "网络管理",
+            "存储管理",
+            "授权管理",
+            "权限管理",
+            "运维管理",
+            "数据库管理"
+          ]
+        },
+        {
+          "index": 2,
+          "count": 1,
+          "gapCss": "normal",
+          "gaps": [],
+          "texts": [
+            "退出登录"
+          ]
+        },
+        {
+          "index": 3,
+          "count": 1,
+          "gapCss": "normal",
+          "gaps": [],
+          "texts": [
+            "检索 ⌘K"
+          ]
+        }
+      ],
+      "buttons": [
+        {
+          "text": "搜索功能",
+          "className": "hidden h-7 w-7 items-center justify-center rounded text-[#7f9ab4] transition-colors hover:bg-white/5 hover:text-white sm:flex",
+          "disabled": false,
+          "group": 0,
+          "rect": {
+            "x": 1270.61,
+            "y": 7.5,
+            "width": 28,
+            "height": 28
+          },
+          "height": 28,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(127, 154, 180)",
+          "padding": "0px",
+          "borderRadius": "4px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "admin",
+          "className": "flex h-7 items-center gap-1.5 rounded px-1 text-[14px] text-[#c8d8e8] outline-none transition-colors hover:text-white",
+          "disabled": false,
+          "group": 0,
+          "rect": {
+            "x": 1310.61,
+            "y": 7.5,
+            "width": 64.39,
+            "height": 28
+          },
+          "height": 28,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(200, 216, 232)",
+          "padding": "0px 4px",
+          "borderRadius": "4px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "平台设置",
+          "className": "flex h-7 w-7 items-center justify-center rounded text-[#4aa3f0] transition-colors hover:bg-white/5 hover:text-white",
+          "disabled": false,
+          "group": 0,
+          "rect": {
+            "x": 1400,
+            "y": 7.5,
+            "width": 28,
+            "height": 28
+          },
+          "height": 28,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(74, 163, 240)",
+          "padding": "0px",
+          "borderRadius": "4px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "全局概览",
+          "className": "flex h-[46px] w-[88px] flex-none flex-col items-center justify-center gap-1 rounded-[3px] border text-[14px] transition-colors border-[#2f7ec4] bg-[#15395b] text-white",
+          "disabled": false,
+          "group": 1,
+          "rect": {
+            "x": 8,
+            "y": 50,
+            "width": 88,
+            "height": 46
+          },
+          "height": 46,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgb(21, 57, 91)",
+          "color": "rgb(255, 255, 255)",
+          "padding": "0px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "镜像管理",
+          "className": "flex h-[46px] w-[88px] flex-none flex-col items-center justify-center gap-1 rounded-[3px] border text-[14px] transition-colors border-transparent text-[#a9c1d8] hover:border-[#1e3d5a] hover:bg-[#10293f] hover:text-white",
+          "disabled": false,
+          "group": 1,
+          "rect": {
+            "x": 100,
+            "y": 50,
+            "width": 88,
+            "height": 46
+          },
+          "height": 46,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(169, 193, 216)",
+          "padding": "0px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "应用管理",
+          "className": "flex h-[46px] w-[88px] flex-none flex-col items-center justify-center gap-1 rounded-[3px] border text-[14px] transition-colors border-transparent text-[#a9c1d8] hover:border-[#1e3d5a] hover:bg-[#10293f] hover:text-white",
+          "disabled": false,
+          "group": 1,
+          "rect": {
+            "x": 192,
+            "y": 50,
+            "width": 88,
+            "height": 46
+          },
+          "height": 46,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(169, 193, 216)",
+          "padding": "0px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "网络管理",
+          "className": "flex h-[46px] w-[88px] flex-none flex-col items-center justify-center gap-1 rounded-[3px] border text-[14px] transition-colors border-transparent text-[#a9c1d8] hover:border-[#1e3d5a] hover:bg-[#10293f] hover:text-white",
+          "disabled": false,
+          "group": 1,
+          "rect": {
+            "x": 284,
+            "y": 50,
+            "width": 88,
+            "height": 46
+          },
+          "height": 46,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(169, 193, 216)",
+          "padding": "0px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "存储管理",
+          "className": "flex h-[46px] w-[88px] flex-none flex-col items-center justify-center gap-1 rounded-[3px] border text-[14px] transition-colors border-transparent text-[#a9c1d8] hover:border-[#1e3d5a] hover:bg-[#10293f] hover:text-white",
+          "disabled": false,
+          "group": 1,
+          "rect": {
+            "x": 376,
+            "y": 50,
+            "width": 88,
+            "height": 46
+          },
+          "height": 46,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(169, 193, 216)",
+          "padding": "0px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "授权管理",
+          "className": "flex h-[46px] w-[88px] flex-none flex-col items-center justify-center gap-1 rounded-[3px] border text-[14px] transition-colors border-transparent text-[#a9c1d8] hover:border-[#1e3d5a] hover:bg-[#10293f] hover:text-white",
+          "disabled": false,
+          "group": 1,
+          "rect": {
+            "x": 468,
+            "y": 50,
+            "width": 88,
+            "height": 46
+          },
+          "height": 46,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(169, 193, 216)",
+          "padding": "0px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "权限管理",
+          "className": "flex h-[46px] w-[88px] flex-none flex-col items-center justify-center gap-1 rounded-[3px] border text-[14px] transition-colors border-transparent text-[#a9c1d8] hover:border-[#1e3d5a] hover:bg-[#10293f] hover:text-white",
+          "disabled": false,
+          "group": 1,
+          "rect": {
+            "x": 560,
+            "y": 50,
+            "width": 88,
+            "height": 46
+          },
+          "height": 46,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(169, 193, 216)",
+          "padding": "0px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "运维管理",
+          "className": "flex h-[46px] w-[88px] flex-none flex-col items-center justify-center gap-1 rounded-[3px] border text-[14px] transition-colors border-transparent text-[#a9c1d8] hover:border-[#1e3d5a] hover:bg-[#10293f] hover:text-white",
+          "disabled": false,
+          "group": 1,
+          "rect": {
+            "x": 652,
+            "y": 50,
+            "width": 88,
+            "height": 46
+          },
+          "height": 46,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(169, 193, 216)",
+          "padding": "0px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "数据库管理",
+          "className": "flex h-[46px] w-[88px] flex-none flex-col items-center justify-center gap-1 rounded-[3px] border text-[14px] transition-colors border-transparent text-[#a9c1d8] hover:border-[#1e3d5a] hover:bg-[#10293f] hover:text-white",
+          "disabled": false,
+          "group": 1,
+          "rect": {
+            "x": 744,
+            "y": 50,
+            "width": 88,
+            "height": 46
+          },
+          "height": 46,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(169, 193, 216)",
+          "padding": "0px",
+          "borderRadius": "3px",
+          "border": "1px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "退出登录",
+          "className": "flex w-full items-center gap-2 rounded px-2 py-1.5 text-[14px] text-[#7f9ab4] transition-colors hover:bg-white/5 hover:text-white",
+          "disabled": false,
+          "group": 2,
+          "rect": {
+            "x": 8,
+            "y": 859,
+            "width": 151,
+            "height": 33
+          },
+          "height": 33,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgba(0, 0, 0, 0)",
+          "color": "rgb(127, 154, 180)",
+          "padding": "6px 8px",
+          "borderRadius": "4px",
+          "border": "0px solid rgb(27, 53, 80)"
+        },
+        {
+          "text": "检索 ⌘K",
+          "className": "inline-flex h-8 w-8 items-center justify-center rounded border border-line-strong bg-paper-2 text-ink-3 transition-colors hover:border-signal hover:text-[#7cc4ff]",
+          "disabled": false,
+          "group": 3,
+          "rect": {
+            "x": 1396,
+            "y": 852,
+            "width": 32,
+            "height": 32
+          },
+          "height": 32,
+          "fontSize": "14px",
+          "fontWeight": "400",
+          "backgroundColor": "rgb(15, 33, 51)",
+          "color": "rgb(157, 180, 202)",
+          "padding": "0px",
+          "borderRadius": "4px",
+          "border": "1px solid rgb(27, 53, 80)"
+        }
+      ],
+      "tables": [
+        {
+          "index": 0,
+          "width": 1214,
+          "headers": [
+            {
+              "text": "对象",
+              "rect": {
+                "x": 181,
+                "y": 724,
+                "width": 303.5,
+                "height": 30
+              },
+              "height": 30,
+              "backgroundColor": "rgb(20, 41, 62)",
+              "color": "rgb(157, 180, 202)",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "position": "sticky",
+              "zIndex": "2",
+              "padding": "2px 8px"
+            },
+            {
+              "text": "策略",
+              "rect": {
+                "x": 484.5,
+                "y": 724,
+                "width": 303.5,
+                "height": 30
+              },
+              "height": 30,
+              "backgroundColor": "rgb(20, 41, 62)",
+              "color": "rgb(157, 180, 202)",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "position": "sticky",
+              "zIndex": "2",
+              "padding": "2px 8px"
+            },
+            {
+              "text": "内容",
+              "rect": {
+                "x": 788,
+                "y": 724,
+                "width": 303.5,
+                "height": 30
+              },
+              "height": 30,
+              "backgroundColor": "rgb(20, 41, 62)",
+              "color": "rgb(157, 180, 202)",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "position": "sticky",
+              "zIndex": "2",
+              "padding": "2px 8px"
+            },
+            {
+              "text": "时间",
+              "rect": {
+                "x": 1091.5,
+                "y": 724,
+                "width": 303.5,
+                "height": 30
+              },
+              "height": 30,
+              "backgroundColor": "rgb(20, 41, 62)",
+              "color": "rgb(157, 180, 202)",
+              "fontSize": "14px",
+              "fontWeight": "600",
+              "position": "sticky",
+              "zIndex": "2",
+              "padding": "2px 8px"
+            }
+          ],
+          "rows": [
+            {
+              "height": 155,
+              "cellCount": 1,
+              "text": "暂无数据"
+            }
+          ],
+          "scroll": {
+            "clientWidth": 1246,
+            "scrollWidth": 1246,
+            "offsetHeight": 185,
+            "clientHeight": 185,
+            "scrollbarHeight": 0
+          }
+        }
+      ],
+      "panels": [
+        {
+          "index": 0,
+          "rect": {
+            "x": 180,
+            "y": 203,
+            "width": 405.33,
+            "height": 233
+          },
+          "headText": "请求 CPU 最多服务",
+          "headRect": {
+            "x": 181,
+            "y": 204,
+            "width": 403.33,
+            "height": 42
+          },
+          "headPadding": "10px 14px",
+          "headBackground": "rgba(0, 0, 0, 0)",
+          "bodyRows": [
+            173
+          ]
+        },
+        {
+          "index": 1,
+          "rect": {
+            "x": 601.33,
+            "y": 203,
+            "width": 405.33,
+            "height": 233
+          },
+          "headText": "Pod CPU 使用率排行",
+          "headRect": {
+            "x": 602.33,
+            "y": 204,
+            "width": 403.33,
+            "height": 42
+          },
+          "headPadding": "10px 14px",
+          "headBackground": "rgba(0, 0, 0, 0)",
+          "bodyRows": [
+            173
+          ]
+        },
+        {
+          "index": 2,
+          "rect": {
+            "x": 1022.66,
+            "y": 203,
+            "width": 405.34,
+            "height": 233
+          },
+          "headText": "请求内存最多服务",
+          "headRect": {
+            "x": 1023.66,
+            "y": 204,
+            "width": 403.34,
+            "height": 42
+          },
+          "headPadding": "10px 14px",
+          "headBackground": "rgba(0, 0, 0, 0)",
+          "bodyRows": [
+            173
+          ]
+        },
+        {
+          "index": 3,
+          "rect": {
+            "x": 180,
+            "y": 452,
+            "width": 405.33,
+            "height": 213
+          },
+          "headText": "Pod 内存使用率排行",
+          "headRect": {
+            "x": 181,
+            "y": 453,
+            "width": 403.33,
+            "height": 42
+          },
+          "headPadding": "10px 14px",
+          "headBackground": "rgba(0, 0, 0, 0)",
+          "bodyRows": [
+            153
+          ]
+        },
+        {
+          "index": 4,
+          "rect": {
+            "x": 601.33,
+            "y": 452,
+            "width": 405.33,
+            "height": 213
+          },
+          "headText": "CPU",
+          "headRect": {
+            "x": 602.33,
+            "y": 453,
+            "width": 403.33,
+            "height": 42
+          },
+          "headPadding": "10px 14px",
+          "headBackground": "rgba(0, 0, 0, 0)",
+          "bodyRows": [
+            153
+          ]
+        },
+        {
+          "index": 5,
+          "rect": {
+            "x": 1022.66,
+            "y": 452,
+            "width": 405.34,
+            "height": 213
+          },
+          "headText": "内存",
+          "headRect": {
+            "x": 1023.66,
+            "y": 453,
+            "width": 403.34,
+            "height": 42
+          },
+          "headPadding": "10px 14px",
+          "headBackground": "rgba(0, 0, 0, 0)",
+          "bodyRows": [
+            153
+          ]
+        },
+        {
+          "index": 6,
+          "rect": {
+            "x": 180,
+            "y": 681,
+            "width": 1248,
+            "height": 229
+          },
+          "headText": "资源告警（5分钟内）",
+          "headRect": {
+            "x": 181,
+            "y": 682,
+            "width": 1246,
+            "height": 42
+          },
+          "headPadding": "10px 14px",
+          "headBackground": "rgba(0, 0, 0, 0)",
+          "bodyRows": [
+            185
+          ]
+        },
+        {
+          "index": 7,
+          "rect": {
+            "x": 180,
+            "y": 926,
+            "width": 616,
+            "height": 257
+          },
+          "headText": "网络",
+          "headRect": {
+            "x": 181,
+            "y": 927,
+            "width": 614,
+            "height": 42
+          },
+          "headPadding": "10px 14px",
+          "headBackground": "rgba(0, 0, 0, 0)",
+          "bodyRows": [
+            197
+          ]
+        },
+        {
+          "index": 8,
+          "rect": {
+            "x": 812,
+            "y": 926,
+            "width": 616,
+            "height": 257
+          },
+          "headText": "应用",
+          "headRect": {
+            "x": 813,
+            "y": 927,
+            "width": 614,
+            "height": 42
+          },
+          "headPadding": "10px 14px",
+          "headBackground": "rgba(0, 0, 0, 0)",
+          "bodyRows": [
+            197
+          ]
+        },
+        {
+          "index": 9,
+          "rect": {
+            "x": 180,
+            "y": 1199,
+            "width": 616,
+            "height": 159
+          },
+          "headText": "服务",
+          "headRect": {
+            "x": 181,
+            "y": 1200,
+            "width": 614,
+            "height": 42
+          },
+          "headPadding": "10px 14px",
+          "headBackground": "rgba(0, 0, 0, 0)",
+          "bodyRows": [
+            99
+          ]
+        },
+        {
+          "index": 10,
+          "rect": {
+            "x": 812,
+            "y": 1199,
+            "width": 616,
+            "height": 159
+          },
+          "headText": "容器",
+          "headRect": {
+            "x": 813,
+            "y": 1200,
+            "width": 614,
+            "height": 42
+          },
+          "headPadding": "10px 14px",
+          "headBackground": "rgba(0, 0, 0, 0)",
+          "bodyRows": [
+            99
+          ]
+        },
+        {
+          "index": 11,
+          "rect": {
+            "x": 180,
+            "y": 1374,
+            "width": 616,
+            "height": 219
+          },
+          "headText": "集群节点状态",
+          "headRect": {
+            "x": 181,
+            "y": 1375,
+            "width": 614,
+            "height": 42
+          },
+          "headPadding": "10px 14px",
+          "headBackground": "rgba(0, 0, 0, 0)",
+          "bodyRows": [
+            37
+          ]
+        },
+        {
+          "index": 12,
+          "rect": {
+            "x": 812,
+            "y": 1374,
+            "width": 616,
+            "height": 219
+          },
+          "headText": "镜像仓库服务",
+          "headRect": {
+            "x": 813,
+            "y": 1375,
+            "width": 614,
+            "height": 42
+          },
+          "headPadding": "10px 14px",
+          "headBackground": "rgba(0, 0, 0, 0)",
+          "bodyRows": [
+            38,
+            38,
+            38,
+            37
+          ]
+        },
+        {
+          "index": 13,
+          "rect": {
+            "x": 180,
+            "y": 1609,
+            "width": 616,
+            "height": 181
+          },
+          "headText": "集群系统服务",
+          "headRect": {
+            "x": 181,
+            "y": 1610,
+            "width": 614,
+            "height": 42
+          },
+          "headPadding": "10px 14px",
+          "headBackground": "rgba(0, 0, 0, 0)",
+          "bodyRows": [
+            37
+          ]
+        },
+        {
+          "index": 14,
+          "rect": {
+            "x": 812,
+            "y": 1609,
+            "width": 616,
+            "height": 181
+          },
+          "headText": "容器健康率",
+          "headRect": {
+            "x": 813,
+            "y": 1610,
+            "width": 614,
+            "height": 42
+          },
+          "headPadding": "10px 14px",
+          "headBackground": "rgba(0, 0, 0, 0)",
+          "bodyRows": [
+            38,
+            38,
+            37
+          ]
+        }
+      ],
+      "canvases": [
+        {
+          "title": "请求 CPU 最多服务",
+          "rect": {
+            "x": 189,
+            "y": 200,
+            "width": 387.33,
+            "height": 173
+          },
+          "cssWidth": "100%",
+          "cssHeight": "173px"
+        },
+        {
+          "title": "Pod CPU 使用率排行",
+          "rect": {
+            "x": 610.33,
+            "y": 200,
+            "width": 387.33,
+            "height": 173
+          },
+          "cssWidth": "100%",
+          "cssHeight": "173px"
+        },
+        {
+          "title": "请求内存最多服务",
+          "rect": {
+            "x": 1031.66,
+            "y": 200,
+            "width": 387.34,
+            "height": 173
+          },
+          "cssWidth": "100%",
+          "cssHeight": "173px"
+        },
+        {
+          "title": "Pod 内存使用率排行",
+          "rect": {
+            "x": 189,
+            "y": 449,
+            "width": 387.33,
+            "height": 153
+          },
+          "cssWidth": "100%",
+          "cssHeight": "153px"
+        },
+        {
+          "title": "CPU",
+          "rect": {
+            "x": 610.33,
+            "y": 449,
+            "width": 387.33,
+            "height": 153
+          },
+          "cssWidth": "100%",
+          "cssHeight": "153px"
+        },
+        {
+          "title": "内存",
+          "rect": {
+            "x": 1031.66,
+            "y": 449,
+            "width": 387.34,
+            "height": 153
+          },
+          "cssWidth": "100%",
+          "cssHeight": "153px"
+        },
+        {
+          "title": "网络",
+          "rect": {
+            "x": 189,
+            "y": 923,
+            "width": 598,
+            "height": 197
+          },
+          "cssWidth": "100%",
+          "cssHeight": "197px"
+        },
+        {
+          "title": "应用",
+          "rect": {
+            "x": 821,
+            "y": 923,
+            "width": 598,
+            "height": 197
+          },
+          "cssWidth": "100%",
+          "cssHeight": "197px"
+        },
+        {
+          "title": "服务",
+          "rect": {
+            "x": 189,
+            "y": 1196,
+            "width": 598,
+            "height": 99
+          },
+          "cssWidth": "100%",
+          "cssHeight": "99px"
+        },
+        {
+          "title": "容器",
+          "rect": {
+            "x": 821,
+            "y": 1196,
+            "width": 598,
+            "height": 99
+          },
+          "cssWidth": "100%",
+          "cssHeight": "99px"
+        }
+      ]
+    }
+  },
+  "dialogs": [
+    {
+      "page": "system-overview",
+      "name": "均衡",
+      "open": true,
+      "kind": "modal",
+      "rect": {
+        "x": 270,
+        "y": 277.18,
+        "width": 900,
+        "height": 345.64
+      },
+      "width": 900,
+      "height": 345.64,
+      "title": "节点资源均衡",
+      "titleAlign": "left",
+      "headerText": "NODE / RESOURCE BALANCE 节点资源均衡 平台按节点资源水位筛选需要迁移的 Pod；重启后工作负载会在其他节点重建，从而缓解资源倾斜。",
+      "headerRect": {
+        "x": 271,
+        "y": 278.18,
+        "width": 898,
+        "height": 99.14
+      },
+      "headerBackground": "rgb(15, 33, 51)",
+      "headerPadding": "12px 16px",
+      "labels": [],
+      "controls": [],
+      "radioOptions": [],
+      "footerButtons": [
+        {
+          "text": "关闭",
+          "rect": {
+            "x": 968.33,
+            "y": 585.82,
+            "width": 48,
+            "height": 26
+          },
+          "height": 26,
+          "backgroundColor": "rgb(22, 50, 75)",
+          "color": "rgb(207, 226, 243)",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        {
+          "text": "重启所选（0）",
+          "rect": {
+            "x": 1024.33,
+            "y": 585.82,
+            "width": 128.67,
+            "height": 26
+          },
+          "height": 26,
+          "backgroundColor": "rgb(18, 36, 52)",
+          "color": "rgb(79, 106, 130)",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        }
+      ]
+    },
+    {
+      "page": "system-overview",
+      "name": "添加主机节点",
+      "open": true,
+      "kind": "drawer",
+      "rect": {
+        "x": 820,
+        "y": 0,
+        "width": 620,
+        "height": 900
+      },
+      "width": 620,
+      "height": 900,
+      "title": "添加主机节点",
+      "titleAlign": "left",
+      "headerText": "CLUSTER / ADD NODE 添加主机节点 通过 SSH 纳管新主机并加入 Kubernetes 集群。平台将依次完成初始化、Docker 环境配置、加入集群与文件系统安装。",
+      "headerRect": {
+        "x": 821,
+        "y": 0,
+        "width": 619,
+        "height": 84.39
+      },
+      "headerBackground": "rgba(0, 0, 0, 0)",
+      "headerPadding": "10px 16px",
+      "labels": [
+        "节点 IP",
+        "节点名称",
+        "是否具备显卡",
+        "清理系统环境"
+      ],
+      "controls": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "placeholder": "如 172.16.209.26",
+          "value": "",
+          "rect": {
+            "x": 837,
+            "y": 122.39,
+            "width": 499,
+            "height": 36
+          },
+          "height": 36
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "placeholder": "kylin-worker01",
+          "value": "",
+          "rect": {
+            "x": 837,
+            "y": 198.39,
+            "width": 587,
+            "height": 36
+          },
+          "height": 36
+        },
+        {
+          "tag": "BUTTON",
+          "type": "",
+          "placeholder": "",
+          "value": "",
+          "rect": {
+            "x": 837,
+            "y": 297.89,
+            "width": 287.5,
+            "height": 36
+          },
+          "height": 36
+        },
+        {
+          "tag": "BUTTON",
+          "type": "",
+          "placeholder": "",
+          "value": "",
+          "rect": {
+            "x": 1136.5,
+            "y": 297.89,
+            "width": 287.5,
+            "height": 36
+          },
+          "height": 36
+        }
+      ],
+      "radioOptions": [],
+      "footerButtons": [
+        {
+          "text": "取消",
+          "rect": {
+            "x": 1292,
+            "y": 864,
+            "width": 48,
+            "height": 26
+          },
+          "height": 26,
+          "backgroundColor": "rgb(22, 50, 75)",
+          "color": "rgb(207, 226, 243)",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        {
+          "text": "开始接入",
+          "rect": {
+            "x": 1348,
+            "y": 864,
+            "width": 76,
+            "height": 26
+          },
+          "height": 26,
+          "backgroundColor": "rgb(18, 36, 52)",
+          "color": "rgb(79, 106, 130)",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        }
+      ]
+    },
+    {
+      "page": "system-overview",
+      "name": "终端登录",
+      "open": true,
+      "kind": "terminal",
+      "rect": {
+        "x": 130,
+        "y": 54,
+        "width": 1180,
+        "height": 792
+      },
+      "width": 1180,
+      "height": 792,
+      "title": "",
+      "titleAlign": null,
+      "headerText": "NODE SSH CONSOLE / SOCKJS k8s-master 172.16.209.25 / root 等待凭据",
+      "headerRect": {
+        "x": 131,
+        "y": 55,
+        "width": 1178,
+        "height": 56
+      },
+      "headerBackground": "rgb(23, 27, 31)",
+      "headerPadding": "0px 16px",
+      "labels": [
+        "主机地址",
+        "SSH 用户名",
+        "SSH 密码"
+      ],
+      "controls": [
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "placeholder": "",
+          "value": "172.16.209.25",
+          "rect": {
+            "x": 530,
+            "y": 367,
+            "width": 380,
+            "height": 30
+          },
+          "height": 30
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "placeholder": "",
+          "value": "root",
+          "rect": {
+            "x": 530,
+            "y": 433,
+            "width": 380,
+            "height": 30
+          },
+          "height": 30
+        },
+        {
+          "tag": "INPUT",
+          "type": "password",
+          "placeholder": "",
+          "value": "******",
+          "rect": {
+            "x": 530,
+            "y": 499,
+            "width": 380,
+            "height": 30
+          },
+          "height": 30
+        }
+      ],
+      "radioOptions": [],
+      "footerButtons": []
+    },
+    {
+      "page": "system-overview",
+      "name": "节点重启",
+      "open": true,
+      "kind": "modal",
+      "rect": {
+        "x": 480,
+        "y": 234.86,
+        "width": 480,
+        "height": 430.28
+      },
+      "width": 480,
+      "height": 430.28,
+      "title": "重启节点组件",
+      "titleAlign": "left",
+      "headerText": "NODE / OPERATION 重启节点组件 重启节点上的 Kubernetes 组件，用于恢复异常状态。重启期间节点可能短暂不可用。",
+      "headerRect": {
+        "x": 481,
+        "y": 235.86,
+        "width": 478,
+        "height": 121.89
+      },
+      "headerBackground": "rgb(15, 33, 51)",
+      "headerPadding": "12px 16px",
+      "labels": [],
+      "controls": [],
+      "radioOptions": [
+        "Worker 组件",
+        "Master 组件"
+      ],
+      "footerButtons": [
+        {
+          "text": "取消",
+          "rect": {
+            "x": 811,
+            "y": 628.14,
+            "width": 48,
+            "height": 26
+          },
+          "height": 26,
+          "backgroundColor": "rgb(22, 50, 75)",
+          "color": "rgb(207, 226, 243)",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        {
+          "text": "执行重启",
+          "rect": {
+            "x": 867,
+            "y": 628.14,
+            "width": 76,
+            "height": 26
+          },
+          "height": 26,
+          "backgroundColor": "rgb(22, 112, 194)",
+          "color": "rgb(255, 255, 255)",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        }
+      ]
+    },
+    {
+      "page": "system-overview",
+      "name": "节点告警设置",
+      "open": true,
+      "kind": "modal",
+      "rect": {
+        "x": 460,
+        "y": 275.8,
+        "width": 520,
+        "height": 348.39
+      },
+      "width": 520,
+      "height": 348.39,
+      "title": "节点告警设置",
+      "titleAlign": "left",
+      "headerText": "NODE / ALERT 节点告警设置",
+      "headerRect": {
+        "x": 461,
+        "y": 276.8,
+        "width": 518,
+        "height": 70.39
+      },
+      "headerBackground": "rgb(15, 33, 51)",
+      "headerPadding": "12px 16px",
+      "labels": [
+        "节点",
+        "CPU 告警 (%)",
+        "内存告警 (%)",
+        "磁盘告警 (%)"
+      ],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "type": "",
+          "placeholder": "",
+          "value": "",
+          "rect": {
+            "x": 477,
+            "y": 385.2,
+            "width": 486,
+            "height": 36
+          },
+          "height": 36
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "placeholder": "",
+          "value": "80",
+          "rect": {
+            "x": 477,
+            "y": 457.2,
+            "width": 154,
+            "height": 36
+          },
+          "height": 36
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "placeholder": "",
+          "value": "85",
+          "rect": {
+            "x": 643,
+            "y": 457.2,
+            "width": 154,
+            "height": 36
+          },
+          "height": 36
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "placeholder": "",
+          "value": "90",
+          "rect": {
+            "x": 809,
+            "y": 457.2,
+            "width": 154,
+            "height": 36
+          },
+          "height": 36
+        }
+      ],
+      "radioOptions": [],
+      "footerButtons": [
+        {
+          "text": "取消",
+          "rect": {
+            "x": 831,
+            "y": 587.2,
+            "width": 48,
+            "height": 26
+          },
+          "height": 26,
+          "backgroundColor": "rgb(22, 50, 75)",
+          "color": "rgb(207, 226, 243)",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        {
+          "text": "保存阈值",
+          "rect": {
+            "x": 887,
+            "y": 587.2,
+            "width": 76,
+            "height": 26
+          },
+          "height": 26,
+          "backgroundColor": "rgb(22, 112, 194)",
+          "color": "rgb(255, 255, 255)",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        }
+      ]
+    },
+    {
+      "page": "host-service",
+      "name": "告警设置",
+      "open": true,
+      "kind": "modal",
+      "rect": {
+        "x": 460,
+        "y": 275.8,
+        "width": 520,
+        "height": 348.39
+      },
+      "width": 520,
+      "height": 348.39,
+      "title": "节点告警设置",
+      "titleAlign": "left",
+      "headerText": "NODE / ALERT 节点告警设置",
+      "headerRect": {
+        "x": 461,
+        "y": 276.8,
+        "width": 518,
+        "height": 70.39
+      },
+      "headerBackground": "rgb(15, 33, 51)",
+      "headerPadding": "12px 16px",
+      "labels": [
+        "节点",
+        "CPU 告警 (%)",
+        "内存告警 (%)",
+        "磁盘告警 (%)"
+      ],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "type": "",
+          "placeholder": "",
+          "value": "",
+          "rect": {
+            "x": 477,
+            "y": 385.2,
+            "width": 486,
+            "height": 36
+          },
+          "height": 36
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "placeholder": "",
+          "value": "80",
+          "rect": {
+            "x": 477,
+            "y": 457.2,
+            "width": 154,
+            "height": 36
+          },
+          "height": 36
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "placeholder": "",
+          "value": "85",
+          "rect": {
+            "x": 643,
+            "y": 457.2,
+            "width": 154,
+            "height": 36
+          },
+          "height": 36
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "placeholder": "",
+          "value": "90",
+          "rect": {
+            "x": 809,
+            "y": 457.2,
+            "width": 154,
+            "height": 36
+          },
+          "height": 36
+        }
+      ],
+      "radioOptions": [],
+      "footerButtons": [
+        {
+          "text": "取消",
+          "rect": {
+            "x": 831,
+            "y": 587.2,
+            "width": 48,
+            "height": 26
+          },
+          "height": 26,
+          "backgroundColor": "rgb(22, 50, 75)",
+          "color": "rgb(207, 226, 243)",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        {
+          "text": "保存阈值",
+          "rect": {
+            "x": 887,
+            "y": 587.2,
+            "width": 76,
+            "height": 26
+          },
+          "height": 26,
+          "backgroundColor": "rgb(22, 112, 194)",
+          "color": "rgb(255, 255, 255)",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        }
+      ]
+    },
+    {
+      "page": "host-service",
+      "name": "版本切换",
+      "open": true,
+      "kind": "modal",
+      "rect": {
+        "x": 410,
+        "y": 321,
+        "width": 620,
+        "height": 258
+      },
+      "width": 620,
+      "height": 258,
+      "title": "版本切换",
+      "titleAlign": "center",
+      "headerText": "版本切换",
+      "headerRect": {
+        "x": 411,
+        "y": 322,
+        "width": 618,
+        "height": 31
+      },
+      "headerBackground": "rgb(15, 33, 51)",
+      "headerPadding": "0px 10px",
+      "labels": [
+        "服务标识：",
+        "镜像版本：",
+        "*滚动策略：",
+        "*目标版本："
+      ],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "type": "",
+          "placeholder": "",
+          "value": "先停止旧服务，再启动新服务",
+          "height": 30
+        },
+        {
+          "tag": "BUTTON",
+          "type": "",
+          "placeholder": "",
+          "value": "请选择目标版本",
+          "height": 30
+        }
+      ],
+      "radioOptions": [],
+      "footerButtons": [
+        {
+          "text": "取消",
+          "height": 26,
+          "backgroundColor": "rgb(22, 50, 75)",
+          "color": "rgb(207, 226, 243)",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        },
+        {
+          "text": "确定",
+          "height": 26,
+          "backgroundColor": "rgb(18, 36, 52)",
+          "color": "rgb(79, 106, 130)",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        }
+      ]
+    },
+    {
+      "page": "host-service",
+      "name": "监控",
+      "open": true,
+      "kind": "modal",
+      "rect": {
+        "x": 230,
+        "y": 312.93,
+        "width": 980,
+        "height": 274.14
+      },
+      "width": 980,
+      "height": 274.14,
+      "title": "test2 · 服务监控",
+      "titleAlign": "left",
+      "headerText": "SERVICE / MONITORING test2 · 服务监控 按服务聚合 CPU、内存、网络与磁盘趋势，数据来自 /v1/pub/serviceMonitor 最近 1 小时。",
+      "headerRect": {
+        "x": 231,
+        "y": 313.93,
+        "width": 978,
+        "height": 99.14
+      },
+      "headerBackground": "rgb(15, 33, 51)",
+      "headerPadding": "12px 16px",
+      "labels": [],
+      "controls": [],
+      "radioOptions": [],
+      "footerButtons": [
+        {
+          "text": "关闭",
+          "rect": {
+            "x": 1145,
+            "y": 550.07,
+            "width": 48,
+            "height": 26
+          },
+          "height": 26,
+          "backgroundColor": "rgb(22, 50, 75)",
+          "color": "rgb(207, 226, 243)",
+          "fontSize": "14px",
+          "fontWeight": "400"
+        }
+      ]
+    },
+    {
+      "page": "host-service",
+      "name": "历史日志",
+      "open": true,
+      "kind": "console",
+      "rect": {
+        "x": 170,
+        "y": 99,
+        "width": 1100,
+        "height": 702
+      },
+      "width": 1100,
+      "height": 702,
+      "title": "",
+      "titleAlign": null,
+      "headerText": "CONTAINER CONSOLE / HISTORY test2 NO POD / test2 历史日志 实时日志 容器终端 历史记录 · 0 行",
+      "headerRect": {
+        "x": 171,
+        "y": 100,
+        "width": 1098,
+        "height": 56
+      },
+      "headerBackground": "rgb(23, 27, 31)",
+      "headerPadding": "0px 16px",
+      "labels": [],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "type": "",
+          "placeholder": "",
+          "value": "",
+          "rect": {
+            "x": 220.44,
+            "y": 162,
+            "width": 102.91,
+            "height": 32
+          },
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "type": "",
+          "placeholder": "",
+          "value": "",
+          "rect": {
+            "x": 419.66,
+            "y": 162,
+            "width": 74.13,
+            "height": 32
+          },
+          "height": 32
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "placeholder": "检索日志",
+          "value": "",
+          "rect": {
+            "x": 923,
+            "y": 162,
+            "width": 210,
+            "height": 32
+          },
+          "height": 32
+        }
+      ],
+      "radioOptions": [],
+      "footerButtons": []
+    },
+    {
+      "page": "host-service",
+      "name": "实时日志",
+      "open": true,
+      "kind": "console",
+      "rect": {
+        "x": 170,
+        "y": 99,
+        "width": 1100,
+        "height": 702
+      },
+      "width": 1100,
+      "height": 702,
+      "title": "",
+      "titleAlign": null,
+      "headerText": "CONTAINER CONSOLE / SOCKJS test2 NO POD / test2 历史日志 实时日志 容器终端 待连接",
+      "headerRect": {
+        "x": 171,
+        "y": 100,
+        "width": 1098,
+        "height": 56
+      },
+      "headerBackground": "rgb(23, 27, 31)",
+      "headerPadding": "0px 16px",
+      "labels": [],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "type": "",
+          "placeholder": "",
+          "value": "",
+          "rect": {
+            "x": 220.44,
+            "y": 162,
+            "width": 102.91,
+            "height": 32
+          },
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "type": "",
+          "placeholder": "",
+          "value": "",
+          "rect": {
+            "x": 419.66,
+            "y": 162,
+            "width": 74.13,
+            "height": 32
+          },
+          "height": 32
+        },
+        {
+          "tag": "INPUT",
+          "type": "text",
+          "placeholder": "检索日志",
+          "value": "",
+          "rect": {
+            "x": 843,
+            "y": 162,
+            "width": 210,
+            "height": 32
+          },
+          "height": 32
+        }
+      ],
+      "radioOptions": [],
+      "footerButtons": []
+    },
+    {
+      "page": "host-service",
+      "name": "终端登录",
+      "open": true,
+      "kind": "console",
+      "rect": {
+        "x": 170,
+        "y": 99,
+        "width": 1100,
+        "height": 702
+      },
+      "width": 1100,
+      "height": 702,
+      "title": "",
+      "titleAlign": null,
+      "headerText": "CONTAINER CONSOLE / SHELL test2 NO POD / test2 历史日志 实时日志 容器终端 待连接",
+      "headerRect": {
+        "x": 171,
+        "y": 100,
+        "width": 1098,
+        "height": 56
+      },
+      "headerBackground": "rgb(23, 27, 31)",
+      "headerPadding": "0px 16px",
+      "labels": [],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "type": "",
+          "placeholder": "",
+          "value": "",
+          "rect": {
+            "x": 220.44,
+            "y": 162,
+            "width": 102.91,
+            "height": 32
+          },
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "type": "",
+          "placeholder": "",
+          "value": "",
+          "rect": {
+            "x": 419.66,
+            "y": 162,
+            "width": 74.13,
+            "height": 32
+          },
+          "height": 32
+        }
+      ],
+      "radioOptions": [],
+      "footerButtons": []
+    }
+  ],
+  "errors": {
+    "pageErrors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)",
+      "Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+    ]
+  }
+}

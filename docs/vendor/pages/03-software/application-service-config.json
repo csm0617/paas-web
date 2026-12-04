@@ -1,0 +1,400 @@
+{
+  "meta": {
+    "id": "software-app-service-config",
+    "module": "03-software",
+    "route": "/software/application/service-config",
+    "title": "应用配置 / 服务配置",
+    "entry": "侧边菜单：应用管理 / 应用配置 / 服务配置",
+    "status": "documented",
+    "breadcrumb": [
+      "应用管理",
+      "应用配置 / 服务配置"
+    ]
+  },
+  "permissions": {
+    "visibleRoles": [
+      "运维管理员"
+    ],
+    "rules": [
+      {
+        "target": "工具栏「删除配置组」",
+        "condition": "未勾选任何配置组时置灰；勾选后可用"
+      },
+      {
+        "target": "工具栏「导出配置组」",
+        "condition": "始终可用；有勾选时仅导出勾选项，无勾选时导出全部"
+      },
+      {
+        "target": "配置组内「创建配置文件」",
+        "condition": "始终可用，点击后打开创建配置文件弹窗并带入该配置组"
+      },
+      {
+        "target": "配置文件行内「编辑 / 删除」",
+        "condition": "编辑始终可用；删除需二次确认"
+      },
+      {
+        "target": "搜索框",
+        "condition": "按配置组名请求服务端关键字过滤（keyword 参数），非纯本地过滤"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      {
+        "id": "toolbar",
+        "description": "顶部工具栏：创建/导出/导入/删除配置组，右侧配置组名搜索框",
+        "position": "top",
+        "height": "56px"
+      },
+      {
+        "id": "content",
+        "description": "配置组折叠列表：每组一行（勾选框、文件夹图标、名称、配置文件数量、创建时间、创建配置文件按钮、展开箭头），展开后展示文件卡片",
+        "position": "center",
+        "height": "auto"
+      }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "视口 1440×800。页面无表格，主体为分组卡片列表；组头高 42px，行内三段等信息（配置组名 / 配置文件 N 个 / 创建时间）各占一份弹性宽度，右侧为「创建配置文件」按钮与展开箭头。展开区为深色背景（#0c1b2a），每个配置文件以表格形式展示名称、编辑/删除操作、关联服务数量与挂载路径。"
+  },
+  "toolbar": [
+    {
+      "id": "search",
+      "label": "请输入配置组名搜索",
+      "kind": "search",
+      "icon": "search",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "以 keyword 参数请求 GET /v1/config_map，刷新配置组列表"
+    },
+    {
+      "id": "create-group",
+      "label": "创建配置组",
+      "kind": "button",
+      "icon": "folder-plus",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "打开「创建配置组」弹窗",
+      "dialog": "config-group-create"
+    },
+    {
+      "id": "export-groups",
+      "label": "导出配置组",
+      "kind": "button",
+      "icon": "download",
+      "enabledWhen": "始终可用；导出请求中禁用",
+      "visibleWhen": "始终可见",
+      "action": "POST /v1/config_map/backup，导出勾选的配置组（未勾选则全部），下载 config-groups-{timestamp}.json"
+    },
+    {
+      "id": "import-groups",
+      "label": "导入配置组",
+      "kind": "button",
+      "icon": "upload",
+      "enabledWhen": "导入中禁用",
+      "visibleWhen": "始终可见",
+      "action": "选择 JSON 文件后 POST /v1/config_map/import（multipart，字段 json）"
+    },
+    {
+      "id": "delete-groups",
+      "label": "删除配置组",
+      "kind": "button",
+      "icon": "trash",
+      "enabledWhen": "已勾选至少 1 个配置组",
+      "visibleWhen": "始终可见",
+      "action": "确认后 DELETE /v1/config_map?names=<逗号分隔名称>"
+    }
+  ],
+  "tables": [],
+  "rowActions": [
+    {
+      "id": "toggle-expand",
+      "label": "展开 / 收起",
+      "visibleWhen": "每个配置组组头右侧",
+      "enabledWhen": "始终可用",
+      "action": "展开时请求 GET /v1/config_map/relationService?name=<配置组名>，展示文件卡片与挂载关系"
+    },
+    {
+      "id": "create-file",
+      "label": "创建配置文件",
+      "visibleWhen": "每个配置组组头右侧",
+      "enabledWhen": "始终可用",
+      "action": "打开「创建配置文件」弹窗，名称必填、内容可直接编辑或读取本地文件",
+      "dialog": "config-file"
+    },
+    {
+      "id": "edit-file",
+      "label": "编辑",
+      "visibleWhen": "展开后的每个配置文件行",
+      "enabledWhen": "始终可用",
+      "action": "打开「编辑配置文件」弹窗并回填文件名与内容",
+      "dialog": "config-file"
+    },
+    {
+      "id": "delete-file",
+      "label": "删除",
+      "visibleWhen": "展开后的每个配置文件行",
+      "enabledWhen": "始终可用",
+      "action": "确认后 DELETE /v1/config_map/{group}/config/{file}",
+      "confirm": "挂载该配置组的服务将无法读取此文件。"
+    },
+    {
+      "id": "relation-detail",
+      "label": "关联服务",
+      "visibleWhen": "展开后的配置文件行",
+      "enabledWhen": "始终可用",
+      "action": "打开「关联服务」弹窗，列出挂载该文件的全部服务与挂载路径",
+      "dialog": "config-relation"
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "config-group-create",
+      "title": "创建配置组",
+      "width": 430,
+      "titleAlign": "left",
+      "headerStyle": "",
+      "fields": [
+        {
+          "key": "name",
+          "label": "配置组名称",
+          "type": "input",
+          "required": true,
+          "default": "",
+          "placeholder": "service-config",
+          "optionsSource": "对应 Kubernetes ConfigMap 名称，创建后不可修改",
+          "validation": "去空格后非空；建议小写字母、数字与短横线",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "/v1/config_map",
+        "body": "{\"name\":\"<配置组名>\",\"namespace\":\"gaop-namespace\"}",
+        "successToast": "配置组已创建",
+        "refreshAfter": "invalidate ['config-maps']"
+      },
+      "evidence": ""
+    },
+    {
+      "id": "config-file",
+      "title": "创建配置文件 / 编辑配置文件",
+      "width": 1000,
+      "titleAlign": "left",
+      "headerStyle": "",
+      "fields": [
+        {
+          "key": "name",
+          "label": "名称",
+          "type": "input",
+          "required": true,
+          "default": "编辑时回填文件名",
+          "placeholder": "init.sql",
+          "optionsSource": "",
+          "validation": "去空格后非空",
+          "disabledWhen": ""
+        },
+        {
+          "key": "encoding",
+          "label": "编码",
+          "type": "select",
+          "required": false,
+          "default": "UTF-8",
+          "placeholder": "",
+          "optionsSource": "UTF-8 / GBK / Big5 / EUC-JP / KOI8-R",
+          "validation": "",
+          "disabledWhen": ""
+        },
+        {
+          "key": "file",
+          "label": "读取文件内容",
+          "type": "file",
+          "required": false,
+          "default": "",
+          "placeholder": "选择本地文件",
+          "optionsSource": "读取为文本后填入编辑器",
+          "validation": "",
+          "disabledWhen": ""
+        },
+        {
+          "key": "value",
+          "label": "内容",
+          "type": "textarea",
+          "required": false,
+          "default": "",
+          "placeholder": "请上传文件或直接输入内容",
+          "optionsSource": "带行号代码编辑器，360px 高",
+          "validation": "",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "/v1/config_map/{group}/config",
+        "body": "{\"name\":\"<文件名>\",\"value\":\"<文件内容>\"}",
+        "successToast": "配置文件已保存",
+        "refreshAfter": "invalidate ['config-maps'] 并 refetch 后回填当前配置组"
+      },
+      "evidence": ""
+    },
+    {
+      "id": "config-relation",
+      "title": "关联服务 · {文件名}",
+      "width": 520,
+      "titleAlign": "left",
+      "headerStyle": "",
+      "fields": [
+        {
+          "key": "services",
+          "label": "挂载服务",
+          "type": "textarea",
+          "required": false,
+          "default": "",
+          "placeholder": "",
+          "optionsSource": "GET /v1/config_map/relationService?name=<配置组名>，按 configMapName 匹配当前文件",
+          "validation": "",
+          "disabledWhen": "只读"
+        }
+      ],
+      "submit": {
+        "method": "GET",
+        "path": "/v1/config_map/relationService",
+        "body": "query: name=<配置组名>",
+        "successToast": "无（只读弹窗）",
+        "refreshAfter": "展开配置组时查询"
+      },
+      "evidence": ""
+    }
+  ],
+  "states": {
+    "loading": "列表区域显示「正在读取配置…」；配置组展开时关联服务并行加载",
+    "empty": "无配置组时显示 EmptyState「暂无配置」，附「新增配置」按钮；展开后无文件显示「暂无配置文件」",
+    "error": "创建/保存/删除/导出/导入失败分别 toast「创建失败 / 保存失败 / 删除失败 / 导出失败 / 导入失败」",
+    "disabled": "删除配置组在未勾选时置灰；导入/导出请求中按钮 loading 并禁用；配置组名为空时创建按钮禁用"
+  },
+  "api": [
+    {
+      "id": "config-map-list",
+      "method": "GET",
+      "path": "/v1/config_map",
+      "query": "page=1&size=200&keyword=<配置组名关键字>",
+      "body": "",
+      "responseKeys": [
+        "data.items[].metadata.name",
+        "data.items[].metadata.namespace",
+        "data.items[].metadata.creationTimestamp",
+        "data.items[].data",
+        "data.total"
+      ],
+      "refreshAfter": "每 60 秒轮询；创建/删除/导入后 invalidate"
+    },
+    {
+      "id": "config-map-relations",
+      "method": "GET",
+      "path": "/v1/config_map/relationService",
+      "query": "name=<配置组名>",
+      "body": "",
+      "responseKeys": ["data[].configMapName", "data[].config[].serviceName", "data[].config[].mountPath"],
+      "refreshAfter": "展开配置组时查询"
+    },
+    {
+      "id": "config-group-create",
+      "method": "POST",
+      "path": "/v1/config_map",
+      "query": "",
+      "body": "{\"name\":\"<配置组名>\",\"namespace\":\"gaop-namespace\"}",
+      "responseKeys": ["code", "msg"],
+      "refreshAfter": "invalidate ['config-maps']"
+    },
+    {
+      "id": "config-file-save",
+      "method": "POST",
+      "path": "/v1/config_map/{group}/config",
+      "query": "",
+      "body": "{\"name\":\"<文件名>\",\"value\":\"<文件内容>\"}",
+      "responseKeys": ["code", "msg"],
+      "refreshAfter": "invalidate ['config-maps']"
+    },
+    {
+      "id": "config-file-delete",
+      "method": "DELETE",
+      "path": "/v1/config_map/{group}/config/{file}",
+      "query": "",
+      "body": "",
+      "responseKeys": ["code", "msg"],
+      "refreshAfter": "refetch ['config-maps'] 并回填当前配置组"
+    },
+    {
+      "id": "config-groups-delete",
+      "method": "DELETE",
+      "path": "/v1/config_map",
+      "query": "names=<配置组1,配置组2>",
+      "body": "",
+      "responseKeys": ["code", "msg"],
+      "refreshAfter": "invalidate ['config-maps']"
+    },
+    {
+      "id": "config-groups-export",
+      "method": "POST",
+      "path": "/v1/config_map/backup",
+      "query": "",
+      "body": "[\"<配置组名>\", ...]",
+      "responseKeys": ["备份 JSON 对象"],
+      "refreshAfter": "无"
+    },
+    {
+      "id": "config-groups-import",
+      "method": "POST",
+      "path": "/v1/config_map/import",
+      "query": "",
+      "body": "multipart/form-data：json=<配置文件>",
+      "responseKeys": ["code", "msg"],
+      "refreshAfter": "invalidate ['config-maps']"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/software-app-service-config.png",
+    "metrics": "evidence/metrics/software-app-service-config.json",
+    "capturedAt": "2026-11-22T13:39:50.593Z",
+    "sourceUrl": "http://172.16.209.170/gaop/software/application/service-config",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "工具栏按钮文案",
+      "localFile": "src/pages/software/ConfigGroupPage.tsx",
+      "status": "aligned",
+      "detail": "已按厂商改为「创建配置组 / 导出配置组 / 导入配置组 / 删除配置组」，导入仍保留隐藏 file input"
+    },
+    {
+      "item": "配置组分组卡片布局与 42px 组头",
+      "localFile": "src/pages/software/ConfigGroupPage.tsx",
+      "status": "aligned",
+      "detail": "勾选框 + 文件夹图标 + 名称 + 配置文件数量 + 创建时间 + 创建配置文件按钮 + 展开箭头"
+    },
+    {
+      "item": "展开后的文件卡片与关联服务",
+      "localFile": "src/pages/software/ConfigGroupPage.tsx",
+      "status": "aligned",
+      "detail": "文件名称、编辑/删除、关联服务数量、挂载路径，带时间线缩进装饰"
+    },
+    {
+      "item": "搜索过滤方式",
+      "localFile": "src/pages/software/ConfigGroupPage.tsx",
+      "status": "aligned",
+      "detail": "以 keyword 请求服务端过滤，placeholder 本地为「请输入配置名称搜索」"
+    },
+    {
+      "item": "新增配置组后的空态文案",
+      "localFile": "src/pages/software/ConfigGroupPage.tsx",
+      "status": "aligned",
+      "detail": "空态为「暂无配置」+「新增配置」按钮，展开后无文件为「暂无配置文件」，与页面 JSON states 描述一致（厂商未实测空态）"
+    }
+  ],
+  "notes": [
+    "metrics 中本页无 tables，分组卡片与行内按钮以 buttons 记录，规格按配置页而非表格页处理。",
+    "组头 42px 恰好对应 metrics 中三条配置组卡片按钮（gaop-mysql-init-script / paas-web-preview-conf / vip-daemon-config，各高 42px）。",
+    "组头右侧「创建配置文件」为 138×32 的描边按钮；另有下箭头触发同一创建动作。",
+    "展开配置组时额外请求 relationService，返回每个配置文件被哪些服务挂载及挂载路径。",
+    "配置文件弹窗内编码下拉仅影响本地读取，不随保存接口提交。"
+  ]
+}

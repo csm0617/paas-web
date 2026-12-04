@@ -1,0 +1,336 @@
+{
+  "id": "access-subroles",
+  "route": "/usermanage/subrole",
+  "env": "vendor",
+  "requestedUrl": "http://172.16.209.170/gaop/usermanage/subrole",
+  "capturedAt": "2026-11-25T15:34:17.353Z",
+  "httpStatus": 200,
+  "finalUrl": "http://172.16.209.170/gaop/usermanage/subrole",
+  "blockingModal": null,
+  "url": "http://172.16.209.170/gaop/usermanage/subrole",
+  "title": "子角色管理",
+  "heading": "",
+  "mainRect": {
+    "x": 200,
+    "y": 132,
+    "width": 1240,
+    "height": 768
+  },
+  "headerCount": 9,
+  "headers": [
+    {
+      "text": "",
+      "width": 32,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "序号",
+      "width": 80,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "子角色名",
+      "width": 120,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "唯一标识",
+      "width": 120,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "关联用户",
+      "width": 200,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "关联席位",
+      "width": 200,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "描述",
+      "width": 120,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "更新时间",
+      "width": 180,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "操作",
+      "width": 200,
+      "align": "center",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 198,
+      "colCount": 9,
+      "rowCount": 2,
+      "header": [
+        "",
+        "序号",
+        "子角色名",
+        "唯一标识",
+        "关联用户",
+        "关联席位",
+        "描述",
+        "更新时间",
+        "操作"
+      ]
+    }
+  ],
+  "tableCount": 1,
+  "tableTop": 198,
+  "rowCount": 2,
+  "empty": false,
+  "toolbarButtons": [
+    {
+      "text": "新增子角色",
+      "disabled": false,
+      "rect": {
+        "x": 220,
+        "y": 142,
+        "width": 124,
+        "height": 32
+      }
+    },
+    {
+      "text": "导入子角色",
+      "disabled": false,
+      "rect": {
+        "x": 349,
+        "y": 142,
+        "width": 124,
+        "height": 32
+      }
+    },
+    {
+      "text": "导出子角色",
+      "disabled": true,
+      "rect": {
+        "x": 478,
+        "y": 142,
+        "width": 124,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除角色",
+      "disabled": true,
+      "rect": {
+        "x": 607,
+        "y": 142,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "下载模板",
+      "disabled": false,
+      "rect": {
+        "x": 722,
+        "y": 142,
+        "width": 110,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "新增子角色",
+      "disabled": false,
+      "rect": {
+        "x": 220,
+        "y": 142,
+        "width": 124,
+        "height": 32
+      }
+    },
+    {
+      "text": "导入子角色",
+      "disabled": false,
+      "rect": {
+        "x": 349,
+        "y": 142,
+        "width": 124,
+        "height": 32
+      }
+    },
+    {
+      "text": "导出子角色",
+      "disabled": true,
+      "rect": {
+        "x": 478,
+        "y": 142,
+        "width": 124,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除角色",
+      "disabled": true,
+      "rect": {
+        "x": 607,
+        "y": 142,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "下载模板",
+      "disabled": false,
+      "rect": {
+        "x": 722,
+        "y": 142,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "编辑",
+      "disabled": false,
+      "rect": {
+        "x": 1260,
+        "y": 251,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1320,
+        "y": 251,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "编辑",
+      "disabled": false,
+      "rect": {
+        "x": 1260,
+        "y": 333.5,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1320,
+        "y": 333.5,
+        "width": 60,
+        "height": 32
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "text",
+      "placeholder": "请输入子角色名搜索",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "新增子角色导入子角色导出子角色删除角色下载模板 序号 子角色名 唯一标识 关联用户 关联席位 描述 更新时间 操作 1 测试子角色2 app_user_role2 添加用户 2026-11-22 20:57:01 编辑删除 2 测试子角色 app_user_role qa_ai_seat wangwu 添加用户 测试席位 2026-11-22 18:54:19 编辑删除 当前第 1 / 1 页",
+  "textLength": 168,
+  "menuItems": [
+    "用户管理",
+    "席位管理",
+    "子角色管理",
+    "行为审计"
+  ],
+  "dialogTests": [
+    {
+      "n": 1,
+      "buttonText": "新增子角色",
+      "opened": true,
+      "dialog": {
+        "kind": "ant-modal",
+        "title": "新增子角色",
+        "labels": [
+          "唯一标识",
+          "唯一标识",
+          "子角色名",
+          "子角色名",
+          "英文名称",
+          "英文名称",
+          "法文名称",
+          "法文名称",
+          "关联用户",
+          "关联用户",
+          "描述",
+          "描述"
+        ],
+        "placeholders": [],
+        "buttons": [
+          {
+            "text": "Close",
+            "disabled": false
+          },
+          {
+            "text": "取 消",
+            "disabled": false
+          },
+          {
+            "text": "确 定",
+            "disabled": false
+          }
+        ],
+        "text": "新增子角色 唯一标识 子角色名 英文名称 法文名称 关联用户 描述 取 消 确 定"
+      },
+      "closed": true
+    },
+    {
+      "n": 2,
+      "buttonText": "导入子角色",
+      "opened": true,
+      "dialog": {
+        "kind": "ant-modal",
+        "title": "导入子角色",
+        "labels": [
+          "是",
+          "否"
+        ],
+        "placeholders": [],
+        "buttons": [
+          {
+            "text": "Close",
+            "disabled": false
+          },
+          {
+            "text": "取 消",
+            "disabled": false
+          },
+          {
+            "text": "确 定",
+            "disabled": true
+          }
+        ],
+        "text": "导入子角色 单击或拖动文件到该区域以上传 导入的重复数据是否覆盖 是 否 取 消 确 定"
+      },
+      "closed": true
+    }
+  ],
+  "ok": true
+}

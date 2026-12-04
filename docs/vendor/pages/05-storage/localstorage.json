@@ -1,0 +1,148 @@
+{
+  "meta": {
+    "id": "storage-local",
+    "module": "05-storage",
+    "route": "/storage/localstorage",
+    "title": "本地存储",
+    "entry": "侧边菜单：存储管理 / 本地存储",
+    "status": "documented",
+    "breadcrumb": ["存储管理", "本地存储"]
+  },
+  "permissions": {
+    "visibleRoles": ["运维管理员"],
+    "rules": [
+      {
+        "target": "刷新",
+        "condition": "始终可见且可用（实测 disabled=false）；点击后重新请求存储列表",
+        "evidence": "evidence/metrics/storage-local.json"
+      },
+      {
+        "target": "搜索",
+        "condition": "始终可见；按服务名称等关键字前端过滤",
+        "evidence": "evidence/metrics/storage-local.json"
+      },
+      {
+        "target": "页面访问",
+        "condition": "本地仅校验登录态，未做席位级路由/按钮权限拦截；厂商角色差异未取证"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      { "id": "toolbar", "description": "顶部工具栏：左侧「刷新」按钮，右侧搜索框", "position": "top", "height": "56px" },
+      { "id": "table", "description": "本地存储列表：无勾选列、无固定列、6 列等宽铺满、底部分页", "position": "center", "height": "auto" },
+      { "id": "pager", "description": "右下角分页：首页 / 上一页 / 当前第 N / M 页 / 下一页 / 末页", "position": "bottom", "height": "44px" }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "表头 6 列宽度合计 1222px，与可视宽一致（scrollWidth=clientWidth=1222），无横向滚动、无固定列；总结 5 条数据、1 页。"
+  },
+  "toolbar": [
+    {
+      "id": "search",
+      "label": "请输入服务名称搜索",
+      "kind": "search",
+      "icon": "search",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "前端过滤列表（本地匹配 serviceName、hostPath、mountPath、storageType）"
+    },
+    {
+      "id": "refresh",
+      "label": "刷新",
+      "kind": "button",
+      "icon": "refresh-cw",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "重新请求 GET /cloud/volumes 并刷新列表"
+    }
+  ],
+  "tables": [
+    {
+      "id": "main",
+      "selectable": false,
+      "pageSize": 10,
+      "rowHeight": 55,
+      "headerHeight": 30,
+      "emptyText": "暂无数据",
+      "pagination": "当前第 1 / 1 页（底部右侧，含首页/上一页/下一页/末页）",
+      "columns": [
+        { "key": "service", "title": "服务", "width": 181.3, "align": "center", "fixed": "none", "renderer": "text", "format": "serviceName；空值显示 --" },
+        { "key": "type", "title": "类型", "width": 181.3, "align": "center", "fixed": "none", "renderer": "text", "format": "storageType，如 hostPath；空值显示 --" },
+        { "key": "node", "title": "存储节点", "width": 182.5, "align": "center", "fixed": "none", "renderer": "text", "format": "storageIP 数组以「, 」拼接；无节点时显示 --" },
+        { "key": "hostPath", "title": "宿主机目录", "width": 247.8, "align": "center", "fixed": "none", "renderer": "text", "format": "hostPath；空值显示 --" },
+        { "key": "mountPath", "title": "容器挂载目录", "width": 247.8, "align": "center", "fixed": "none", "renderer": "text", "format": "mountPath；空值显示 --" },
+        { "key": "created", "title": "创建时间", "width": 181.3, "align": "center", "fixed": "none", "renderer": "dateTime", "format": "YYYY-MM-DD HH:mm:ss" }
+      ]
+    }
+  ],
+  "rowActions": [],
+  "dialogs": [],
+  "states": {
+    "loading": "表格区域显示骨架屏（每列随机宽度占位条）；刷新时按钮显示 loading",
+    "empty": "无数据时表格下方显示「暂无数据」空态",
+    "error": "接口失败时 toast 提示错误信息，保留当前搜索词",
+    "disabled": "无禁用按钮；刷新进行中时刷新按钮呈现 loading"
+  },
+  "api": [
+    {
+      "id": "volume-list",
+      "method": "GET",
+      "path": "/cloud/volumes",
+      "query": "",
+      "body": "",
+      "responseKeys": ["[].name", "[].serviceName", "[].storageType", "[].storageIP[]", "[].hostPath", "[].mountPath", "[].createTime"],
+      "refreshAfter": "查询接口（60 秒轮询；点击刷新时立即重查）"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/storage-local.png",
+    "metrics": "evidence/metrics/storage-local.json",
+    "capturedAt": "2026-11-22T13:40:28.732Z",
+    "sourceUrl": "http://172.16.209.170/gaop/storage/localstorage",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "列宽",
+      "localFile": "src/pages/storage/StoragePage.tsx",
+      "status": "aligned",
+      "detail": "厂商实测 181.3 / 181.3 / 182.5 / 247.8 / 247.8 / 181.3；本地已按同宽设置 6 列并全部居中对齐，未启用 fixed。"
+    },
+    {
+      "item": "搜索框",
+      "localFile": "src/pages/storage/StoragePage.tsx",
+      "status": "aligned",
+      "detail": "占位文案一致（请输入服务名称搜索）；本地输入框宽已对齐为 349px。"
+    },
+    {
+      "item": "搜索匹配范围",
+      "localFile": "src/pages/storage/StoragePage.tsx",
+      "status": "aligned",
+      "detail": "本地搜索范围已收窄为仅匹配服务名称（serviceName），与占位「请输入服务名称搜索」一致。"
+    },
+    {
+      "item": "刷新",
+      "localFile": "src/pages/storage/StoragePage.tsx",
+      "status": "aligned",
+      "detail": "按钮均位于工具栏，点击重新请求列表；本地刷新按钮带 loading 状态。"
+    },
+    {
+      "item": "列表接口",
+      "localFile": "src/pages/storage/StoragePage.tsx",
+      "status": "unknown",
+      "detail": "本地 GET /cloud/volumes 并 60 秒轮询；厂商实际接口未在 metrics 中体现。"
+    },
+    {
+      "item": "行高与分页",
+      "localFile": "src/pages/storage/StoragePage.tsx",
+      "status": "unknown",
+      "detail": "实测行高 55px、当前第 1/1 页；本地 DataTable 未显式设置行高，分页为前端分页。"
+    }
+  ],
+  "notes": [
+    "页面标题：本地存储；metrics 表头与表体拆为两个 table，规格已合并。",
+    "实测 5 条数据：gaop-be、gaop-mysql、test-nginx、test2、test3，类型均为 hostPath。",
+    "列表为只读，无行操作与弹窗；存储节点列在单节点时显示一个 IP，多节点时以逗号拼接。",
+    "列宽、对齐严格取自 metrics；本地实现差异见 knownDeltas。"
+  ]
+}

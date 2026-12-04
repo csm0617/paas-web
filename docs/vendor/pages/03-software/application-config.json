@@ -1,0 +1,1253 @@
+{
+  "meta": {
+    "id": "software-app-config",
+    "module": "03-software",
+    "route": "/software/application/config",
+    "title": "应用配置 / 应用",
+    "entry": "侧边菜单：应用管理 / 应用配置 / 应用",
+    "status": "documented",
+    "breadcrumb": [
+      "应用管理",
+      "应用配置 / 应用"
+    ]
+  },
+  "permissions": {
+    "visibleRoles": [
+      "运维管理员"
+    ],
+    "rules": [
+      {
+        "target": "行内「访问」按钮",
+        "condition": "框架为 CS 时始终可用；BS 应用需 routerKey 非空且 web=1 才可用，否则置灰"
+      },
+      {
+        "target": "「更多」菜单内「应用下载」",
+        "condition": "仅 framework=BS 时显示；需应用已关联服务且能解析镜像地址"
+      },
+      {
+        "target": "「更多」菜单内「开启权限校验 / 关闭权限校验」",
+        "condition": "仅 framework=BS 时显示；releaseStatus=1 时显示「开启权限校验」，否则显示「关闭权限校验」"
+      },
+      {
+        "target": "关联席位列「添加席位」按钮",
+        "condition": "始终显示，已有席位时仍保留并可继续追加"
+      },
+      {
+        "target": "搜索框",
+        "condition": "本地按应用名称/标识过滤，不触发请求"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      {
+        "id": "toolbar",
+        "description": "顶部工具栏：左侧 5 个操作按钮，右侧应用名搜索框",
+        "position": "top",
+        "height": "56px"
+      },
+      {
+        "id": "table",
+        "description": "应用列表：可展开查看关联服务、左右固定列、横向滚动、底部分页",
+        "position": "center",
+        "height": "auto"
+      },
+      {
+        "id": "pager",
+        "description": "右下角分页：首页 / 上一页 / 当前第 N / M 页 / 下一页 / 末页",
+        "position": "bottom",
+        "height": "44px"
+      }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "视口 1440×800。表格总宽约 1538px，可视宽 1222px，出现横向滚动；操作列 sticky 固定右侧。展开行内嵌「包含的服务」子表，含服务名称/服务标识/状态/镜像/版本更新时间/授权状态/操作 7 列。"
+  },
+  "toolbar": [
+    {
+      "id": "search",
+      "label": "请输入应用名搜索",
+      "kind": "search",
+      "icon": "search",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "按应用名称/标识本地过滤列表"
+    },
+    {
+      "id": "create",
+      "label": "新增应用",
+      "kind": "button",
+      "icon": "plus",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "打开「新增应用」弹窗",
+      "dialog": "app-create"
+    },
+    {
+      "id": "import",
+      "label": "导入应用",
+      "kind": "button",
+      "icon": "upload",
+      "enabledWhen": "始终可用；导入中禁用",
+      "visibleWhen": "始终可见",
+      "action": "打开「导入应用」弹窗",
+      "dialog": "app-import"
+    },
+    {
+      "id": "export",
+      "label": "导出应用",
+      "kind": "button",
+      "icon": "download",
+      "enabledWhen": "始终可用；导出中禁用",
+      "visibleWhen": "始终可见",
+      "action": "打开「选择应用」导出弹窗",
+      "dialog": "app-export"
+    },
+    {
+      "id": "min-set",
+      "label": "运行最小集",
+      "kind": "button",
+      "icon": "list",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "打开「运行最小集」右侧抽屉，勾选需启动的应用",
+      "dialog": "min-set"
+    },
+    {
+      "id": "view-toggle",
+      "label": "切换显示",
+      "kind": "button",
+      "icon": "layout-grid",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "在表格视图与卡片视图之间切换，并收起已展开行"
+    }
+  ],
+  "tables": [
+    {
+      "id": "main",
+      "selectable": false,
+      "pageSize": 10,
+      "rowHeight": 88,
+      "headerHeight": 30,
+      "emptyText": "没有匹配的应用",
+      "pagination": "当前第 1 / 1 页（首页/上一页/下一页/末页，单页时四键禁用）",
+      "columns": [
+        {
+          "key": "expand",
+          "title": "展开",
+          "width": 48,
+          "align": "center",
+          "fixed": "left",
+          "renderer": "custom",
+          "format": "展开/收起图标（SquareChevronRight / SquareChevronDown）"
+        },
+        {
+          "key": "index",
+          "title": "序号",
+          "width": 80,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "number",
+          "format": "(当前页-1)×10+行号，从 1 递增"
+        },
+        {
+          "key": "name",
+          "title": "名称",
+          "width": 200,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text"
+        },
+        {
+          "key": "key",
+          "title": "标识",
+          "width": 200,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "表头可点击切换 key 排序（升/降），排序时高亮 #4aa3f0"
+        },
+        {
+          "key": "seats",
+          "title": "关联席位",
+          "width": 200,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "tagList",
+          "persistentAction": "添加席位",
+          "format": "最多展示 2 个蓝色席位标签，超出显示 ...；标签下方常驻「+ 添加席位」按钮"
+        },
+        {
+          "key": "updatedAt",
+          "title": "更新时间",
+          "width": 180,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "dateTime",
+          "format": "YYYY-MM-DD HH:mm:ss；空值显示空字符串"
+        },
+        {
+          "key": "desc",
+          "title": "描述",
+          "width": 150,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "最大宽 130px 单行截断"
+        },
+        {
+          "key": "pinned",
+          "title": "置顶",
+          "width": 80,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "tag",
+          "format": "orderTop=true 显示「已置顶」标签，否则为空"
+        },
+        {
+          "key": "createdAt",
+          "title": "创建时间",
+          "width": 180,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "dateTime",
+          "format": "YYYY-MM-DD HH:mm:ss；表头可点击切换 createdAt 排序"
+        },
+        {
+          "key": "actions",
+          "title": "操作",
+          "width": 220,
+          "align": "center",
+          "fixed": "right",
+          "renderer": "buttonGroup",
+          "format": "访问（蓝）+ 配置（蓝）+ 更多（下拉）"
+        }
+      ]
+    }
+  ],
+  "rowActions": [
+    {
+      "id": "access",
+      "label": "访问",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "framework=CS，或 routerKey 非空且 web=1",
+      "action": "新窗口打开 http://{platformHost}{routerKey}"
+    },
+    {
+      "id": "config",
+      "label": "配置",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用",
+      "action": "打开「应用配置」抽屉并加载应用详情与关联服务",
+      "dialog": "app-config"
+    },
+    {
+      "id": "download",
+      "label": "应用下载",
+      "visibleWhen": "「更多」菜单内，仅 framework=BS",
+      "enabledWhen": "应用已关联服务且镜像地址可解析",
+      "action": "GET /v1/image/download?name=&tag=&token=，通过隐藏 iframe 触发镜像下载"
+    },
+    {
+      "id": "pin",
+      "label": "应用置顶 / 取消置顶",
+      "visibleWhen": "「更多」菜单内，始终可见",
+      "enabledWhen": "始终可用",
+      "action": "PUT /v1/software/order/{1|0}，body {softwareIds:[id]}"
+    },
+    {
+      "id": "release",
+      "label": "开启权限校验 / 关闭权限校验",
+      "visibleWhen": "「更多」菜单内，仅 framework=BS",
+      "enabledWhen": "始终可用",
+      "action": "POST /v1/software/release，body {type:1|0,list:[id]}"
+    },
+    {
+      "id": "delete",
+      "label": "删除",
+      "visibleWhen": "「更多」菜单内，始终可见",
+      "enabledWhen": "始终可用",
+      "action": "确认后 DELETE /v1/software/{id}",
+      "confirm": "删除后该软件将从应用门户中移除，关联的席位授权也将失效。此操作不可撤销。"
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "app-create",
+      "title": "新增应用",
+      "width": 800,
+      "titleAlign": "left",
+      "headerStyle": "",
+      "fields": [
+        {
+          "key": "name",
+          "label": "应用名称",
+          "type": "input",
+          "required": true,
+          "default": "",
+          "placeholder": "请输入应用名称",
+          "optionsSource": "",
+          "validation": "去空格后非空",
+          "disabledWhen": ""
+        },
+        {
+          "key": "nameUs",
+          "label": "英文名称",
+          "type": "input",
+          "required": false,
+          "default": "",
+          "placeholder": "",
+          "optionsSource": "",
+          "validation": "",
+          "disabledWhen": ""
+        },
+        {
+          "key": "nameFr",
+          "label": "法文名称",
+          "type": "input",
+          "required": false,
+          "default": "",
+          "placeholder": "",
+          "optionsSource": "",
+          "validation": "",
+          "disabledWhen": ""
+        },
+        {
+          "key": "framework",
+          "label": "应用类型",
+          "type": "radio",
+          "required": true,
+          "default": "BS",
+          "placeholder": "",
+          "optionsSource": "仅「容器化应用（B/S）」，新增时固定选中不可切换",
+          "validation": "",
+          "disabledWhen": "新增时锁定为 BS"
+        },
+        {
+          "key": "key",
+          "label": "应用标识",
+          "type": "input",
+          "required": true,
+          "default": "",
+          "placeholder": "",
+          "optionsSource": "",
+          "validation": "去空格后非空",
+          "disabledWhen": ""
+        },
+        {
+          "key": "roleListKey",
+          "label": "关联席位",
+          "type": "multiSelect",
+          "required": false,
+          "default": "[]",
+          "placeholder": "请选择席位",
+          "optionsSource": "GET /v1/role?page=1&size=300，过滤 type=2（门户角色）",
+          "validation": "",
+          "disabledWhen": ""
+        },
+        {
+          "key": "desc",
+          "label": "应用描述",
+          "type": "textarea",
+          "required": false,
+          "default": "",
+          "placeholder": "",
+          "optionsSource": "",
+          "validation": "",
+          "disabledWhen": ""
+        },
+        {
+          "key": "screenShotList",
+          "label": "应用截图",
+          "type": "image",
+          "required": false,
+          "default": "[]",
+          "placeholder": "上传图片（png/jpeg，可多选）",
+          "optionsSource": "图片转 base64",
+          "validation": "仅接受 png/jpeg",
+          "disabledWhen": ""
+        },
+        {
+          "key": "icon",
+          "label": "应用图标",
+          "type": "image",
+          "required": false,
+          "default": "",
+          "placeholder": "上传图片（png/jpeg，单张）",
+          "optionsSource": "图片转 base64",
+          "validation": "仅接受 png/jpeg；可移除",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "/v1/software",
+        "body": "{\"name\":\"<应用名>\",\"nameUs\":\"<英文名>\",\"nameFr\":\"<法文名>\",\"key\":\"<应用标识>\",\"type\":\"BS\",\"framework\":\"BS\",\"desc\":\"<描述>\",\"routerKey\":\"\",\"location\":\"local\",\"icon\":\"<base64 或空>\",\"screenShotList\":[\"<base64>\"],\"roleListKey\":[\"<席位key>\"]}",
+        "successToast": "软件已创建",
+        "refreshAfter": "invalidate ['software']"
+      },
+      "evidence": ""
+    },
+    {
+      "id": "app-config",
+      "title": "应用配置 {name}",
+      "width": 760,
+      "titleAlign": "left",
+      "headerStyle": "",
+      "fields": [
+        {
+          "key": "name",
+          "label": "应用名称",
+          "type": "input",
+          "required": true,
+          "default": "<应用名>",
+          "placeholder": "",
+          "optionsSource": "",
+          "validation": "非空",
+          "disabledWhen": "非编辑态只读，点击「修改」后进入编辑"
+        },
+        {
+          "key": "nameUs",
+          "label": "英文名称",
+          "type": "input",
+          "required": false,
+          "default": "<英文名>",
+          "placeholder": "",
+          "optionsSource": "",
+          "validation": "",
+          "disabledWhen": "非编辑态只读"
+        },
+        {
+          "key": "nameFr",
+          "label": "法文名称",
+          "type": "input",
+          "required": false,
+          "default": "<法文名>",
+          "placeholder": "",
+          "optionsSource": "",
+          "validation": "",
+          "disabledWhen": "非编辑态只读"
+        },
+        {
+          "key": "key",
+          "label": "应用标识",
+          "type": "input",
+          "required": true,
+          "default": "<应用标识>",
+          "placeholder": "",
+          "optionsSource": "",
+          "validation": "非空",
+          "disabledWhen": "非编辑态只读"
+        },
+        {
+          "key": "type",
+          "label": "应用类型",
+          "type": "select",
+          "required": true,
+          "default": "BS",
+          "placeholder": "",
+          "optionsSource": "BS=容器化应用（B/S）；CS=客户端应用（C/S）",
+          "validation": "",
+          "disabledWhen": ""
+        },
+        {
+          "key": "seats",
+          "label": "关联席位",
+          "type": "input",
+          "required": false,
+          "default": "",
+          "placeholder": "未关联席位",
+          "optionsSource": "只读展示 detail.roleNameList 或 roleList",
+          "validation": "",
+          "disabledWhen": "只读；点击「修改」跳转新增关联席位弹窗"
+        },
+        {
+          "key": "desc",
+          "label": "应用描述",
+          "type": "textarea",
+          "required": false,
+          "default": "",
+          "placeholder": "",
+          "optionsSource": "",
+          "validation": "",
+          "disabledWhen": "非编辑态只读"
+        },
+        {
+          "key": "screenShotList",
+          "label": "应用截图",
+          "type": "image",
+          "required": false,
+          "default": "[]",
+          "placeholder": "修改截图",
+          "optionsSource": "png/jpeg 多选",
+          "validation": "",
+          "disabledWhen": ""
+        },
+        {
+          "key": "icon",
+          "label": "应用图标",
+          "type": "image",
+          "required": false,
+          "default": "",
+          "placeholder": "修改图标",
+          "optionsSource": "png/jpeg 单选",
+          "validation": "",
+          "disabledWhen": ""
+        },
+        {
+          "key": "running",
+          "label": "一键启停",
+          "type": "switch",
+          "required": false,
+          "default": "false",
+          "placeholder": "",
+          "optionsSource": "详情 status=RUNNING 或 releaseStatus=1 视为运行中",
+          "validation": "",
+          "disabledWhen": "无编辑目标或请求中"
+        },
+        {
+          "key": "routerKey",
+          "label": "url",
+          "type": "input",
+          "required": false,
+          "default": "",
+          "placeholder": "",
+          "optionsSource": "",
+          "validation": "",
+          "disabledWhen": "非编辑态只读"
+        }
+      ],
+      "submit": {
+        "method": "PUT",
+        "path": "/v1/software/{id}",
+        "body": "{\"name\":\"<应用名>\",\"nameUs\":\"<英文名>\",\"nameFr\":\"<法文名>\",\"key\":\"<应用标识>\",\"type\":\"BS|CS\",\"framework\":\"BS|CS\",\"desc\":\"<描述>\",\"routerKey\":\"<访问路径>\",\"location\":\"local\",\"icon\":\"<base64>\"}；图标/截图有变更时另调 update_icon、update_screenshot",
+        "successToast": "修改已保存 / 软件信息已更新",
+        "refreshAfter": "invalidate ['software'] 与 ['software-detail', id]"
+      },
+      "evidence": ""
+    },
+    {
+      "id": "add-seat",
+      "title": "新增关联席位",
+      "width": 600,
+      "titleAlign": "left",
+      "headerStyle": "",
+      "fields": [
+        {
+          "key": "roleKeys",
+          "label": "关联席位",
+          "type": "multiSelect",
+          "required": false,
+          "default": "[]",
+          "placeholder": "请选择席位",
+          "optionsSource": "GET /v1/role/switchRole?type=1&size=300",
+          "validation": "提交时整体覆盖为已选 key 数组",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "PUT",
+        "path": "/v1/software/softwareRelateRole",
+        "body": "query: softwareId=<应用id>；body: [\"<席位key>\", ...]",
+        "successToast": "席位关联已更新",
+        "refreshAfter": "invalidate ['software']"
+      },
+      "evidence": ""
+    },
+    {
+      "id": "relate-service",
+      "title": "选择关联服务",
+      "width": 360,
+      "titleAlign": "left",
+      "headerStyle": "",
+      "fields": [
+        {
+          "key": "serviceNames",
+          "label": "服务",
+          "type": "multiSelect",
+          "required": false,
+          "default": "[]",
+          "placeholder": "请选择服务",
+          "optionsSource": "GET /v1/service?page=1&size=100",
+          "validation": "差集计算新增/移除，无变化时直接关闭",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "新增：/v1/software/{id}/relate_service；移除：DELETE /v1/software/{id}/relate_service",
+        "body": "{\"list\":[\"<服务标识>\"]}",
+        "successToast": "关联服务已更新",
+        "refreshAfter": "invalidate ['software-detail']、['software-relation-services']、['software']"
+      },
+      "evidence": ""
+    },
+    {
+      "id": "mapping-path",
+      "title": "服务端口映射路径",
+      "width": 300,
+      "titleAlign": "left",
+      "headerStyle": "",
+      "fields": [
+        {
+          "key": "port",
+          "label": "端口",
+          "type": "select",
+          "required": true,
+          "default": "服务首个端口",
+          "placeholder": "请选择端口",
+          "optionsSource": "servicePortsOf(service)",
+          "validation": "必选",
+          "disabledWhen": ""
+        },
+        {
+          "key": "path",
+          "label": "路径",
+          "type": "input",
+          "required": true,
+          "default": "{服务标识}-{端口}",
+          "placeholder": "",
+          "optionsSource": "",
+          "validation": "去空格后非空",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "PUT",
+        "path": "/v1/software/{softwareId}/service/{serviceName}",
+        "body": "query: path=<路径>&port=<端口>；body: {}",
+        "successToast": "入口设置已更新",
+        "refreshAfter": "invalidate ['software-gateway-map']、['software-gateway']"
+      },
+      "evidence": ""
+    },
+    {
+      "id": "app-import",
+      "title": "导入应用",
+      "width": 560,
+      "titleAlign": "left",
+      "headerStyle": "",
+      "fields": [
+        {
+          "key": "file",
+          "label": "应用备份文件",
+          "type": "file",
+          "required": true,
+          "default": "",
+          "placeholder": "点击或拖拽文件到该区域上传",
+          "optionsSource": ".zip / .tar / .gz / .json",
+          "validation": "必选；类型不符提示「不支持的文件类型」",
+          "disabledWhen": "导入中禁用"
+        },
+        {
+          "key": "replaceDatabase",
+          "label": "是否执行初始化 SQL",
+          "type": "checkbox",
+          "required": false,
+          "default": "false",
+          "placeholder": "",
+          "optionsSource": "",
+          "validation": "",
+          "disabledWhen": ""
+        },
+        {
+          "key": "replaceConfigmap",
+          "label": "是否覆盖配置文件",
+          "type": "checkbox",
+          "required": false,
+          "default": "false",
+          "placeholder": "",
+          "optionsSource": "",
+          "validation": "",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "/v3/software/import",
+        "body": "multipart/form-data：file=<备份文件>、replaceDatabase=<true|false>、replaceConfigmap=<true|false>；随后轮询 GET /v3/software/import/status?taskId=",
+        "successToast": "应用导入完成",
+        "refreshAfter": "invalidate ['software']"
+      },
+      "evidence": ""
+    },
+    {
+      "id": "app-export",
+      "title": "选择应用",
+      "width": 560,
+      "titleAlign": "left",
+      "headerStyle": "",
+      "fields": [
+        {
+          "key": "mode",
+          "label": "导出方式",
+          "type": "select",
+          "required": true,
+          "default": "2",
+          "placeholder": "",
+          "optionsSource": "1=旧方式；2=新方式",
+          "validation": "",
+          "disabledWhen": ""
+        },
+        {
+          "key": "scope",
+          "label": "导出范围",
+          "type": "radio",
+          "required": true,
+          "default": "1",
+          "placeholder": "",
+          "optionsSource": "1=全部导出；2=部分导出",
+          "validation": "部分导出时至少勾选 1 个应用",
+          "disabledWhen": ""
+        },
+        {
+          "key": "ids",
+          "label": "应用列表",
+          "type": "checkbox",
+          "required": false,
+          "default": "[]",
+          "placeholder": "",
+          "optionsSource": "当前应用清单",
+          "validation": "scope=2 时必选",
+          "disabledWhen": "scope=1 时隐藏"
+        }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "旧方式：/v1/software/backup（可选 existConfigmap、exportConfigmap）；新方式：/v3/software/backup + GET /v3/software/backup/status?taskId + GET /v3/software/backup/download?taskId",
+        "body": "[\"<应用id>\", ...]（全部导出传空数组）",
+        "successToast": "导出完成（旧方式：备份文件已开始下载；新方式：压缩包已开始下载）",
+        "refreshAfter": "无"
+      },
+      "evidence": ""
+    },
+    {
+      "id": "min-set",
+      "title": "运行最小集",
+      "width": 720,
+      "titleAlign": "left",
+      "headerStyle": "",
+      "fields": [
+        {
+          "key": "softwareIds",
+          "label": "应用清单",
+          "type": "checkbox",
+          "required": false,
+          "default": "按 /settings 已保存状态回填",
+          "placeholder": "",
+          "optionsSource": "GET /settings，取 key=minSoftware 的配置",
+          "validation": "仅勾选的应用会被启动，未勾选的应用将被停止",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "保存：/settings/setMinSoftware；执行：/settings/execute",
+        "body": "{\"list\":\"{\\\"<softwareId>\\\":true|false}\"}",
+        "successToast": "保存成功 / 应用正在重启，最小运行集将在数秒内生效",
+        "refreshAfter": "执行后 invalidate ['software']"
+      },
+      "evidence": ""
+    }
+  ],
+  "states": {
+    "loading": "列表区域显示「正在读取应用清单」骨架（5 行）；详情抽屉另显示详情加载态",
+    "empty": "无匹配数据时显示 EmptyState「没有匹配的应用」，附「新建应用」按钮；抽屉内关联服务为空显示「该应用暂未关联服务」",
+    "error": "接口失败 toast 提示「保存失败 / 删除失败 / 导入应用出现了错误 / 导出失败」等，保留筛选与表单内容",
+    "disabled": "访问按钮在 BS 且无 routerKey 或 web!=1 时置灰；导出确定按钮在部分导出且未选应用时置灰；导入确定按钮未选文件时置灰；分页按钮单页时置灰"
+  },
+  "api": [
+    {
+      "id": "software-list",
+      "method": "GET",
+      "path": "/v1/software",
+      "query": "page=1&size=100&order=orderTop&sort=desc",
+      "body": "",
+      "responseKeys": [
+        "data.list[].id",
+        "data.list[].name",
+        "data.list[].key",
+        "data.list[].type",
+        "data.list[].framework",
+        "data.list[].desc",
+        "data.list[].routerKey",
+        "data.list[].web",
+        "data.list[].icon",
+        "data.list[].releaseStatus",
+        "data.list[].orderTop",
+        "data.list[].createdAt",
+        "data.list[].updatedAt",
+        "data.list[].version",
+        "data.list[].roleList[]",
+        "data.list[].relationServiceName[]",
+        "data.total"
+      ],
+      "refreshAfter": "查询接口；新增/编辑/删除/置顶/授权后 invalidate"
+    },
+    {
+      "id": "software-detail",
+      "method": "GET",
+      "path": "/v1/software/{id}",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "data.id",
+        "data.name",
+        "data.nameUs",
+        "data.nameFr",
+        "data.key",
+        "data.type",
+        "data.desc",
+        "data.routerKey",
+        "data.icon",
+        "data.screenShotList",
+        "data.roleNameList[]",
+        "data.status",
+        "data.serviceList[]"
+      ],
+      "refreshAfter": "打开配置抽屉时查询；保存后 invalidate"
+    },
+    {
+      "id": "software-create",
+      "method": "POST",
+      "path": "/v1/software",
+      "query": "",
+      "body": "见 app-create.submit.body",
+      "responseKeys": [
+        "code",
+        "msg",
+        "data.id"
+      ],
+      "refreshAfter": "invalidate ['software']"
+    },
+    {
+      "id": "software-update",
+      "method": "PUT",
+      "path": "/v1/software/{id}",
+      "query": "",
+      "body": "见 app-config.submit.body",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['software'] 与 ['software-detail', id]"
+    },
+    {
+      "id": "software-delete",
+      "method": "DELETE",
+      "path": "/v1/software/{id}",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['software']"
+    },
+    {
+      "id": "software-release",
+      "method": "POST",
+      "path": "/v1/software/release",
+      "query": "",
+      "body": "{\"type\":<1|0>,\"list\":[\"<softwareId>\"]}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['software']"
+    },
+    {
+      "id": "software-order",
+      "method": "PUT",
+      "path": "/v1/software/order/{1|0}",
+      "query": "",
+      "body": "{\"softwareIds\":[\"<softwareId>\"]}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['software']"
+    },
+    {
+      "id": "software-start-stop",
+      "method": "GET",
+      "path": "/v1/software/{id}/{start|stop}",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['software-detail', id] 与 ['software']"
+    },
+    {
+      "id": "software-icon",
+      "method": "PUT",
+      "path": "/v1/software/update_icon",
+      "query": "softwareId=<id>",
+      "body": "{\"icon\":\"<base64>\"}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['software']"
+    },
+    {
+      "id": "software-screenshot",
+      "method": "PUT",
+      "path": "/v1/software/update_screenshot",
+      "query": "softwareId=<id>",
+      "body": "{\"screenShotList\":[\"<base64>\"]}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['software']"
+    },
+    {
+      "id": "software-relate-role",
+      "method": "PUT",
+      "path": "/v1/software/softwareRelateRole",
+      "query": "softwareId=<id>",
+      "body": "[\"<席位key>\", ...]",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['software']"
+    },
+    {
+      "id": "software-relate-service-add",
+      "method": "POST",
+      "path": "/v1/software/{id}/relate_service",
+      "query": "",
+      "body": "{\"list\":[\"<服务标识>\"]}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['software-detail']、['software-relation-services']、['software']"
+    },
+    {
+      "id": "software-relate-service-remove",
+      "method": "DELETE",
+      "path": "/v1/software/{id}/relate_service",
+      "query": "",
+      "body": "{\"list\":[\"<服务标识>\"]}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['software-detail']、['software-relation-services']、['software']"
+    },
+    {
+      "id": "software-service-entry",
+      "method": "POST",
+      "path": "/v1/software/{id}/service_entry",
+      "query": "type=<0|1>&port=<端口>&serviceId=<服务标识>",
+      "body": "{}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['software-gateway-map']、['software-gateway']"
+    },
+    {
+      "id": "software-service-mapping",
+      "method": "PUT",
+      "path": "/v1/software/{softwareId}/service/{serviceName}",
+      "query": "path=<路径>&port=<端口>",
+      "body": "{}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['software-gateway-map']、['software-gateway']"
+    },
+    {
+      "id": "software-gateway",
+      "method": "GET",
+      "path": "/v1/software/gateway",
+      "query": "page=1&size=100（应用授权抽屉不带分页）",
+      "body": "",
+      "responseKeys": [
+        "data.list[].softwareKey",
+        "data.list[].softwareName",
+        "data.list[].serviceId",
+        "data.list[].serviceLabel",
+        "data.list[].port",
+        "data.list[].servicePortId",
+        "data.list[].path",
+        "data.list[].fullPath",
+        "data.list[].allow",
+        "data.list[].web"
+      ],
+      "refreshAfter": "打开配置抽屉/授权抽屉时查询"
+    },
+    {
+      "id": "seat-options",
+      "method": "GET",
+      "path": "/v1/role/switchRole",
+      "query": "type=1&size=300",
+      "body": "",
+      "responseKeys": [
+        "data.list[].id",
+        "data.list[].key",
+        "data.list[].name"
+      ],
+      "refreshAfter": "打开席位弹窗时查询"
+    },
+    {
+      "id": "create-role-options",
+      "method": "GET",
+      "path": "/v1/role",
+      "query": "page=1&size=300",
+      "body": "",
+      "responseKeys": [
+        "data.list[].id",
+        "data.list[].key",
+        "data.list[].name",
+        "data.list[].type"
+      ],
+      "refreshAfter": "打开新增应用弹窗时查询"
+    },
+    {
+      "id": "service-list",
+      "method": "GET",
+      "path": "/v1/service",
+      "query": "page=1&size=100",
+      "body": "",
+      "responseKeys": [
+        "data.services[].nameUs",
+        "data.services[].nameFr",
+        "data.services[].deployment",
+        "data.services[].service",
+        "data.services[].serviceAuth",
+        "data.total"
+      ],
+      "refreshAfter": "打开选择关联服务弹窗时查询"
+    },
+    {
+      "id": "service-event",
+      "method": "GET",
+      "path": "/v1/service/event",
+      "query": "name=<服务标识>",
+      "body": "",
+      "responseKeys": [
+        "data[].reason",
+        "data[].message",
+        "data[].lastTimestamp",
+        "data[].type"
+      ],
+      "refreshAfter": "打开服务事件弹窗时查询"
+    },
+    {
+      "id": "service-restart-info",
+      "method": "GET",
+      "path": "/v1/service/restartInfo",
+      "query": "serviceName=<服务名称>",
+      "body": "",
+      "responseKeys": [
+        "data[].podName",
+        "data[].createTime",
+        "data[].restartCount"
+      ],
+      "refreshAfter": "打开重启记录弹窗时查询"
+    },
+    {
+      "id": "software-import",
+      "method": "POST",
+      "path": "/v3/software/import",
+      "query": "",
+      "body": "multipart/form-data：file、replaceDatabase、replaceConfigmap",
+      "responseKeys": [
+        "data.taskId"
+      ],
+      "refreshAfter": "导入状态为 finished 后 invalidate ['software']"
+    },
+    {
+      "id": "software-import-status",
+      "method": "GET",
+      "path": "/v3/software/import/status",
+      "query": "taskId=<任务id>",
+      "body": "",
+      "responseKeys": [
+        "data.status",
+        "data.current",
+        "data.total",
+        "data.message"
+      ],
+      "refreshAfter": "每 2 秒轮询，最长 600 次"
+    },
+    {
+      "id": "software-backup-old",
+      "method": "POST",
+      "path": "/v1/software/backup",
+      "query": "",
+      "body": "[\"<应用id>\", ...]",
+      "responseKeys": [
+        "备份 JSON 对象"
+      ],
+      "refreshAfter": "无"
+    },
+    {
+      "id": "software-exist-configmap",
+      "method": "POST",
+      "path": "/v1/software/existConfigmap",
+      "query": "",
+      "body": "{\"type\":\"software\",\"key\":[\"<应用id>\"]}",
+      "responseKeys": [
+        "data（布尔）"
+      ],
+      "refreshAfter": "无"
+    },
+    {
+      "id": "software-export-configmap",
+      "method": "POST",
+      "path": "/v1/software/exportConfigmap",
+      "query": "",
+      "body": "{\"type\":\"software\",\"key\":[\"<应用id>\"]}",
+      "responseKeys": [
+        "配置 JSON 对象"
+      ],
+      "refreshAfter": "无"
+    },
+    {
+      "id": "software-backup-v3",
+      "method": "POST",
+      "path": "/v3/software/backup",
+      "query": "",
+      "body": "[\"<应用id>\", ...]",
+      "responseKeys": [
+        "data.taskId"
+      ],
+      "refreshAfter": "无"
+    },
+    {
+      "id": "software-backup-status",
+      "method": "GET",
+      "path": "/v3/software/backup/status",
+      "query": "taskId=<任务id>",
+      "body": "",
+      "responseKeys": [
+        "data.status",
+        "data.current",
+        "data.total",
+        "data.message"
+      ],
+      "refreshAfter": "每 2 秒轮询，最长 600 次"
+    },
+    {
+      "id": "software-backup-download",
+      "method": "GET",
+      "path": "/v3/software/backup/download",
+      "query": "taskId=<任务id>",
+      "body": "",
+      "responseKeys": [
+        "二进制 zip 流"
+      ],
+      "refreshAfter": "无"
+    },
+    {
+      "id": "software-image-download",
+      "method": "GET",
+      "path": "/v1/image/download",
+      "query": "name=<镜像路径>&tag=<版本>&token=<登录token>",
+      "body": "",
+      "responseKeys": [
+        "二进制镜像流"
+      ],
+      "refreshAfter": "无"
+    },
+    {
+      "id": "settings",
+      "method": "GET",
+      "path": "/settings",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "data[].key",
+        "data[].val"
+      ],
+      "refreshAfter": "打开运行最小集时查询"
+    },
+    {
+      "id": "min-software-save",
+      "method": "POST",
+      "path": "/settings/setMinSoftware",
+      "query": "",
+      "body": "{\"list\":\"{\\\"<softwareId>\\\":true|false}\"}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "无（仅保存配置）"
+    },
+    {
+      "id": "min-software-execute",
+      "method": "POST",
+      "path": "/settings/execute",
+      "query": "",
+      "body": "{\"list\":\"{\\\"<softwareId>\\\":true|false}\"}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['software']"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/software-app-config.png",
+    "metrics": "evidence/metrics/software-app-config.json",
+    "capturedAt": "2026-11-22T13:39:28.792Z",
+    "sourceUrl": "http://172.16.209.170/gaop/software/application/config",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "列表列顺序、列宽、操作列右固定",
+      "localFile": "src/pages/software/SoftwareList.tsx",
+      "status": "aligned",
+      "detail": "48/80/200/200/200/180/150/80/180/220，操作列 sticky right；行高 64px，展开后内嵌服务子表"
+    },
+    {
+      "item": "工具栏 5 个操作按钮",
+      "localFile": "src/pages/software/SoftwareList.tsx",
+      "status": "aligned",
+      "detail": "新增应用/导入应用/导出应用/运行最小集/切换显示，按钮顺序与文案一致"
+    },
+    {
+      "item": "应用图标与截图上传",
+      "localFile": "src/pages/software/SoftwareList.tsx",
+      "status": "aligned",
+      "detail": "均转 base64；编辑保存后按差异额外调用 update_icon / update_screenshot"
+    },
+    {
+      "item": "「应用授权与网关放通」抽屉",
+      "localFile": "src/pages/software/SoftwareList.tsx",
+      "status": "unknown",
+      "detail": "本地已实现 govOpen 抽屉（应用授权/网关放通两个页签），但 vendor 列表页未暴露明显入口，触发位置待确认"
+    },
+    {
+      "item": "行内「更多」菜单文案",
+      "localFile": "src/pages/software/SoftwareList.tsx",
+      "status": "aligned",
+      "detail": "表格行内「更多」已为 应用下载 / 应用置顶(取消置顶) / 开启(关闭)权限校验 / 删除 四项，与厂商一致；卡片视图多出的「打开入口」已移除，保留的「编辑应用」「配置席位」分别对应厂商 app-config / add-seat 弹窗，均有接口支撑"
+    },
+    {
+      "item": "搜索框占位文案",
+      "localFile": "src/pages/software/SoftwareList.tsx",
+      "status": "aligned",
+      "detail": "已由「请输入应用名称/标识搜索」改为「请输入应用名搜索」，与厂商实测一致"
+    }
+  ],
+  "notes": [
+    "metrics 表头尾部的空白列（宽 8px、position=sticky）为滚动占位，未计入列定义。",
+    "metrics 中「标识」表头背景为 rgb(29,87,158)，是排序激活态高亮，不是固定列样式。",
+    "行高 88px 由「席位标签 + 添加席位按钮」两行内容撑开；展开行内容另起一行。",
+    "本地表格行高 64px，略低于厂商 88px，复刻时以厂商实测为准。",
+    "保存应用后，图标与截图变更走独立接口；新增应用时统一放在 POST /v1/software 的 body 中。",
+    "配置抽屉底部的「包含的服务」子表支持新增关联服务、批量删除、单行删除与映射路径编辑。",
+    "应用授权与网关放通抽屉含激活码激活、软件识别码生成/复制、取消授权，以及网关端口放通/阻断。"
+  ]
+}

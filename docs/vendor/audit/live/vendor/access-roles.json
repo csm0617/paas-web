@@ -1,0 +1,359 @@
+{
+  "id": "access-roles",
+  "route": "/usermanage/role",
+  "env": "vendor",
+  "requestedUrl": "http://172.16.209.170/gaop/usermanage/role",
+  "capturedAt": "2026-11-25T15:34:08.507Z",
+  "httpStatus": 200,
+  "finalUrl": "http://172.16.209.170/gaop/usermanage/role",
+  "blockingModal": null,
+  "url": "http://172.16.209.170/gaop/usermanage/role",
+  "title": "席位管理",
+  "heading": "",
+  "mainRect": {
+    "x": 200,
+    "y": 132,
+    "width": 1240,
+    "height": 768
+  },
+  "headerCount": 11,
+  "headers": [
+    {
+      "text": "",
+      "width": 32,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "序号",
+      "width": 80,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "席位名称",
+      "width": 200,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "唯一标识",
+      "width": 106.9,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "关联应用",
+      "width": 202,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "关联子角色",
+      "width": 202,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "更新时间",
+      "width": 180,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "已登录用户",
+      "width": 120,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "席位描述",
+      "width": 160,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "操作",
+      "width": 200,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "",
+      "width": 8,
+      "align": "center",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 174,
+      "colCount": 11,
+      "rowCount": 0,
+      "header": [
+        "",
+        "序号",
+        "席位名称",
+        "唯一标识",
+        "关联应用",
+        "关联子角色",
+        "更新时间",
+        "已登录用户",
+        "席位描述",
+        "操作",
+        ""
+      ]
+    },
+    {
+      "index": 1,
+      "top": 204,
+      "colCount": 10,
+      "rowCount": 2,
+      "header": []
+    }
+  ],
+  "tableCount": 2,
+  "tableTop": 174,
+  "rowCount": 2,
+  "empty": false,
+  "toolbarButtons": [
+    {
+      "text": "新增席位",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "导入席位",
+      "disabled": false,
+      "rect": {
+        "x": 325,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "导出席位",
+      "disabled": true,
+      "rect": {
+        "x": 440,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "下载模板",
+      "disabled": false,
+      "rect": {
+        "x": 555,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除席位",
+      "disabled": true,
+      "rect": {
+        "x": 670,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "新增席位",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "导入席位",
+      "disabled": false,
+      "rect": {
+        "x": 325,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "导出席位",
+      "disabled": true,
+      "rect": {
+        "x": 440,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "下载模板",
+      "disabled": false,
+      "rect": {
+        "x": 555,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除席位",
+      "disabled": true,
+      "rect": {
+        "x": 670,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "配置",
+      "disabled": false,
+      "rect": {
+        "x": 1280,
+        "y": 235.5,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1340,
+        "y": 235.5,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "配置",
+      "disabled": false,
+      "rect": {
+        "x": 1280,
+        "y": 329.5,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1340,
+        "y": 329.5,
+        "width": 60,
+        "height": 32
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "text",
+      "placeholder": "请输入席位名搜索",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "新增席位导入席位导出席位下载模板删除席位 序号 席位名称 唯一标识 关联应用 关联子角色 更新时间 已登录用户 席位描述 操作 1 测试席位2 ceshixiwei2 test2 添加应用 添加子角色 2026-11-22 20:56:34 0 配置删除 2 测试席位 ceshixiwei paas test2 添加应用 测试子角色 添加子角色 2026-11-22 18:53:27 0 配置删除 当前第 1 / 1 页",
+  "textLength": 176,
+  "menuItems": [
+    "用户管理",
+    "席位管理",
+    "子角色管理",
+    "行为审计"
+  ],
+  "dialogTests": [
+    {
+      "n": 1,
+      "buttonText": "新增席位",
+      "opened": true,
+      "dialog": {
+        "kind": "ant-modal",
+        "title": "新增席位",
+        "labels": [
+          "席位名称",
+          "席位名称",
+          "英文名称",
+          "英文名称",
+          "法文名称",
+          "法文名称",
+          "唯一标识",
+          "唯一标识",
+          "关联子角色",
+          "关联子角色",
+          "关联应用",
+          "关联应用",
+          "席位描述",
+          "席位描述"
+        ],
+        "placeholders": [],
+        "buttons": [
+          {
+            "text": "Close",
+            "disabled": false
+          },
+          {
+            "text": "取 消",
+            "disabled": false
+          },
+          {
+            "text": "确 定",
+            "disabled": false
+          }
+        ],
+        "text": "新增席位 席位名称 英文名称 法文名称 唯一标识 关联子角色 关联应用 席位描述 取 消确 定"
+      },
+      "closed": true
+    },
+    {
+      "n": 2,
+      "buttonText": "导入席位",
+      "opened": true,
+      "dialog": {
+        "kind": "ant-modal",
+        "title": "导入席位",
+        "labels": [
+          "是",
+          "否"
+        ],
+        "placeholders": [],
+        "buttons": [
+          {
+            "text": "Close",
+            "disabled": false
+          },
+          {
+            "text": "取 消",
+            "disabled": false
+          },
+          {
+            "text": "确 定",
+            "disabled": true
+          }
+        ],
+        "text": "导入席位 单击或拖动文件到该区域以上传 导入的重复数据是否覆盖 是 否 取 消 确 定"
+      },
+      "closed": true
+    }
+  ],
+  "ok": true
+}

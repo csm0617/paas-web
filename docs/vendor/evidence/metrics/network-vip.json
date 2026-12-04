@@ -1,0 +1,147 @@
+{
+  "url": "http://172.16.209.170/gaop/netmanager/vipmanage",
+  "route": "/netmanager/vipmanage",
+  "pageId": "network-vip",
+  "title": "虚拟IP",
+  "capturedAt": "2026-11-22T13:40:25.648Z",
+  "viewport": {
+    "width": 1440,
+    "height": 800
+  },
+  "menu": [
+    "服务发现",
+    "虚拟IP"
+  ],
+  "tabs": [],
+  "tables": [
+    {
+      "index": 0,
+      "header": [
+        {
+          "text": "序号",
+          "x": 210,
+          "y": 174,
+          "width": 222.2,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "虚拟IP",
+          "x": 432.2,
+          "y": 174,
+          "width": 333.3,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "绑定网卡",
+          "x": 765.4,
+          "y": 174,
+          "width": 333.3,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "操作",
+          "x": 1098.7,
+          "y": 174,
+          "width": 333.3,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "",
+          "x": 1432,
+          "y": 174,
+          "width": 8,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        }
+      ],
+      "headerHeight": 30,
+      "rowHeight": 0,
+      "rowCount": 0,
+      "scroll": {
+        "className": "ant-table ant-table-empty ant-table-layout-fixed ant-table-fixed-header ant-table-scroll-horizontal",
+        "scrollWidth": 1230,
+        "clientWidth": 1230
+      },
+      "sampleRows": []
+    },
+    {
+      "index": 1,
+      "header": [],
+      "headerHeight": 0,
+      "rowHeight": 167,
+      "rowCount": 2,
+      "scroll": {
+        "className": "ant-table-body",
+        "scrollWidth": 1222,
+        "clientWidth": 1222
+      },
+      "sampleRows": [
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "暂无数据"
+        ]
+      ]
+    }
+  ],
+  "buttons": [
+    {
+      "text": "新增虚拟IP",
+      "disabled": false,
+      "x": 210,
+      "y": 132,
+      "width": 122.3,
+      "height": 32,
+      "align": "center",
+      "position": "relative",
+      "zIndex": "auto",
+      "bg": "rgb(23, 125, 220)",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    }
+  ],
+  "inputs": [],
+  "modals": [],
+  "canvases": [],
+  "pagination": "",
+  "pageText": "微服务公共平台 训练模式 admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 服务发现 虚拟IP 新增虚拟IP 序号 虚拟IP 绑定网卡 操作 暂无数据"
+}

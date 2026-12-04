@@ -1,0 +1,99 @@
+{
+  "id": "network-vip",
+  "route": "/netmanager/vipmanage",
+  "env": "local",
+  "requestedUrl": "http://localhost:5173/netmanager/vipmanage",
+  "capturedAt": "2026-11-25T15:30:42.485Z",
+  "httpStatus": 200,
+  "finalUrl": "http://localhost:5173/netmanager/vipmanage",
+  "blockingModal": null,
+  "url": "http://localhost:5173/netmanager/vipmanage",
+  "title": "MSOP · 机动微服务运行框架",
+  "heading": "",
+  "mainRect": {
+    "x": 210,
+    "y": 132,
+    "width": 1230,
+    "height": 768
+  },
+  "headerCount": 4,
+  "headers": [
+    {
+      "text": "序号",
+      "width": 142.7,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "虚拟IP",
+      "width": 402.3,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "绑定网卡",
+      "width": 402.3,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "操作",
+      "width": 282.8,
+      "align": "center",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 169,
+      "colCount": 4,
+      "rowCount": 0,
+      "header": [
+        "序号",
+        "虚拟IP",
+        "绑定网卡",
+        "操作"
+      ]
+    }
+  ],
+  "tableCount": 1,
+  "tableTop": 169,
+  "rowCount": 0,
+  "empty": true,
+  "toolbarButtons": [
+    {
+      "text": "新增虚拟IP",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 117.3,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "新增虚拟IP",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 117.3,
+        "height": 32
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [],
+  "modals": [],
+  "pageText": "新增虚拟IP 序号 虚拟IP 绑定网卡 操作 暂无数据",
+  "textLength": 22,
+  "menuItems": [
+    "服务发现",
+    "虚拟IP"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

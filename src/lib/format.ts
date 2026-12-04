@@ -26,7 +26,7 @@ export function formatDate(value?: number | string | null, withTime = true): str
   const pad = (n: number) => String(n).padStart(2, '0')
   const base = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
   if (!withTime) return base
-  return `${base} ${pad(date.getHours())}:${pad(date.getMinutes())}`
+  return `${base} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`
 }
 
 export function relativeTime(value?: number | string | null): string {

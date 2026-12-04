@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Activity, Plus } from 'lucide-react'
+import { Plus } from 'lucide-react'
 import { useMemo, useState, type ReactNode } from 'react'
 import { api, errorMessage } from '@/lib/api'
 import { formatDate } from '@/lib/format'
@@ -53,20 +53,22 @@ function isDisabled(item: HpaItem) {
   return (item.spec?.scaleTargetRef?.name || '').includes('-disabled')
 }
 
-function thresholdLines(item: HpaItem) {
+function thresholdText(item: HpaItem) {
   const metrics = item.spec?.metrics ?? []
   const current =
     ((item.status?.currentMetrics as
       | Array<{ resource?: { name?: string; current?: { averageUtilization?: number } } }>
       | undefined) ?? [])
-  return metrics.map((metric) => {
-    const name = metric.resource?.name
-    const value = current.find((entry) => entry.resource?.name === name)?.resource?.current
-      ?.averageUtilization
-    const label = name === 'memory' ? '内存' : 'CPU'
-    const target = metric.resource?.target?.averageUtilization
-    return `${label}: ${value != null ? `${value}%` : '--'} / ${target != null ? `${target}%` : '--'}`
-  })
+  return metrics
+    .map((metric) => {
+      const name = metric.resource?.name
+      const value = current.find((entry) => entry.resource?.name === name)?.resource?.current
+        ?.averageUtilization
+      const target = metric.resource?.target?.averageUtilization
+      const label = name === 'memory' ? '内存:' : 'CPU：'
+      return `${label}${value != null ? `${value}%` : '--'} / ${target != null ? `${target}%` : '--'}`
+    })
+    .join('\n')
 }
 
 function PolicyField({
@@ -252,19 +254,21 @@ export default function AutoscalePage() {
     {
       key: 'index',
       header: '序号',
-      width: 80,
+      width: 93,
       align: 'center',
       cell: (_row, index) => <span className="text-[14px] text-ink">{index + 1}</span>,
     },
     {
       key: 'name',
       header: '策略名称',
+      width: 140,
       align: 'center',
       cell: (row) => <span className="text-[14px] text-ink">{row.metadata?.name || '—'}</span>,
     },
     {
       key: 'target',
       header: '服务标识',
+      width: 140,
       align: 'center',
       cell: (row) => (
         <span className="text-[14px] text-ink">
@@ -275,6 +279,7 @@ export default function AutoscalePage() {
     {
       key: 'enabled',
       header: '开启状态',
+      width: 140,
       align: 'center',
       cell: (row) =>
         isDisabled(row) ? (
@@ -286,15 +291,12 @@ export default function AutoscalePage() {
     {
       key: 'threshold',
       header: '阈值',
+      width: 140,
       align: 'center',
       cell: (row) => {
-        const lines = thresholdLines(row)
-        return lines.length ? (
-          <div className="leading-[1.6] text-[14px] text-ink-3">
-            {lines.map((line) => (
-              <div key={line}>{line}</div>
-            ))}
-          </div>
+        const text = thresholdText(row)
+        return text ? (
+          <div className="whitespace-pre-line text-[14px] leading-[20px] text-ink-3">{text}</div>
         ) : (
           <span className="text-[14px] text-mute">—</span>
         )
@@ -303,6 +305,7 @@ export default function AutoscalePage() {
     {
       key: 'min',
       header: '最小实例数',
+      width: 140,
       align: 'center',
       cell: (row) => (
         <span className="num text-[14px] text-ink">{Math.round(row.spec?.minReplicas ?? 0)}</span>
@@ -311,6 +314,7 @@ export default function AutoscalePage() {
     {
       key: 'max',
       header: '最大实例数',
+      width: 140,
       align: 'center',
       cell: (row) => (
         <span className="num text-[14px] text-ink">{Math.round(row.spec?.maxReplicas ?? 0)}</span>
@@ -319,7 +323,7 @@ export default function AutoscalePage() {
     {
       key: 'actions',
       header: '操作',
-      width: 250,
+      width: 291,
       align: 'center',
       headerAlign: 'center',
       cell: (row) => (
@@ -373,22 +377,19 @@ export default function AutoscalePage() {
         </Button>
       </PageToolbar>
 
-      <Panel kicker="HORIZONTAL POD AUTOSCALER" title="策略清单" bodyClassName="p-0">
+      <Panel title="策略清单" bodyClassName="p-0">
         <DataTable
           columns={columns}
           rows={items}
           rowKey={(row) => row.metadata?.name || targetOf(row)}
           loading={hpaQuery.isLoading}
-          pageSize={12}
-          rowHeight={77}
+          pageSize={10}
+          rowHeight={99}
+          scrollBodyHeight="auto"
           emptyTitle="暂无伸缩策略"
           emptyDescription="为关键服务创建基于 CPU 的伸缩策略，以应对流量波峰。"
         />
       </Panel>
-
-      <div className="mono mt-3 flex items-center gap-2 text-[12px] tracking-wider text-mute">
-        <Activity size={10} /> 依赖 metrics-server 提供容器 CPU 指标；指标缺失时水平伸缩不会触发。
-      </div>
 
       <Modal
         open={createOpen}
@@ -400,7 +401,7 @@ export default function AutoscalePage() {
         titleAlign="center"
         headerClassName="h-[30px] border-b-0 bg-[#28538f] px-2.5 py-0"
         bodyClassName="px-6 py-5"
-        width={560}
+        width={500}
         footer={
           <div className="flex w-full items-center justify-center gap-3">
             <Button size="sm" onClick={() => setCreateOpen(false)}>
@@ -418,28 +419,32 @@ export default function AutoscalePage() {
         }
       >
         <div className="space-y-3">
-          <PolicyField label="策略名称" required>
-            <input
-              className="field"
-              value={form.name}
-              onChange={(event) => setForm({ ...form, name: event.target.value })}
-            />
-          </PolicyField>
-          <PolicyField label="服务标识" required>
-            <Select
-              searchable
-              className="w-full"
-              placeholder="输入服务标识或关键字搜索"
-              value={form.service}
-              options={[
-                ...deploymentOptions.map((name) => ({ value: name, label: name })),
-                ...(form.service && !deploymentOptions.includes(form.service)
-                  ? [{ value: form.service, label: form.service }]
-                  : []),
-              ]}
-              onChange={(value) => setForm({ ...form, service: value })}
-            />
-          </PolicyField>
+          {!editing && (
+            <>
+              <PolicyField label="策略名称" required>
+                <input
+                  className="field"
+                  value={form.name}
+                  onChange={(event) => setForm({ ...form, name: event.target.value })}
+                />
+              </PolicyField>
+              <PolicyField label="服务标识" required>
+                <Select
+                  searchable
+                  className="w-full"
+                  placeholder="输入服务标识或关键字搜索"
+                  value={form.service}
+                  options={[
+                    ...deploymentOptions.map((name) => ({ value: name, label: name })),
+                    ...(form.service && !deploymentOptions.includes(form.service)
+                      ? [{ value: form.service, label: form.service }]
+                      : []),
+                  ]}
+                  onChange={(value) => setForm({ ...form, service: value })}
+                />
+              </PolicyField>
+            </>
+          )}
           <PolicyField label="最小实例数" required>
             <input
               className="field"
@@ -559,6 +564,7 @@ export default function AutoscalePage() {
           </Button>
         }
       >
+        <div className="mb-2 text-[12px] text-ink-3">事件列表</div>
         <div className="max-h-[520px] space-y-2 overflow-y-auto">
           {(eventsQuery.data?.items ?? []).map((event, index) => (
             <div key={index} className="border border-line px-3 py-2">

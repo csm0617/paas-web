@@ -2,23 +2,45 @@ import * as Dialog from '@radix-ui/react-dialog'
 import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
+  ArrowLeftRight,
   ArrowRight,
+  BarChart3,
+  BellRing,
+  BookOpen,
   Boxes,
+  Car,
   ChevronDown,
   ChevronRight,
-  Command,
+  ChevronsLeft,
+  ChevronsRight,
+  ClipboardList,
+  Cloud,
+  CloudUpload,
+  Compass,
   Database,
+  FileArchive,
+  FileText,
+  GitFork,
   Grid2X2,
   HardDrive,
-  HelpCircle,
+  Inbox,
+  Languages,
   Layers,
+  List,
   LogOut,
   Menu,
   Monitor,
+  Moon,
   Network,
+  Rocket,
+  RotateCcw,
   Search,
+  Settings,
+  Sun,
   Settings2,
   ShieldCheck,
+  Tag,
+  Trash2,
   UserRound,
   Users,
   Wrench,
@@ -26,15 +48,23 @@ import {
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import { motion } from 'motion/react'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { api, errorMessage } from '@/lib/api'
 import { cn } from '@/lib/utils'
-import { findNav, flatNav, navigation } from '@/navigation'
+import { useTheme } from '@/stores/theme'
+import { findNav, flatNav, navigation, type NavItem } from '@/navigation'
 import { useAuthStore } from '@/stores/auth'
 import { toast } from '@/stores/toast'
-import type { UserInfo } from '@/types'
-import { Button, Field, IconButton, Modal, StatusDot, ToastHost, useConfirm } from '@/components/ui'
+import type { ImageProject, UserInfo } from '@/types'
+import { Button, Field, Modal, ToastHost, useConfirm } from '@/components/ui'
+import {
+  LanguageModal,
+  ModeSwitchModal,
+  SettingsModal,
+  UnifiedAuthModal,
+} from '@/components/settings/PlatformSettings'
 
 /* ------------------------------------------------------------------ */
 /* Module icons                                                        */
@@ -79,7 +109,7 @@ function ProfileModal({ open, onOpenChange }: { open: boolean; onOpenChange: (op
 
   const mutation = useMutation({
     mutationFn: () => {
-      const subRoleList = (detail as (UserInfo & { subRoles?: Array<{ key?: string }> }) | undefined)?.subRoles ?? []
+      const subRoleList = detail?.subRoles ?? []
       return api.put(`/v1/user/${user?.id}`, {
         username: user?.username,
         nickname: form.nickname.trim() || null,
@@ -89,7 +119,9 @@ function ProfileModal({ open, onOpenChange }: { open: boolean; onOpenChange: (op
         status: 1,
         avatar: detail?.avatar ?? null,
         roleListKey: (detail?.belongRole ?? []).map((item) => item.key).filter(Boolean),
-        userListKey: subRoleList.map((item) => item.key).filter(Boolean),
+        userListKey: subRoleList
+          .map((item) => (typeof item === 'string' ? item : item.name || ''))
+          .filter(Boolean),
         ...(form.password ? { password: form.password } : {}),
       })
     },
@@ -192,10 +224,14 @@ function PlatformHeader({
 }) {
   const navigate = useNavigate()
   const user = useAuthStore((state) => state.user)
-  const role = useAuthStore((state) => state.role)
   const clear = useAuthStore((state) => state.clear)
   const confirm = useConfirm()
+  const { mode: themeMode, toggle: toggleTheme } = useTheme()
   const [profileOpen, setProfileOpen] = useState(false)
+  const [settingsOpen, setSettingsOpen] = useState(false)
+  const [authOpen, setAuthOpen] = useState(false)
+  const [modeOpen, setModeOpen] = useState(false)
+  const [langOpen, setLangOpen] = useState(false)
   const modeQuery = useQuery({
     queryKey: ['mode-current'],
     queryFn: () => api.get<{ mode?: string; modeName?: string; type?: number }>('/v1/mode/current'),
@@ -221,104 +257,108 @@ function PlatformHeader({
   }
 
   return (
-    <header className="relative z-30 flex h-11 flex-none items-center justify-center border-b border-[#12314d] bg-[#0b1c2d] px-4">
+    <header className="relative z-30 flex h-10 flex-none items-center justify-center border-b border-line bg-paper-2 px-4">
       <button
-        className="absolute left-3 flex h-7 w-7 items-center justify-center rounded border border-[#24405a] text-ink-3 lg:hidden"
+        className="absolute left-3 flex h-7 w-7 items-center justify-center rounded border border-line-strong text-ink-3 lg:hidden"
         onClick={onOpenMenu}
         aria-label="打开菜单"
       >
         <Menu size={14} />
       </button>
 
-      <span className="select-none truncate text-[16px] font-semibold tracking-[0.08em] text-[#eaf4ff]">
+      <span className="select-none truncate text-[15px] font-semibold tracking-[0.06em] text-ink">
         微服务公共平台
       </span>
 
-      <div className="absolute right-3 flex items-center gap-3">
+      <div className="absolute right-3 flex items-center gap-2">
+        <button
+          type="button"
+          onClick={toggleTheme}
+          aria-label={themeMode === 'dark' ? '切换到浅色' : '切换到深色'}
+          title={themeMode === 'dark' ? '切换到浅色' : '切换到深色'}
+          className="flex h-7 w-7 items-center justify-center rounded text-ink-3 transition-colors hover:bg-hover hover:text-ink"
+        >
+          {themeMode === 'dark' ? <Sun size={16} /> : <Moon size={16} />}
+        </button>
         {modeQuery.data?.modeName && (
-          <span className="hidden text-[14px] text-[#52a8ff] sm:block">{modeQuery.data.modeName}</span>
+          <span className="hidden text-[13px] text-signal sm:block">{modeQuery.data.modeName}</span>
         )}
         <button
-          onClick={onOpenPalette}
-          aria-label="搜索功能"
-          className="hidden h-7 w-7 items-center justify-center rounded text-[#7f9ab4] transition-colors hover:bg-white/5 hover:text-white sm:flex"
+          type="button"
+          onClick={() => setProfileOpen(true)}
+          className="text-[13px] text-ink-2 outline-none transition-colors hover:text-signal"
         >
-          <Search size={14} />
+          {user?.username || '未登录'}
         </button>
+
         <DropdownMenu.Root>
           <DropdownMenu.Trigger asChild>
-            <button className="flex h-7 items-center gap-1.5 rounded px-1 text-[14px] text-[#c8d8e8] outline-none transition-colors hover:text-white">
-              <span>{user?.nickname || user?.username || '未登录'}</span>
-              <ChevronDown size={11} className="text-[#7f9ab4]" />
+            <button
+              aria-label="平台设置"
+              className="flex h-7 w-7 items-center justify-center rounded text-ink-3 outline-none transition-colors hover:bg-hover hover:text-ink data-[state=open]:bg-hover data-[state=open]:text-ink"
+            >
+              <Settings size={17} />
             </button>
           </DropdownMenu.Trigger>
           <DropdownMenu.Portal>
             <DropdownMenu.Content
               align="end"
               sideOffset={6}
-              className="z-[75] w-[220px] rounded border border-line bg-paper-2 p-0 shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
+              className="z-[75] w-[104px] rounded border border-line bg-paper-2 py-1 shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
             >
-              <div className="border-b border-line px-3.5 py-3">
-                <div className="text-[14px] font-medium text-ink">{user?.nickname || user?.username}</div>
-                <div className="mt-1 text-[12px] text-mute">UID · {user?.id || '—'}</div>
-                <div className="mt-2 flex items-center gap-1.5">
-                  <StatusDot tone="ok" />
-                  <span className="text-[12px] text-ink-3">{role?.name || '未分配席位'}</span>
-                </div>
-              </div>
-              <div className="py-1">
-                <DropdownMenu.Item
-                  onSelect={() => navigate('/usermanage/role')}
-                  className="flex cursor-pointer items-center gap-2 px-3.5 py-2 text-[14px] text-ink-3 outline-none data-[highlighted]:bg-[#16304a] data-[highlighted]:text-white"
-                >
-                  <ShieldCheck size={13} /> 席位与角色
-                </DropdownMenu.Item>
-                <DropdownMenu.Item
-                  onSelect={() => setProfileOpen(true)}
-                  className="flex cursor-pointer items-center gap-2 px-3.5 py-2 text-[14px] text-ink-3 outline-none data-[highlighted]:bg-[#16304a] data-[highlighted]:text-white"
-                >
-                  <UserRound size={13} /> 个人设置
-                </DropdownMenu.Item>
-                <DropdownMenu.Item
-                  onSelect={onOpenQuickStart}
-                  className="flex cursor-pointer items-center gap-2 px-3.5 py-2 text-[14px] text-ink-3 outline-none data-[highlighted]:bg-[#16304a] data-[highlighted]:text-white"
-                >
-                  <HelpCircle size={13} /> 快速开始
-                </DropdownMenu.Item>
-                <DropdownMenu.Item
-                  onSelect={() => navigate('/usermanage/settingGlobal')}
-                  className="flex cursor-pointer items-center gap-2 px-3.5 py-2 text-[14px] text-ink-3 outline-none data-[highlighted]:bg-[#16304a] data-[highlighted]:text-white"
-                >
-                  <Settings2 size={13} /> 全局设置
-                </DropdownMenu.Item>
-                <DropdownMenu.Item
-                  onSelect={() => navigate('/setting/version')}
-                  className="flex cursor-pointer items-center gap-2 px-3.5 py-2 text-[14px] text-ink-3 outline-none data-[highlighted]:bg-[#16304a] data-[highlighted]:text-white"
-                >
-                  <Command size={13} /> 平台版本与授权
-                </DropdownMenu.Item>
-                <DropdownMenu.Item
-                  onSelect={logout}
-                  className="flex cursor-pointer items-center gap-2 px-3.5 py-2 text-[14px] text-danger outline-none data-[highlighted]:bg-[#3a1b22] data-[highlighted]:text-danger"
-                >
-                  <LogOut size={13} /> 退出登录
-                </DropdownMenu.Item>
-              </div>
+              <DropdownMenu.Item
+                onSelect={() => setSettingsOpen(true)}
+                className="flex cursor-pointer items-center gap-2 px-3 py-2 text-[13px] text-ink-3 outline-none data-[highlighted]:bg-hover data-[highlighted]:text-ink"
+              >
+                <Settings2 size={13} /> 设置
+              </DropdownMenu.Item>
+              <DropdownMenu.Item
+                onSelect={() => setAuthOpen(true)}
+                className="flex cursor-pointer items-center gap-2 px-3 py-2 text-[13px] text-ink-3 outline-none data-[highlighted]:bg-hover data-[highlighted]:text-ink"
+              >
+                <ShieldCheck size={13} /> 统一授权
+              </DropdownMenu.Item>
+              <DropdownMenu.Item
+                onSelect={() => navigate('/setting/version')}
+                className="flex cursor-pointer items-center gap-2 px-3 py-2 text-[13px] text-ink-3 outline-none data-[highlighted]:bg-hover data-[highlighted]:text-ink"
+              >
+                <Tag size={13} /> 平台版本
+              </DropdownMenu.Item>
+              <DropdownMenu.Item
+                onSelect={onOpenQuickStart}
+                className="flex cursor-pointer items-center gap-2 px-3 py-2 text-[13px] text-ink-3 outline-none data-[highlighted]:bg-hover data-[highlighted]:text-ink"
+              >
+                <Rocket size={13} /> 快速入门
+              </DropdownMenu.Item>
+              <DropdownMenu.Item
+                onSelect={() => setModeOpen(true)}
+                className="flex cursor-pointer items-center gap-2 px-3 py-2 text-[13px] text-ink-3 outline-none data-[highlighted]:bg-hover data-[highlighted]:text-ink"
+              >
+                <ArrowLeftRight size={13} /> 切换模式
+              </DropdownMenu.Item>
+              <DropdownMenu.Item
+                onSelect={() => setLangOpen(true)}
+                className="flex cursor-pointer items-center gap-2 px-3 py-2 text-[13px] text-ink-3 outline-none data-[highlighted]:bg-hover data-[highlighted]:text-ink"
+              >
+                <Languages size={13} /> 语言
+              </DropdownMenu.Item>
             </DropdownMenu.Content>
           </DropdownMenu.Portal>
         </DropdownMenu.Root>
-
-        <span className="h-4 w-px bg-[#24405a]" />
         <button
-          onClick={() => setProfileOpen(true)}
-          aria-label="平台设置"
-          className="flex h-7 w-7 items-center justify-center rounded text-[#4aa3f0] transition-colors hover:bg-white/5 hover:text-white"
+          onClick={logout}
+          aria-label="退出登录"
+          className="flex h-7 w-7 items-center justify-center rounded text-ink-3 transition-colors hover:bg-hover hover:text-ink"
         >
-          <Settings2 size={16} />
+          <LogOut size={17} />
         </button>
       </div>
 
       <ProfileModal open={profileOpen} onOpenChange={setProfileOpen} />
+      <SettingsModal open={settingsOpen} onOpenChange={setSettingsOpen} />
+      <UnifiedAuthModal open={authOpen} onOpenChange={setAuthOpen} />
+      <ModeSwitchModal open={modeOpen} onOpenChange={setModeOpen} />
+      <LanguageModal open={langOpen} onOpenChange={setLangOpen} />
     </header>
   )
 }
@@ -329,22 +369,23 @@ function PlatformHeader({
 function ModuleBar({ activeIndex }: { activeIndex: string }) {
   const navigate = useNavigate()
   return (
-    <nav className="scrollbar-thin flex flex-none items-stretch gap-1 overflow-x-auto border-b border-[#10293d] bg-[#0a1928] px-2 py-1.5">
+    <nav className="scrollbar-thin flex h-[87px] flex-none items-start gap-0 overflow-x-auto border-b border-line bg-nav px-[10px] pt-4">
       {navigation.map((group) => {
         const Icon = moduleIcons[group.index] ?? Monitor
         const active = activeIndex === group.index
+        const target = group.items.find((item) => !item.hidden) ?? group.items[0]
         return (
           <button
             key={group.index}
-            onClick={() => navigate(group.items[0].path)}
+            onClick={() => navigate(target.path)}
             className={cn(
-              'flex h-[46px] w-[88px] flex-none flex-col items-center justify-center gap-1 rounded-[3px] border text-[14px] transition-colors',
+              'flex h-[60px] w-[72px] flex-none flex-col items-center justify-center gap-1 rounded-[3px] border-0 text-[14px] transition-colors',
               active
-                ? 'border-[#2f7ec4] bg-[#15395b] text-white'
-                : 'border-transparent text-[#a9c1d8] hover:border-[#1e3d5a] hover:bg-[#10293f] hover:text-white',
+                ? 'bg-hover text-ink'
+                : 'text-ink-3 hover:bg-hover hover:text-ink',
             )}
           >
-            <Icon size={17} strokeWidth={1.7} className={active ? 'text-[#5cb3ff]' : 'text-[#4791d0]'} />
+            <Icon size={26} strokeWidth={1.5} className={active ? 'text-signal' : 'text-ink-3'} />
             <span className="truncate">{group.label}</span>
           </button>
         )
@@ -357,25 +398,168 @@ function ModuleBar({ activeIndex }: { activeIndex: string }) {
 /* Context sidebar                                                     */
 /* ------------------------------------------------------------------ */
 const navIcons: Record<string, LucideIcon> = {
+  // 全局概览
+  系统概览: Network,
+  资源统计: BarChart3,
+  驾驶舱: Car,
+  // 镜像管理
+  镜像构建: CloudUpload,
+  镜像仓库: FileArchive,
+  // 应用管理
   容器概览: Boxes,
   应用配置: Grid2X2,
-  工作负载: Layers,
+  工作负载: GitFork,
+  // 网络管理
+  服务发现: Cloud,
+  虚拟IP: Compass,
+  // 存储管理
+  本地存储: Inbox,
+  持久卷: Inbox,
+  持久卷申领: Inbox,
+  // 权限管理
+  用户管理: UserRound,
+  席位管理: BookOpen,
+  子角色管理: BookOpen,
+  行为审计: ClipboardList,
+  // 运维管理
+  状态监控: Monitor,
+  框架服务: Cloud,
+  平台备份还原: RotateCcw,
+  告警设置: Settings2,
+  告警记录: BellRing,
+  白名单: List,
+  // 数据库管理
+  数据库信息: Database,
+  数据库用户: UserRound,
+  SQL日志: FileText,
 }
 
 function Sidebar({
   groupIndex,
   onNavigate,
+  collapsed,
+  onToggleCollapse,
 }: {
   groupIndex: string
   onNavigate?: () => void
+  collapsed?: boolean
+  onToggleCollapse?: () => void
 }) {
   const location = useLocation()
   const navigate = useNavigate()
-  const clear = useAuthStore((state) => state.clear)
+  const user = useAuthStore((state) => state.user)
+  const role = useAuthStore((state) => state.role)
   const confirm = useConfirm()
+  // 登录接口不返回 belongUsers，退回用门户角色名判断
+  const isOpsAdmin =
+    user?.username !== 'admin' &&
+    ((user?.belongUsers ?? []).includes('运维管理员') || role?.name === '运维管理员')
   const group = navigation.find((item) => item.index === groupIndex) ?? navigation[0]
   const activeNav = findNav(location.pathname)
   const [closedGroups, setClosedGroups] = useState<Record<string, boolean>>({})
+  const queryClient = useQueryClient()
+  const [mirrorOpen, setMirrorOpen] = useState(true)
+  const [projectModal, setProjectModal] = useState(false)
+  const [projectName, setProjectName] = useState('')
+  // 侧栏收起时，悬停图标弹出的功能浮层
+  const [flyout, setFlyout] = useState<{
+    top: number
+    left: number
+    label: string
+    kind: 'nav' | 'mirror'
+    links: Array<{ label: string; path: string; active?: boolean; projectId?: number }>
+  } | null>(null)
+  const flyoutTimer = useRef<number | null>(null)
+
+  function cancelFlyoutClose() {
+    if (flyoutTimer.current !== null) {
+      window.clearTimeout(flyoutTimer.current)
+      flyoutTimer.current = null
+    }
+  }
+
+  function scheduleFlyoutClose() {
+    cancelFlyoutClose()
+    flyoutTimer.current = window.setTimeout(() => setFlyout(null), 120)
+  }
+
+  function openFlyout(el: HTMLElement, item: NavItem) {
+    if (!collapsed) return
+    cancelFlyoutClose()
+    const rect = el.getBoundingClientRect()
+    const aside = el.closest('aside')
+    const left = (aside?.getBoundingClientRect().right ?? rect.right) + 4
+    if (item.path === '/mirror/group') {
+      setFlyout({
+        top: rect.top,
+        left,
+        label: item.label,
+        kind: 'mirror',
+        links: projects.map((project) => ({
+          label: project.name,
+          path: `/mirror/group/${project.name}`,
+          active: location.pathname === `/mirror/group/${project.name}`,
+          projectId: project.project_id,
+        })),
+      })
+      return
+    }
+    setFlyout({
+      top: rect.top,
+      left,
+      label: item.label,
+      kind: 'nav',
+      links: (item.children ?? [])
+        .filter((child) => !child.hidden)
+        .map((child) => ({
+          label: child.label,
+          path: child.path,
+          active: location.pathname === child.path,
+        })),
+    })
+  }
+
+  useEffect(() => () => cancelFlyoutClose(), [])
+  useEffect(() => {
+    if (!collapsed) setFlyout(null)
+  }, [collapsed])
+
+  const projectsQuery = useQuery({
+    queryKey: ['image-projects'],
+    queryFn: () => api.get<{ list: ImageProject[]; total: number }>('/v1/image/projectList', { page: 1, size: 999 }),
+    enabled: groupIndex === '02',
+  })
+  const projects = projectsQuery.data?.list ?? []
+
+  const createProject = useMutation({
+    mutationFn: () => api.post('/v1/image/project', undefined, { name: projectName.trim() }),
+    onSuccess: () => {
+      toast.success('仓库组已创建')
+      setProjectModal(false)
+      setProjectName('')
+      queryClient.invalidateQueries({ queryKey: ['image-projects'] })
+    },
+    onError: (error) => toast.error('创建失败', errorMessage(error)),
+  })
+
+  const deleteProject = useMutation({
+    mutationFn: (projectId: number) => api.del('/v1/image/project', undefined, { projectId }),
+    onSuccess: () => {
+      toast.success('仓库组已删除')
+      queryClient.invalidateQueries({ queryKey: ['image-projects'] })
+    },
+    onError: (error) => toast.error('删除失败', errorMessage(error)),
+  })
+
+  async function removeProject(project: ImageProject) {
+    const ok = await confirm({
+      title: `删除仓库组「${project.name}」？`,
+      description: '删除前请确认组内镜像已迁移或不再使用，该操作不可恢复。',
+      danger: true,
+      confirmText: '删除',
+    })
+    if (ok) deleteProject.mutate(project.project_id)
+  }
 
   useEffect(() => {
     const parent = group.items.find((item) => item.children?.some((child) => child.path === activeNav?.path))
@@ -383,42 +567,104 @@ function Sidebar({
     setClosedGroups((prev) => (prev[parent.label] ? { ...prev, [parent.label]: false } : prev))
   }, [activeNav?.path, group.items])
 
-  async function logout() {
-    const ok = await confirm({
-      title: '退出当前会话？',
-      description: '退出后需要重新验证身份才能访问平台。',
-      confirmText: '退出登录',
-      danger: true,
-    })
-    if (!ok) return
-    try {
-      await api.post('/v1/user/logout')
-    } catch {
-      /* ignore */
-    }
-    clear()
-    navigate('/user/login', { replace: true })
-  }
-
   return (
-    <div className="flex h-full flex-col border-r border-[#10293d] bg-[#0a1928]">
-      <nav className="scrollbar-thin flex-1 overflow-y-auto py-2">
+    <div className={cn('flex h-full flex-col border-r border-line bg-nav', collapsed && 'sidebar-collapsed')}>
+      <nav className="scrollbar-thin flex-1 overflow-y-auto px-2.5 pb-2 pt-5">
         {group.items
-          .filter((item) => !item.hidden)
+          .filter((item) => !item.hidden && !(isOpsAdmin && item.path.startsWith('/ops/Backup-sync')))
           .map((item) => {
             const Icon = navIcons[item.label]
+            if (item.path === '/mirror/group') {
+              return (
+                <div key={item.path}>
+                  <button
+                    onClick={() => {
+                      if (collapsed) {
+                        navigate('/mirror/group')
+                        onNavigate?.()
+                        return
+                      }
+                      setMirrorOpen((value) => !value)
+                    }}
+                    onMouseEnter={(event) => openFlyout(event.currentTarget, item)}
+                    onMouseLeave={scheduleFlyoutClose}
+                    className={cn(
+                      'flex h-10 w-full items-center gap-2 px-5 text-left text-[14px] transition-colors',
+                      activeNav?.path === item.path
+                        ? 'bg-active text-signal'
+                        : 'text-ink-3 hover:text-ink',
+                    )}
+                  >
+                    {Icon && <Icon size={14} className="flex-none text-signal" />}
+                    <span className="flex-1 truncate">{item.label}</span>
+                    {!collapsed && (mirrorOpen ? <ChevronDown size={11} /> : <ChevronRight size={11} />)}
+                  </button>
+                  {mirrorOpen && (
+                    <>
+                      {projects.map((project) => (
+                        <div key={project.project_id} className="group/project relative">
+                          <NavLink
+                            to={`/mirror/group/${project.name}`}
+                            onClick={onNavigate}
+                            className={({ isActive }) => cn('nav-item pl-8 pr-8', isActive && 'active')}
+                          >
+                            <span className="flex-1 truncate">{project.name}</span>
+                          </NavLink>
+                          {!collapsed && (
+                            <button
+                              type="button"
+                              aria-label="删除仓库组"
+                              onClick={() => removeProject(project)}
+                              className="absolute right-3 top-1/2 flex h-5 w-5 -translate-y-1/2 items-center justify-center text-ink-3 transition-colors hover:text-danger"
+                            >
+                              <Trash2 size={12} />
+                            </button>
+                          )}
+                        </div>
+                      ))}
+                      <button
+                        onClick={() => setProjectModal(true)}
+                        className="nav-item w-full pl-8 text-left"
+                      >
+                        新增仓库组
+                      </button>
+                    </>
+                  )}
+                </div>
+              )
+            }
             if (item.children?.length) {
-              const activeInside = item.children.some((child) => child.path === activeNav?.path)
+              const activeInside =
+                item.children.some((child) => child.path === activeNav?.path) || item.path === activeNav?.path
               const open = closedGroups[item.label] === undefined ? activeInside : !closedGroups[item.label]
               return (
                 <div key={item.label}>
                   <button
-                    onClick={() => setClosedGroups((prev) => ({ ...prev, [item.label]: open }))}
-                    className="mx-1.5 flex h-10 w-[calc(100%-12px)] items-center gap-2 px-3 text-left text-[14px] text-[#a9bfd4] transition-colors hover:text-white"
+                    onClick={() => {
+                      setClosedGroups((prev) => ({ ...prev, [item.label]: false }))
+                      navigate(item.path)
+                      onNavigate?.()
+                    }}
+                    onMouseEnter={(event) => openFlyout(event.currentTarget, item)}
+                    onMouseLeave={scheduleFlyoutClose}
+                    className={cn(
+                      'flex h-10 w-full items-center gap-2 px-5 text-left text-[14px] transition-colors',
+                      item.path === activeNav?.path ? 'bg-active text-signal' : 'text-ink-3 hover:text-ink',
+                    )}
                   >
-                    {Icon && <Icon size={13} className="flex-none text-[#4791d0]" />}
+                    {Icon && <Icon size={14} className="flex-none text-signal" />}
                     <span className="flex-1 truncate">{item.label}</span>
-                    {open ? <ChevronDown size={11} /> : <ChevronRight size={11} />}
+                    {!collapsed && (
+                      <span
+                        className="flex h-6 w-5 items-center justify-center"
+                        onClick={(event) => {
+                          event.stopPropagation()
+                          setClosedGroups((prev) => ({ ...prev, [item.label]: open }))
+                        }}
+                      >
+                        {open ? <ChevronDown size={11} /> : <ChevronRight size={11} />}
+                      </span>
+                    )}
                   </button>
                   {open &&
                     item.children
@@ -443,22 +689,137 @@ function Sidebar({
                 key={item.path}
                 to={item.path}
                 onClick={onNavigate}
+                onMouseEnter={(event) => openFlyout(event.currentTarget, item)}
+                onMouseLeave={scheduleFlyoutClose}
                 className={() => cn('nav-item', activeNav?.path === item.path && 'active')}
               >
-                {Icon && <Icon size={13} className="flex-none text-[#4791d0]" />}
+                {Icon && <Icon size={14} className="flex-none text-signal" />}
                 <span className="flex-1 truncate">{item.label}</span>
               </NavLink>
             )
           })}
       </nav>
-      <div className="border-t border-[#10293d] p-2">
+      <div className="flex h-12 flex-none items-center justify-center border-t border-line">
         <button
-          onClick={logout}
-          className="flex w-full items-center gap-2 rounded px-2 py-1.5 text-[14px] text-[#7f9ab4] transition-colors hover:bg-white/5 hover:text-white"
+          type="button"
+          onClick={onToggleCollapse}
+          aria-label={collapsed ? '展开菜单' : '收起菜单'}
+          className="flex h-8 w-8 items-center justify-center rounded text-ink-3 transition-colors hover:bg-hover hover:text-ink"
         >
-          <LogOut size={12} /> 退出登录
+          {collapsed ? <ChevronsRight size={16} /> : <ChevronsLeft size={16} />}
         </button>
       </div>
+
+      {flyout &&
+        createPortal(
+          <div
+            className="fixed z-[70] w-[160px] rounded-[2px] border border-line bg-paper-2 py-1 shadow-[0_10px_30px_rgba(0,0,0,0.45)]"
+            style={{ top: flyout.top, left: flyout.left }}
+            onMouseEnter={cancelFlyoutClose}
+            onMouseLeave={scheduleFlyoutClose}
+          >
+            {flyout.links.length > 0 ? (
+              flyout.links.map((link) => {
+                const project =
+                  flyout.kind === 'mirror' && link.projectId !== undefined
+                    ? projects.find((item) => item.project_id === link.projectId)
+                    : undefined
+                return (
+                  <div
+                    key={link.path}
+                    className={cn(
+                      'flex h-10 items-center pr-2 transition-colors hover:bg-hover',
+                      link.active && 'bg-signal',
+                    )}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setFlyout(null)
+                        navigate(link.path)
+                        onNavigate?.()
+                      }}
+                      className={cn(
+                        'min-w-0 flex-1 truncate px-4 text-left text-[14px] transition-colors hover:text-ink',
+                        link.active ? 'text-signal' : 'text-ink-3',
+                      )}
+                    >
+                      {link.label}
+                    </button>
+                    {project && (
+                      <button
+                        type="button"
+                        aria-label="删除仓库组"
+                        onClick={() => {
+                          setFlyout(null)
+                          removeProject(project)
+                        }}
+                        className="flex h-5 w-5 flex-none items-center justify-center text-ink-3 transition-colors hover:text-danger"
+                      >
+                        <Trash2 size={12} />
+                      </button>
+                    )}
+                  </div>
+                )
+              })
+            ) : (
+              <div className="px-4 py-2.5 text-[14px] text-ink">{flyout.label}</div>
+            )}
+            {flyout.kind === 'mirror' && (
+              <button
+                type="button"
+                onClick={() => {
+                  setFlyout(null)
+                  setProjectModal(true)
+                }}
+                className="mt-1 flex h-10 w-full items-center px-4 text-left text-[14px] text-ink-3 transition-colors hover:text-ink"
+              >
+                新增仓库组
+              </button>
+            )}
+          </div>,
+          document.body,
+        )}
+
+      <Modal
+        open={projectModal}
+        onOpenChange={(open) => {
+          setProjectModal(open)
+          if (!open) setProjectName('')
+        }}
+        title="创建仓库组"
+        width={460}
+        titleAlign="center"
+        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        bodyStyle={{ padding: 20 }}
+        footerClassName="border-t-0 bg-transparent"
+        footer={
+          <>
+            <Button size="sm" onClick={() => setProjectModal(false)}>
+              取消
+            </Button>
+            <Button
+              size="sm"
+              variant="signal"
+              disabled={!projectName.trim()}
+              loading={createProject.isPending}
+              onClick={() => createProject.mutate()}
+            >
+              确定
+            </Button>
+          </>
+        }
+      >
+        <Field label="仓库组名称" required>
+          <input
+            className="field"
+            autoFocus
+            value={projectName}
+            onChange={(event) => setProjectName(event.target.value)}
+            placeholder="请输入仓库组名称"
+          />
+        </Field>
+      </Modal>
     </div>
   )
 }
@@ -541,17 +902,17 @@ function CommandPalette({
                 onClick={() => go(item)}
                 className={cn(
                   'mx-1 flex w-[calc(100%-8px)] items-center gap-3 rounded px-3 py-2 text-left transition-colors',
-                  index === active ? 'bg-[#16395a] text-white' : 'text-ink-3 hover:bg-[#142a3e]',
+                  index === active ? 'bg-active text-signal' : 'text-ink-3 hover:bg-hover',
                 )}
               >
-                <span className={cn('text-[12px]', index === active ? 'text-[#7cc4ff]' : 'text-mute')}>
+                <span className={cn('text-[12px]', index === active ? 'text-signal' : 'text-mute')}>
                   {item.group.label}
                 </span>
                 <span className="flex-1 text-[14px]">{item.label}</span>
-                <span className={cn('text-[12px]', index === active ? 'text-[#7cc4ff]' : 'text-mute')}>
+                <span className={cn('text-[12px]', index === active ? 'text-signal' : 'text-mute')}>
                   {item.en}
                 </span>
-                <ArrowRight size={12} className={index === active ? 'text-[#7cc4ff]' : 'text-line-strong'} />
+                <ArrowRight size={12} className={index === active ? 'text-signal' : 'text-line-strong'} />
               </button>
             ))}
           </div>
@@ -614,7 +975,7 @@ function QuickStartModal({ open, onOpenChange }: { open: boolean; onOpenChange: 
         {quickStartSteps.map((step) => (
           <button
             key={step.code}
-            className="group flex w-full items-start gap-3 px-1 py-3 text-left transition-colors hover:bg-[#142a3e]"
+            className="group flex w-full items-start gap-3 px-1 py-3 text-left transition-colors hover:bg-hover"
             onClick={() => {
               navigate(step.path)
               onOpenChange(false)
@@ -644,7 +1005,14 @@ export function AppShell() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [quickOpen, setQuickOpen] = useState(false)
+  const [collapsed, setCollapsed] = useState(false)
   const location = useLocation()
+  const navigate = useNavigate()
+  const role = useAuthStore((state) => state.role)
+  const isOpsAdmin = role?.name === '运维管理员'
+  const isSeatOperator = !isOpsAdmin
+  const isNoAuth = location.pathname === '/no-auth'
+  const isSeatHall = isSeatOperator && location.pathname === '/operate/home'
 
   const quickStartQuery = useQuery({
     queryKey: ['quick-start'],
@@ -654,6 +1022,12 @@ export function AppShell() {
   })
 
   const activeGroup = findNav(location.pathname)?.group ?? navigation[0]
+  // 平台版本等独立页面与厂商一致：不显示左侧菜单
+  const standaloneRoutes = ['/setting/version', '/auth', '/authpaas']
+  const showSidebar =
+    !isNoAuth &&
+    !standaloneRoutes.includes(location.pathname) &&
+    activeGroup.items.filter((item) => !item.hidden).length > 1
 
   useEffect(() => {
     if (quickStartQuery.data !== false) return
@@ -678,6 +1052,32 @@ export function AppShell() {
     return () => window.removeEventListener('keydown', handler)
   }, [])
 
+  if (isNoAuth) {
+    return (
+      <div className="flex h-screen flex-col overflow-hidden bg-paper">
+        <PlatformHeader
+          onOpenPalette={() => setPaletteOpen(true)}
+          onOpenMenu={() => setMobileOpen(true)}
+          onOpenQuickStart={() => setQuickOpen(true)}
+        />
+        <ModuleBar activeIndex={activeGroup.index} />
+        <main className="min-w-0 flex-1 overflow-y-auto p-3">
+          <Outlet />
+        </main>
+        <ToastHost />
+      </div>
+    )
+  }
+
+  if (isSeatHall) {
+    return (
+      <div className="h-screen w-screen overflow-hidden bg-paper">
+        <Outlet />
+        <ToastHost />
+      </div>
+    )
+  }
+
   return (
     <div className="flex h-screen flex-col overflow-hidden bg-paper">
       <PlatformHeader
@@ -687,15 +1087,21 @@ export function AppShell() {
       />
       <ModuleBar activeIndex={activeGroup.index} />
 
-      <div className="flex min-h-0 flex-1">
-        <aside className="hidden w-[168px] flex-none lg:block">
-          <Sidebar groupIndex={activeGroup.index} />
-        </aside>
+      <div className="flex min-h-0 flex-1 gap-[10px] pt-[5px]">
+        {showSidebar && (
+          <aside className={cn('hidden flex-none transition-[width] lg:block', collapsed ? 'w-[64px]' : 'w-[200px]')}>
+            <Sidebar
+              groupIndex={activeGroup.index}
+              collapsed={collapsed}
+              onToggleCollapse={() => setCollapsed((value) => !value)}
+            />
+          </aside>
+        )}
 
         {mobileOpen && (
           <div className="fixed inset-0 z-50 lg:hidden">
             <div className="absolute inset-0 bg-black/60" onClick={() => setMobileOpen(false)} />
-            <div className="absolute inset-y-0 left-0 w-[184px] border-r border-[#12314d] bg-[#0a1928]">
+            <div className="absolute inset-y-0 left-0 w-[184px] border-r border-line bg-nav">
               <Sidebar groupIndex={activeGroup.index} onNavigate={() => setMobileOpen(false)} />
               <button
                 className="absolute -right-9 top-2 flex h-7 w-7 items-center justify-center rounded border border-white/25 text-white"
@@ -708,7 +1114,7 @@ export function AppShell() {
           </div>
         )}
 
-        <main className="min-w-0 flex-1 overflow-y-auto p-3">
+        <main className="min-w-0 flex-1 overflow-y-auto">
           <motion.div
             key={location.pathname}
             initial={{ opacity: 0, y: 5 }}
@@ -723,11 +1129,6 @@ export function AppShell() {
       <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
       <QuickStartModal open={quickOpen} onOpenChange={setQuickOpen} />
       <ToastHost />
-      <div className="fixed bottom-4 right-3 z-20 hidden lg:block">
-        <IconButton label="检索 ⌘K" onClick={() => setPaletteOpen(true)}>
-          <Command size={12} />
-        </IconButton>
-      </div>
     </div>
   )
 }

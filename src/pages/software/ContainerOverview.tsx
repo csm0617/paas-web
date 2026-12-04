@@ -1,10 +1,10 @@
 import { RefreshCw } from 'lucide-react'
 import { useState } from 'react'
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { api } from '@/lib/api'
 import { formatBytes, formatNumber } from '@/lib/format'
+import { DonutChart } from '@/components/DonutChart'
 import { Panel, Select } from '@/components/ui'
-import { cn } from '@/lib/utils'
 
 interface OverView {
   software?: { running?: number; stop?: number; pending?: number }
@@ -30,59 +30,18 @@ function rate(value?: string) {
   return `${formatNumber(num, 2)} B/s`
 }
 
-function StatusRing({
-  running,
-  stop,
-  pending,
-  size = 116,
-  stroke = 9,
-}: {
-  running: number
-  stop: number
-  pending: number
-  size?: number
-  stroke?: number
-}) {
-  const radius = (size - stroke) / 2
-  const circumference = 2 * Math.PI * radius
-  const total = Math.max(1, running + stop + pending)
-  const segments = [
-    { value: running, color: 'var(--color-ok)' },
-    { value: stop, color: 'var(--color-danger)' },
-    { value: pending, color: 'var(--color-warn)' },
-  ]
-  let offset = 0
-  return (
-    <div className="relative inline-flex flex-none items-center justify-center" style={{ width: size, height: size }}>
-      <svg width={size} height={size} className="-rotate-90">
-        <circle cx={size / 2} cy={size / 2} r={radius} fill="none" stroke="var(--color-line)" strokeWidth={stroke} />
-        {segments.map((segment, index) => {
-          const length = (segment.value / total) * circumference
-          if (length <= 0) return null
-          const dash = `${length} ${circumference - length}`
-          const dashOffset = -offset
-          offset += length
-          return (
-            <circle
-              key={index}
-              cx={size / 2}
-              cy={size / 2}
-              r={radius}
-              fill="none"
-              stroke={segment.color}
-              strokeWidth={stroke}
-              strokeDasharray={dash}
-              strokeDashoffset={dashOffset}
-            />
-          )
-        })}
-      </svg>
-    </div>
-  )
+const RING_COLORS = {
+  running: '#91cc75',
+  pending: '#faad14',
+  stop: '#ee6666',
 }
 
 export default function ContainerOverviewPage() {
+  const queryClient = useQueryClient()
+  // 与厂商一致：下拉可选 6 种指标，但接口仅支持 cpu/mem，切换其它指标不重新请求
+  const [topMetric, setTopMetric] = useState<'cpu' | 'mem' | 'netOut' | 'netIn' | 'diskRead' | 'diskWrite'>('cpu')
   const [topType, setTopType] = useState<'cpu' | 'mem'>('cpu')
+  const [pageSize, setPageSize] = useState(5)
 
   const overviewQuery = useQuery({
     queryKey: ['software-overview'],
@@ -97,7 +56,7 @@ export default function ContainerOverviewPage() {
   })
 
   const data = overviewQuery.data
-  const top = (topQuery.data ?? []).slice(0, 5)
+  const top = (topQuery.data ?? []).slice(0, pageSize)
 
   const cards = [
     { key: 'software', label: '应用', value: data?.software },
@@ -112,30 +71,27 @@ export default function ContainerOverviewPage() {
           const running = card.value?.running ?? 0
           const stop = card.value?.stop ?? 0
           const pending = card.value?.pending ?? 0
-          const total = running + stop + pending
+          const segments = [
+            { label: '运行中', value: running, color: RING_COLORS.running },
+            { label: '操作中', value: pending, color: RING_COLORS.pending },
+            // 与厂商一致：容器卡片只统计运行中/操作中
+            ...(card.key === 'pod' ? [] : [{ label: '已停止', value: stop, color: RING_COLORS.stop }]),
+          ]
           return (
             <Panel key={card.key} bodyClassName="px-4 py-3">
-              <div className="mb-1 text-center">
-                <div className="text-[14px] text-ink">{card.label}</div>
-                <div className="mt-0.5 text-[12px] text-mute">
-                  全部{card.label} {total} 个
-                </div>
-              </div>
-              <div className="flex items-center justify-center gap-5">
-                <StatusRing running={running} stop={stop} pending={pending} />
-                <div className="space-y-2 text-[12px] text-ink-3">
-                  <div className="flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-[1px] bg-ok" />
-                    运行中 {running} 个
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-[1px] bg-danger" />
-                    停止 {stop} 个
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <span className="h-2 w-2 rounded-[1px] bg-warn" />
-                    未知 {pending} 个
-                  </div>
+              <div className="mb-1 text-[14px] text-ink">{card.label}</div>
+              <div className="relative h-[255px]">
+                <DonutChart segments={segments} unit="个" centerX="30%" tooltipPercent={false} />
+                <div className="absolute right-[10%] top-1/2 flex -translate-y-1/2 flex-col gap-2 text-[12px] text-ink-3">
+                  {segments.map((segment) => (
+                    <div key={segment.label} className="flex items-center gap-2">
+                      <span
+                        className="h-4 w-4 flex-none rounded-[3px] border border-white/30"
+                        style={{ background: segment.color }}
+                      />
+                      {segment.label} {segment.value} 个
+                    </div>
+                  ))}
                 </div>
               </div>
             </Panel>
@@ -151,43 +107,45 @@ export default function ContainerOverviewPage() {
         }
         actions={
           <div className="flex items-center gap-2">
-            <span className="flex h-[30px] items-center border border-signal/60 bg-signal/10 px-3 text-[14px] text-signal">
-              资源使用量 Top5
-            </span>
+            <button
+              type="button"
+              onClick={() => queryClient.invalidateQueries({ queryKey: ['software-overview'] })}
+              className="inline-flex items-center gap-1 rounded border border-line px-2 h-[30px] text-[12px] text-ink-3 hover:border-[#177ddc] hover:text-[#4aa3f0]"
+            >
+              <RefreshCw size={11} /> 刷新
+            </button>
             <Select
               className="h-[30px] w-[132px] text-[14px]"
-              value={topType}
+              value={topMetric}
               options={[
                 { value: 'cpu', label: 'CPU使用量' },
                 { value: 'mem', label: '内存使用量' },
+                { value: 'netOut', label: '网络流出速率' },
+                { value: 'netIn', label: '网络流入速率' },
+                { value: 'diskRead', label: '磁盘读取' },
+                { value: 'diskWrite', label: '磁盘写入' },
               ]}
-              onChange={(value) => setTopType(value as 'cpu' | 'mem')}
-            />
-            <button
-              onClick={() => {
-                overviewQuery.refetch()
-                topQuery.refetch()
+              onChange={(value) => {
+                const metric = value as typeof topMetric
+                setTopMetric(metric)
+                if (metric === 'cpu' || metric === 'mem') setTopType(metric)
               }}
-              className="inline-flex h-[30px] w-[30px] items-center justify-center rounded-[3px] border border-line bg-paper-2 text-ink-3 transition-colors hover:border-signal hover:text-signal"
-              aria-label="刷新"
-            >
-              <RefreshCw size={12} className={cn(topQuery.isFetching && 'animate-spin')} />
-            </button>
+            />
           </div>
         }
         bodyClassName="p-0"
       >
         <div className="table-scroll">
-          <table className="data-table min-w-max">
+          <table className="data-table is-fixed-layout" style={{ width: '100%' }}>
             <thead>
               <tr>
-                <th>Top5 容器实例</th>
-                <th>CPU使用量</th>
-                <th>内存使用量</th>
-                <th>网络流出速率</th>
-                <th>网络流入速率</th>
-                <th>磁盘读取</th>
-                <th>磁盘写入</th>
+                <th style={{ width: 175 }}>Top5 容器实例</th>
+                <th style={{ width: 170 }}>CPU使用量</th>
+                <th style={{ width: 170 }}>内存使用量</th>
+                <th style={{ width: 170 }}>网络流出速率</th>
+                <th style={{ width: 170 }}>网络流入速率</th>
+                <th style={{ width: 170 }}>磁盘读取</th>
+                <th style={{ width: 170 }}>磁盘写入</th>
               </tr>
             </thead>
             <tbody>
@@ -229,42 +187,7 @@ export default function ContainerOverviewPage() {
             </tbody>
           </table>
         </div>
-
-        <div className="flex items-center justify-end gap-2 border-t border-line px-4 py-2">
-          <button
-            className="inline-flex h-6 w-6 items-center justify-center text-[#8fb4d4] transition-colors hover:text-white disabled:opacity-30"
-            disabled
-            aria-label="上一页"
-          >
-            ‹
-          </button>
-          <span className="text-[12px] text-ink-3">
-            当前显示 1-{top.length} 共 {top.length} 条
-          </span>
-          <button
-            className="inline-flex h-6 w-6 items-center justify-center text-[#8fb4d4] transition-colors hover:text-white disabled:opacity-30"
-            disabled
-            aria-label="下一页"
-          >
-            ›
-          </button>
-          <Select
-            className="ml-2 h-[26px] w-[112px] text-[12px]"
-            value="5"
-            options={[
-              { value: '5', label: '每页显示 5 条' },
-              { value: '10', label: '每页显示 10 条' },
-            ]}
-            onChange={() => {}}
-          />
-        </div>
       </Panel>
-
-      <div className="mt-4 flex items-center justify-between border border-line bg-paper-2 px-4 py-2 text-[12px] text-mute">
-        <span>«</span>
-        <span>内容仅显示资源使用前5名，如需查看更多，请进入容器页面</span>
-        <span>»</span>
-      </div>
     </div>
   )
 }

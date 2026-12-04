@@ -15,6 +15,8 @@ export interface RoleInfo {
   id: string
   key: string
   name: string
+  nameUs?: string | null
+  nameFr?: string | null
   desc?: string | null
   type?: number
   admin?: boolean
@@ -35,7 +37,8 @@ export interface UserInfo {
   lastLoginRole?: string
   createdAt?: number
   updatedAt?: number
-  roles?: RoleInfo[]
+  roles?: Array<RoleInfo | string> | null
+  subRoles?: Array<{ id?: string; name?: string } | string> | null
   belongUsers?: string[]
   belongRole?: Array<RoleInfo & { softwareList?: unknown }> | null
 }
@@ -241,27 +244,35 @@ export interface CockpitData {
 export interface RoleItem extends RoleInfo {
   createdAt?: number
   updatedAt?: number
-  softwareList?: Array<{ appId?: string; appName?: string; name?: string; url?: string; id?: number | string }> | null
-  userList?: UserInfo[] | null
+  softwareList?: Array<{
+    appId?: string
+    appName?: string
+    name?: string
+    key?: string
+    type?: string
+    updatedAt?: number
+    software?: { key?: string; type?: string; updatedAt?: number }
+    url?: string
+    id?: number | string
+  }> | null
+  userList?: Array<UserInfo & { userId?: string; userName?: string }> | null
   subRoleList?: Array<{ id?: string; name?: string }> | null
   onLineUserList?: unknown
 }
 
-export interface UserListItem extends UserInfo {
-  roles?: Array<{ id: string; key: string; name: string }>
-  subRoles?: Array<{ id: string; name: string }> | null
-}
+export interface UserListItem extends UserInfo {}
 
 export interface AlertRule {
   id: string
   strategyName: string
   namespace?: string | null
-  interval?: number | null
+  interval?: string | number | null
   targetName?: string | null
   alertType?: number
   enable?: boolean | number
-  alertRules?: Array<{ metric?: string; operator?: string; value?: number; level?: string }>
+  alertRules?: Array<{ metric?: string; operator?: string | number; value?: number; level?: string }>
   createdAt?: number
+  createTime?: string
 }
 
 export interface AlertRecord {
@@ -270,11 +281,14 @@ export interface AlertRecord {
   strategyName?: string
   targetName?: string
   alertType?: number
-  status?: number
+  status?: string | number
   metric?: string
+  operator?: string | number
   value?: string | number
-  startTime?: number
-  endTime?: number
+  currentValue?: string | number
+  alertTime?: string | number
+  startTime?: number | string
+  endTime?: number | string
   createdAt?: number
 }
 
@@ -343,6 +357,7 @@ export interface AuditItem {
   reason?: string
   reasonName?: string
   moduleName?: string
+  dictionaryType?: string
   ip?: string
   requestPath?: string
   createdAt?: number

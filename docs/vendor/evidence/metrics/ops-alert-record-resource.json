@@ -1,0 +1,309 @@
+{
+  "url": "http://172.16.209.170/gaop/ops/alert-record/resource",
+  "route": "/ops/alert-record/resource",
+  "pageId": "ops-alert-record-resource",
+  "title": "资源告警",
+  "capturedAt": "2026-11-22T13:41:49.322Z",
+  "viewport": {
+    "width": 1440,
+    "height": 800
+  },
+  "menu": [
+    "资源概览",
+    "标签管理",
+    "系统服务管理",
+    "框架服务",
+    "白名单"
+  ],
+  "tabs": [],
+  "tables": [
+    {
+      "index": 0,
+      "header": [
+        {
+          "text": "",
+          "x": 210,
+          "y": 272,
+          "width": 47.3,
+          "height": 30,
+          "align": "center",
+          "position": "sticky",
+          "zIndex": "3",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "序号",
+          "x": 257.3,
+          "y": 272,
+          "width": 118.3,
+          "height": 30,
+          "align": "center",
+          "position": "sticky",
+          "zIndex": "2",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "策略名称",
+          "x": 375.6,
+          "y": 272,
+          "width": 177.4,
+          "height": 30,
+          "align": "center",
+          "position": "sticky",
+          "zIndex": "2",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "告警对象",
+          "x": 553,
+          "y": 272,
+          "width": 177.4,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "告警时间",
+          "x": 730.3,
+          "y": 272,
+          "width": 177.4,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "状态",
+          "x": 907.7,
+          "y": 272,
+          "width": 177.4,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "告警规则",
+          "x": 1085.1,
+          "y": 272,
+          "width": 177.4,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "告警当前值",
+          "x": 1262.5,
+          "y": 272,
+          "width": 177.5,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        }
+      ],
+      "headerHeight": 30,
+      "rowHeight": 167,
+      "rowCount": 2,
+      "scroll": {
+        "className": "ant-table-content",
+        "scrollWidth": 1230,
+        "clientWidth": 1230
+      },
+      "sampleRows": [
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "暂无数据"
+        ]
+      ]
+    }
+  ],
+  "buttons": [
+    {
+      "text": "立即查询",
+      "disabled": false,
+      "x": 626,
+      "y": 216,
+      "width": 110,
+      "height": 32,
+      "align": "center",
+      "position": "relative",
+      "zIndex": "auto",
+      "bg": "rgb(23, 125, 220)",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    },
+    {
+      "text": "删除记录",
+      "disabled": true,
+      "x": 751,
+      "y": 216,
+      "width": 110,
+      "height": 32,
+      "align": "center",
+      "position": "relative",
+      "zIndex": "auto",
+      "bg": "rgba(255, 255, 255, 0.08)",
+      "color": "rgba(255, 255, 255, 0.3)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    }
+  ],
+  "inputs": [
+    {
+      "tag": "DIV",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "x": 210,
+      "y": 133,
+      "width": 400,
+      "height": 30
+    },
+    {
+      "tag": "INPUT",
+      "type": "search",
+      "placeholder": "",
+      "value": "",
+      "x": 222,
+      "y": 134,
+      "width": 362,
+      "height": 30
+    },
+    {
+      "tag": "DIV",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "x": 626,
+      "y": 133,
+      "width": 400,
+      "height": 30
+    },
+    {
+      "tag": "INPUT",
+      "type": "search",
+      "placeholder": "",
+      "value": "",
+      "x": 638,
+      "y": 134,
+      "width": 362,
+      "height": 30
+    },
+    {
+      "tag": "DIV",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "x": 210,
+      "y": 175,
+      "width": 400,
+      "height": 30
+    },
+    {
+      "tag": "INPUT",
+      "type": "search",
+      "placeholder": "",
+      "value": "",
+      "x": 222,
+      "y": 176,
+      "width": 362,
+      "height": 30
+    },
+    {
+      "tag": "DIV",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "x": 626,
+      "y": 175,
+      "width": 100,
+      "height": 30
+    },
+    {
+      "tag": "INPUT",
+      "type": "search",
+      "placeholder": "",
+      "value": "",
+      "x": 638,
+      "y": 176,
+      "width": 62,
+      "height": 30
+    },
+    {
+      "tag": "INPUT",
+      "type": "",
+      "placeholder": "请选择起始日期",
+      "value": "",
+      "x": 754,
+      "y": 179,
+      "width": 358,
+      "height": 22
+    },
+    {
+      "tag": "INPUT",
+      "type": "",
+      "placeholder": "请选择结束日期",
+      "value": "",
+      "x": 222,
+      "y": 221,
+      "width": 358,
+      "height": 22
+    },
+    {
+      "tag": "INPUT",
+      "type": "checkbox",
+      "placeholder": "",
+      "value": "on",
+      "x": 225.6,
+      "y": 278.3,
+      "width": 16,
+      "height": 16
+    }
+  ],
+  "modals": [],
+  "canvases": [],
+  "pagination": "",
+  "pageText": "微服务公共平台 训练模式 admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 状态监控 资源概览 标签管理 系统服务管理 框架服务 平台备份还原 告警设置 告警记录 白名单 输入策略名搜索 输入服务名搜索 选择告警指标 状态 立即查询 删除记录 序号 策略名称 告警对象 告警时间 状态 告警规则 告警当前值 暂无数据"
+}

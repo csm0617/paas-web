@@ -120,7 +120,7 @@ export default function AutoscalersPage() {
       />
 
       {message && (
-        <div className="mt-3 border border-[#7a3b3b] bg-[#2a1414] px-3 py-2 text-[12px] text-[#e08b8b]">
+        <div className="mt-3 border border-line bg-danger-bg px-3 py-2 text-[12px] text-danger">
           {message}
         </div>
       )}
@@ -293,7 +293,7 @@ export default function AutoscalersPage() {
               />
               创建后立即生效
             </label>
-            {problem(editing) && <div className="text-[12px] text-[#e08b8b]">{problem(editing)}</div>}
+            {problem(editing) && <div className="text-[12px] text-danger">{problem(editing)}</div>}
           </div>
         )}
       </Modal>

@@ -1,0 +1,158 @@
+{
+  "meta": {
+    "id": "access-subroles",
+    "module": "07-access",
+    "route": "/usermanage/subrole",
+    "title": "子角色管理",
+    "entry": "侧边菜单：权限管理 / 子角色管理",
+    "status": "documented",
+    "breadcrumb": ["权限管理", "子角色管理"]
+  },
+  "permissions": {
+    "visibleRoles": ["运维管理员"],
+    "rules": [
+      { "target": "关联用户列内的「添加用户」", "condition": "始终显示；已有用户标签时仍保留并可继续追加" },
+      { "target": "内置子角色（key=global-role）", "condition": "删除置灰不可点击" },
+      { "target": "导出子角色", "condition": "需先勾选行，未选中置灰" }
+    ]
+  },
+  "layout": {
+    "regions": [
+      { "id": "toolbar", "description": "顶部工具栏：左侧操作按钮组，右侧搜索框", "position": "top", "height": "56px" },
+      { "id": "table", "description": "子角色列表：可选行、左右固定列、横向滚动、底部分页", "position": "center", "height": "auto" }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "表格总宽约 1432px、可视 1222px；左固定勾选/序号/子角色名，右固定操作列。"
+  },
+  "toolbar": [
+    { "id": "search", "label": "请输入子角色名搜索", "kind": "search", "icon": "search", "enabledWhen": "始终可用", "visibleWhen": "始终可见", "action": "按名称/标识/英文名/法文名本地过滤" },
+    { "id": "create", "label": "新增子角色", "kind": "button", "icon": "plus", "enabledWhen": "始终可用", "visibleWhen": "始终可见", "action": "打开「新增子角色」弹窗", "dialog": "subrole-form" },
+    { "id": "import", "label": "导入子角色", "kind": "button", "icon": "upload", "enabledWhen": "始终可用", "visibleWhen": "始终可见", "action": "打开「导入子角色」弹窗", "dialog": "import-subroles" },
+    { "id": "export", "label": "导出子角色", "kind": "button", "icon": "download", "enabledWhen": "已选中至少 1 行", "visibleWhen": "始终可见", "action": "POST /v1/sub_role/export（选中 id 数组），下载 subroles.xls" },
+    { "id": "delete", "label": "删除角色", "kind": "button", "icon": "", "enabledWhen": "已选中至少 1 行", "visibleWhen": "始终可见", "action": "确认后 DELETE /v1/sub_role/delete，body {subRoleIdList}" },
+    { "id": "template", "label": "下载模板", "kind": "button", "icon": "file-down", "enabledWhen": "始终可用", "visibleWhen": "始终可见", "action": "GET /v1/sub_role/import/template" }
+  ],
+  "tables": [
+    {
+      "id": "main",
+      "selectable": true,
+      "pageSize": 10,
+      "rowHeight": 88,
+      "headerHeight": 30,
+      "emptyText": "暂无数据",
+      "pagination": "当前第 1 / 1 页",
+      "columns": [
+        { "key": "index", "title": "序号", "width": 80, "align": "center", "fixed": "left", "renderer": "number" },
+        { "key": "name", "title": "子角色名", "width": 120, "align": "center", "fixed": "left", "renderer": "text" },
+        { "key": "key", "title": "唯一标识", "width": 120, "align": "center", "fixed": "none", "renderer": "code" },
+        { "key": "users", "title": "关联用户", "width": 200, "align": "center", "fixed": "none", "renderer": "tagList", "persistentAction": "添加用户", "format": "用户标签在上、+ 添加用户按钮在下，均居中" },
+        { "key": "seats", "title": "关联席位", "width": 200, "align": "center", "fixed": "none", "renderer": "tag", "format": "只读，展示绑定了该子角色的席位名称，逗号分隔" },
+        { "key": "desc", "title": "描述", "width": 120, "align": "center", "fixed": "none", "renderer": "text", "format": "单行截断" },
+        { "key": "updated", "title": "更新时间", "width": 180, "align": "center", "fixed": "none", "renderer": "dateTime", "format": "YYYY-MM-DD HH:mm:ss" },
+        { "key": "actions", "title": "操作", "width": 200, "align": "center", "fixed": "right", "renderer": "buttonGroup", "format": "编辑（蓝）+ 删除（红，内置置灰）" }
+      ]
+    }
+  ],
+  "rowActions": [
+    { "id": "edit", "label": "编辑", "visibleWhen": "始终可见", "enabledWhen": "始终可用", "action": "打开「编辑子角色」弹窗并回填", "dialog": "subrole-form" },
+    { "id": "delete", "label": "删除", "visibleWhen": "始终可见", "enabledWhen": "key 非 global-role", "action": "确认后 DELETE /v1/sub_role/delete，body {subRoleIdList:[id]}", "confirm": "删除后绑定该子角色的用户/席位将失去对应权限。" }
+  ],
+  "dialogs": [
+    {
+      "id": "subrole-form",
+      "title": "新增子角色 / 编辑子角色",
+      "width": 450,
+      "titleAlign": "center",
+      "headerStyle": "background:#28538f; border-bottom-color:#28538f",
+      "fields": [
+        { "key": "key", "label": "唯一标识", "type": "input", "required": true, "default": "", "placeholder": "", "optionsSource": "", "validation": "编辑时禁用不可修改", "disabledWhen": "编辑模式" },
+        { "key": "name", "label": "子角色名", "type": "input", "required": true, "default": "", "placeholder": "", "optionsSource": "", "validation": "非空", "disabledWhen": "" },
+        { "key": "userIds", "label": "关联用户", "type": "multiSelect", "required": false, "default": "[]", "placeholder": "请选择关联用户", "optionsSource": "GET /v1/user/info", "validation": "", "disabledWhen": "" },
+        { "key": "nameUs", "label": "英文名称", "type": "input", "required": false, "default": "", "placeholder": "", "optionsSource": "", "validation": "", "disabledWhen": "" },
+        { "key": "nameFr", "label": "法文名称", "type": "input", "required": false, "default": "", "placeholder": "", "optionsSource": "", "validation": "", "disabledWhen": "" },
+        { "key": "desc", "label": "描述", "type": "textarea", "required": false, "default": "", "placeholder": "", "optionsSource": "", "validation": "", "disabledWhen": "" }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "新增：/v1/sub_role；编辑：PUT /v1/sub_role/update",
+        "body": "{\"key\":\"<key>\",\"name\":\"<name>\",\"nameUs\":\"<nameUs>\",\"nameFr\":\"<nameFr>\",\"desc\":\"<desc>\",\"userList\":[\"<userId>\"]}",
+        "successToast": "子角色已创建 / 子角色已更新",
+        "refreshAfter": "invalidate ['sub-roles']"
+      },
+      "evidence": ""
+    },
+    {
+      "id": "add-user",
+      "title": "新增关联用户",
+      "width": 450,
+      "titleAlign": "center",
+      "headerStyle": "background:#28538f; border-bottom-color:#28538f",
+      "fields": [
+        { "key": "userIds", "label": "关联用户", "type": "multiSelect", "required": true, "default": "[]", "placeholder": "请选择用户", "optionsSource": "GET /v1/user/info，过滤已关联用户", "validation": "至少选择 1 个", "disabledWhen": "" }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "/v1/sub_role/roleAddUser/{subRoleId}",
+        "body": "{\"userIdList\":[\"<userId>\"]}",
+        "successToast": "用户已关联",
+        "refreshAfter": "invalidate ['sub-roles']"
+      },
+      "evidence": ""
+    },
+    {
+      "id": "import-subroles",
+      "title": "导入子角色",
+      "width": 520,
+      "titleAlign": "center",
+      "headerStyle": "background:#28538f; border-bottom-color:#28538f",
+      "fields": [
+        { "key": "file", "label": "Excel 文件", "type": "file", "required": true, "default": "", "placeholder": "点击选择 Excel 文件", "optionsSource": ".xls / .xlsx", "validation": "必选文件", "disabledWhen": "" },
+        { "key": "isCover", "label": "覆盖同名子角色", "type": "checkbox", "required": false, "default": "false", "placeholder": "", "optionsSource": "", "validation": "", "disabledWhen": "" }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "/v1/sub_role/import?isCover=<true|false>",
+        "body": "multipart/form-data：file",
+        "successToast": "子角色导入成功",
+        "refreshAfter": "invalidate ['sub-roles']"
+      },
+      "evidence": ""
+    }
+  ],
+  "states": {
+    "loading": "表格骨架屏",
+    "empty": "「暂无数据」空态",
+    "error": "toast 错误信息",
+    "disabled": "导出/删除在未选中时置灰；global-role 行删除置灰"
+  },
+  "api": [
+    { "id": "subrole-list", "method": "GET", "path": "/v1/sub_role/switchRole", "query": "page=1&size=100", "body": "", "responseKeys": ["data.list[].id", "data.list[].key", "data.list[].name", "data.list[].nameUs", "data.list[].nameFr", "data.list[].desc", "data.list[].updatedAt", "data.list[].userList[].userId", "data.list[].userList[].userName", "data.total"], "refreshAfter": "查询接口（60s 轮询）" },
+    { "id": "subrole-create", "method": "POST", "path": "/v1/sub_role", "query": "", "body": "见 subrole-form.submit.body（新增）", "responseKeys": ["code", "msg", "data"], "refreshAfter": "invalidate ['sub-roles']" },
+    { "id": "subrole-update", "method": "PUT", "path": "/v1/sub_role/update", "query": "", "body": "{\"id\":\"<id>\",...见 subrole-form.submit.body}", "responseKeys": ["code", "msg"], "refreshAfter": "invalidate ['sub-roles']" },
+    { "id": "subrole-delete", "method": "DELETE", "path": "/v1/sub_role/delete", "query": "", "body": "{\"subRoleIdList\":[\"<id>\"]}", "responseKeys": ["code", "msg"], "refreshAfter": "invalidate ['sub-roles']" },
+    { "id": "subrole-add-user", "method": "POST", "path": "/v1/sub_role/roleAddUser/{subRoleId}", "query": "", "body": "{\"userIdList\":[\"<userId>\"]}", "responseKeys": ["code", "msg"], "refreshAfter": "invalidate ['sub-roles']" },
+    { "id": "subrole-seats", "method": "GET", "path": "/v1/role/switchRole", "query": "type=1&page=1&size=200", "body": "", "responseKeys": ["data.list[].id", "data.list[].name", "data.list[].subRoleList[]"], "refreshAfter": "查询接口（用于计算关联席位）" },
+    { "id": "subrole-users-options", "method": "GET", "path": "/v1/user/info", "query": "page=1&size=200", "body": "", "responseKeys": ["data.list[].id", "data.list[].username", "data.list[].nickname"], "refreshAfter": "查询接口" },
+    { "id": "subrole-export", "method": "POST", "path": "/v1/sub_role/export", "query": "", "body": "[\"<subRoleId>\", ...]", "responseKeys": ["二进制 xls 流"], "refreshAfter": "无" },
+    { "id": "subrole-import", "method": "POST", "path": "/v1/sub_role/import", "query": "isCover=<true|false>", "body": "multipart/form-data：file", "responseKeys": ["code", "msg"], "refreshAfter": "invalidate ['sub-roles']" },
+    { "id": "subrole-import-template", "method": "GET", "path": "/v1/sub_role/import/template", "query": "", "body": "", "responseKeys": ["二进制 xls 流"], "refreshAfter": "无" }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/access-subroles.png",
+    "metrics": "evidence/metrics/access-subroles.json",
+    "capturedAt": "2026-11-22T13:34:15.742Z",
+    "sourceUrl": "http://172.16.209.170/gaop/usermanage/subrole",
+    "additional": []
+  },
+  "knownDeltas": [
+    { "item": "列顺序、宽度、居中与固定", "localFile": "src/pages/access/SubRoles.tsx", "status": "aligned", "detail": "80/120/120/200/200/120/180/200；左固定 3 列、右固定操作列" },
+    { "item": "关联用户标签 + 添加用户按钮并存", "localFile": "src/pages/access/SubRoles.tsx", "status": "aligned" },
+    { "item": "关联席位列只读展示", "localFile": "src/pages/access/SubRoles.tsx", "status": "aligned" },
+    { "item": "内置子角色保护（key=global-role）", "localFile": "src/pages/access/SubRoles.tsx", "status": "unknown", "detail": "厂商环境无内置子角色（子角色页仅有自建项，无 global-role），本地 global-role 保护在厂商不可观察；保留本地保护代码，不删除。" }
+  ],
+  "notes": [
+    "metrics 中只有 1 个 table（表头与表体合并），行高 88px。",
+    "关联席位列数据由 type=1 席位列表的 subRoleList 反查得到。",
+    "唯一标识列在厂商页面可能换行显示（宽 120px）。"
+  ]
+}

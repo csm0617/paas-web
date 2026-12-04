@@ -1,0 +1,393 @@
+{
+  "meta": {
+    "id": "ops-monitor",
+    "module": "08-operations",
+    "route": "/ops/status-monitor",
+    "title": "状态监控",
+    "entry": "侧边菜单：运维管理 / 状态监控",
+    "status": "blocked",
+    "breadcrumb": [
+      "运维管理",
+      "状态监控"
+    ]
+  },
+  "permissions": {
+    "visibleRoles": [
+      "运维管理员"
+    ],
+    "rules": [
+      {
+        "target": "状态监控页面",
+        "condition": "仅运维管理员菜单可见；未授权角色访问时由前端路由守卫跳转登录/无权限",
+        "evidence": "evidence/metrics/ops-monitor.json"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      {
+        "id": "header",
+        "description": "页头：标题「资源监控」、运行状态徽标（ALL SYSTEMS NOMINAL / N POD ANOMALIES / METRICS DEGRADED）、自动刷新周期 20S、右侧「刷新」按钮",
+        "position": "top",
+        "height": "88px"
+      },
+      {
+        "id": "summary",
+        "description": "四张指标卡：集群 CPU、集群内存、运行 Pod（running / total）、异常服务（异常数 / 服务总数），每卡带进度条",
+        "position": "center",
+        "height": "104px"
+      },
+      {
+        "id": "node-matrix",
+        "description": "节点水位矩阵：按节点展示 CPU / 内存进度条、Pod 健康数、READY/DOWN 徽标与节点 IP，双列网格",
+        "position": "center",
+        "height": "auto"
+      },
+      {
+        "id": "pod-health",
+        "description": "Pod 健康度面板：环形仪表显示正常率，右侧列出运行中与异常 Pod 数",
+        "position": "right",
+        "height": "auto"
+      },
+      {
+        "id": "system-services",
+        "description": "系统服务面板：最多展示 8 条系统服务，每行包含状态点、服务名与 normal/total",
+        "position": "right",
+        "height": "auto"
+      },
+      {
+        "id": "anomaly-queue",
+        "description": "异常服务队列表格：服务、副本 READY / DESIRED、重启次数、镜像、状态、核查操作；无异常时显示空态文案",
+        "position": "center",
+        "height": "auto"
+      },
+      {
+        "id": "platform-mode",
+        "description": "运行模式面板：当前模式徽标、模式列表与切换按钮，切换前弹出确认框",
+        "position": "bottom",
+        "height": "auto"
+      },
+      {
+        "id": "prometheus",
+        "description": "Prometheus 指标采集面板：健康状态、最近采样、时钟偏差、探测时间，提供「重新探测」「修复时间跳变」",
+        "position": "bottom",
+        "height": "auto"
+      },
+      {
+        "id": "loki",
+        "description": "日志治理面板：Loki 运行状态、日志内存/上限、保留天数、清理状态，内嵌内存上限与保留天数输入、保存策略、清理历史",
+        "position": "bottom",
+        "height": "auto"
+      }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "本次实测该路由未渲染任何表格、按钮或画布（metrics 仅有菜单与页面文案），页面可能空白或接口超时，故标记 blocked。以下布局与接口均依据本地 src/pages/ops/OpsMonitor.tsx 记录应有结构。"
+  },
+  "toolbar": [
+    {
+      "id": "refresh",
+      "label": "刷新",
+      "kind": "button",
+      "icon": "refresh",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "同时重新请求 /cloud/nodes、/cloud/summary、/v1/service、/api/v2/dashboards/cockpit"
+    },
+    {
+      "id": "alert-records",
+      "label": "查看告警记录",
+      "kind": "link",
+      "icon": "arrow-up-right",
+      "enabledWhen": "存在异常服务时显示",
+      "visibleWhen": "异常服务数 > 0",
+      "action": "跳转 /ops/alert-record"
+    }
+  ],
+  "tables": [],
+  "rowActions": [],
+  "dialogs": [
+    {
+      "id": "purge-history-logs",
+      "title": "清理历史日志",
+      "width": 440,
+      "titleAlign": "center",
+      "headerStyle": "background:#28538f; border-bottom-color:#28538f",
+      "fields": [
+        {
+          "key": "deleteTime",
+          "label": "清理截止时间",
+          "type": "date",
+          "required": true,
+          "default": "当前时间（datetime-local）",
+          "placeholder": "",
+          "optionsSource": "",
+          "validation": "不可晚于当前时间；不可早于上次清理时间",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "DELETE",
+        "path": "/loki/logs/deleteLogs",
+        "body": "query: deleteTime=<秒级时间戳>",
+        "successToast": "日志清理任务已提交（后台正在删除所选时间之前的日志）",
+        "refreshAfter": "invalidate ['loki-info']；轮询 /loki/logs/getDeleteStatus 直到完成"
+      },
+      "evidence": ""
+    }
+  ],
+  "states": {
+    "loading": "指标卡显示「—」；节点矩阵、异常队列显示加载态；日志治理面板显示 LOKI UNAVAILABLE",
+    "empty": "异常服务队列为空时显示「当前没有异常服务，全部副本处于就绪状态。」；模式列表为空显示「暂未配置运行模式」",
+    "error": "任一指标接口失败时页头显示 METRICS DEGRADED，并提示「资源指标采集暂不可用，部分水位与 Pod 健康数据缺失」",
+    "disabled": "指标缺失时进度条与数值置灰；清理历史按钮在提交中禁用；保存策略在参数非正时前端报错不提交"
+  },
+  "api": [
+    {
+      "id": "nodes",
+      "method": "GET",
+      "path": "/cloud/nodes",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "nodes.nodes[].objectMeta.name",
+        "nodes.nodes[].status",
+        "nodes.nodes[].address",
+        "pod_count[].name",
+        "pod_count[].count"
+      ],
+      "refreshAfter": "20s 轮询"
+    },
+    {
+      "id": "nodes-summary",
+      "method": "GET",
+      "path": "/cloud/nodesummary",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "cpu[].name",
+        "cpu[].used",
+        "memory[].name",
+        "memory[].used"
+      ],
+      "refreshAfter": "20s 轮询"
+    },
+    {
+      "id": "cluster-summary",
+      "method": "GET",
+      "path": "/cloud/summary",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "dynamic.useRate.cpu",
+        "dynamic.useRate.mem",
+        "static.node",
+        "static.resource",
+        "static.pod"
+      ],
+      "refreshAfter": "20s 轮询"
+    },
+    {
+      "id": "cockpit",
+      "method": "GET",
+      "path": "/api/v2/dashboards/cockpit",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "podHealthRateInfo.running",
+        "podHealthRateInfo.total",
+        "podHealthRateInfo.normalRate",
+        "podHealthRateInfo.podHealthRateList[].nodeName",
+        "podHealthRateInfo.podHealthRateList[].health",
+        "podHealthRateInfo.podHealthRateList[].total",
+        "podHealthRateInfo.podHealthRateList[].unHealth",
+        "systemService.serviceList[].name",
+        "systemService.serviceList[].namespace",
+        "systemService.serviceList[].normal",
+        "systemService.serviceList[].total"
+      ],
+      "refreshAfter": "30s 轮询"
+    },
+    {
+      "id": "services",
+      "method": "GET",
+      "path": "/v1/service",
+      "query": "page=1&size=100",
+      "body": "",
+      "responseKeys": [
+        "services[].nameUs",
+        "services[].nameFr",
+        "services[].restartCount",
+        "services[].imageInfo",
+        "services[].deployment.status.readyReplicas",
+        "services[].deployment.spec.replicas"
+      ],
+      "refreshAfter": "30s 轮询"
+    },
+    {
+      "id": "mode-current",
+      "method": "GET",
+      "path": "/v1/mode/current",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "id",
+        "mode",
+        "modeName"
+      ],
+      "refreshAfter": "60s 轮询"
+    },
+    {
+      "id": "mode-list",
+      "method": "GET",
+      "path": "/v1/mode/list",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "modeList[].id",
+        "modeList[].mode",
+        "modeList[].modeName",
+        "modeList[].used"
+      ],
+      "refreshAfter": "60s 轮询"
+    },
+    {
+      "id": "mode-update",
+      "method": "POST",
+      "path": "/v1/mode/updateModeType",
+      "query": "",
+      "body": "{\"id\":<modeId>}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['platform-mode']"
+    },
+    {
+      "id": "prometheus-health",
+      "method": "GET",
+      "path": "/v1/prometheus/health",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "healthy",
+        "status",
+        "message",
+        "latestSampleTime",
+        "checkedAt",
+        "prometheusClockSkewSeconds"
+      ],
+      "refreshAfter": "30s 轮询；重新探测时主动刷新"
+    },
+    {
+      "id": "prometheus-repair",
+      "method": "POST",
+      "path": "/v1/prometheus/repair",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "提交后重新请求 /v1/prometheus/health"
+    },
+    {
+      "id": "loki-info",
+      "method": "GET",
+      "path": "/loki/logs/getLogsAssertInfo",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "totalMemory",
+        "logMaxMemory",
+        "logRetainDay",
+        "logRetainMaxDay",
+        "logMaxMemoryStatus",
+        "logRetainDayStatus",
+        "deleteStatus",
+        "logDeleteLastTime",
+        "lokiPodStatus"
+      ],
+      "refreshAfter": "60s 轮询"
+    },
+    {
+      "id": "loki-set-memory",
+      "method": "PUT",
+      "path": "/loki/logs/setLogMaxMemory",
+      "query": "val=<MB>",
+      "body": "",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['loki-info']"
+    },
+    {
+      "id": "loki-set-retain",
+      "method": "PUT",
+      "path": "/loki/logs/setLokiLogRetainMaxDay",
+      "query": "day=<天数>",
+      "body": "",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['loki-info']"
+    },
+    {
+      "id": "loki-delete-logs",
+      "method": "DELETE",
+      "path": "/loki/logs/deleteLogs",
+      "query": "deleteTime=<秒级时间戳>",
+      "body": "",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['loki-info']；轮询删除状态"
+    },
+    {
+      "id": "loki-delete-status",
+      "method": "GET",
+      "path": "/loki/logs/getDeleteStatus",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "boolean（是否仍在清理）"
+      ],
+      "refreshAfter": "10s 轮询直到返回 false"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/ops-monitor.png",
+    "metrics": "evidence/metrics/ops-monitor.json",
+    "capturedAt": "2026-11-22T13:41:04.031Z",
+    "sourceUrl": "http://172.16.209.170/gaop/ops/status-monitor",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "页面主内容",
+      "localFile": "src/pages/ops/OpsMonitor.tsx",
+      "status": "unknown",
+      "detail": "厂商实测页面空白（metrics 无 tables/buttons/canvases，pageText 仅含菜单），无对齐依据；按任务要求不改 UI，保留本地完整监控面板"
+    },
+    {
+      "item": "自动刷新周期",
+      "localFile": "src/pages/ops/OpsMonitor.tsx",
+      "status": "unknown",
+      "detail": "本地节点类接口 20s、cockpit/services 30s、模式 60s 轮询；厂商页面空白未取得刷新行为，无法确认"
+    },
+    {
+      "item": "异常服务处置",
+      "localFile": "src/pages/ops/OpsMonitor.tsx",
+      "status": "unknown",
+      "detail": "本地仅重新拉取服务列表（核查按钮），无重启接口；厂商空白，是否支持直接滚动重启仍未确认"
+    }
+  ],
+  "notes": [
+    "实测空白：metrics 中 tables、buttons、inputs、modals、canvases 均为空，pageText 仅有左侧菜单文案，判定 blocked。",
+    "本地页面标题为「资源监控」，厂商菜单名为「状态监控」，标题差异待确认。",
+    "本地页面包含运行模式切换、Prometheus 修复、Loki 日志治理等运维处置能力，均记录在上述接口中。",
+    "清理历史日志提交后通过 /loki/logs/getDeleteStatus 每 10 秒轮询，完成时提示「历史日志清理完成」。"
+  ]
+}

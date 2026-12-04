@@ -1,0 +1,229 @@
+{
+  "id": "software-app-autoscale",
+  "route": "/software/application/autoscale",
+  "env": "vendor",
+  "requestedUrl": "http://172.16.209.170/gaop/software/application/autoscale",
+  "capturedAt": "2026-11-25T15:32:37.850Z",
+  "httpStatus": 200,
+  "finalUrl": "http://172.16.209.170/gaop/software/application/autoscale",
+  "blockingModal": null,
+  "url": "http://172.16.209.170/gaop/software/application/autoscale",
+  "title": "自动伸缩策略",
+  "heading": "",
+  "mainRect": {
+    "x": 200,
+    "y": 132,
+    "width": 1240,
+    "height": 768
+  },
+  "headerCount": 9,
+  "headers": [
+    {
+      "text": "序号",
+      "width": 93.7,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "策略名称",
+      "width": 140.6,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "服务标识",
+      "width": 140.6,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "开启状态",
+      "width": 140.6,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "阈值",
+      "width": 140.6,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "最小实例数",
+      "width": 140.6,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "最大实例数",
+      "width": 140.6,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "操作",
+      "width": 292.9,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "",
+      "width": 8,
+      "align": "center",
+      "fixed": false
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 188,
+      "colCount": 9,
+      "rowCount": 0,
+      "header": [
+        "序号",
+        "策略名称",
+        "服务标识",
+        "开启状态",
+        "阈值",
+        "最小实例数",
+        "最大实例数",
+        "操作",
+        ""
+      ]
+    },
+    {
+      "index": 1,
+      "top": 218,
+      "colCount": 8,
+      "rowCount": 1,
+      "header": []
+    }
+  ],
+  "tableCount": 2,
+  "tableTop": 188,
+  "rowCount": 1,
+  "empty": false,
+  "toolbarButtons": [
+    {
+      "text": "创建策略",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "创建策略",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "伸缩事件",
+      "disabled": false,
+      "rect": {
+        "x": 1189.5,
+        "y": 252,
+        "width": 88,
+        "height": 32
+      }
+    },
+    {
+      "text": "编辑",
+      "disabled": false,
+      "rect": {
+        "x": 1277.5,
+        "y": 252,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1337.5,
+        "y": 252,
+        "width": 60,
+        "height": 32
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "text",
+      "placeholder": "请输入策略或服务名称搜索",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "创建策略 序号 策略名称 服务标识 开启状态 阈值 最小实例数 最大实例数 操作 1 nginx test-nginx 已启用 CPU：0% / 80% 内存:5% / 80% 1 2 伸缩事件编辑更多 当前第 1 / 1 页",
+  "textLength": 87,
+  "menuItems": [
+    "容器概览",
+    "应用",
+    "应用服务",
+    "基础服务",
+    "容器",
+    "服务配置",
+    "服务延迟启动",
+    "自动伸缩策略"
+  ],
+  "dialogTests": [
+    {
+      "n": 1,
+      "buttonText": "创建策略",
+      "opened": true,
+      "dialog": {
+        "kind": "ant-modal",
+        "title": "创建自动伸缩策略",
+        "labels": [
+          "策略名称",
+          "策略名称",
+          "服务标识",
+          "服务标识",
+          "最小实例数",
+          "最小实例数",
+          "最大实例数",
+          "最大实例数",
+          "阈值",
+          "阈值"
+        ],
+        "placeholders": [],
+        "buttons": [
+          {
+            "text": "Close",
+            "disabled": false
+          },
+          {
+            "text": "删除",
+            "disabled": false
+          },
+          {
+            "text": "取 消",
+            "disabled": false
+          },
+          {
+            "text": "确 定",
+            "disabled": false
+          }
+        ],
+        "text": "创建自动伸缩策略 策略名称 服务标识 输入服务标识或关键字搜索 最小实例数 最大实例数 阈值 CPU阈值 % 删除 添加阈值 取 消 确 定"
+      },
+      "closed": true
+    }
+  ],
+  "ok": true
+}

@@ -1,0 +1,64 @@
+[
+  {
+    "id": "global-system-overview",
+    "route": "/global/system-overview",
+    "dialogs": []
+  },
+  {
+    "id": "global-host-service",
+    "route": "/global/host-service",
+    "dialogs": [
+      {
+        "trigger": "告警设置",
+        "title": "节点告警设置",
+        "labels": [
+          "CPU 告警 (%)",
+          "内存告警 (%)",
+          "磁盘告警 (%)"
+        ],
+        "buttons": [
+          "取消",
+          "确定"
+        ],
+        "inputs": [
+          {
+            "ph": "",
+            "type": "text",
+            "label": "CPU 告警 (%)"
+          },
+          {
+            "ph": "",
+            "type": "text",
+            "label": "内存告警 (%)"
+          },
+          {
+            "ph": "",
+            "type": "text",
+            "label": "磁盘告警 (%)"
+          }
+        ],
+        "w": 520,
+        "h": 311,
+        "text": "NODE / ALERT节点告警设置当前节点：k8s-masterCPU 告警 (%)内存告警 (%)磁盘告警 (%)阈值仅作用于当前节点，超过阈值后平台将产生节点资源告警。建议结合节点规格设置，避免阈值过低造成告警风暴。取消确定"
+      },
+      {
+        "trigger": "停止",
+        "title": "停止服务 test2？",
+        "labels": [],
+        "buttons": [
+          "取消",
+          "停止"
+        ],
+        "inputs": [],
+        "w": 420,
+        "h": 161,
+        "text": "停止服务 test2？操作将立即下发至 Kubernetes 集群，请确认当前业务可接受短暂波动。取消停止"
+      }
+    ]
+  },
+  {
+    "id": "global-cockpit",
+    "route": "/global/cockpit",
+    "dialogs": []
+  }
+]

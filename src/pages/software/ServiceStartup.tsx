@@ -76,31 +76,35 @@ export default function ServiceStartupPage() {
     {
       key: 'index',
       header: '序号',
-      width: 240,
+      width: 176,
       align: 'center',
       cell: (_row, index) => <span className="text-[14px] text-ink">{index + 1}</span>,
     },
     {
       key: 'name',
       header: '服务名称',
+      width: 176,
       align: 'center',
       cell: (row) => <span className="text-[14px] text-ink">{serviceName(row)}</span>,
     },
     {
       key: 'key',
       header: '服务标识',
+      width: 176,
       align: 'center',
       cell: (row) => <span className="text-[14px] text-ink">{serviceKey(row)}</span>,
     },
     {
       key: 'type',
       header: '服务类型',
+      width: 176,
       align: 'center',
       cell: (row) => <span className="text-[14px] text-ink">{serviceType(row)}</span>,
     },
     {
       key: 'delay',
       header: '延迟时间',
+      width: 176,
       align: 'center',
       cell: (row) => <span className="text-[14px] text-ink">{delayTime(row)}</span>,
     },
@@ -109,7 +113,7 @@ export default function ServiceStartupPage() {
   return (
     <div>
       <PageToolbar
-        search={{ value: keyword, onChange: setKeyword, placeholder: '请输入服务名搜索' }}
+        search={{ value: keyword, onChange: setKeyword, placeholder: '请输入服务名/服务标识搜索' }}
       >
         <Button
           size="sm"
@@ -140,6 +144,8 @@ export default function ServiceStartupPage() {
           rows={filtered}
           rowKey={(row) => serviceKey(row)}
           loading={query.isLoading}
+          scrollBodyHeight="auto"
+          selectionWidth={127}
           selectable
           selectedKeys={selected}
           onSelectionChange={setSelected}

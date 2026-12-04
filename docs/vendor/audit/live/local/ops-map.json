@@ -1,0 +1,83 @@
+{
+  "id": "ops-map",
+  "route": "/map-setting/data/dataType/map",
+  "env": "local",
+  "requestedUrl": "http://localhost:5173/map-setting/data/dataType/map",
+  "capturedAt": "2026-11-25T15:32:26.466Z",
+  "httpStatus": 200,
+  "finalUrl": "http://localhost:5173/map-setting/data/dataType/map",
+  "blockingModal": null,
+  "url": "http://localhost:5173/map-setting/data/dataType/map",
+  "title": "MSOP · 机动微服务运行框架",
+  "heading": "地图配置",
+  "mainRect": {
+    "x": 210,
+    "y": 132,
+    "width": 1230,
+    "height": 768
+  },
+  "headerCount": 0,
+  "headers": [],
+  "tables": [],
+  "tableCount": 0,
+  "tableTop": 132,
+  "rowCount": 0,
+  "empty": false,
+  "toolbarButtons": [],
+  "allButtons": [
+    {
+      "text": "检测状态",
+      "disabled": false,
+      "rect": {
+        "x": 1222,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "重新载入",
+      "disabled": false,
+      "rect": {
+        "x": 1335,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "保存地址",
+      "disabled": false,
+      "rect": {
+        "x": 1330,
+        "y": 252.4,
+        "width": 93,
+        "height": 26
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "",
+      "placeholder": "localhost:63000/GIS-Manager-Web/#/",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "地图配置 GIS NOT ACTIVATED FRAME / GIS-MANAGER-WEB 检测状态 重新载入 GIS / ENDPOINT 管理端地址 STATUS 2 保存地址 默认指向当前主机的 63000 端口。若 GIS 管理端部署在其他节点，请填写完整地址，例如 172.16.209.25:63000/GIS-Manager-Web/#/。 GIS / CONSOLE 地图管理端 http://localhost:63000/GIS-Manager-Web/#/DataManager?dataType=map GIS 授权状态为 2，管理端可能无法访问。请先在「版本与授权」中完成 GIS 授权。",
+  "textLength": 277,
+  "menuItems": [
+    "状态监控",
+    "框架服务",
+    "平台备份还原",
+    "告警设置",
+    "告警记录",
+    "白名单"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

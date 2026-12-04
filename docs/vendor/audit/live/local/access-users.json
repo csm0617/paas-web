@@ -1,0 +1,339 @@
+{
+  "id": "access-users",
+  "route": "/usermanage/account",
+  "env": "local",
+  "requestedUrl": "http://localhost:5173/usermanage/account",
+  "capturedAt": "2026-11-25T15:31:05.800Z",
+  "httpStatus": 200,
+  "finalUrl": "http://localhost:5173/usermanage/account",
+  "blockingModal": null,
+  "url": "http://localhost:5173/usermanage/account",
+  "title": "MSOP · 机动微服务运行框架",
+  "heading": "",
+  "mainRect": {
+    "x": 210,
+    "y": 132,
+    "width": 1230,
+    "height": 768
+  },
+  "headerCount": 12,
+  "headers": [
+    {
+      "text": "",
+      "width": 102.5,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "序号",
+      "width": 102.5,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "用户名",
+      "width": 102.5,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "用户昵称",
+      "width": 102.5,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "关联角色",
+      "width": 102.5,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "关联席位",
+      "width": 102.5,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "关联子角色",
+      "width": 102.5,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "描述",
+      "width": 102.5,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "更新时间",
+      "width": 102.5,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "禁用/启用",
+      "width": 102.5,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "操作",
+      "width": 102.5,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "",
+      "width": 102.5,
+      "align": "center",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 169,
+      "colCount": 12,
+      "rowCount": 6,
+      "header": [
+        "",
+        "序号",
+        "用户名",
+        "用户昵称",
+        "关联角色",
+        "关联席位",
+        "关联子角色",
+        "描述",
+        "更新时间",
+        "禁用/启用",
+        "操作",
+        ""
+      ]
+    }
+  ],
+  "tableCount": 1,
+  "tableTop": 169,
+  "rowCount": 6,
+  "empty": false,
+  "toolbarButtons": [
+    {
+      "text": "新增用户",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "导入用户",
+      "disabled": false,
+      "rect": {
+        "x": 323,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "导出用户",
+      "disabled": false,
+      "rect": {
+        "x": 436,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除用户",
+      "disabled": true,
+      "rect": {
+        "x": 549,
+        "y": 132,
+        "width": 88,
+        "height": 32
+      }
+    },
+    {
+      "text": "下载模板",
+      "disabled": false,
+      "rect": {
+        "x": 645,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "搜索",
+      "disabled": false,
+      "rect": {
+        "x": 1404,
+        "y": 132,
+        "width": 36,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "新增用户",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "导入用户",
+      "disabled": false,
+      "rect": {
+        "x": 323,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "导出用户",
+      "disabled": false,
+      "rect": {
+        "x": 436,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除用户",
+      "disabled": true,
+      "rect": {
+        "x": 549,
+        "y": 132,
+        "width": 88,
+        "height": 32
+      }
+    },
+    {
+      "text": "下载模板",
+      "disabled": false,
+      "rect": {
+        "x": 645,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "搜索",
+      "disabled": false,
+      "rect": {
+        "x": 1404,
+        "y": 132,
+        "width": 36,
+        "height": 32
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "",
+      "placeholder": "请输入用户名搜索",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "全选",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "新增用户 导入用户 导出用户 删除用户 下载模板 序号 用户名 用户昵称 关联角色 关联席位 关联子角色 描述 更新时间 禁用/启用 操作",
+  "textLength": 55,
+  "menuItems": [
+    "用户管理",
+    "席位管理",
+    "子角色管理",
+    "行为审计"
+  ],
+  "dialogTests": [
+    {
+      "n": 1,
+      "buttonText": "新增用户",
+      "opened": true,
+      "dialog": {
+        "kind": "dialog",
+        "title": "新增用户",
+        "labels": [],
+        "placeholders": [
+          "请输入用户名",
+          "请输入用户昵称",
+          "请输入密码"
+        ],
+        "buttons": [
+          {
+            "text": "显示密码",
+            "disabled": false
+          },
+          {
+            "text": "请选择关联角色",
+            "disabled": false
+          },
+          {
+            "text": "取消",
+            "disabled": false
+          },
+          {
+            "text": "确定",
+            "disabled": false
+          }
+        ],
+        "text": "新增用户 *用户名： *用户昵称： *密码： *关联角色： 请选择关联角色 关联席位： 请选择关联席位 关联子角色： 请选择关联子角色 描述： 取消 确定"
+      },
+      "closed": true
+    },
+    {
+      "n": 2,
+      "buttonText": "导入用户",
+      "opened": true,
+      "dialog": {
+        "kind": "dialog",
+        "title": "导入用户",
+        "labels": [
+          "覆盖同名用户"
+        ],
+        "placeholders": [],
+        "buttons": [
+          {
+            "text": "单击或拖动文件到该区域以上传 XLS / XLSX",
+            "disabled": false
+          },
+          {
+            "text": "取消",
+            "disabled": false
+          },
+          {
+            "text": "确定",
+            "disabled": true
+          }
+        ],
+        "text": "导入用户 Excel 文件 单击或拖动文件到该区域以上传 XLS / XLSX 覆盖同名用户 模板包含用户名、昵称、密码、邮箱、手机号、关联角色等列。请先下载模板填写后再上传。 取消 确定"
+      },
+      "closed": true
+    }
+  ],
+  "ok": true
+}

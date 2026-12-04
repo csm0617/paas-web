@@ -1,0 +1,269 @@
+{
+  "url": "http://172.16.209.170/gaop/software/application/autoscale",
+  "route": "/software/application/autoscale",
+  "pageId": "software-app-autoscale",
+  "title": "自动伸缩策略",
+  "capturedAt": "2026-11-22T13:39:56.710Z",
+  "viewport": {
+    "width": 1440,
+    "height": 800
+  },
+  "menu": [
+    "容器概览"
+  ],
+  "tabs": [],
+  "tables": [
+    {
+      "index": 0,
+      "header": [
+        {
+          "text": "序号",
+          "x": 210,
+          "y": 188,
+          "width": 93.1,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "策略名称",
+          "x": 303.1,
+          "y": 188,
+          "width": 139.7,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "服务标识",
+          "x": 442.8,
+          "y": 188,
+          "width": 139.7,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "开启状态",
+          "x": 582.4,
+          "y": 188,
+          "width": 139.7,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "阈值",
+          "x": 722.1,
+          "y": 188,
+          "width": 139.7,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "最小实例数",
+          "x": 861.7,
+          "y": 188,
+          "width": 139.7,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "最大实例数",
+          "x": 1001.4,
+          "y": 188,
+          "width": 139.7,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "操作",
+          "x": 1141,
+          "y": 188,
+          "width": 291,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "",
+          "x": 1432,
+          "y": 188,
+          "width": 8,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        }
+      ],
+      "headerHeight": 30,
+      "rowHeight": 0,
+      "rowCount": 0,
+      "scroll": {
+        "className": "ant-table ant-table-layout-fixed ant-table-fixed-header ant-table-scroll-horizontal",
+        "scrollWidth": 1230,
+        "clientWidth": 1230
+      },
+      "sampleRows": []
+    },
+    {
+      "index": 1,
+      "header": [],
+      "headerHeight": 0,
+      "rowHeight": 99,
+      "rowCount": 2,
+      "scroll": {
+        "className": "ant-table-body",
+        "scrollWidth": 1222,
+        "clientWidth": 1222
+      },
+      "sampleRows": [
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "1",
+          "nginx",
+          "test-nginx",
+          "已启用",
+          "CPU：0% / 80% 内存:5% / 80%",
+          "1",
+          "2",
+          "伸缩事件编辑更多"
+        ]
+      ]
+    }
+  ],
+  "buttons": [
+    {
+      "text": "创建策略",
+      "disabled": false,
+      "x": 210,
+      "y": 132,
+      "width": 110,
+      "height": 32,
+      "align": "center",
+      "position": "relative",
+      "zIndex": "auto",
+      "bg": "rgb(23, 125, 220)",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    },
+    {
+      "text": "伸缩事件",
+      "disabled": false,
+      "x": 1182.5,
+      "y": 252,
+      "width": 88,
+      "height": 32,
+      "align": "center",
+      "position": "relative",
+      "zIndex": "auto",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(23, 125, 220)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    },
+    {
+      "text": "编辑",
+      "disabled": false,
+      "x": 1270.5,
+      "y": 252,
+      "width": 60,
+      "height": 32,
+      "align": "center",
+      "position": "relative",
+      "zIndex": "auto",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(23, 125, 220)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "x": 1330.5,
+      "y": 252,
+      "width": 60,
+      "height": 32,
+      "align": "center",
+      "position": "relative",
+      "zIndex": "auto",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(23, 125, 220)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    }
+  ],
+  "inputs": [
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "placeholder": "请输入策略或服务名称搜索",
+      "value": "",
+      "x": 1040,
+      "y": 132,
+      "width": 349,
+      "height": 32
+    }
+  ],
+  "modals": [],
+  "canvases": [],
+  "pagination": "",
+  "pageText": "微服务公共平台 训练模式 admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 容器概览 应用配置 工作负载 创建策略 序号 策略名称 服务标识 开启状态 阈值 最小实例数 最大实例数 操作 1 nginx test-nginx 已启用 CPU：0% / 80% 内存:5% / 80% 1 2 伸缩事件编辑更多 当前第 1 / 1 页"
+}

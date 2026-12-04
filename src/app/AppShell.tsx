@@ -18,9 +18,12 @@ import {
   FolderOpen,
   HardDrive,
   Waypoints,
+  Moon,
+  Sun,
 } from 'lucide-react'
 import { logout } from '@/features/auth/api'
 import { useSession } from '@/features/auth/session'
+import { useTheme } from '@/stores/theme'
 
 /**
  * 应用外壳。
@@ -72,6 +75,7 @@ export function AppShell() {
   const navigate = useNavigate()
   const user = useSession((state) => state.user)
   const role = useSession((state) => state.role)
+  const { mode, setMode } = useTheme()
 
   async function signOut() {
     await logout()
@@ -134,6 +138,30 @@ export function AppShell() {
         <div className="border-t border-line px-4 py-3">
           <div className="truncate text-[13px]">{user?.nickname || user?.username || '未登录'}</div>
           <div className="mono mt-0.5 truncate text-[11px] text-mute">{role?.name || '—'}</div>
+
+          <div className="mt-2.5 flex items-center gap-px border border-line bg-paper-3 p-px">
+            <button
+              type="button"
+              onClick={() => setMode('light')}
+              aria-pressed={mode === 'light'}
+              className={`flex h-6 flex-1 items-center justify-center gap-1 text-[12px] transition-colors ${
+                mode === 'light' ? 'bg-paper-2 text-ink shadow-sm' : 'text-mute hover:text-ink'
+              }`}
+            >
+              <Sun size={12} /> 浅色
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode('dark')}
+              aria-pressed={mode === 'dark'}
+              className={`flex h-6 flex-1 items-center justify-center gap-1 text-[12px] transition-colors ${
+                mode === 'dark' ? 'bg-paper-2 text-ink shadow-sm' : 'text-mute hover:text-ink'
+              }`}
+            >
+              <Moon size={12} /> 深色
+            </button>
+          </div>
+
           <button
             onClick={signOut}
             className="mt-2.5 flex items-center gap-1.5 text-[12px] text-mute hover:text-signal"

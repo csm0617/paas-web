@@ -1,0 +1,234 @@
+{
+  "meta": {
+    "id": "global-cockpit",
+    "module": "01-global",
+    "route": "/global/cockpit",
+    "title": "驾驶舱",
+    "entry": "侧边菜单：全局概览 / 驾驶舱",
+    "status": "partial",
+    "breadcrumb": [
+      "全局概览",
+      "驾驶舱"
+    ]
+  },
+  "permissions": {
+    "visibleRoles": [
+      "运维管理员"
+    ],
+    "rules": [
+      {
+        "target": "图表区",
+        "condition": "cockpit 遥测接口失败时展示降级横幅，图表显示 NO TELEMETRY SAMPLES / 等待采样",
+        "evidence": "src/pages/global/Cockpit.tsx"
+      },
+      {
+        "target": "节点资源趋势图",
+        "condition": "仅当 cockpit.nodeInfo[0] 返回采样点时渲染，否则显示空态",
+        "evidence": "src/pages/global/Cockpit.tsx"
+      },
+      {
+        "target": "资源告警表格",
+        "condition": "无告警记录时显示「暂无数据」，无操作按钮"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      {
+        "id": "charts-top",
+        "description": "上部指标图表区：6 个 403px 宽图表，分两行（第一行 3 个 403×173，第二行 3 个 403×153）",
+        "position": "center",
+        "height": "auto"
+      },
+      {
+        "id": "charts-wide",
+        "description": "下部图表区：2 个 608×197 图表 + 2 个 608×99 图表，两列排布",
+        "position": "center",
+        "height": "auto"
+      },
+      {
+        "id": "alerts-table",
+        "description": "资源告警（5分钟内）表格：对象 / 策略 / 内容 / 时间 四列",
+        "position": "bottom",
+        "height": "auto"
+      }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "视口 1440×800，但页面内容纵向延伸至约 2000px，需要滚动；共 10 个 canvas 图表；资源告警表格位于图表之间（表头 y≈1364）。"
+  },
+  "toolbar": [],
+  "tables": [
+    {
+      "id": "alerts",
+      "selectable": false,
+      "pageSize": 10,
+      "rowHeight": 155,
+      "headerHeight": 30,
+      "emptyText": "暂无数据",
+      "pagination": "无分页（单次查询 page=1、pageSize=100）",
+      "columns": [
+        {
+          "key": "object",
+          "title": "对象",
+          "width": 303.5,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text"
+        },
+        {
+          "key": "policy",
+          "title": "策略",
+          "width": 303.5,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text"
+        },
+        {
+          "key": "content",
+          "title": "内容",
+          "width": 303.5,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text"
+        },
+        {
+          "key": "time",
+          "title": "时间",
+          "width": 303.5,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "dateTime",
+          "format": "YYYY-MM-DD HH:mm:ss"
+        }
+      ]
+    }
+  ],
+  "rowActions": [],
+  "dialogs": [],
+  "states": {
+    "loading": "图表显示 WAITING FOR TELEMETRY / 等待采样；资源告警表格显示空态",
+    "empty": "资源告警无数据时表格显示「暂无数据」",
+    "error": "cockpit / nodes 接口失败时顶部出现「驾驶舱遥测暂不可用」降级横幅，图表显示 NO TELEMETRY SAMPLES",
+    "disabled": "页面无操作按钮，无禁用态"
+  },
+  "api": [
+    {
+      "id": "cockpit",
+      "method": "GET",
+      "path": "/api/v2/dashboards/cockpit",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "nodeInfo[].name",
+        "nodeInfo[].nodeIp",
+        "nodeInfo[].nodeCpu[]",
+        "nodeInfo[].nodeMemory[]",
+        "nodeInfo[].nodeNetWorkIn[]",
+        "nodeInfo[].nodeNetWorkOut[]",
+        "podHealthRateInfo.normalRate",
+        "podHealthRateInfo.running",
+        "podHealthRateInfo.total",
+        "podHealthRateInfo.podHealthRateList[].nodeName",
+        "podHealthRateInfo.podHealthRateList[].health",
+        "podHealthRateInfo.podHealthRateList[].unHealth",
+        "harborInfo.useRate",
+        "harborInfo.projectNum",
+        "harborInfo.imageNum",
+        "harborInfo.free",
+        "harborInfo.total",
+        "podCpuUsageList[].podName",
+        "podCpuUsageList[].value",
+        "podMemoryUsageList[].podName",
+        "podMemoryUsageList[].value",
+        "serviceCpuLimit[].serviceName",
+        "serviceCpuLimit[].value",
+        "serviceMemoryLimit[].serviceName",
+        "serviceMemoryLimit[].value",
+        "systemService.serviceList[].name",
+        "systemService.serviceList[].namespace",
+        "systemService.serviceList[].type",
+        "systemService.serviceList[].normal",
+        "systemService.serviceList[].total"
+      ],
+      "refreshAfter": "每 30 秒自动刷新"
+    },
+    {
+      "id": "node-list",
+      "method": "GET",
+      "path": "/cloud/nodes",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "nodes.nodes[].objectMeta.name",
+        "nodes.nodes[].objectMeta.labels",
+        "nodes.nodes[].status.addresses[]",
+        "nodes.nodes[].status.capacity"
+      ],
+      "refreshAfter": "每 60 秒自动刷新"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/global-cockpit.png",
+    "metrics": "evidence/metrics/global-cockpit.json",
+    "capturedAt": "2026-11-22T13:39:02.975Z",
+    "sourceUrl": "http://172.16.209.170/gaop/global/cockpit",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "页面形态",
+      "localFile": "src/pages/global/Cockpit.tsx",
+      "status": "aligned",
+      "detail": "已改为 10 个 canvas 图表（403×173、403×153 各三块，608×197、608×99 各两块）+ 资源告警（5分钟内）表格；移除原 Panel 卡片式仪表盘与节点清单/容量/采集信息面板。"
+    },
+    {
+      "item": "图表与 canvas 的对应关系",
+      "localFile": "src/pages/global/Cockpit.tsx",
+      "status": "unknown",
+      "detail": "metrics 只给出 10 个 canvas 的位置与尺寸，无法逐一确认对应标题；本地按 pageText 顺序映射为 请求 CPU/Pod CPU/请求内存/Pod 内存/CPU/内存/网络/应用/服务/容器，仍无法确认与厂商一一对应。"
+    },
+    {
+      "item": "遥测降级表现",
+      "localFile": "src/pages/global/Cockpit.tsx",
+      "status": "aligned",
+      "detail": "接口失败时显示降级横幅，canvas 内绘制 NO TELEMETRY SAMPLES，无数据时保留空 canvas。"
+    },
+    {
+      "item": "资源告警表格数据源",
+      "localFile": "src/pages/global/Cockpit.tsx",
+      "status": "aligned",
+      "detail": "已接入 `POST /cloud/alert/record`，body `{alertType:0,page:1,pageSize:100}`，返回 `{data: AlertRecord[], total}`；有数据时按 对象（targetName）/ 策略（strategyName）/ 内容（metric+operator+value，规则同告警记录页）/ 时间（alertTime ?? startTime ?? createdAt）渲染，字段缺失显示 `--`；空数据显示「暂无数据」，30 秒轮询。"
+    },
+    {
+      "item": "顶部工具栏",
+      "localFile": "src/pages/global/Cockpit.tsx",
+      "status": "aligned",
+      "detail": "已移除「刷新遥测」「节点总览」按钮组，页面无任何操作按钮，仅保留标题与遥测状态说明。"
+    },
+    {
+      "item": "应用 / 服务 / 容器三个 canvas 数据源",
+      "localFile": "src/pages/global/Cockpit.tsx",
+      "status": "unknown",
+      "detail": "cockpit 接口未提供应用、服务、容器三块图表对应的数据集；本地保留空 canvas 并显示 NO DATA SOURCE，不伪造数据。"
+    },
+    {
+      "item": "集群节点状态 / 镜像仓库服务 / 集群系统服务 / 容器健康率 四组内容",
+      "localFile": "src/pages/global/Cockpit.tsx",
+      "status": "aligned",
+      "detail": "已在「容器」canvas 之后以两列 panel 实现：集群节点状态取 `nodeStatusList[].nodeName/status`（status==1 正常，否则异常）；镜像仓库服务取 `harborInfo.projectNum/imageNum/free/total/useRate`（free、total 换算 GB 保留 2 位，useRate×100 保留 1 位）；集群系统服务取 `systemService.serviceList[].name/normal/total`（normal===total 绿色，否则橙色）；容器健康率取 `podHealthRateInfo.running/total/normalRate` 及 `podHealthRateList[].nodeName/health/unHealth/total`。字段缺失显示 `--`，列表为空显示「暂无数据」。"
+    },
+    {
+      "item": "按钮 / 表头 / 弹窗细节",
+      "localFile": "src/styles/global.css / src/pages/global/Cockpit.tsx",
+      "status": "aligned",
+      "detail": "页面无操作按钮；资源告警表表头 30px / #1d335d / rgba(255,255,255,.85) / 600，空态行高 155px，四列各 303.5px。10 个 canvas 实测 403.33/403.34×173、403.33×153、608×197、608×99，与厂商 403/608 宽及对应高度在 ±2px 内；底部四组面板标题与顺序一致。"
+    }
+  ],
+  "notes": [
+    "metrics 无 buttons / inputs / modals，页面为纯展示型监控大屏。",
+    "canvas 布局：y≈558 三块 403×173；y≈1181.8 三块 403×153；y≈1670 两块 608×197；y≈1901 两块 608×99。",
+    "资源告警表格的表头（tables[0]）与表体（tables[1]）分离；表体显示「暂无数据」，rowHeight 155 为空态高度；四列各 303.5px，另有 8px 右侧占位。",
+    "pageText 图表标题顺序：请求 CPU 最多服务、Pod CPU 使用率排行、请求内存最多服务、Pod 内存使用率排行、CPU、内存、网络、应用、服务、容器；下方还有集群节点状态、镜像仓库服务、集群系统服务、容器健康率。",
+    "页面高度超出 800 视口，需要纵向滚动。"
+  ]
+}

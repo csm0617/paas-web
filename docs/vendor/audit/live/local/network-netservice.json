@@ -1,0 +1,506 @@
+{
+  "id": "network-netservice",
+  "route": "/netmanager/netservice",
+  "env": "local",
+  "requestedUrl": "http://localhost:5173/netmanager/netservice",
+  "capturedAt": "2026-11-25T15:30:34.487Z",
+  "httpStatus": 200,
+  "finalUrl": "http://localhost:5173/netmanager/netservice",
+  "blockingModal": null,
+  "url": "http://localhost:5173/netmanager/netservice",
+  "title": "MSOP · 机动微服务运行框架",
+  "heading": "",
+  "mainRect": {
+    "x": 210,
+    "y": 132,
+    "width": 1230,
+    "height": 768
+  },
+  "headerCount": 6,
+  "headers": [
+    {
+      "text": "序号",
+      "width": 118.3,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "服务标识",
+      "width": 302.2,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "集群IP",
+      "width": 177.5,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "集群内地址",
+      "width": 218.9,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "创建时间",
+      "width": 177.5,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "操作",
+      "width": 235.8,
+      "align": "center",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 169,
+      "colCount": 6,
+      "rowCount": 10,
+      "header": [
+        "序号",
+        "服务标识",
+        "集群IP",
+        "集群内地址",
+        "创建时间",
+        "操作"
+      ]
+    }
+  ],
+  "tableCount": 1,
+  "tableTop": 169,
+  "rowCount": 10,
+  "empty": false,
+  "toolbarButtons": [
+    {
+      "text": "创建服务发现",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 133,
+        "height": 32
+      }
+    },
+    {
+      "text": "搜索",
+      "disabled": false,
+      "rect": {
+        "x": 1404,
+        "y": 132,
+        "width": 36,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "创建服务发现",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 133,
+        "height": 32
+      }
+    },
+    {
+      "text": "搜索",
+      "disabled": false,
+      "rect": {
+        "x": 1404,
+        "y": 132,
+        "width": 36,
+        "height": 32
+      }
+    },
+    {
+      "text": "查看访问地址",
+      "disabled": false,
+      "rect": {
+        "x": 875.3,
+        "y": 220,
+        "width": 84,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看/编辑Yaml",
+      "disabled": false,
+      "rect": {
+        "x": 1256.6,
+        "y": 220,
+        "width": 91,
+        "height": 22
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1359.6,
+        "y": 220,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看访问地址",
+      "disabled": false,
+      "rect": {
+        "x": 875.3,
+        "y": 285,
+        "width": 84,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看/编辑Yaml",
+      "disabled": false,
+      "rect": {
+        "x": 1256.6,
+        "y": 285,
+        "width": 91,
+        "height": 22
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1359.6,
+        "y": 285,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看访问地址",
+      "disabled": false,
+      "rect": {
+        "x": 875.3,
+        "y": 350,
+        "width": 84,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看/编辑Yaml",
+      "disabled": false,
+      "rect": {
+        "x": 1256.6,
+        "y": 350,
+        "width": 91,
+        "height": 22
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1359.6,
+        "y": 350,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看访问地址",
+      "disabled": false,
+      "rect": {
+        "x": 875.3,
+        "y": 415,
+        "width": 84,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看/编辑Yaml",
+      "disabled": false,
+      "rect": {
+        "x": 1256.6,
+        "y": 415,
+        "width": 91,
+        "height": 22
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1359.6,
+        "y": 415,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看访问地址",
+      "disabled": false,
+      "rect": {
+        "x": 875.3,
+        "y": 480,
+        "width": 84,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看/编辑Yaml",
+      "disabled": false,
+      "rect": {
+        "x": 1256.6,
+        "y": 480,
+        "width": 91,
+        "height": 22
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1359.6,
+        "y": 480,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看访问地址",
+      "disabled": false,
+      "rect": {
+        "x": 875.3,
+        "y": 545,
+        "width": 84,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看/编辑Yaml",
+      "disabled": false,
+      "rect": {
+        "x": 1256.6,
+        "y": 545,
+        "width": 91,
+        "height": 22
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1359.6,
+        "y": 545,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看访问地址",
+      "disabled": false,
+      "rect": {
+        "x": 875.3,
+        "y": 610,
+        "width": 84,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看/编辑Yaml",
+      "disabled": false,
+      "rect": {
+        "x": 1256.6,
+        "y": 610,
+        "width": 91,
+        "height": 22
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1359.6,
+        "y": 610,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看访问地址",
+      "disabled": false,
+      "rect": {
+        "x": 875.3,
+        "y": 675,
+        "width": 84,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看/编辑Yaml",
+      "disabled": false,
+      "rect": {
+        "x": 1256.6,
+        "y": 675,
+        "width": 91,
+        "height": 22
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1359.6,
+        "y": 675,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看访问地址",
+      "disabled": false,
+      "rect": {
+        "x": 875.3,
+        "y": 740,
+        "width": 84,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看/编辑Yaml",
+      "disabled": false,
+      "rect": {
+        "x": 1256.6,
+        "y": 740,
+        "width": 91,
+        "height": 22
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1359.6,
+        "y": 740,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看访问地址",
+      "disabled": false,
+      "rect": {
+        "x": 875.3,
+        "y": 805.5,
+        "width": 84,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看/编辑Yaml",
+      "disabled": false,
+      "rect": {
+        "x": 1256.6,
+        "y": 805.5,
+        "width": 91,
+        "height": 22
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1359.6,
+        "y": 805.5,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "首页",
+      "disabled": true,
+      "rect": {
+        "x": 1217.7,
+        "y": 862,
+        "width": 24,
+        "height": 24
+      }
+    },
+    {
+      "text": "上一页",
+      "disabled": true,
+      "rect": {
+        "x": 1243.7,
+        "y": 862,
+        "width": 24,
+        "height": 24
+      }
+    },
+    {
+      "text": "下一页",
+      "disabled": false,
+      "rect": {
+        "x": 1374,
+        "y": 862,
+        "width": 24,
+        "height": 24
+      }
+    },
+    {
+      "text": "末页",
+      "disabled": false,
+      "rect": {
+        "x": 1400,
+        "y": 862,
+        "width": 24,
+        "height": 24
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "",
+      "placeholder": "请输入服务发现名称搜索",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "创建服务发现 序号 服务标识 集群IP 集群内地址 创建时间 操作 1 test2 10.96.2.248 查看访问地址 2026-11-21 23:05:54 查看/编辑Yaml 删除 2 test3 10.96.3.151 查看访问地址 2026-11-21 16:57:11 查看/编辑Yaml 删除 3 gaop-mysql 10.96.3.211 查看访问地址 2026-11-10 03:36:59 查看/编辑Yaml 删除 4 test-nginx 10.96.3.50 查看访问地址 2026-11-10 03:29:38 查看/编辑Yaml 删除 5 gaop-fdfs-vip 10.96.1.159 查看访问地址 2026-11-10 03:06:29 查看/编辑Yaml 删除 6 gaop-image-uploader-vip 10.96.1.66 查看访问地址 2026-11-10 03:06:29 查看/编辑Yaml 删除 7 redis 10.96.3.20 查看访问地址 2026-11-10 01:45:05 查看/编辑Yaml 删除 8 kafka 10.96.3.249 查看访问地址 2026-11-10 01:29:57 查看/编辑Yaml 删除 9 kafka-ui-nodeport 10.96.0.129 查看访问地址 2026-11-10 01:29:57 查看/编辑Yaml 删除 10 vip-daemon 10.96.1.210 查看访问地址 2026-11-10 00:06:13 查看/编辑Yaml 删除 当前第 1 / 3 页",
+  "textLength": 605,
+  "menuItems": [
+    "服务发现",
+    "虚拟IP"
+  ],
+  "dialogTests": [
+    {
+      "n": 1,
+      "buttonText": "创建服务发现",
+      "opened": true,
+      "dialog": {
+        "kind": "dialog",
+        "title": "创建服务发现",
+        "labels": [],
+        "placeholders": [],
+        "buttons": [
+          {
+            "text": "取消",
+            "disabled": false
+          },
+          {
+            "text": "保存",
+            "disabled": false
+          }
+        ],
+        "text": "创建服务发现 YAML 错误调试窗口 暂未发现错误 取消 保存"
+      },
+      "closed": true
+    }
+  ],
+  "ok": true
+}

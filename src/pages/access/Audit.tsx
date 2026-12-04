@@ -1,11 +1,12 @@
-import { useQuery } from '@tanstack/react-query'
-import { Download, RefreshCw, X } from 'lucide-react'
+import { Download, Info } from 'lucide-react'
 import { useMemo, useState } from 'react'
+import { useQuery } from '@tanstack/react-query'
 import { api } from '@/lib/api'
-import { formatDate, relativeTime } from '@/lib/format'
+import { cn } from '@/lib/utils'
 import type { AuditItem } from '@/types'
+import { DateTimeRangePicker } from '@/components/DateTimeRangePicker'
 import { DataTable, type Column } from '@/components/DataTable'
-import { Badge, Button, PageHeader, Panel, Select, StatusDot } from '@/components/ui'
+import { Button, PageToolbar, Panel, Select, Tip } from '@/components/ui'
 
 interface AuditDictItem {
   id?: number
@@ -14,40 +15,44 @@ interface AuditDictItem {
   dictionaryName?: string
 }
 
-const moduleTone: Record<string, 'default' | 'info' | 'warn' | 'ok' | 'bad'> = {
-  USER: 'info',
-  ROLE: 'warn',
-  SOFTWARE: 'ok',
-  SERVICE: 'bad',
-  LOGIN: 'info',
+function formatDateTime(value?: number | null) {
+  if (value === undefined || value === null) return '--'
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return '--'
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`
 }
 
 export default function AuditPage() {
   const [keyword, setKeyword] = useState('')
   const [moduleName, setModuleName] = useState('')
-  const [startDate, setStartDate] = useState('')
-  const [endDate, setEndDate] = useState('')
-  const startMs = startDate ? new Date(`${startDate}T00:00:00`).getTime() : undefined
-  const endMs = endDate ? new Date(`${endDate}T23:59:59`).getTime() : undefined
+  const [range, setRange] = useState({ start: '', end: '' })
+  const startMs = range.start ? new Date(range.start).getTime() : undefined
+  const endMs = range.end ? new Date(range.end).getTime() : undefined
+
   const dictQuery = useQuery({
-    queryKey: ['audit-dictionary'],
-    queryFn: () => api.get<{ list?: AuditDictItem[] }>('/audit/dictionaryList', { page: 1, size: 200 }),
+    queryKey: ['audit-dictionary', 100],
+    queryFn: () => api.get<{ list?: AuditDictItem[] }>('/audit/dictionaryList', { parentId: 100 }),
   })
-  const moduleOptions = (dictQuery.data?.list ?? []).filter(
-    (item) => (item.parentId ?? 0) !== 0 && !!item.dictionaryKey,
+  const moduleOptions = (dictQuery.data?.list ?? []).filter((item) => !!item.dictionaryKey)
+  const typeLabels = useMemo(
+    () =>
+      Object.fromEntries(
+        moduleOptions.map((item) => [item.dictionaryKey || '', item.dictionaryName || item.dictionaryKey || '']),
+      ) as Record<string, string>,
+    [moduleOptions],
   )
   const query = useQuery({
     queryKey: ['audit', moduleName, startMs, endMs],
     queryFn: () =>
       api.get<{ list: AuditItem[]; total: number }>('/audit', {
         page: 1,
-        size: 300,
+        size: 1000,
         moduleName: moduleName || undefined,
         start: startMs,
         end: endMs,
       }),
   })
-  const hasFilter = !!keyword.trim() || !!moduleName || !!startDate || !!endDate
 
   const list = query.data?.list ?? []
   const filtered = useMemo(() => {
@@ -63,82 +68,125 @@ export default function AuditPage() {
     )
   }, [list, keyword])
 
-  const today = new Date().toDateString()
-  const todayCount = list.filter((item) => item.createdAt && new Date(item.createdAt).toDateString() === today).length
-  const logins = list.filter((item) => (item.reason || '').includes('LOGIN') || item.moduleName === 'USER').length
-  const users = new Set(list.map((item) => item.username)).size
+  function exportLogs() {
+    const header = '序号,用户名,关联席位,行为,行为类型,主机IP,行为时间\n'
+    const rows = filtered
+      .map((item, index) =>
+        [
+          index + 1,
+          item.username,
+          item.roleName || '',
+          item.reasonName || item.reason || '',
+          typeLabels[item.moduleName || ''] || item.moduleName || '',
+          item.ip || '',
+          formatDateTime(item.createdAt),
+        ]
+          .map((value) => `"${String(value).replace(/"/g, '""')}"`)
+          .join(','),
+      )
+      .join('\n')
+    const blob = new Blob([`\ufeff${header}${rows}`], { type: 'text/csv;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    const anchor = document.createElement('a')
+    anchor.href = url
+    anchor.download = `audit-${Date.now()}.csv`
+    anchor.click()
+    URL.revokeObjectURL(url)
+  }
+
+  const cellHeightClass = 'h-[55px]!'
 
   const columns: Array<Column<AuditItem>> = [
     {
-      key: 'time',
-      header: '时间',
-      sortValue: (row) => row.createdAt ?? 0,
-      cell: (row) => (
-        <div>
-          <div className="mono text-[12px] text-ink">{formatDate(row.createdAt)}</div>
-          <div className="mono mt-0.5 text-[12px] text-mute">{relativeTime(row.createdAt)}</div>
-        </div>
-      ),
+      key: 'index',
+      header: '序号',
+      width: 122,
+      align: 'center',
+      className: cellHeightClass,
+      cell: (_row, index) => <span className="text-[14px] text-ink">{index + 1}</span>,
     },
     {
-      key: 'user',
-      header: '操作人',
-      cell: (row) => (
-        <div className="flex items-center gap-2">
-          <StatusDot tone="ok" />
-          <div>
-            <div className="text-[12px] text-ink">{row.username}</div>
-            <div className="mono mt-0.5 text-[12px] text-mute">{row.roleName || '—'}</div>
-          </div>
-        </div>
-      ),
+      key: 'username',
+      header: '用户名',
+      width: 183,
+      align: 'center',
+      className: cellHeightClass,
+      cell: (row) => <span className="text-[14px] text-ink">{row.username}</span>,
+    },
+    {
+      key: 'seat',
+      header: '关联席位',
+      width: 183,
+      align: 'center',
+      className: cellHeightClass,
+      cell: (row) => <span className="text-[14px] text-ink">{row.roleName || '--'}</span>,
     },
     {
       key: 'action',
-      header: '操作',
+      header: '行为',
+      width: 183,
+      align: 'center',
+      className: cellHeightClass,
+      cell: (row) => {
+        const isLogin = row.reason === 'LOGIN'
+        return (
+          <span className="inline-flex items-center justify-center">
+            <span className={cn('text-[14px]', isLogin ? 'text-[#33b867]' : 'text-ink')}>
+              {row.reasonName || row.reason || '--'}
+            </span>
+            {!isLogin && row.dictionaryType ? (
+              <Tip content={row.dictionaryType}>
+                <button
+                  type="button"
+                  aria-label={row.dictionaryType}
+                  className="ml-[5px] inline-flex items-center text-mute transition-colors hover:text-[#7cc4ff]"
+                >
+                  <Info size={12} />
+                </button>
+              </Tip>
+            ) : null}
+          </span>
+        )
+      },
+    },
+    {
+      key: 'type',
+      header: '行为类型',
+      width: 183,
+      align: 'center',
+      className: cellHeightClass,
       cell: (row) => (
-        <div>
-          <div className="text-[12px] text-ink">{row.reasonName || row.reason || '—'}</div>
-          <div className="mono mt-0.5 text-[12px] tracking-wider text-mute">{row.requestPath || '—'}</div>
-        </div>
+        <span className="text-[14px] text-ink">{typeLabels[row.moduleName || ''] || row.moduleName || '--'}</span>
       ),
     },
     {
-      key: 'module',
-      header: '模块',
-      cell: (row) => <Badge tone={moduleTone[row.moduleName || ''] || 'default'}>{row.moduleName || 'SYSTEM'}</Badge>,
+      key: 'ip',
+      header: '主机IP',
+      width: 184,
+      align: 'center',
+      className: cellHeightClass,
+      cell: (row) => <span className="text-[14px] text-ink">{row.ip || '--'}</span>,
     },
     {
-      key: 'ip',
-      header: '来源 IP',
-      cell: (row) => <span className="mono text-[12px] text-ink-3">{row.ip || '—'}</span>,
+      key: 'time',
+      header: '行为时间',
+      width: 183,
+      align: 'center',
+      className: cellHeightClass,
+      cell: (row) => <span className="whitespace-nowrap text-[14px] text-ink">{formatDateTime(row.createdAt)}</span>,
     },
   ]
 
   return (
     <div>
-      <PageHeader
-        index="07 / 03"
-        en="ACCESS · AUDIT TRAIL"
-        title="审计日志"
-        description="记录平台内所有登录、配置变更与敏感操作。日志用于安全审计与故障复盘，不建议用于业务数据分析。"
-        meta={
-          <>
-            <span className="flex items-center gap-1.5">
-              <StatusDot tone="ok" pulse />
-              <span className="mono text-[12px] tracking-widest text-ink-3">{list.length} EVENTS</span>
-            </span>
-            <span className="mono text-[12px] tracking-widest text-mute">RETENTION / PLATFORM DEFAULT</span>
-          </>
-        }
-        toolbar={
+      <PageToolbar
+        extra={
           <>
             <Select
-              className="h-[30px] w-[132px] text-[12px]"
-              placeholder="全部行为类型"
+              className="h-8 w-[150px] text-[14px]"
               value={moduleName}
               options={[
-                { value: '', label: '全部行为类型' },
+                { value: '', label: '请选择行为类型' },
                 ...moduleOptions.map((item) => ({
                   value: item.dictionaryKey || '',
                   label: item.dictionaryName || item.dictionaryKey || '',
@@ -146,94 +194,20 @@ export default function AuditPage() {
               ]}
               onChange={(value) => setModuleName(value)}
             />
-            <input
-              type="date"
-              className="field h-[30px] w-[134px] font-mono text-[12px]"
-              value={startDate}
-              max={endDate || undefined}
-              onChange={(event) => setStartDate(event.target.value)}
-              title="开始时间"
+            <DateTimeRangePicker
+              start={range.start}
+              end={range.end}
+              className="w-[300px]"
+              onChange={(start, end) => setRange({ start, end })}
             />
-            <span className="mono text-[12px] text-mute">~</span>
-            <input
-              type="date"
-              className="field h-[30px] w-[134px] font-mono text-[12px]"
-              value={endDate}
-              min={startDate || undefined}
-              onChange={(event) => setEndDate(event.target.value)}
-              title="结束时间"
-            />
-            {hasFilter && (
-              <Button
-                size="sm"
-                variant="ghost"
-                onClick={() => {
-                  setKeyword('')
-                  setModuleName('')
-                  setStartDate('')
-                  setEndDate('')
-                }}
-              >
-                <X size={10} /> 清除
-              </Button>
-            )}
-            <span className="mono text-[12px] tracking-widest text-mute">{filtered.length} 条</span>
           </>
         }
-        search={{ value: keyword, onChange: setKeyword, placeholder: '搜索用户 / 操作 / 模块 / IP', width: 260 }}
-        actions={
-          <>
-            <Button size="sm" loading={query.isFetching} onClick={() => query.refetch()}>
-              <RefreshCw size={11} /> 刷新
-            </Button>
-            <Button
-              size="sm"
-              onClick={() => {
-                const header = '时间,用户,席位,模块,操作,路径,IP\n'
-                const rows = filtered
-                  .map((item) =>
-                    [
-                      formatDate(item.createdAt),
-                      item.username,
-                      item.roleName || '',
-                      item.moduleName || '',
-                      item.reasonName || item.reason || '',
-                      item.requestPath || '',
-                      item.ip || '',
-                    ]
-                      .map((value) => `"${String(value).replace(/"/g, '""')}"`)
-                      .join(','),
-                  )
-                  .join('\n')
-                const blob = new Blob([`\ufeff${header}${rows}`], { type: 'text/csv;charset=utf-8' })
-                const url = URL.createObjectURL(blob)
-                const anchor = document.createElement('a')
-                anchor.href = url
-                anchor.download = `msop-audit-${Date.now()}.csv`
-                anchor.click()
-                URL.revokeObjectURL(url)
-              }}
-            >
-              <Download size={11} /> 导出 CSV
-            </Button>
-          </>
-        }
-      />
-
-      <section className="panel mb-4 grid grid-cols-2 divide-line md:grid-cols-4 md:divide-x">
-        {[
-          ['总事件', list.length, 'ALL EVENTS'],
-          ['今日事件', todayCount, 'TODAY'],
-          ['登录相关', logins, 'AUTH EVENTS'],
-          ['涉及用户', users, 'UNIQUE USERS'],
-        ].map(([label, value, hint]) => (
-          <div key={label} className="px-4 py-3.5">
-            <div className="label">{label}</div>
-            <div className="num mt-1.5 text-[28px] leading-none text-ink">{value}</div>
-            <div className="mono mt-2 text-[12px] tracking-[0.14em] text-mute">{hint}</div>
-          </div>
-        ))}
-      </section>
+        search={{ value: keyword, onChange: setKeyword, placeholder: '请输入用户名搜索', width: 354 }}
+      >
+        <Button size="sm" variant="primary" onClick={exportLogs}>
+          <Download size={11} /> 导出
+        </Button>
+      </PageToolbar>
 
       <Panel bodyClassName="p-0">
         <DataTable
@@ -241,9 +215,10 @@ export default function AuditPage() {
           rows={filtered}
           rowKey={(row) => String(row.id)}
           loading={query.isLoading}
-          pageSize={15}
-          emptyTitle="暂无审计记录"
-          emptyDescription="平台尚未记录任何操作事件。"
+          pageSize={10}
+          scrollBodyHeight="auto"
+          rowHeight={55}
+          emptyTitle="暂无数据"
         />
       </Panel>
     </div>

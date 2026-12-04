@@ -1,0 +1,42 @@
+{
+  "id": "ops-monitor-sys-service",
+  "route": "/ops/status-monitor/sys-service-manage",
+  "env": "vendor",
+  "requestedUrl": "http://172.16.209.170/gaop/ops/status-monitor/sys-service-manage",
+  "capturedAt": "2026-11-25T15:34:48.767Z",
+  "httpStatus": 200,
+  "finalUrl": "http://172.16.209.170/gaop/ops/status-monitor/sys-service-manage",
+  "blockingModal": null,
+  "url": "http://172.16.209.170/gaop/ops/status-monitor/sys-service-manage",
+  "title": "系统服务管理",
+  "heading": "",
+  "mainRect": {
+    "x": 200,
+    "y": 132,
+    "width": 1240,
+    "height": 768
+  },
+  "headerCount": 0,
+  "headers": [],
+  "tables": [],
+  "tableCount": 0,
+  "tableTop": 132,
+  "rowCount": 0,
+  "empty": false,
+  "toolbarButtons": [],
+  "allButtons": [],
+  "tabs": [],
+  "inputs": [],
+  "modals": [],
+  "pageText": "Kubernetes基础组件 kube-apiserver-kylin-master 实例数：0 / 0 未运行 kube-controller-manager-kylin-master 实例数：0 / 0 未运行 kube-scheduler-kylin-master 实例数：0 / 0 未运行 网络组件 coredns 实例数：0 / 0 未运行 kube-proxy 实例数：0 / 0 未运行 监控组件 prometheus-kube-state-metrics 实例数：0 / 0 未运行 prometheus-prometheus-pushgateway 实例数：0 / 0 未运行 prometheus-server 实例数：0 / 0 未运行 prometheus-prometheus-node-exporter 实例数：0 / 0 未运行 prometheus-alertmanager 实例数：0 / 0 未运行 cadvisor 实例数：0 / 0 未运行 日志组件 loki-0 实例数：0 / 0 未运行 loki-promtail 实例数：0 / 0 未运行 其他组件",
+  "textLength": 431,
+  "menuItems": [
+    "资源概览",
+    "标签管理",
+    "系统服务管理",
+    "框架服务",
+    "白名单"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

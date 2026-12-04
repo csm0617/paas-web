@@ -1,0 +1,222 @@
+{
+  "id": "ops-alert-record-log",
+  "route": "/ops/alert-record/log",
+  "env": "local",
+  "requestedUrl": "http://localhost:5173/ops/alert-record/log",
+  "capturedAt": "2026-11-25T15:32:16.980Z",
+  "httpStatus": 200,
+  "finalUrl": "http://localhost:5173/ops/alert-record/log",
+  "blockingModal": null,
+  "url": "http://localhost:5173/ops/alert-record/log",
+  "title": "MSOP · 机动微服务运行框架",
+  "heading": "",
+  "mainRect": {
+    "x": 210,
+    "y": 132,
+    "width": 1230,
+    "height": 768
+  },
+  "headerCount": 8,
+  "headers": [
+    {
+      "text": "",
+      "width": 36.4,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "序号",
+      "width": 119.3,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "策略名称",
+      "width": 179,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "告警对象",
+      "width": 179,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "告警时间",
+      "width": 179,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "状态",
+      "width": 179,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "告警规则",
+      "width": 179,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "告警当前值",
+      "width": 179.1,
+      "align": "center",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 216,
+      "colCount": 8,
+      "rowCount": 0,
+      "header": [
+        "",
+        "序号",
+        "策略名称",
+        "告警对象",
+        "告警时间",
+        "状态",
+        "告警规则",
+        "告警当前值"
+      ]
+    }
+  ],
+  "tableCount": 1,
+  "tableTop": 216,
+  "rowCount": 0,
+  "empty": true,
+  "toolbarButtons": [
+    {
+      "text": "输入策略名搜索",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 400,
+        "height": 32
+      }
+    },
+    {
+      "text": "输入服务名搜索",
+      "disabled": false,
+      "rect": {
+        "x": 626,
+        "y": 132,
+        "width": 400,
+        "height": 32
+      }
+    },
+    {
+      "text": "状态",
+      "disabled": false,
+      "rect": {
+        "x": 1042,
+        "y": 132,
+        "width": 100,
+        "height": 32
+      }
+    },
+    {
+      "text": "立即查询",
+      "disabled": false,
+      "rect": {
+        "x": 1042,
+        "y": 175,
+        "width": 93,
+        "height": 26
+      }
+    },
+    {
+      "text": "删除记录",
+      "disabled": true,
+      "rect": {
+        "x": 1151,
+        "y": 175,
+        "width": 93,
+        "height": 26
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "输入策略名搜索",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 400,
+        "height": 32
+      }
+    },
+    {
+      "text": "输入服务名搜索",
+      "disabled": false,
+      "rect": {
+        "x": 626,
+        "y": 132,
+        "width": 400,
+        "height": 32
+      }
+    },
+    {
+      "text": "状态",
+      "disabled": false,
+      "rect": {
+        "x": 1042,
+        "y": 132,
+        "width": 100,
+        "height": 32
+      }
+    },
+    {
+      "text": "立即查询",
+      "disabled": false,
+      "rect": {
+        "x": 1042,
+        "y": 175,
+        "width": 93,
+        "height": 26
+      }
+    },
+    {
+      "text": "删除记录",
+      "disabled": true,
+      "rect": {
+        "x": 1151,
+        "y": 175,
+        "width": 93,
+        "height": 26
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "全选",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "输入策略名搜索 输入服务名搜索 状态 请选择起始日期 请选择结束日期 立即查询 删除记录 序号 策略名称 告警对象 告警时间 状态 告警规则 告警当前值 暂无数据",
+  "textLength": 67,
+  "menuItems": [
+    "状态监控",
+    "框架服务",
+    "平台备份还原",
+    "告警设置",
+    "告警记录",
+    "资源告警",
+    "日志告警",
+    "白名单"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

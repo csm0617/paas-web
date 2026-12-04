@@ -1,0 +1,26 @@
+{
+  "env": "vendor",
+  "user": "qaopseat",
+  "attempts": [
+    {
+      "attempt": 1,
+      "selectedUser": "qaopseat",
+      "roleText": "门户",
+      "url": "http://172.16.209.170/gaop/operate/home",
+      "title": "应用大厅-MSOP平台",
+      "menuCount": 0,
+      "bodyText": "测试席位 qaopseat 暂无通讯录信息 paas test2",
+      "ok": false
+    },
+    {
+      "attempt": 2,
+      "alreadyLoggedIn": true,
+      "url": "http://172.16.209.170/gaop/operate/home",
+      "title": "应用大厅-MSOP平台",
+      "menuCount": 0,
+      "bodyText": "",
+      "ok": false
+    }
+  ],
+  "ok": false
+}

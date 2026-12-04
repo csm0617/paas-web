@@ -1,0 +1,214 @@
+{
+  "meta": {
+    "id": "network-vip",
+    "module": "04-network",
+    "route": "/netmanager/vipmanage",
+    "title": "虚拟IP",
+    "entry": "侧边菜单：网络管理 / 虚拟IP",
+    "status": "blocked",
+    "breadcrumb": ["网络管理", "虚拟IP"]
+  },
+  "permissions": {
+    "visibleRoles": ["运维管理员"],
+    "rules": [
+      {
+        "target": "新增虚拟IP",
+        "condition": "始终可见且可用（实测 disabled=false）",
+        "evidence": "evidence/metrics/network-vip.json"
+      },
+      {
+        "target": "行内删除",
+        "condition": "每行始终可见；实测列表为空，删除按钮与确认框未被取证",
+        "evidence": "evidence/metrics/network-vip.json"
+      },
+      {
+        "target": "页面访问",
+        "condition": "本地仅校验登录态，未做席位级路由/按钮权限拦截；厂商角色差异未取证"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      { "id": "toolbar", "description": "顶部工具栏：仅左侧「新增虚拟IP」按钮，无搜索框", "position": "top", "height": "42px" },
+      { "id": "table", "description": "虚拟IP 列表：无勾选列、无固定列、4 列等宽铺满", "position": "center", "height": "auto" },
+      { "id": "pager", "description": "底部分页（空数据时不渲染）", "position": "bottom", "height": "44px" }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "实测列表为空（ant-table-empty），表体行高 167px 由空态撑开，真实数据行高未知；4 列表头宽度合计 1222px，无横向滚动。"
+  },
+  "toolbar": [
+    {
+      "id": "create",
+      "label": "新增虚拟IP",
+      "kind": "button",
+      "icon": "plus",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "打开「添加虚拟IP」弹窗",
+      "dialog": "vip-form"
+    }
+  ],
+  "tables": [
+    {
+      "id": "main",
+      "selectable": false,
+      "pageSize": 10,
+      "rowHeight": 167,
+      "headerHeight": 30,
+      "emptyText": "暂无数据",
+      "pagination": "当前第 1 / 1 页（空数据时不渲染分页）",
+      "columns": [
+        { "key": "index", "title": "序号", "width": 222.2, "align": "center", "fixed": "none", "renderer": "number", "format": "按当前页行号从 1 递增" },
+        { "key": "ip", "title": "虚拟IP", "width": 333.3, "align": "center", "fixed": "none", "renderer": "text", "format": "虚拟 IP 地址" },
+        { "key": "netName", "title": "绑定网卡", "width": 333.3, "align": "center", "fixed": "none", "renderer": "text", "format": "网卡名称；空值显示 --" },
+        { "key": "actions", "title": "操作", "width": 333.3, "align": "center", "fixed": "none", "renderer": "buttonGroup", "format": "删除（红）" }
+      ]
+    }
+  ],
+  "rowActions": [
+    {
+      "id": "delete",
+      "label": "删除",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用（实测无数据，未能验证禁用条件）",
+      "action": "打开删除确认，确认后 DELETE /v1/pub/vip，请求体为整行对象 {ip, netName}",
+      "confirm": "将从网卡 <netName> 上移除该地址，引用此地址的服务可能中断。"
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "vip-form",
+      "title": "添加虚拟IP",
+      "width": 520,
+      "titleAlign": "left",
+      "headerStyle": "",
+      "fields": [
+        {
+          "key": "netName",
+          "label": "绑定网卡",
+          "type": "select",
+          "required": true,
+          "default": "",
+          "placeholder": "请选择网卡",
+          "optionsSource": "GET /v1/pub/vip/interfaces；选项标签为 `<name> · <addresses[0]>`",
+          "validation": "必选；未选择时确定按钮禁用",
+          "disabledWhen": ""
+        },
+        {
+          "key": "ip",
+          "label": "IP地址",
+          "type": "input",
+          "required": true,
+          "default": "",
+          "placeholder": "例如 172.16.209.100",
+          "optionsSource": "",
+          "validation": "非空；本地仅校验非空，未做 IPv4 格式校验",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "/v1/pub/vip",
+        "body": "{\"ip\":\"<ip>\",\"netName\":\"<netName>\"}",
+        "successToast": "虚拟 IP 已添加",
+        "refreshAfter": "invalidate ['vips']"
+      },
+      "evidence": ""
+    }
+  ],
+  "states": {
+    "loading": "表格区域显示骨架屏（每列随机宽度占位条）",
+    "empty": "无数据时表格下方显示「暂无数据」空态，行高 167px",
+    "error": "接口失败时 toast 提示错误信息，保留当前数据",
+    "disabled": "未选择绑定网卡或 IP 为空时，弹窗确定按钮禁用；实测无数据，行删除禁用条件未知"
+  },
+  "api": [
+    {
+      "id": "vip-list",
+      "method": "GET",
+      "path": "/v1/pub/vip",
+      "query": "",
+      "body": "",
+      "responseKeys": ["[].ip", "[].netName"],
+      "refreshAfter": "查询接口"
+    },
+    {
+      "id": "vip-interfaces",
+      "method": "GET",
+      "path": "/v1/pub/vip/interfaces",
+      "query": "",
+      "body": "",
+      "responseKeys": ["[].index", "[].name", "[].mac", "[].flags", "[].addresses[]"],
+      "refreshAfter": "查询接口（打开新增弹窗时）"
+    },
+    {
+      "id": "vip-create",
+      "method": "POST",
+      "path": "/v1/pub/vip",
+      "query": "",
+      "body": "{\"ip\":\"<ip>\",\"netName\":\"<netName>\"}",
+      "responseKeys": ["code", "msg"],
+      "refreshAfter": "invalidate ['vips']"
+    },
+    {
+      "id": "vip-delete",
+      "method": "DELETE",
+      "path": "/v1/pub/vip",
+      "query": "",
+      "body": "{\"ip\":\"<ip>\",\"netName\":\"<netName>\"}",
+      "responseKeys": ["code", "msg"],
+      "refreshAfter": "invalidate ['vips']"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/network-vip.png",
+    "metrics": "evidence/metrics/network-vip.json",
+    "capturedAt": "2026-11-22T13:40:25.648Z",
+    "sourceUrl": "http://172.16.209.170/gaop/netmanager/vipmanage",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "空列表",
+      "localFile": "src/pages/net/NetworkPage.tsx",
+      "status": "unknown",
+      "detail": "厂商实测 0 行（暂无数据），新增结果、行删除按钮、删除确认与分页均未取证；meta.status 记为 blocked。"
+    },
+    {
+      "item": "列宽",
+      "localFile": "src/pages/net/NetworkPage.tsx",
+      "status": "aligned",
+      "detail": "厂商实测 222.2 / 333.3 / 333.3 / 333.3；本地已按同宽设置 4 列并全部居中对齐，未启用 fixed。"
+    },
+    {
+      "item": "搜索框",
+      "localFile": "src/pages/net/NetworkPage.tsx",
+      "status": "aligned",
+      "detail": "厂商工具栏只有「新增虚拟IP」按钮、无搜索框；本地已移除多余搜索框，工具栏仅保留「新增虚拟IP」。"
+    },
+    {
+      "item": "行高",
+      "localFile": "src/pages/net/NetworkPage.tsx",
+      "status": "unknown",
+      "detail": "实测 167px 为空态撑开高度，真实数据行高未知；本地 DataTable 未显式设置行高。"
+    },
+    {
+      "item": "新增弹窗",
+      "localFile": "src/pages/net/NetworkPage.tsx",
+      "status": "unknown",
+      "detail": "厂商未采集弹窗；本地 520px，字段为绑定网卡（下拉）与 IP地址（输入），无标题栏定制。"
+    },
+    {
+      "item": "接口",
+      "localFile": "src/pages/net/NetworkPage.tsx",
+      "status": "unknown",
+      "detail": "本地使用 GET /v1/pub/vip、GET /v1/pub/vip/interfaces、POST /v1/pub/vip、DELETE /v1/pub/vip（body 为整行对象）；厂商实际接口未在 metrics 中体现。"
+    }
+  ],
+  "notes": [
+    "页面标题：虚拟IP；实测列表为空，故 meta.status=blocked，行级交互与真实行高需二次取证。",
+    "新增弹窗、删除确认与接口来自本地 src/pages/net/NetworkPage.tsx，可作为复刻参考但未经厂商页面验证。",
+    "工具栏实测只有「新增虚拟IP」，没有搜索框；本地实现额外增加了搜索。",
+    "列宽、对齐、空态行高严格取自 metrics。"
+  ]
+}

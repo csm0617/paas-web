@@ -1,0 +1,152 @@
+{
+  "generatedAt": "2026-11-22",
+  "environment": {
+    "baseUrl": "http://172.16.209.170/gaop/",
+    "loginPath": "/user/login",
+    "loginFields": [
+      "账号（字母数字，禁止特殊字符如下划线）",
+      "密码",
+      "门户（运维管理员 / 席位列表）"
+    ]
+  },
+  "roles": [
+    {
+      "id": "admin",
+      "name": "内置 admin（运维管理员）",
+      "accounts": [
+        "admin（密码 123456）"
+      ],
+      "landing": "/global/system-overview",
+      "visibleModules": [
+        "全局概览",
+        "镜像管理",
+        "应用管理",
+        "网络管理",
+        "存储管理",
+        "授权管理",
+        "权限管理",
+        "运维管理",
+        "数据库管理"
+      ],
+      "leftMenu": "按模块展示对应子菜单（如权限管理：用户管理/席位管理/子角色管理/行为审计）",
+      "pagesAccessible": "全部非隐藏页面 + 隐藏页（上传记录、地图配置、表容量等）",
+      "evidence": "evidence/screenshots/global-system-overview.png"
+    },
+    {
+      "id": "ops-admin",
+      "name": "普通运维管理员",
+      "accounts": [
+        "qaopadmin（密码 123456）"
+      ],
+      "landing": "/global/system-overview",
+      "visibleModules": [
+        "全局概览",
+        "镜像管理",
+        "应用管理",
+        "网络管理",
+        "存储管理",
+        "授权管理",
+        "权限管理",
+        "运维管理",
+        "数据库管理"
+      ],
+      "leftMenu": "9 个模块均可见；运维管理缺「平台备份还原」，其余子菜单与 admin 一致",
+      "pagesAccessible": "权限管理 4 页（用户管理 / 席位管理 / 子角色管理 / 行为审计）可见；运维管理菜单不含「平台备份还原」，但直接访问 /ops/Backup-sync/backup 仍可打开（仅隐藏菜单，不拦截路由）",
+      "userManagement": "不能操作任何运维管理员行（含自身）的启用/禁用、删除、编辑；可管理席位操作员行；自身不可删除",
+      "evidence": "evidence/screenshots/access-users-opsadmin-rows.png、evidence/screenshots/roles-opsadmin-menu.png、evidence/screenshots/roles-opsadmin-ops-menu.png、evidence/screenshots/roles-opsadmin-audit.png"
+    },
+    {
+      "id": "seat-operator",
+      "name": "席位操作员",
+      "accounts": [
+        "wangwu（密码 123456，门户选择「测试席位」）"
+      ],
+      "landing": "/operate/home",
+      "landingTitle": "应用大厅-MSOP平台",
+      "visibleModules": [
+        "顶栏仍显示 9 个模块名"
+      ],
+      "leftMenu": "应用大厅无左侧管理菜单，仅展示席位名、用户名、席位绑定应用与通讯录空态",
+      "pagesAccessible": "应用大厅；其余管理页面均被拦截到 /no-auth 403",
+      "evidence": "evidence/screenshots/software-hall.png"
+    }
+  ],
+  "loginBehavior": [
+    {
+      "item": "账号特殊字符校验",
+      "observation": "输入含下划线的账号会提示「不允许包含特殊字符」，无法登录；账号只允许字母数字（如 wangwu / admin）。",
+      "evidence": "evidence/screenshots/roles-login-account-validation.png"
+    },
+    {
+      "item": "门户下拉内容",
+      "observation": "运维管理员账号的门户下拉为「运维管理员」；席位操作员账号的门户下拉为该用户可登录的席位名称（如「测试席位」）。",
+      "evidence": ""
+    },
+    {
+      "item": "登录后落地页",
+      "observation": "运维管理员落地 /global/system-overview；席位操作员落地 /operate/home（应用大厅）。",
+      "evidence": ""
+    }
+  ],
+  "pageDiffs": [
+    {
+      "pageId": "access-users",
+      "route": "/usermanage/account",
+      "admin": "可见；可管理其他运维管理员行，但内置 admin 行开关/删除禁用、编辑可用（关联角色下拉禁用）",
+      "opsAdmin": "可见；所有运维管理员行（含自身）开关/删除/编辑全部禁用；席位操作员行可操作",
+      "seatOperator": "厂商：403 → /no-auth；本地：已 403 拦截，直达 /usermanage/account 跳转 /no-auth，应用大厅无管理入口（已对齐）",
+      "evidence": "evidence/screenshots/access-users-admin-rows.png、evidence/screenshots/access-users-edit-admin-dialog.png、evidence/screenshots/access-users-opsadmin-rows.png、evidence/screenshots/roles-seat-no-auth.png"
+    },
+    {
+      "pageId": "ops-backup",
+      "route": "/ops/Backup-sync",
+      "admin": "菜单可见（运维管理 / 平台备份还原）",
+      "opsAdmin": "菜单不可见；直接访问 /ops/Backup-sync/backup 仍可打开（仅隐藏菜单，不拦截路由）",
+      "seatOperator": "厂商：管理页 403；本地：已 403 拦截（席位操作员仅可访问 /operate/home 与 /no-auth，已隐藏管理入口）",
+      "evidence": "evidence/screenshots/roles-admin-ops-menu.png、evidence/screenshots/roles-opsadmin-ops-menu.png"
+    },
+    {
+      "pageId": "software-overview",
+      "route": "/software/overview",
+      "admin": "可见容器概览",
+      "seatOperator": "403：跳转 /no-auth",
+      "evidence": "evidence/screenshots/roles-seat-no-auth.png"
+    },
+    {
+      "pageId": "ops-whitelist",
+      "route": "/ops/whitelist",
+      "admin": "可见白名单管理",
+      "seatOperator": "403：跳转 /no-auth",
+      "evidence": "evidence/screenshots/roles-seat-no-auth.png"
+    },
+    {
+      "pageId": "software-hall",
+      "route": "/operate/home",
+      "admin": "访问被重定向到 /global/system-overview",
+      "seatOperator": "可见：应用大厅，展示席位绑定应用 paas/test2 与「暂无通讯录信息」",
+      "evidence": "evidence/screenshots/software-hall.png"
+    }
+  ],
+  "forbiddenPage": {
+    "route": "/no-auth",
+    "title": "服务器已经收到请求，但拒绝执行。",
+    "text": [
+      "403",
+      "抱歉，您没有权限访问此页面",
+      "返回首页"
+    ],
+    "layout": "顶栏保留模块名，主体居中展示 403 文案与「返回首页」按钮",
+    "evidence": "evidence/screenshots/roles-seat-no-auth.png"
+  },
+  "globalBehaviors": [
+    {
+      "item": "日志存储到期提示",
+      "observation": "登录后弹出「提示 / 日志存储0天后到期，请及时处理！」模态框，需点击「确 定」关闭；管理员与席位操作员均出现。",
+      "evidence": "evidence/metrics/access-users.json"
+    }
+  ],
+  "unknowns": [
+    "status=0 的禁用用户登录时的具体提示文案未验证（测试账号 qa_ai_disabled 含下划线无法登录）。",
+    "席位操作员顶栏模块名是否可点击、是否会显示子菜单尚未逐一验证。"
+  ]
+}

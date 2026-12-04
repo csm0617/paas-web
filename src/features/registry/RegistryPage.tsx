@@ -79,7 +79,7 @@ export default function RegistryPage() {
       />
 
       {message && (
-        <div className="mt-3 border border-[#7a3b3b] bg-[#2a1414] px-3 py-2 text-[12px] text-[#e08b8b]">
+        <div className="mt-3 border border-line bg-danger-bg px-3 py-2 text-[12px] text-danger">
           {message}
         </div>
       )}
@@ -231,7 +231,7 @@ export default function RegistryPage() {
                       <div className="flex items-start gap-2">
                         <span className="w-[64px] flex-none pt-0.5 text-mute">拉取</span>
                         <div className="min-w-0 flex-1">
-                          <code className="mono block select-all break-all text-[11px] text-[#a9c9dd]">
+                          <code className="mono block select-all break-all text-[11px] text-ink-3">
                             {pull || '—'}
                           </code>
                         </div>

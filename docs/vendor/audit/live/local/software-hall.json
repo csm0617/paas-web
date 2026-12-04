@@ -1,0 +1,310 @@
+{
+  "id": "software-hall",
+  "route": "/operate/home",
+  "env": "local",
+  "requestedUrl": "http://localhost:5173/operate/home",
+  "capturedAt": "2026-11-25T15:30:31.449Z",
+  "httpStatus": 200,
+  "finalUrl": "http://localhost:5173/global/system-overview",
+  "blockingModal": null,
+  "url": "http://localhost:5173/global/system-overview",
+  "title": "MSOP · 机动微服务运行框架",
+  "heading": "",
+  "mainRect": {
+    "x": 210,
+    "y": 132,
+    "width": 1230,
+    "height": 768
+  },
+  "headerCount": 12,
+  "headers": [
+    {
+      "text": "",
+      "width": 32,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "名称/IP",
+      "width": 200,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "状态",
+      "width": 80,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "角色",
+      "width": 80,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "容器数量",
+      "width": 80,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "CPU",
+      "width": 200,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "内存",
+      "width": 200,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "调度状态",
+      "width": 100,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "磁盘情况",
+      "width": 180,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "文件系统",
+      "width": 190,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "创建时间",
+      "width": 190,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "操作",
+      "width": 160,
+      "align": "center",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 194,
+      "colCount": 12,
+      "rowCount": 1,
+      "header": [
+        "",
+        "名称/IP",
+        "状态",
+        "角色",
+        "容器数量",
+        "CPU",
+        "内存",
+        "调度状态",
+        "磁盘情况",
+        "文件系统",
+        "创建时间",
+        "操作"
+      ]
+    }
+  ],
+  "tableCount": 1,
+  "tableTop": 194,
+  "rowCount": 1,
+  "empty": false,
+  "toolbarButtons": [
+    {
+      "text": "添加主机节点",
+      "disabled": false,
+      "rect": {
+        "x": 827,
+        "y": 136,
+        "width": 133,
+        "height": 32
+      }
+    },
+    {
+      "text": "终端登录",
+      "disabled": false,
+      "rect": {
+        "x": 975,
+        "y": 136,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "均衡",
+      "disabled": false,
+      "rect": {
+        "x": 1095,
+        "y": 136,
+        "width": 77,
+        "height": 32
+      }
+    },
+    {
+      "text": "节点重启",
+      "disabled": true,
+      "rect": {
+        "x": 1187,
+        "y": 136,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "节点告警设置",
+      "disabled": false,
+      "rect": {
+        "x": 1307,
+        "y": 136,
+        "width": 133,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "添加主机节点",
+      "disabled": false,
+      "rect": {
+        "x": 827,
+        "y": 136,
+        "width": 133,
+        "height": 32
+      }
+    },
+    {
+      "text": "终端登录",
+      "disabled": false,
+      "rect": {
+        "x": 975,
+        "y": 136,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "均衡",
+      "disabled": false,
+      "rect": {
+        "x": 1095,
+        "y": 136,
+        "width": 77,
+        "height": 32
+      }
+    },
+    {
+      "text": "节点重启",
+      "disabled": true,
+      "rect": {
+        "x": 1187,
+        "y": 136,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "节点告警设置",
+      "disabled": false,
+      "rect": {
+        "x": 1307,
+        "y": 136,
+        "width": 133,
+        "height": 32
+      }
+    },
+    {
+      "text": "正常调度（当前仅展示状态）",
+      "disabled": false,
+      "rect": {
+        "x": 1119,
+        "y": 256.6,
+        "width": 28,
+        "height": 16
+      }
+    },
+    {
+      "text": "监控",
+      "disabled": false,
+      "rect": {
+        "x": 1295,
+        "y": 260,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1363,
+        "y": 260,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "上一页",
+      "disabled": true,
+      "rect": {
+        "x": 1263,
+        "y": 339,
+        "width": 24,
+        "height": 24
+      }
+    },
+    {
+      "text": "下一页",
+      "disabled": true,
+      "rect": {
+        "x": 1399,
+        "y": 339,
+        "width": 24,
+        "height": 24
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "全选",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "选择 k8s-master",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "节点数量：1 正常节点：1 异常节点：0 添加主机节点 终端登录 均衡 节点重启 节点告警设置 名称/IP 状态 角色 容器数量 CPU 内存 调度状态 磁盘情况 文件系统 创建时间 操作 k8s-master 172.16.209.25 运行中 master 56 资源总量：4000 m 系统分配：0 m 实际使用：-- 资源总量：9.69 GB 系统分配：0.00 GB 实际使用：-- 正常调度 -- -- 2026-07-02 22:26:17 监控 更多 当前第 1 / 1 页 系统状态 k8s 未知 dns 未知 logging（日志） 未知 monitor（监控） 未知 apiserver 未知 etcd 未知 框架后端 未知 框架前端 未知 框架数据库 未知 网关 未知 框架redis 未知 基础服务状态 业务数据库 异常 镜像服务 异常 文件存储 异常 业务redis 异常 kafka 异常",
+  "textLength": 330,
+  "menuItems": [
+    "系统概览",
+    "资源统计",
+    "驾驶舱"
+  ],
+  "dialogTests": [
+    {
+      "n": 1,
+      "buttonText": "添加主机节点",
+      "opened": false,
+      "navigatedTo": "http://localhost:5173/global/host-service?action=add"
+    }
+  ],
+  "ok": true
+}

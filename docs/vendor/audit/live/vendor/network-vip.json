@@ -1,0 +1,113 @@
+{
+  "id": "network-vip",
+  "route": "/netmanager/vipmanage",
+  "env": "vendor",
+  "requestedUrl": "http://172.16.209.170/gaop/netmanager/vipmanage",
+  "capturedAt": "2026-11-25T15:33:15.513Z",
+  "httpStatus": 200,
+  "finalUrl": "http://172.16.209.170/gaop/netmanager/vipmanage",
+  "blockingModal": null,
+  "url": "http://172.16.209.170/gaop/netmanager/vipmanage",
+  "title": "虚拟IP",
+  "heading": "",
+  "mainRect": {
+    "x": 200,
+    "y": 132,
+    "width": 1240,
+    "height": 768
+  },
+  "headerCount": 5,
+  "headers": [
+    {
+      "text": "序号",
+      "width": 223.6,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "虚拟IP",
+      "width": 335.5,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "绑定网卡",
+      "width": 335.5,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "操作",
+      "width": 335.5,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "",
+      "width": 8,
+      "align": "center",
+      "fixed": false
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 174,
+      "colCount": 5,
+      "rowCount": 0,
+      "header": [
+        "序号",
+        "虚拟IP",
+        "绑定网卡",
+        "操作",
+        ""
+      ]
+    },
+    {
+      "index": 1,
+      "top": 204,
+      "colCount": 4,
+      "rowCount": 0,
+      "header": []
+    }
+  ],
+  "tableCount": 2,
+  "tableTop": 174,
+  "rowCount": 0,
+  "empty": true,
+  "toolbarButtons": [
+    {
+      "text": "新增虚拟IP",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 122.3,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "新增虚拟IP",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 122.3,
+        "height": 32
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [],
+  "modals": [],
+  "pageText": "新增虚拟IP 序号 虚拟IP 绑定网卡 操作 暂无数据",
+  "textLength": 22,
+  "menuItems": [
+    "服务发现",
+    "虚拟IP"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

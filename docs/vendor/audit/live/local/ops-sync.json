@@ -1,0 +1,171 @@
+{
+  "id": "ops-sync",
+  "route": "/ops/Backup-sync/sync",
+  "env": "local",
+  "requestedUrl": "http://localhost:5173/ops/Backup-sync/sync",
+  "capturedAt": "2026-11-25T15:32:02.091Z",
+  "httpStatus": 200,
+  "finalUrl": "http://localhost:5173/ops/Backup-sync/sync",
+  "blockingModal": null,
+  "url": "http://localhost:5173/ops/Backup-sync/sync",
+  "title": "MSOP · 机动微服务运行框架",
+  "heading": "",
+  "mainRect": {
+    "x": 210,
+    "y": 132,
+    "width": 1230,
+    "height": 768
+  },
+  "headerCount": 0,
+  "headers": [],
+  "tables": [],
+  "tableCount": 0,
+  "tableTop": 132,
+  "rowCount": 0,
+  "empty": false,
+  "toolbarButtons": [],
+  "allButtons": [
+    {
+      "text": "连接测试",
+      "disabled": true,
+      "rect": {
+        "x": 1097,
+        "y": 152,
+        "width": 96,
+        "height": 32
+      }
+    },
+    {
+      "text": "开始同步",
+      "disabled": true,
+      "rect": {
+        "x": 549,
+        "y": 371,
+        "width": 96,
+        "height": 32
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "",
+      "placeholder": "请输入源服务器IP，例如：192.168.2.11",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "radio",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "",
+      "label": "增量同步"
+    },
+    {
+      "tag": "input",
+      "type": "radio",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "",
+      "label": "覆盖同步"
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "",
+      "label": "席位数据"
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "",
+      "label": "用户数据"
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "",
+      "label": "子角色数据"
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "",
+      "label": "应用数据"
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "",
+      "label": "镜像数据"
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "",
+      "label": "客户端应用包"
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "",
+      "label": "服务数据"
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "",
+      "label": "配置组数据"
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "",
+      "label": "网络配置"
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "",
+      "label": "数据库数据"
+    }
+  ],
+  "modals": [],
+  "pageText": "*源服务器IP： 连接测试 提示：源服务器的数据将同步到本服务器 *同步数据 ： 增量同步 覆盖同步 *同步数据： 席位数据 用户数据 子角色数据 应用数据 镜像数据 客户端应用包 服务数据 配置组数据 网络配置 数据库数据 开始同步",
+  "textLength": 99,
+  "menuItems": [
+    "状态监控",
+    "框架服务",
+    "平台备份还原",
+    "备份还原",
+    "数据同步",
+    "告警设置",
+    "告警记录",
+    "白名单"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

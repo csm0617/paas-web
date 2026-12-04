@@ -1,0 +1,38 @@
+{
+  "id": "software-overview",
+  "route": "/software/overview",
+  "env": "vendor",
+  "requestedUrl": "http://172.16.209.170/gaop/software/overview",
+  "capturedAt": "2026-11-25T15:31:18.367Z",
+  "httpStatus": 200,
+  "finalUrl": "http://172.16.209.170/gaop/software/overview",
+  "blockingModal": null,
+  "url": "http://172.16.209.170/gaop/software/overview",
+  "title": "容器概览",
+  "heading": "",
+  "mainRect": {
+    "x": 200,
+    "y": 132,
+    "width": 1240,
+    "height": 768
+  },
+  "headerCount": 0,
+  "headers": [],
+  "tables": [],
+  "tableCount": 0,
+  "tableTop": 132,
+  "rowCount": 0,
+  "empty": false,
+  "toolbarButtons": [],
+  "allButtons": [],
+  "tabs": [],
+  "inputs": [],
+  "modals": [],
+  "pageText": "页面加载中...",
+  "textLength": 8,
+  "menuItems": [
+    "容器概览"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

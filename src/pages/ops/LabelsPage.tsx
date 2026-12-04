@@ -2,7 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Pencil, Plus, RefreshCw, Trash2 } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
 import { api, errorMessage } from '@/lib/api'
-import { Badge, Button, Drawer, Field, Input, PageHeader, Panel, Select, StatusDot } from '@/components/ui'
+import { Badge, Button, Drawer, Field, Input, PageToolbar, Panel, Select } from '@/components/ui'
 import { DataTable, type Column } from '@/components/DataTable'
 import { toast } from '@/stores/toast'
 
@@ -88,36 +88,42 @@ export default function LabelsPage() {
     )
   }, [labels, keyword])
 
-  const nodeCount = Object.keys(query.data?.nodes ?? {}).length
-  const userDefined = labels.filter((item) => item.isUserDefined).length
 
   const columns: Array<Column<LabelItem>> = [
     {
       key: 'key',
-      header: '标签键 / KEY',
+      header: '标签键',
+      width: 463.6,
+      align: 'center',
       sortValue: (row) => row.key,
       cell: (row) => <span className="font-mono text-[12px] text-ink">{row.key}</span>,
     },
     {
-      key: 'value',
-      header: '值 / VALUE',
-      cell: (row) => <span className="mono text-[12px] text-ink-3">{row.value || '—'}</span>,
-    },
-    {
       key: 'owner',
-      header: '来源',
+      header: '属性',
+      width: 252.8,
+      align: 'center',
       cell: (row) => (
-        <Badge tone={row.isUserDefined ? 'info' : 'default'}>{row.isUserDefined ? 'USER DEFINED' : 'SYSTEM'}</Badge>
+        <Badge tone={row.isUserDefined ? 'info' : 'default'}>{row.isUserDefined ? '用户创建' : '系统创建'}</Badge>
       ),
     },
     {
+      key: 'value',
+      header: '标签值',
+      width: 252.8,
+      align: 'center',
+      cell: (row) => <span className="mono text-[12px] text-ink-3">{row.value || '--'}</span>,
+    },
+    {
       key: 'targets',
-      header: '作用节点',
+      header: '绑定实例',
+      width: 252.8,
+      align: 'center',
       cell: (row) => {
         const targets = row.targets ?? []
-        if (targets.length === 0) return <span className="text-[12px] text-mute">—</span>
+        if (targets.length === 0) return <span className="text-[12px] text-mute">--</span>
         return (
-          <div className="flex flex-wrap gap-1">
+          <div className="flex flex-wrap justify-center gap-1">
             {targets.slice(0, 4).map((target) => (
               <Badge key={target}>{target}</Badge>
             ))}
@@ -130,59 +136,34 @@ export default function LabelsPage() {
 
   return (
     <div>
-      <PageHeader
-        index="04 / 04"
-        en="OPERATIONS · NODE LABELS"
-        title="节点标签"
-        description="集群节点标签汇总。调度、亲和性与告警策略均依赖标签匹配，系统标签不建议手工修改。"
-        meta={
-          <>
-            <span className="flex items-center gap-1.5">
-              <StatusDot tone="ok" />
-              <span className="mono text-[12px] tracking-widest text-ink-3">
-                {labels.length} LABELS · {nodeCount} NODES
-              </span>
-            </span>
-            <span className="mono text-[12px] tracking-widest text-mute">{userDefined} USER DEFINED</span>
-          </>
-        }
-        search={{ value: keyword, onChange: setKeyword, placeholder: '搜索标签键 / 值' }}
-        actions={
-          <div className="flex items-center gap-2">
-            <Button size="sm" variant="primary" onClick={() => openEditor()}>
-              <Pencil size={11} /> 维护标签
-            </Button>
-            <Button size="sm" loading={query.isFetching} onClick={() => query.refetch()}>
-              <RefreshCw size={11} /> 刷新
-            </Button>
-          </div>
-        }
-      />
+      <PageToolbar
+        search={{
+          value: keyword,
+          onChange: setKeyword,
+          placeholder: '搜索标签键 / 值',
+        }}
+      >
+        <Button variant="primary" onClick={() => openEditor()}>
+          <Pencil size={11} /> 维护标签
+        </Button>
+        <Button
+          onClick={() => queryClient.invalidateQueries({ queryKey: ['label-summary'] })}
+          title="刷新"
+        >
+          <RefreshCw size={11} /> 刷新
+        </Button>
+      </PageToolbar>
 
-      <div className="mb-4 grid grid-cols-2 gap-4 md:grid-cols-4">
-        {[
-          ['标签总数', labels.length, 'LABEL KEYS'],
-          ['系统标签', labels.length - userDefined, 'SYSTEM'],
-          ['自定义标签', userDefined, 'USER DEFINED'],
-          ['节点数', nodeCount, 'TARGETS'],
-        ].map(([label, value, hint]) => (
-          <Panel key={label} bodyClassName="px-4 py-3.5">
-            <div className="label">{label}</div>
-            <div className="num mt-1.5 text-[28px] leading-none text-ink">{value}</div>
-            <div className="mono mt-2 text-[12px] tracking-[0.14em] text-mute">{hint}</div>
-          </Panel>
-        ))}
-      </div>
-
-      <Panel kicker="LABEL INVENTORY" title="标签清单" bodyClassName="p-0">
+      <Panel bodyClassName="p-0">
         <DataTable
           columns={columns}
           rows={filtered}
           rowKey={(row) => `${row.key}=${row.value}`}
           loading={query.isLoading}
           pageSize={14}
-          emptyTitle="暂无节点标签"
-          emptyDescription="当前集群节点尚未暴露标签，或接口暂不可用。"
+          scrollBodyHeight="auto"
+          emptyTitle="暂无数据"
+          emptyDescription="暂无节点标签暴露给 API，或接口暂不可用。"
         />
       </Panel>
 

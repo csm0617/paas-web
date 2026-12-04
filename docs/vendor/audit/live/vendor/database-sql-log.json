@@ -1,0 +1,124 @@
+{
+  "id": "database-sql-log",
+  "route": "/database-setting/sql-log",
+  "env": "vendor",
+  "requestedUrl": "http://172.16.209.170/gaop/database-setting/sql-log",
+  "capturedAt": "2026-11-25T15:36:25.587Z",
+  "httpStatus": 200,
+  "finalUrl": "http://172.16.209.170/gaop/database-setting/sql-log",
+  "blockingModal": null,
+  "url": "http://172.16.209.170/gaop/database-setting/sql-log",
+  "title": "SQL日志",
+  "heading": "",
+  "mainRect": {
+    "x": 200,
+    "y": 132,
+    "width": 1240,
+    "height": 768
+  },
+  "headerCount": 8,
+  "headers": [
+    {
+      "text": "序号",
+      "width": 65.9,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "数据库",
+      "width": 131.8,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "SQL文件",
+      "width": 219.6,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "时间",
+      "width": 131.8,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "执行状态",
+      "width": 131.8,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "错误信息",
+      "width": 439.3,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "操作",
+      "width": 109.9,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "",
+      "width": 8,
+      "align": "center",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 132,
+      "colCount": 8,
+      "rowCount": 0,
+      "header": [
+        "序号",
+        "数据库",
+        "SQL文件",
+        "时间",
+        "执行状态",
+        "错误信息",
+        "操作",
+        ""
+      ]
+    },
+    {
+      "index": 1,
+      "top": 162,
+      "colCount": 7,
+      "rowCount": 1,
+      "header": []
+    }
+  ],
+  "tableCount": 2,
+  "tableTop": 132,
+  "rowCount": 1,
+  "empty": false,
+  "toolbarButtons": [],
+  "allButtons": [
+    {
+      "text": "下载",
+      "disabled": false,
+      "rect": {
+        "x": 1355.1,
+        "y": 185,
+        "width": 60,
+        "height": 32
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [],
+  "modals": [],
+  "pageText": "序号 数据库 SQL文件 时间 执行状态 错误信息 操作 1 qa_verify_db qa_verify.sql 2026-11-12 00:05:09 成功 下载 当前第 1 / 1 页",
+  "textLength": 77,
+  "menuItems": [
+    "数据库信息",
+    "数据库用户",
+    "SQL日志"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

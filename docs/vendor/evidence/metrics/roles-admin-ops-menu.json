@@ -1,0 +1,117 @@
+{
+  "url": "http://172.16.209.170/gaop/ops/status-monitor/resources",
+  "route": "/ops/status-monitor/resources",
+  "pageId": "roles-admin-ops-menu",
+  "title": "资源概览",
+  "capturedAt": "2026-11-22T16:16:46.465Z",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "menu": [
+    "框架服务",
+    "资源告警",
+    "日志告警",
+    "白名单"
+  ],
+  "tabs": [],
+  "tables": [],
+  "buttons": [
+    {
+      "text": "自定义日期",
+      "disabled": false,
+      "x": 851.7,
+      "y": 738.8,
+      "width": 102,
+      "height": 32,
+      "align": "center",
+      "position": "relative",
+      "zIndex": "auto",
+      "bg": "rgb(23, 125, 220)",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    },
+    {
+      "text": "自定义日期",
+      "disabled": false,
+      "x": 851.7,
+      "y": 1291.1,
+      "width": 102,
+      "height": 32,
+      "align": "center",
+      "position": "relative",
+      "zIndex": "auto",
+      "bg": "rgb(23, 125, 220)",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    }
+  ],
+  "inputs": [],
+  "modals": [],
+  "canvases": [
+    {
+      "x": 210,
+      "y": 202.3,
+      "width": 297,
+      "height": 180
+    },
+    {
+      "x": 518,
+      "y": 202.3,
+      "width": 297,
+      "height": 180
+    },
+    {
+      "x": 826,
+      "y": 202.3,
+      "width": 297,
+      "height": 180
+    },
+    {
+      "x": 1134,
+      "y": 202.3,
+      "width": 298,
+      "height": 180
+    },
+    {
+      "x": 210,
+      "y": 438.6,
+      "width": 297,
+      "height": 180
+    },
+    {
+      "x": 518,
+      "y": 438.6,
+      "width": 297,
+      "height": 180
+    },
+    {
+      "x": 826,
+      "y": 460.6,
+      "width": 297,
+      "height": 180
+    },
+    {
+      "x": 1134,
+      "y": 460.6,
+      "width": 297,
+      "height": 180
+    },
+    {
+      "x": 210,
+      "y": 770.8,
+      "width": 1222,
+      "height": 400
+    },
+    {
+      "x": 210,
+      "y": 1323.1,
+      "width": 1222,
+      "height": 400
+    }
+  ],
+  "pagination": "",
+  "pageText": "微服务公共平台 训练模式 admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 状态监控 框架服务 平台备份还原 告警设置 告警记录 资源告警 日志告警 白名单 集群资源分配情况 主机状态 CPU分配 (总数 : 4 核 ) 内存分配 (总数 : 9.69 G ) 容器 集群资源使用情况 日志存储容量(告警值 : 300 G) 日志存储时长(存储时长 : 7 天) ETCD监控 Raft 提议 数据库 大小 客户端 流量 Raft提议(次/秒) 自定义日期 最近1小时 最近6小时 最近24小时 最近7天 最近30天 APIServer监控 请求 速率 请求 延迟 请求速率(次/秒) 自定义日期 最近1小时 最近6小时 最近24小时 最近7天 最近30天"
+}

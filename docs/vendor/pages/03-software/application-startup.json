@@ -1,0 +1,279 @@
+{
+  "meta": {
+    "id": "software-app-startup",
+    "module": "03-software",
+    "route": "/software/application/service-startup",
+    "title": "应用配置 / 服务延迟启动",
+    "entry": "侧边菜单：应用管理 / 应用配置 / 服务延迟启动",
+    "status": "documented",
+    "breadcrumb": [
+      "应用管理",
+      "应用配置 / 服务延迟启动"
+    ]
+  },
+  "permissions": {
+    "visibleRoles": [
+      "运维管理员"
+    ],
+    "rules": [
+      {
+        "target": "工具栏「设置延迟」",
+        "condition": "未勾选任何服务时置灰；勾选后可用并打开延迟时间弹窗"
+      },
+      {
+        "target": "工具栏「取消延迟」",
+        "condition": "未勾选任何服务时置灰；勾选后可点击，直接批量取消"
+      },
+      {
+        "target": "延迟时间确定按钮",
+        "condition": "延迟为空、小于 5 或大于 600 时禁用"
+      },
+      {
+        "target": "延迟时间输入框",
+        "condition": "仅允许数字，自动过滤非数字字符"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      {
+        "id": "toolbar",
+        "description": "顶部工具栏：设置延迟、取消延迟，右侧服务名/服务标识搜索框",
+        "position": "top",
+        "height": "56px"
+      },
+      {
+        "id": "table",
+        "description": "服务延迟列表：可选行、无操作列、无横向滚动、底部分页",
+        "position": "center",
+        "height": "auto"
+      },
+      {
+        "id": "pager",
+        "description": "右下角分页：首页 / 上一页 / 当前第 N / M 页 / 下一页 / 末页",
+        "position": "bottom",
+        "height": "44px"
+      }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "视口 1440×800。表格总宽与可视宽同为 1222px，无横向滚动；行高 65px，操作通过工具栏批量完成，行内无操作列。"
+  },
+  "toolbar": [
+    {
+      "id": "search",
+      "label": "请输入服务名/服务标识搜索",
+      "kind": "search",
+      "icon": "search",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "按服务名称与服务标识本地过滤"
+    },
+    {
+      "id": "set-delay",
+      "label": "设置延迟",
+      "kind": "button",
+      "icon": "",
+      "enabledWhen": "已选中至少 1 个服务",
+      "visibleWhen": "始终可见",
+      "action": "打开「设置延迟」弹窗，填写延迟秒数",
+      "dialog": "set-delay"
+    },
+    {
+      "id": "cancel-delay",
+      "label": "取消延迟",
+      "kind": "button",
+      "icon": "",
+      "enabledWhen": "已选中至少 1 个服务",
+      "visibleWhen": "始终可见",
+      "action": "直接 POST /v1/service/cancelStartUp，批量清除所选服务的延迟设置（无二次确认）"
+    }
+  ],
+  "tables": [
+    {
+      "id": "main",
+      "selectable": true,
+      "pageSize": 10,
+      "rowHeight": 65,
+      "headerHeight": 30,
+      "emptyText": "暂无服务",
+      "pagination": "当前第 1 / 1 页（首页/上一页/下一页/末页）",
+      "columns": [
+        {
+          "key": "select",
+          "title": "选择",
+          "width": 66,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "custom",
+          "format": "行选择复选框"
+        },
+        {
+          "key": "index",
+          "title": "序号",
+          "width": 165.1,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "number",
+          "format": "从 1 递增"
+        },
+        {
+          "key": "name",
+          "title": "服务名称",
+          "width": 247.7,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text"
+        },
+        {
+          "key": "key",
+          "title": "服务标识",
+          "width": 247.7,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text"
+        },
+        {
+          "key": "serviceType",
+          "title": "服务类型",
+          "width": 247.7,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "取 annotations['gaop/serviceType']；未设置显示空"
+        },
+        {
+          "key": "delay",
+          "title": "延迟时间",
+          "width": 247.8,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "取 annotations['gaop/serviceInitTime']，有值显示「N 秒」，无值显示 --"
+        }
+      ]
+    }
+  ],
+  "rowActions": [],
+  "dialogs": [
+    {
+      "id": "set-delay",
+      "title": "设置延迟",
+      "width": 500,
+      "titleAlign": "left",
+      "headerStyle": "",
+      "fields": [
+        {
+          "key": "time",
+          "label": "延迟时间",
+          "type": "number",
+          "required": true,
+          "default": "",
+          "placeholder": "5秒~600秒之间",
+          "optionsSource": "单位：秒，输入框右侧固定「秒」后缀",
+          "validation": "5 ≤ 值 ≤ 600；仅数字",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "/v1/service/startUp",
+        "body": "{\"time\":<延迟秒数>,\"list\":[\"<服务标识>\", ...]}",
+        "successToast": "延迟设置成功",
+        "refreshAfter": "invalidate ['startup-services']"
+      },
+      "evidence": ""
+    }
+  ],
+  "states": {
+    "loading": "表格显示加载骨架；列表每 5 秒自动轮询",
+    "empty": "无数据时显示 EmptyState「暂无服务」，描述「未检测到可设置延迟启动的服务。」",
+    "error": "设置失败 toast「设置失败」，取消失败 toast「取消失败」",
+    "disabled": "未勾选时设置延迟/取消延迟均置灰；延迟秒数不在 5~600 区间时确定按钮禁用"
+  },
+  "api": [
+    {
+      "id": "startup-service-list",
+      "method": "GET",
+      "path": "/v1/service",
+      "query": "page=1&size=200",
+      "body": "",
+      "responseKeys": [
+        "data.services[].nameUs",
+        "data.services[].nameFr",
+        "data.services[].deployment.metadata.name",
+        "data.services[].deployment.spec.template.metadata.annotations",
+        "data.total"
+      ],
+      "refreshAfter": "每 5 秒轮询；设置/取消延迟后 invalidate"
+    },
+    {
+      "id": "startup-set-delay",
+      "method": "POST",
+      "path": "/v1/service/startUp",
+      "query": "",
+      "body": "{\"time\":<延迟秒数>,\"list\":[\"<服务标识>\", ...]}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['startup-services']"
+    },
+    {
+      "id": "startup-cancel-delay",
+      "method": "POST",
+      "path": "/v1/service/cancelStartUp",
+      "query": "",
+      "body": "{\"list\":[\"<服务标识>\", ...]}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['startup-services']"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/software-app-startup.png",
+    "metrics": "evidence/metrics/software-app-startup.json",
+    "capturedAt": "2026-11-22T13:39:53.674Z",
+    "sourceUrl": "http://172.16.209.170/gaop/software/application/service-startup",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "列顺序与居中",
+      "localFile": "src/pages/software/ServiceStartup.tsx",
+      "status": "aligned",
+      "detail": "序号/服务名称/服务标识/服务类型/延迟时间，全部居中，无操作列"
+    },
+    {
+      "item": "序号列宽 240 / 其余列未定宽",
+      "localFile": "src/pages/software/ServiceStartup.tsx",
+      "status": "unknown",
+      "detail": "业务列已按厂商实测设为 165.1 / 247.7×3 / 247.8；勾选列 66px 由 DataTable 组件固定为 36px，因禁止修改 DataTable 未能对齐"
+    },
+    {
+      "item": "搜索框文案",
+      "localFile": "src/pages/software/ServiceStartup.tsx",
+      "status": "aligned",
+      "detail": "已改为「请输入服务名/服务标识搜索」，与厂商一致"
+    },
+    {
+      "item": "取消延迟二次确认",
+      "localFile": "src/pages/software/ServiceStartup.tsx",
+      "status": "unknown",
+      "detail": "本地直接提交无确认弹窗；厂商点击行为未实测"
+    },
+    {
+      "item": "延迟时间取值来源",
+      "localFile": "src/pages/software/ServiceStartup.tsx",
+      "status": "aligned",
+      "detail": "均取 gaop/serviceInitTime 注解，展示为「N 秒」或 --"
+    }
+  ],
+  "notes": [
+    "metrics 表头首列 66px 为勾选框列，末尾 8px 空白列未计入。",
+    "行高 65px 为单行内容高度；本页无展开、无操作列。",
+    "厂商按钮「设置延迟」「取消延迟」在未选中时均为禁用态，与本地一致。",
+    "延迟时间限制 5~600 秒，提交字段为 time（数字）与 list（服务标识数组）。"
+  ]
+}

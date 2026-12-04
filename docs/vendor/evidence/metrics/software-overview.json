@@ -1,0 +1,248 @@
+{
+  "url": "http://172.16.209.170/gaop/software/overview",
+  "route": "/software/overview",
+  "pageId": "software-overview",
+  "title": "容器概览",
+  "capturedAt": "2026-11-22T13:39:25.716Z",
+  "viewport": {
+    "width": 1440,
+    "height": 800
+  },
+  "menu": [
+    "容器概览"
+  ],
+  "tabs": [],
+  "tables": [
+    {
+      "index": 0,
+      "header": [
+        {
+          "text": "Top5 容器实例",
+          "x": 222,
+          "y": 529.1,
+          "width": 173.5,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "CPU使用量",
+          "x": 395.5,
+          "y": 529.1,
+          "width": 169.4,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "内存使用量",
+          "x": 565,
+          "y": 529.1,
+          "width": 169.4,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "网络流出速率",
+          "x": 734.4,
+          "y": 529.1,
+          "width": 169.4,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "网络流入速率",
+          "x": 903.8,
+          "y": 529.1,
+          "width": 169.4,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "磁盘读取",
+          "x": 1073.2,
+          "y": 529.1,
+          "width": 169.4,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "磁盘写入",
+          "x": 1242.6,
+          "y": 529.1,
+          "width": 169.4,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "",
+          "x": 1412,
+          "y": 529.1,
+          "width": 8,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        }
+      ],
+      "headerHeight": 30,
+      "rowHeight": 0,
+      "rowCount": 0,
+      "scroll": {
+        "className": "ant-table ant-table-layout-fixed ant-table-fixed-header ant-table-scroll-horizontal",
+        "scrollWidth": 1198,
+        "clientWidth": 1198
+      },
+      "sampleRows": []
+    },
+    {
+      "index": 1,
+      "header": [],
+      "headerHeight": 0,
+      "rowHeight": 99,
+      "rowCount": 6,
+      "scroll": {
+        "className": "ant-table-body",
+        "scrollWidth": 1190,
+        "clientWidth": 1190
+      },
+      "sampleRows": [
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "gaop-be-797c488664-rwmfx",
+          "580m",
+          "0.29 MiB",
+          "12.81 KB/s",
+          "44.23 KB/s",
+          "0.00 KB/s",
+          "0.00 KB/s"
+        ],
+        [
+          "kafka-6f4b99c5d8-pgmnn",
+          "105m",
+          "0.29 MiB",
+          "0.19 KB/s",
+          "0.13 KB/s",
+          "0.00 KB/s",
+          "8.18 KB/s"
+        ],
+        [
+          "gaop-mysql-5f854885c6-l8nf4",
+          "96m",
+          "0.29 MiB",
+          "5.37 KB/s",
+          "0.64 KB/s",
+          "0.00 KB/s",
+          "0.00 KB/s"
+        ],
+        [
+          "gaop-image-uploader-d97dd5668-zlrqt",
+          "52m",
+          "0.28 MiB",
+          "0.16 KB/s",
+          "0.09 KB/s",
+          "0.00 KB/s",
+          "0.22 KB/s"
+        ]
+      ]
+    }
+  ],
+  "buttons": [],
+  "inputs": [
+    {
+      "tag": "DIV",
+      "type": "",
+      "placeholder": "",
+      "value": "",
+      "x": 1294.8,
+      "y": 471.1,
+      "width": 113.2,
+      "height": 30
+    },
+    {
+      "tag": "INPUT",
+      "type": "search",
+      "placeholder": "",
+      "value": "",
+      "x": 1306.8,
+      "y": 472.1,
+      "width": 75.2,
+      "height": 30
+    }
+  ],
+  "modals": [],
+  "canvases": [
+    {
+      "x": 222,
+      "y": 169.1,
+      "width": 376,
+      "height": 255
+    },
+    {
+      "x": 634.3,
+      "y": 169.1,
+      "width": 376,
+      "height": 255
+    },
+    {
+      "x": 1046.7,
+      "y": 169.1,
+      "width": 376,
+      "height": 255
+    }
+  ],
+  "pagination": "",
+  "pageText": "微服务公共平台 训练模式 admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 容器概览 应用配置 工作负载 应用 服务 容器 容器实例资源用量Top5 (5分钟内) CPU使用量 Top5 容器实例 CPU使用量 内存使用量 网络流出速率 网络流入速率 磁盘读取 磁盘写入 gaop-be-797c488664-rwmfx 580m 0.29 MiB 12.81 KB/s 44.23 KB/s 0.00 KB/s 0.00 KB/s kafka-6f4b99c5d8-pgmnn 105m 0.29 MiB 0.19 KB/s 0.13 KB/s 0.00 KB/s 8.18 KB/s gaop-mysql-5f854885c6-l8nf4 96m 0.29 MiB 5.37 KB/s 0.64 KB/s 0.00 KB/s 0.00 KB/s gaop-image-uploader-d97dd5668-zlrqt 52m 0.28 MiB 0.16 KB/s 0.09 KB/s 0.00 KB/s 0.22 KB/s gaop-diagnostic-7444b9bd4b-v5ctz 26m 0.31 MiB 0.02 KB/s 0.02 KB/s 0.00 KB/s 0.72 KB/s"
+}

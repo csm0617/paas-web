@@ -1,0 +1,157 @@
+{
+  "meta": {
+    "id": "database-users",
+    "module": "09-database",
+    "route": "/database-setting/user-info",
+    "title": "数据库用户",
+    "entry": "侧边菜单：数据库管理 / 数据库用户",
+    "status": "documented",
+    "breadcrumb": ["数据库管理", "数据库用户"]
+  },
+  "permissions": {
+    "visibleRoles": ["运维管理员"],
+    "rules": [
+      {
+        "target": "工具栏「删除用户」",
+        "condition": "未勾选任何行时置灰不可点击；至少勾选 1 行后可用（实测表头存在全选 checkbox）",
+        "evidence": "evidence/metrics/database-users.json"
+      },
+      {
+        "target": "「新增用户」确定按钮",
+        "condition": "用户名与密码均非空时才可用；本地无密码复杂度校验",
+        "evidence": "evidence/metrics/database-users.json"
+      },
+      {
+        "target": "操作列「删除」",
+        "condition": "按行展示，删除前二次确认；删除后该账户的数据库连接立即失效",
+        "evidence": "evidence/metrics/database-users.json"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      { "id": "toolbar", "description": "顶部工具栏：左侧「新增用户 / 删除用户」，右侧搜索框", "position": "top", "height": "56px" },
+      { "id": "table", "description": "数据库用户列表：首列勾选、左侧固定序号/用户名、右侧固定操作列，底部无分页条", "position": "center", "height": "auto" }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "视口 1440×800；实测表格为空，列宽合计 1230px（勾选 49.7 + 序号 124.2 + 用户名/密码/更新时间/描述各 186.4 + 操作 310.6），与可视宽一致，无横向滚动。"
+  },
+  "toolbar": [
+    {
+      "id": "search",
+      "label": "请输入用户名搜索",
+      "kind": "search",
+      "icon": "search",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见（右上角）",
+      "action": "按数据库用户名过滤列表（厂商实现；本地未提供搜索框，请求参数未知）"
+    },
+    {
+      "id": "create",
+      "label": "新增用户",
+      "kind": "button",
+      "icon": "plus",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "打开「新增数据库用户」弹窗",
+      "dialog": "database-user-create"
+    },
+    {
+      "id": "delete",
+      "label": "删除用户",
+      "kind": "button",
+      "icon": "trash",
+      "enabledWhen": "已勾选至少 1 行（实测默认置灰）",
+      "visibleWhen": "始终可见",
+      "action": "删除所选数据库用户：DELETE /v1/database/user?dataBaseUser=<用户名>（多选时为逐个删除，待确认）"
+    }
+  ],
+  "tables": [
+    {
+      "id": "main",
+      "selectable": true,
+      "pageSize": 10,
+      "rowHeight": 167,
+      "headerHeight": 30,
+      "emptyText": "暂无数据",
+      "pagination": "未渲染分页条（metrics.pagination 为空）；空表默认文案「当前第 1 / 1 页」",
+      "columns": [
+        { "key": "index", "title": "序号", "width": 124.2, "align": "center", "fixed": "left", "renderer": "number", "format": "行号，从 1 递增" },
+        { "key": "username", "title": "用户名", "width": 186.4, "align": "center", "fixed": "left", "renderer": "text", "format": "数据库账户名，本地附钥匙图标" },
+        { "key": "password", "title": "密码", "width": 186.4, "align": "center", "fixed": "none", "renderer": "text", "format": "厂商直接展示密码列；本地未实现该列，未知是否脱敏" },
+        { "key": "updatedAt", "title": "更新时间", "width": 186.4, "align": "center", "fixed": "none", "renderer": "dateTime", "format": "YYYY-MM-DD HH:mm:ss；缺失时回退 createdAt" },
+        { "key": "desc", "title": "描述", "width": 186.4, "align": "center", "fixed": "none", "renderer": "text", "format": "空值显示 --" },
+        { "key": "actions", "title": "操作", "width": 310.6, "align": "center", "fixed": "right", "renderer": "buttonGroup", "format": "本地仅「删除」；310.6px 宽度推测厂商有多个操作按钮" }
+      ]
+    }
+  ],
+  "rowActions": [
+    {
+      "id": "delete",
+      "label": "删除",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用",
+      "action": "确认后 DELETE /v1/database/user?dataBaseUser=<用户名>",
+      "confirm": "删除后使用该账户的数据库连接将失效。"
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "database-user-create",
+      "title": "新增数据库用户",
+      "width": 400,
+      "titleAlign": "center",
+      "headerStyle": "background:#28538f; border-bottom-color:#28538f",
+      "fields": [
+        { "key": "username", "label": "用户名", "type": "input", "required": true, "default": "", "placeholder": "请输入用户名", "optionsSource": "", "validation": "非空", "disabledWhen": "" },
+        { "key": "password", "label": "密码", "type": "password", "required": true, "default": "", "placeholder": "请输入密码", "optionsSource": "", "validation": "非空；本地无长度/复杂度校验", "disabledWhen": "" },
+        { "key": "desc", "label": "描述", "type": "input", "required": false, "default": "", "placeholder": "", "optionsSource": "", "validation": "", "disabledWhen": "" }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "/v1/database/user",
+        "body": "{\"username\":\"<用户名>\",\"password\":\"<密码>\",\"desc\":\"<描述>\",\"updatedAt\":<当前时间戳>}",
+        "successToast": "数据库用户已创建",
+        "refreshAfter": "invalidate ['db-users']"
+      },
+      "evidence": ""
+    }
+  ],
+  "states": {
+    "loading": "表格区域显示骨架行（6 行随机宽度占位条）",
+    "empty": "厂商实测表格内仅显示「暂无数据」；本地空态为「暂无数据库用户」+ 说明「创建数据库账户后，业务服务可使用该账户连接数据库。」并附「新建用户」按钮",
+    "error": "接口失败时 toast 提示「创建失败 / 删除失败」+ 后端 msg；保留当前筛选条件",
+    "disabled": "「删除用户」未勾选时置灰；新增弹窗用户名或密码为空时「确定」置灰"
+  },
+  "api": [
+    { "id": "database-user-list", "method": "GET", "path": "/v1/database/user", "query": "page=1&size=200", "body": "", "responseKeys": ["data.databaseUsers[].id", "data.databaseUsers[].username", "data.databaseUsers[].desc", "data.databaseUsers[].updatedAt", "data.databaseUsers[].createdAt", "data.total"], "refreshAfter": "查询接口（刷新按钮重新请求）" },
+    { "id": "database-user-create", "method": "POST", "path": "/v1/database/user", "query": "", "body": "{\"username\":\"<用户名>\",\"password\":\"<密码>\",\"desc\":\"<描述>\",\"updatedAt\":<时间戳>}", "responseKeys": ["code", "msg"], "refreshAfter": "invalidate ['db-users']" },
+    { "id": "database-user-delete", "method": "DELETE", "path": "/v1/database/user", "query": "dataBaseUser=<用户名>", "body": "", "responseKeys": ["code", "msg"], "refreshAfter": "invalidate ['db-users']" }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/database-users.png",
+    "metrics": "evidence/metrics/database-users.json",
+    "capturedAt": "2026-11-22T13:42:15.142Z",
+    "sourceUrl": "http://172.16.209.170/gaop/database-setting/user-info",
+    "additional": []
+  },
+  "knownDeltas": [
+    { "item": "列定义", "localFile": "src/pages/database/DatabasePage.tsx", "status": "aligned", "detail": "已对齐：序号 / 用户名 / 密码 / 更新时间 / 描述 / 操作" },
+    { "item": "密码列", "localFile": "src/pages/database/DatabasePage.tsx", "status": "unknown", "detail": "已新增「密码」列：接口返回 password 时直接展示，否则显示 --；厂商是否明文/脱敏仍未确认" },
+    { "item": "操作列宽度与按钮", "localFile": "src/pages/database/DatabasePage.tsx", "status": "unknown", "detail": "实测操作列宽 310.6px，远大于单个「删除」按钮，推测含修改密码/授权等操作；本地仅有「删除」" },
+    { "item": "表格选择列与批量删除", "localFile": "src/pages/database/DatabasePage.tsx", "status": "aligned", "detail": "已开启表格选择列与表头全选；工具栏「删除用户」未勾选时置灰，勾选后逐个调用 DELETE /v1/database/user?dataBaseUser=<用户名>" },
+    { "item": "搜索框", "localFile": "src/pages/database/DatabasePage.tsx", "status": "aligned", "detail": "已新增右上角「请输入用户名搜索」，按用户名客户端过滤列表" },
+    { "item": "表格列宽", "localFile": "src/pages/database/DatabasePage.tsx", "status": "unknown", "detail": "实测空表列宽为用户名列等 186.4px、操作列 310.6px；本地未设置列宽（自适应）" },
+    { "item": "行高", "localFile": "src/pages/database/DatabasePage.tsx", "status": "unknown", "detail": "实测 167px 为空态占位行高，有数据时行高未知" },
+    { "item": "分页", "localFile": "src/pages/database/DatabasePage.tsx", "status": "unknown", "detail": "metrics.pagination 为空且 pageText 无分页文案；本地 DataTable 超过 10 条时显示分页条" },
+    { "item": "编辑 / 修改密码", "localFile": "src/pages/database/DatabasePage.tsx", "status": "unknown", "detail": "本地无编辑或重置密码入口；厂商操作列宽度暗示可能支持，需有数据时确认" },
+    { "item": "页面组织方式", "localFile": "src/pages/database/DatabasePage.tsx", "status": "aligned", "detail": "已改为独立路由页面 /database-setting/user-info，由导航「09 数据库管理 / 数据库用户」进入" }
+  ],
+  "notes": [
+    "metrics 中该表为表头 + 表体同表，sampleRows 为脏数据（空串行 + 「暂无数据」），按空列表处理。",
+    "首个 49.7px 空白列为勾选列，不计入业务列。",
+    "本地新增弹窗宽度 400、标题居中、深蓝表头；密码随创建请求明文提交，创建后不可见。",
+    "本地「新建数据库用户」按钮文案为「新建数据库用户」，厂商为「新增用户」。",
+    "evidence/screenshots/database-users.png 在本地不存在（screenshots 目录无 database-* 文件），截图证据缺失，本规格以 metrics 与本地源码为准。"
+  ]
+}

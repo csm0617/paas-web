@@ -1,0 +1,396 @@
+{
+  "meta": {
+    "id": "ops-alert-resource",
+    "module": "08-operations",
+    "route": "/ops/alert-setting/resource",
+    "title": "告警设置 / 资源告警",
+    "entry": "侧边菜单：运维管理 / 告警设置 / 资源告警",
+    "status": "documented",
+    "breadcrumb": [
+      "运维管理",
+      "告警设置 / 资源告警"
+    ]
+  },
+  "permissions": {
+    "visibleRoles": [
+      "运维管理员"
+    ],
+    "rules": [
+      {
+        "target": "策略名称输入",
+        "condition": "新建时可编辑；编辑模式下禁用（策略名称不可修改）",
+        "evidence": "evidence/metrics/ops-alert-resource.json"
+      },
+      {
+        "target": "服务下拉",
+        "condition": "新建时可选；编辑模式下禁用，已绑定服务不可变更",
+        "evidence": "evidence/metrics/ops-alert-resource.json"
+      },
+      {
+        "target": "删除策略 / 停用",
+        "condition": "需二次确认；删除后不再产生新的告警记录",
+        "evidence": "evidence/metrics/ops-alert-resource.json"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      {
+        "id": "toolbar",
+        "description": "顶部工具栏：左侧「创建策略」按钮，右侧搜索框「请输入策略或服务名称搜索」",
+        "position": "top",
+        "height": "44px"
+      },
+      {
+        "id": "table",
+        "description": "资源告警策略表：序号、策略名称、告警对象、状态、告警周期、创建时间、操作；左右固定列，横向可滚动；空态显示「暂无数据」",
+        "position": "center",
+        "height": "auto"
+      },
+      {
+        "id": "pager",
+        "description": "底部分页：本地每页 20 条",
+        "position": "bottom",
+        "height": "44px"
+      }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "表格总宽 1500px，可视宽 1230px，出现横向滚动；序号与策略名称左固定，操作列右固定。实测无数据，仅渲染表头与「暂无数据」。"
+  },
+  "toolbar": [
+    {
+      "id": "create",
+      "label": "创建策略",
+      "kind": "button",
+      "icon": "plus",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "打开「创建资源告警策略」弹窗",
+      "dialog": "strategy-editor"
+    },
+    {
+      "id": "search",
+      "label": "请输入策略或服务名称搜索",
+      "kind": "search",
+      "icon": "search",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "按策略名称/服务名称过滤，作为 keyword 查询参数请求策略列表"
+    }
+  ],
+  "tables": [
+    {
+      "id": "main",
+      "selectable": false,
+      "pageSize": 20,
+      "rowHeight": 167,
+      "headerHeight": 30,
+      "emptyText": "暂无数据",
+      "pagination": "当前第 1 / 1 页（本地每页 20 条）",
+      "columns": [
+        {
+          "key": "index",
+          "title": "序号",
+          "width": 136.4,
+          "align": "center",
+          "fixed": "left",
+          "renderer": "number",
+          "format": "行号，从 1 递增"
+        },
+        {
+          "key": "strategyName",
+          "title": "策略名称",
+          "width": 204.5,
+          "align": "center",
+          "fixed": "left",
+          "renderer": "link",
+          "format": "蓝色可点击文本，点击打开编辑弹窗"
+        },
+        {
+          "key": "targetName",
+          "title": "告警对象",
+          "width": 204.5,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "服务名，空值显示 --"
+        },
+        {
+          "key": "status",
+          "title": "状态",
+          "width": 204.5,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "statusDot",
+          "format": "已启用（绿 #6cc06c）/ 已停用（红 #ff7b7b）"
+        },
+        {
+          "key": "interval",
+          "title": "告警周期",
+          "width": 204.5,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "5分钟 / 30分钟 / 1小时"
+        },
+        {
+          "key": "createdAt",
+          "title": "创建时间",
+          "width": 204.5,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "dateTime",
+          "format": "YYYY-MM-DD HH:mm:ss"
+        },
+        {
+          "key": "actions",
+          "title": "操作",
+          "width": 341,
+          "align": "center",
+          "fixed": "right",
+          "renderer": "buttonGroup",
+          "format": "查看记录（蓝）+ 更多（编辑 / 停用|启用 / 删除）"
+        }
+      ]
+    }
+  ],
+  "rowActions": [
+    {
+      "id": "view-records",
+      "label": "查看记录",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用",
+      "action": "跳转 /ops/alert-record/resource?strategyName=<策略名称>"
+    },
+    {
+      "id": "more",
+      "label": "更多",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用",
+      "action": "下拉菜单：编辑（打开编辑弹窗并读取规则详情）、停用/启用（PUT /cloud/alert/enable）、删除（确认后 DELETE /cloud/alert）"
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "strategy-editor",
+      "title": "创建资源告警策略 / 编辑资源告警策略",
+      "width": 650,
+      "titleAlign": "center",
+      "headerStyle": "background:#28538f; border-bottom-color:#28538f",
+      "fields": [
+        {
+          "key": "strategyName",
+          "label": "策略名称",
+          "type": "input",
+          "required": true,
+          "default": "",
+          "placeholder": "请输入策略名称",
+          "optionsSource": "",
+          "validation": "必填；仅小写字母、数字、中划线，长度 1-36",
+          "disabledWhen": "编辑模式"
+        },
+        {
+          "key": "targetName",
+          "label": "服务",
+          "type": "select",
+          "required": true,
+          "default": "",
+          "placeholder": "输入服务名搜索",
+          "optionsSource": "GET /v1/service?page=1&size=200&keyword=",
+          "validation": "必选",
+          "disabledWhen": "编辑模式"
+        },
+        {
+          "key": "interval",
+          "label": "监控周期",
+          "type": "select",
+          "required": true,
+          "default": "5m",
+          "placeholder": "",
+          "optionsSource": "5m=5分钟；30m=30分钟；1h=1小时",
+          "validation": "必选",
+          "disabledWhen": ""
+        },
+        {
+          "key": "metric",
+          "label": "告警指标",
+          "type": "select",
+          "required": true,
+          "default": "cpu",
+          "placeholder": "",
+          "optionsSource": "cpu=CPU利用率(%)；memory=内存使用(MB)；restart=任一容器连续重启(次)；pending=服务启动时间(秒)",
+          "validation": "必选；可添加多条规则",
+          "disabledWhen": ""
+        },
+        {
+          "key": "operator",
+          "label": "比较符",
+          "type": "select",
+          "required": true,
+          "default": ">",
+          "placeholder": "",
+          "optionsSource": "> / <",
+          "validation": "restart 指标改为「N 分钟内重启」输入，不使用比较符",
+          "disabledWhen": "metric=restart"
+        },
+        {
+          "key": "value",
+          "label": "阈值",
+          "type": "number",
+          "required": true,
+          "default": "80",
+          "placeholder": "",
+          "optionsSource": "CPU 上限 100",
+          "validation": "仅数字；按指标单位校验",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "创建：/cloud/alert；编辑：PUT /cloud/alert",
+        "body": "创建 {\"strategyName\":\"<name>\",\"targetName\":\"<service>\",\"namespace\":\"gaop-namespace\",\"interval\":\"5m|30m|1h\",\"alertType\":0,\"enable\":1,\"alertRules\":[{\"metric\":\"cpu|memory|restart|pending\",\"operator\":\"<比较符或重启分钟>\",\"value\":<数值>}]}；编辑 {\"id\":\"<id>\",\"interval\":\"...\",\"alertRules\":[...]}",
+        "successToast": "策略已创建 / 策略已修改",
+        "refreshAfter": "invalidate ['alert-rules']"
+      },
+      "evidence": ""
+    }
+  ],
+  "states": {
+    "loading": "表格显示加载骨架；提交按钮 loading",
+    "empty": "无策略时表格显示「暂无数据」",
+    "error": "创建失败 toast「创建失败」、修改失败「修改失败」、删除失败「删除失败」、状态更新失败「更新失败」",
+    "disabled": "编辑模式下策略名称与服务禁用；提交中按钮 loading；删除/停用需确认"
+  },
+  "api": [
+    {
+      "id": "alert-rules",
+      "method": "GET",
+      "path": "/cloud/alert",
+      "query": "alertType=0&page=1&pageSize=20&keyword=<关键字>",
+      "body": "",
+      "responseKeys": [
+        "data[].id",
+        "data[].strategyName",
+        "data[].targetName",
+        "data[].enable",
+        "data[].interval",
+        "data[].createTime",
+        "data[].createdAt",
+        "total"
+      ],
+      "refreshAfter": "60s 轮询"
+    },
+    {
+      "id": "alert-create",
+      "method": "POST",
+      "path": "/cloud/alert",
+      "query": "",
+      "body": "{\"strategyName\":\"<name>\",\"targetName\":\"<service>\",\"namespace\":\"gaop-namespace\",\"interval\":\"5m\",\"alertType\":0,\"enable\":1,\"alertRules\":[{\"metric\":\"cpu\",\"operator\":\">\",\"value\":80}]}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['alert-rules']"
+    },
+    {
+      "id": "alert-update",
+      "method": "PUT",
+      "path": "/cloud/alert",
+      "query": "",
+      "body": "{\"id\":\"<id>\",\"interval\":\"5m\",\"alertRules\":[{\"metric\":\"cpu\",\"operator\":\">\",\"value\":80}]}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['alert-rules']"
+    },
+    {
+      "id": "alert-enable",
+      "method": "PUT",
+      "path": "/cloud/alert/enable",
+      "query": "",
+      "body": "{\"strategyId\":\"<id>\",\"enable\":<0|1>}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['alert-rules']"
+    },
+    {
+      "id": "alert-delete",
+      "method": "DELETE",
+      "path": "/cloud/alert",
+      "query": "alertType=0",
+      "body": "[\"<strategyId>\"]",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['alert-rules']"
+    },
+    {
+      "id": "alert-rule-detail",
+      "method": "GET",
+      "path": "/cloud/alert/rule/{id}/1/10",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "data[].metric",
+        "data[].operator",
+        "data[].value"
+      ],
+      "refreshAfter": "打开编辑弹窗时请求"
+    },
+    {
+      "id": "service-options",
+      "method": "GET",
+      "path": "/v1/service",
+      "query": "page=1&size=200&keyword=",
+      "body": "",
+      "responseKeys": [
+        "services[].nameUs",
+        "services[].nameFr"
+      ],
+      "refreshAfter": "页面加载时请求"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/ops-alert-resource.png",
+    "metrics": "evidence/metrics/ops-alert-resource.json",
+    "capturedAt": "2026-11-22T13:41:34.419Z",
+    "sourceUrl": "http://172.16.209.170/gaop/ops/alert-setting/resource",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "列宽",
+      "localFile": "src/pages/ops/AlertsPage.tsx",
+      "status": "aligned",
+      "detail": "本地序号 136、策略名称/告警对象/状态/告警周期/创建时间各 205、操作 341，与实测 136.4 / 204.5×5 / 341 一致"
+    },
+    {
+      "item": "策略名称可点击编辑",
+      "localFile": "src/pages/ops/AlertsPage.tsx",
+      "status": "aligned",
+      "detail": "本地策略名称为蓝色按钮，点击打开编辑弹窗"
+    },
+    {
+      "item": "操作列更多菜单",
+      "localFile": "src/pages/ops/AlertsPage.tsx",
+      "status": "aligned",
+      "detail": "本地更多包含编辑、停用/启用、删除；删除前确认「删除后不再产生新的告警记录」"
+    },
+    {
+      "item": "表格行高",
+      "localFile": "src/pages/ops/AlertsPage.tsx",
+      "status": "unknown",
+      "detail": "实测空态行高 167px（可能为占位行撑开），正常数据行高待确认"
+    }
+  ],
+  "notes": [
+    "实测策略列表为空（sampleRows 仅「暂无数据」），因此未验证实际行渲染；字段与接口依据本地实现。",
+    "列宽之和 1500px 超过可视 1230px，需保留横向滚动与左右固定列。",
+    "创建/编辑弹窗宽度 650px，标题居中，深蓝表头 #28538f。",
+    "资源告警 alertType=0，日志告警 alertType=1。"
+  ]
+}

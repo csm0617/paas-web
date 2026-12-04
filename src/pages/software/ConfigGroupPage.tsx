@@ -3,7 +3,7 @@ import { ChevronDown, Download, FileText, Folder, FolderPlus, Pencil, Plus, Tras
 import { useMemo, useRef, useState } from 'react'
 import { api, API_BASE, errorMessage } from '@/lib/api'
 import { formatDate } from '@/lib/format'
-import { Button, EmptyState, Field, Modal, PageToolbar, Panel, Select, useConfirm } from '@/components/ui'
+import { Button, EmptyState, FormRow, Modal, MultiSelect, PageToolbar, Panel, Select, useConfirm } from '@/components/ui'
 import { toast } from '@/stores/toast'
 import { useAuthStore } from '@/stores/auth'
 import { cn } from '@/lib/utils'
@@ -84,6 +84,11 @@ export default function ConfigGroupPage() {
   const [fileName, setFileName] = useState('')
   const [fileValue, setFileValue] = useState('')
   const [relationFile, setRelationFile] = useState<string | null>(null)
+  const [exportOpen, setExportOpen] = useState(false)
+  const [exportMode, setExportMode] = useState<'all' | 'partial'>('all')
+  const [exportNames, setExportNames] = useState<string[]>([])
+  const [importOpen, setImportOpen] = useState(false)
+  const [importFile, setImportFile] = useState<File | null>(null)
 
   const relationQuery = useQuery({
     queryKey: ['config-map-relations', expandedName],
@@ -212,8 +217,14 @@ export default function ConfigGroupPage() {
     setSelected((prev) => (prev.includes(name) ? prev.filter((item) => item !== name) : [...prev, name]))
   }
 
-  function exportGroups() {
-    const targets = selected.length > 0 ? selected : groups.map((group) => group.name)
+  function openExport() {
+    setExportMode('all')
+    setExportNames([])
+    setExportOpen(true)
+  }
+
+  function confirmExport() {
+    const targets = exportMode === 'all' ? groups.map((group) => group.name) : exportNames
     if (targets.length === 0) {
       toast.info('没有可导出的配置组')
       return
@@ -234,6 +245,7 @@ export default function ConfigGroupPage() {
       link.remove()
       window.setTimeout(() => URL.revokeObjectURL(url), 1000)
       toast.success('配置组已导出')
+      setExportOpen(false)
     },
     onError: (error) => toast.error('导出失败', errorMessage(error)),
   })
@@ -256,32 +268,23 @@ export default function ConfigGroupPage() {
     onSuccess: () => {
       toast.success('配置组已导入')
       queryClient.invalidateQueries({ queryKey: ['config-maps'] })
+      setImportOpen(false)
+      setImportFile(null)
     },
     onError: (error) => toast.error('导入失败', errorMessage(error)),
   })
 
   return (
     <div>
-      <PageToolbar search={{ value: keyword, onChange: setKeyword, placeholder: '请输入配置名称搜索' }}>
+      <PageToolbar search={{ value: keyword, onChange: setKeyword, placeholder: '请输入配置组名搜索' }}>
         <Button size="sm" variant="signal" onClick={() => setGroupOpen(true)}>
-          <FolderPlus size={11} /> 新增配置
+          <FolderPlus size={11} /> 创建配置组
         </Button>
-        <Button size="sm" variant="signal" loading={exportMutation.isPending} onClick={exportGroups}>
-          <Download size={11} /> 导出配置
+        <Button size="sm" variant="signal" loading={exportMutation.isPending} onClick={openExport}>
+          <Download size={11} /> 导出配置组
         </Button>
-        <input
-          ref={importRef}
-          type="file"
-          accept="application/json,.json"
-          className="hidden"
-          onChange={(event) => {
-            const file = event.target.files?.[0]
-            if (file) importGroups.mutate(file)
-            event.target.value = ''
-          }}
-        />
-        <Button size="sm" variant="signal" loading={importGroups.isPending} onClick={() => importRef.current?.click()}>
-          <Upload size={11} /> 导入配置
+        <Button size="sm" variant="signal" loading={importGroups.isPending} onClick={() => setImportOpen(true)}>
+          <Upload size={11} /> 导入配置组
         </Button>
         <Button
           size="sm"
@@ -290,7 +293,7 @@ export default function ConfigGroupPage() {
           loading={deleteGroups.isPending}
           onClick={removeSelected}
         >
-          <Trash2 size={11} /> 删除配置
+          <Trash2 size={11} /> 删除配置组
         </Button>
       </PageToolbar>
 
@@ -472,12 +475,13 @@ export default function ConfigGroupPage() {
       <Modal
         open={groupOpen}
         onOpenChange={setGroupOpen}
-        kicker="CONFIG / GROUP"
         title="创建配置组"
-        description="配置组对应一个 Kubernetes ConfigMap，名称创建后不可修改。"
-        width={430}
+        titleAlign="center"
+        width={400}
+        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        bodyStyle={{ padding: 20 }}
         footer={
-          <>
+          <div className="flex w-full justify-center gap-2">
             <Button size="sm" onClick={() => setGroupOpen(false)}>
               取消
             </Button>
@@ -488,20 +492,128 @@ export default function ConfigGroupPage() {
               loading={createGroup.isPending}
               onClick={() => createGroup.mutate()}
             >
-              创建
+              确定
             </Button>
-          </>
+          </div>
         }
       >
-        <Field label="配置组名称" required hint="小写字母、数字与短横线">
+        <FormRow label="配置组名称" required labelWidth={96}>
           <input
             className="field font-mono text-[12px]"
             value={groupName}
             onChange={(event) => setGroupName(event.target.value)}
-            placeholder="service-config"
             autoFocus
           />
-        </Field>
+        </FormRow>
+      </Modal>
+
+      <Modal
+        open={exportOpen}
+        onOpenChange={setExportOpen}
+        title="选择配置组"
+        titleAlign="center"
+        width={520}
+        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        bodyStyle={{ padding: 20 }}
+        footer={
+          <div className="flex w-full justify-center gap-2">
+            <Button size="sm" onClick={() => setExportOpen(false)}>
+              取消
+            </Button>
+            <Button
+              size="sm"
+              variant="signal"
+              loading={exportMutation.isPending}
+              onClick={confirmExport}
+            >
+              确定
+            </Button>
+          </div>
+        }
+      >
+        <div className="flex flex-col items-center gap-5 py-1">
+          <div className="flex items-center gap-2 text-[14px] text-ink">
+            <span>导出：</span>
+            <label className="flex cursor-pointer items-center gap-1.5">
+              <input
+                type="radio"
+                className="h-[14px] w-[14px] accent-[#1670c2]"
+                checked={exportMode === 'all'}
+                onChange={() => setExportMode('all')}
+              />
+              全部导出
+            </label>
+            <label className="ml-4 flex cursor-pointer items-center gap-1.5">
+              <input
+                type="radio"
+                className="h-[14px] w-[14px] accent-[#1670c2]"
+                checked={exportMode === 'partial'}
+                onChange={() => setExportMode('partial')}
+              />
+              部分导出
+            </label>
+          </div>
+          {exportMode === 'partial' && (
+            <div className="flex items-center gap-2 text-[14px] text-ink">
+              <span className="flex-none whitespace-nowrap">配置组列表：</span>
+              <div className="w-[200px]">
+                <MultiSelect
+                  value={exportNames}
+                  options={groups.map((group) => ({ value: group.name, label: group.name }))}
+                  onChange={setExportNames}
+                />
+              </div>
+            </div>
+          )}
+        </div>
+      </Modal>
+
+      <Modal
+        open={importOpen}
+        onOpenChange={(open) => {
+          if (importGroups.isPending) return
+          setImportOpen(open)
+          if (!open) setImportFile(null)
+        }}
+        title="导入配置组"
+        titleAlign="center"
+        width={520}
+        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        bodyStyle={{ padding: 20 }}
+        footer={
+          <div className="flex w-full justify-center gap-2">
+            <Button size="sm" onClick={() => setImportOpen(false)}>
+              取消
+            </Button>
+            <Button
+              size="sm"
+              variant="signal"
+              disabled={!importFile}
+              loading={importGroups.isPending}
+              onClick={() => importFile && importGroups.mutate(importFile)}
+            >
+              确定
+            </Button>
+          </div>
+        }
+      >
+        <input
+          ref={importRef}
+          type="file"
+          accept="application/json,.json"
+          className="hidden"
+          onChange={(event) => {
+            setImportFile(event.target.files?.[0] ?? null)
+            event.target.value = ''
+          }}
+        />
+        <button
+          onClick={() => importRef.current?.click()}
+          className="flex w-full flex-col items-center gap-2 rounded-lg border border-dashed border-line-strong px-4 py-8 text-mute hover:border-signal hover:text-signal"
+        >
+          <Upload size={18} strokeWidth={1.4} />
+          <span className="text-[12px]">{importFile ? importFile.name : '单击或拖动文件到该区域以上传'}</span>
+        </button>
       </Modal>
 
       <Modal
@@ -552,7 +664,7 @@ export default function ConfigGroupPage() {
             <span className="text-[14px] text-ink-3">导入或直接输入配置文件</span>
           </div>
           <div className="flex items-center gap-2">
-            <span className="w-[56px] flex-none" />
+            <span className="w-[56px] flex-none text-right text-[14px] text-ink-3">编码：</span>
             <Select
               className="h-8 text-[14px]"
               value={fileEncoding}
@@ -605,6 +717,7 @@ export default function ConfigGroupPage() {
           </Button>
         }
       >
+        <div className="mb-2 text-[12px] text-ink-3">挂载服务</div>
         <div className="divide-y divide-line border border-line">
           {(relationFile ? relations.get(relationFile) ?? [] : []).map((item, index) => (
             <div key={`${item.serviceName}-${index}`} className="flex items-center justify-between gap-3 px-3 py-2">

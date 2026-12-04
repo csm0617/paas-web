@@ -1,0 +1,4536 @@
+{
+  "generatedAt": "2026-11-25T15:37:36.990Z",
+  "vendorBase": "http://172.16.209.170/gaop",
+  "localBase": "http://localhost:5173",
+  "total": 43,
+  "summary": {
+    "aligned": 7,
+    "partial": 22,
+    "mismatch": 9,
+    "blocked": 4,
+    "error": 1,
+    "vendorSuccess": 43,
+    "vendorFailed": 0,
+    "localSuccess": 43,
+    "localFailed": 0
+  },
+  "pages": [
+    {
+      "id": "global-system-overview",
+      "module": "01-global",
+      "route": "/global/system-overview",
+      "title": "系统概览",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "mismatch",
+      "reasons": [
+        "工具栏按钮不同（相似度 60%）",
+        "空态不一致（厂商 空 / 本地 有数据）",
+        "行数差异（厂商 0 / 本地 3）"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "名称/IP",
+            "状态",
+            "角色",
+            "容器数量",
+            "CPU",
+            "内存",
+            "调度状态",
+            "磁盘情况",
+            "文件系统",
+            "创建时间",
+            "操作"
+          ],
+          "local": [
+            "名称/IP",
+            "状态",
+            "角色",
+            "容器数量",
+            "CPU",
+            "内存",
+            "调度状态",
+            "磁盘情况",
+            "文件系统",
+            "创建时间",
+            "操作"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [
+            "终端登录",
+            "节点重启",
+            "节点告警设置"
+          ],
+          "local": [
+            "添加主机节点",
+            "终端登录",
+            "均衡",
+            "节点重启",
+            "节点告警设置"
+          ],
+          "same": false,
+          "similarity": 0.6,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "添加主机节点",
+            "均衡"
+          ]
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 0,
+          "local": 3,
+          "delta": 3
+        },
+        "empty": {
+          "vendor": true,
+          "local": false,
+          "same": false
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "same": true,
+          "vendorTests": [],
+          "localTests": [
+            {
+              "buttonText": "添加主机节点",
+              "opened": false,
+              "title": ""
+            }
+          ]
+        },
+        "pageText": {
+          "vendorLength": 206,
+          "localLength": 213,
+          "ratio": 0.97
+        }
+      }
+    },
+    {
+      "id": "global-host-service",
+      "module": "01-global",
+      "route": "/global/host-service",
+      "title": "资源统计",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "mismatch",
+      "reasons": [
+        "工具栏按钮不同（相似度 67%）",
+        "空态不一致（厂商 空 / 本地 有数据）",
+        "行数差异（厂商 0 / 本地 4）"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "序号",
+            "服务名称",
+            "节点",
+            "服务标识",
+            "状态",
+            "镜像",
+            "内存限制",
+            "CPU配置",
+            "GPU配置",
+            "版本更新时间",
+            "操作"
+          ],
+          "local": [
+            "序号",
+            "服务名称",
+            "节点",
+            "服务标识",
+            "状态",
+            "镜像",
+            "内存限制",
+            "CPU配置",
+            "GPU配置",
+            "版本更新时间",
+            "操作"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [
+            "告警设置",
+            "刷新"
+          ],
+          "local": [
+            "告警设置",
+            "刷新",
+            "搜索"
+          ],
+          "same": false,
+          "similarity": 0.67,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "搜索"
+          ]
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 0,
+          "local": 4,
+          "delta": 4
+        },
+        "empty": {
+          "vendor": true,
+          "local": false,
+          "same": false
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "same": true,
+          "vendorTests": [],
+          "localTests": []
+        },
+        "pageText": {
+          "vendorLength": 48,
+          "localLength": 51,
+          "ratio": 0.94
+        }
+      }
+    },
+    {
+      "id": "global-cockpit",
+      "module": "01-global",
+      "route": "/global/cockpit",
+      "title": "驾驶舱",
+      "manifestStatus": "partial",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "aligned",
+      "reasons": [],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "对象",
+            "策略",
+            "内容",
+            "时间"
+          ],
+          "local": [
+            "对象",
+            "策略",
+            "内容",
+            "时间"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 0,
+          "local": 0,
+          "delta": 0
+        },
+        "empty": {
+          "vendor": true,
+          "local": true,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "same": true,
+          "vendorTests": [],
+          "localTests": []
+        },
+        "pageText": {
+          "vendorLength": 96,
+          "localLength": 197,
+          "ratio": 0.49
+        }
+      }
+    },
+    {
+      "id": "registry-build",
+      "module": "02-registry",
+      "route": "/mirror/build",
+      "title": "镜像构建",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "blocked",
+      "reasons": [
+        "厂商页面空白",
+        "表头序列不同（相似度 0%）",
+        "本地多列: 序号 / 仓库组 / 镜像名称 / 镜像标签 / 状态 / 创建时间 / 最后执行时间 / 描述 / 操作",
+        "工具栏按钮不同（相似度 0%）",
+        "空态不一致（厂商 有数据 / 本地 空）",
+        "弹窗字段不一致（厂商 0 个 / 本地 1 个）",
+        "本地多出表格"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [],
+          "local": [
+            "序号",
+            "仓库组",
+            "镜像名称",
+            "镜像标签",
+            "状态",
+            "创建时间",
+            "最后执行时间",
+            "描述",
+            "操作"
+          ],
+          "same": false,
+          "similarity": 0,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "序号",
+            "仓库组",
+            "镜像名称",
+            "镜像标签",
+            "状态",
+            "创建时间",
+            "最后执行时间",
+            "描述",
+            "操作"
+          ]
+        },
+        "toolbar": {
+          "vendor": [],
+          "local": [
+            "创建任务",
+            "刷新",
+            "搜索"
+          ],
+          "same": false,
+          "similarity": 0,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "创建任务",
+            "刷新",
+            "搜索"
+          ]
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 0,
+          "local": 0,
+          "delta": 0
+        },
+        "empty": {
+          "vendor": false,
+          "local": true,
+          "same": false
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 1,
+            "labels": [
+              "仓库组*library",
+              "镜像名称*",
+              "镜像描述",
+              "dockerfile*",
+              "请输入镜像名称",
+              "请输入dockerfile文件内容"
+            ],
+            "buttons": [
+              "library",
+              "取消",
+              "确定"
+            ],
+            "titles": [
+              "创建任务"
+            ]
+          },
+          "same": false,
+          "vendorTests": [],
+          "localTests": [
+            {
+              "buttonText": "创建任务",
+              "opened": true,
+              "title": "创建任务",
+              "closed": true
+            }
+          ]
+        },
+        "pageText": {
+          "vendorLength": 8,
+          "localLength": 37,
+          "ratio": 0.22
+        }
+      }
+    },
+    {
+      "id": "registry-group",
+      "module": "02-registry",
+      "route": "/mirror/group",
+      "title": "镜像仓库",
+      "manifestStatus": "blocked",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "mismatch",
+      "reasons": [
+        "表头序列不同（相似度 0%）",
+        "本地多列: 序号 / 镜像名称 / 所属服务 / 版本数量 / 最新版本 / 上传用户 / 更新时间 / 描述 / 操作",
+        "工具栏按钮不同（相似度 0%）",
+        "弹窗字段不一致（厂商 0 个 / 本地 1 个）",
+        "行数差异（厂商 0 / 本地 6）",
+        "本地多出表格"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [],
+          "local": [
+            "序号",
+            "镜像名称",
+            "所属服务",
+            "版本数量",
+            "最新版本",
+            "上传用户",
+            "更新时间",
+            "描述",
+            "操作"
+          ],
+          "same": false,
+          "similarity": 0,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "序号",
+            "镜像名称",
+            "所属服务",
+            "版本数量",
+            "最新版本",
+            "上传用户",
+            "更新时间",
+            "描述",
+            "操作"
+          ]
+        },
+        "toolbar": {
+          "vendor": [],
+          "local": [
+            "上传镜像包",
+            "删除镜像包",
+            "上传记录",
+            "搜索"
+          ],
+          "same": false,
+          "similarity": 0,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "上传镜像包",
+            "删除镜像包",
+            "上传记录",
+            "搜索"
+          ]
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 0,
+          "local": 6,
+          "delta": 6
+        },
+        "empty": {
+          "vendor": false,
+          "local": false,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 1,
+            "labels": [
+              "单击或拖动文件到该区域以上传"
+            ],
+            "buttons": [
+              "取消",
+              "确定"
+            ],
+            "titles": [
+              "上传镜像包"
+            ]
+          },
+          "same": false,
+          "vendorTests": [],
+          "localTests": [
+            {
+              "buttonText": "上传镜像包",
+              "opened": true,
+              "title": "上传镜像包",
+              "closed": true
+            },
+            {
+              "buttonText": "上传记录",
+              "opened": false,
+              "title": ""
+            }
+          ]
+        },
+        "pageText": {
+          "vendorLength": 77,
+          "localLength": 69,
+          "ratio": 0.9
+        }
+      }
+    },
+    {
+      "id": "registry-record",
+      "module": "02-registry",
+      "route": "/mirror/record",
+      "title": "上传记录",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "blocked",
+      "reasons": [
+        "厂商页面空白",
+        "表头序列不同（相似度 0%）",
+        "本地多列: 序号 / 文件名 / 镜像名称 / 版本 / 上传用户 / 状态 / 操作",
+        "工具栏按钮不同（相似度 0%）",
+        "行数差异（厂商 0 / 本地 10）",
+        "本地多出表格"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [],
+          "local": [
+            "序号",
+            "文件名",
+            "镜像名称",
+            "版本",
+            "上传用户",
+            "状态",
+            "操作"
+          ],
+          "same": false,
+          "similarity": 0,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "序号",
+            "文件名",
+            "镜像名称",
+            "版本",
+            "上传用户",
+            "状态",
+            "操作"
+          ]
+        },
+        "toolbar": {
+          "vendor": [],
+          "local": [
+            "返回",
+            "搜索"
+          ],
+          "same": false,
+          "similarity": 0,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "返回",
+            "搜索"
+          ]
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 0,
+          "local": 10,
+          "delta": 10
+        },
+        "empty": {
+          "vendor": false,
+          "local": false,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "same": true,
+          "vendorTests": [],
+          "localTests": []
+        },
+        "pageText": {
+          "vendorLength": 8,
+          "localLength": 522,
+          "ratio": 0.02
+        }
+      }
+    },
+    {
+      "id": "software-overview",
+      "module": "03-software",
+      "route": "/software/overview",
+      "title": "容器概览",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "blocked",
+      "reasons": [
+        "厂商页面空白",
+        "表头序列不同（相似度 0%）",
+        "本地多列: top5容器实例 / cpu使用量 / 内存使用量 / 网络流出速率 / 网络流入速率 / 磁盘读取 / 磁盘写入",
+        "工具栏按钮不同（相似度 0%）",
+        "行数差异（厂商 0 / 本地 1）",
+        "本地多出表格"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [],
+          "local": [
+            "Top5 容器实例",
+            "CPU使用量",
+            "内存使用量",
+            "网络流出速率",
+            "网络流入速率",
+            "磁盘读取",
+            "磁盘写入"
+          ],
+          "same": false,
+          "similarity": 0,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "top5容器实例",
+            "cpu使用量",
+            "内存使用量",
+            "网络流出速率",
+            "网络流入速率",
+            "磁盘读取",
+            "磁盘写入"
+          ]
+        },
+        "toolbar": {
+          "vendor": [],
+          "local": [
+            "刷新",
+            "cpu使用量"
+          ],
+          "same": false,
+          "similarity": 0,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "刷新",
+            "cpu使用量"
+          ]
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 0,
+          "local": 1,
+          "delta": 1
+        },
+        "empty": {
+          "vendor": false,
+          "local": false,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "same": true,
+          "vendorTests": [],
+          "localTests": []
+        },
+        "pageText": {
+          "vendorLength": 8,
+          "localLength": 134,
+          "ratio": 0.06
+        }
+      }
+    },
+    {
+      "id": "software-app-config",
+      "module": "03-software",
+      "route": "/software/application/config",
+      "title": "应用配置 / 应用",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "mismatch",
+      "reasons": [
+        "工具栏按钮不同（相似度 83%）",
+        "空态不一致（厂商 空 / 本地 有数据）",
+        "弹窗字段不一致（厂商 0 个 / 本地 2 个）",
+        "行数差异（厂商 0 / 本地 2）",
+        "正文内容差异较大（厂商 49 字 / 本地 159 字）"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "序号",
+            "名称",
+            "标识",
+            "关联席位",
+            "更新时间",
+            "描述",
+            "置顶",
+            "创建时间",
+            "操作"
+          ],
+          "local": [
+            "序号",
+            "名称",
+            "标识",
+            "关联席位",
+            "更新时间",
+            "描述",
+            "置顶",
+            "创建时间",
+            "操作"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [
+            "新增应用",
+            "导入应用",
+            "导出应用",
+            "运行最小集",
+            "切换显示"
+          ],
+          "local": [
+            "新增应用",
+            "导入应用",
+            "导出应用",
+            "运行最小集",
+            "切换显示",
+            "搜索"
+          ],
+          "same": false,
+          "similarity": 0.83,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "搜索"
+          ]
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 0,
+          "local": 2,
+          "delta": 2
+        },
+        "empty": {
+          "vendor": true,
+          "local": false,
+          "same": false
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 2,
+            "labels": [
+              "容器化应用（b/s）",
+              "上传图片",
+              "单击或拖动文件到该区域以上传",
+              "是否执行初始化sql",
+              "是否覆盖配置文件"
+            ],
+            "buttons": [
+              "取消",
+              "确定"
+            ],
+            "titles": [
+              "新增应用",
+              "导入应用"
+            ]
+          },
+          "same": false,
+          "vendorTests": [],
+          "localTests": [
+            {
+              "buttonText": "新增应用",
+              "opened": true,
+              "title": "新增应用",
+              "closed": true
+            },
+            {
+              "buttonText": "导入应用",
+              "opened": true,
+              "title": "导入应用",
+              "closed": true
+            }
+          ]
+        },
+        "pageText": {
+          "vendorLength": 49,
+          "localLength": 159,
+          "ratio": 0.31
+        }
+      }
+    },
+    {
+      "id": "software-app-service",
+      "module": "03-software",
+      "route": "/software/application/service",
+      "title": "应用配置 / 应用服务",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "mismatch",
+      "reasons": [
+        "工具栏按钮不同（相似度 60%）",
+        "空态不一致（厂商 空 / 本地 有数据）",
+        "弹窗字段不一致（厂商 1 个 / 本地 1 个）",
+        "行数差异（厂商 0 / 本地 5）",
+        "正文内容差异较大（厂商 54 字 / 本地 600 字）"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "序号",
+            "服务名称",
+            "服务标识",
+            "服务类型",
+            "所属应用",
+            "状态",
+            "镜像",
+            "授权状态",
+            "版本更新时间",
+            "创建时间",
+            "操作"
+          ],
+          "local": [
+            "序号",
+            "服务名称",
+            "服务标识",
+            "服务类型",
+            "所属应用",
+            "状态",
+            "镜像",
+            "授权状态",
+            "版本更新时间",
+            "创建时间",
+            "操作"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [
+            "创建服务",
+            "配置导入",
+            "删除服务"
+          ],
+          "local": [
+            "创建服务",
+            "配置导入",
+            "删除服务",
+            "批量操作",
+            "搜索"
+          ],
+          "same": false,
+          "similarity": 0.6,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "批量操作",
+            "搜索"
+          ]
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 0,
+          "local": 5,
+          "delta": 5
+        },
+        "empty": {
+          "vendor": true,
+          "local": false,
+          "same": false
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 1,
+            "labels": [
+              "服务名称",
+              "英文名称",
+              "法文名称",
+              "服务标识",
+              "服务类型",
+              "后台服务",
+              "前台服务",
+              "所属可操作服务",
+              "镜像选择",
+              "资源优先级",
+              "环境变量",
+              "资源分配",
+              "x86计算",
+              "高性能计算gpu",
+              "1x128m内存0.1~0.5cpu",
+              "4x1gb内存0.4~1cpu",
+              "8x2gb内存0.8~1cpu",
+              "16x4gb内存1cpu",
+              "32x8gb内存2cpu",
+              "自定义~mb内存~核cpu",
+              "访问方式",
+              "进入点",
+              "镜像默认",
+              "自定义",
+              "启动命令",
+              "文件映射",
+              "nodeport",
+              "禁用",
+              "启用",
+              "节点调度",
+              "系统默认调度",
+              "指定主机名及ip上运行"
+            ],
+            "buttons": [
+              "close",
+              "提交"
+            ],
+            "titles": [
+              "创建服务"
+            ]
+          },
+          "local": {
+            "count": 1,
+            "labels": [
+              "小写字母、数字、中划线，字母开头"
+            ],
+            "buttons": [
+              "后台服务",
+              "前台服务",
+              "读取中…",
+              "请选择镜像版本",
+              "无",
+              "添加环境变量",
+              "x86计算",
+              "高性能计算gpu",
+              "1x128m内存0.1-0.5cpu",
+              "4x1gb内存0.4-1cpu",
+              "8x2gb内存0.8-1cpu",
+              "16x4gb内存1cpu",
+              "32x8gb内存2cpu",
+              "添加映射端口",
+              "镜像默认",
+              "自定义",
+              "添加配置目录",
+              "禁用",
+              "启用",
+              "系统默认调度",
+              "指定主机名及ip上运行",
+              "提交"
+            ],
+            "titles": [
+              "创建服务"
+            ]
+          },
+          "same": false,
+          "vendorTests": [
+            {
+              "buttonText": "创建服务",
+              "opened": true,
+              "title": "创建服务",
+              "closed": true
+            }
+          ],
+          "localTests": [
+            {
+              "buttonText": "创建服务",
+              "opened": true,
+              "title": "创建服务",
+              "closed": true
+            },
+            {
+              "buttonText": "配置导入",
+              "opened": false,
+              "title": ""
+            }
+          ]
+        },
+        "pageText": {
+          "vendorLength": 54,
+          "localLength": 600,
+          "ratio": 0.09
+        }
+      }
+    },
+    {
+      "id": "software-app-base-service",
+      "module": "03-software",
+      "route": "/software/application/base-service",
+      "title": "应用配置 / 基础服务",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "mismatch",
+      "reasons": [
+        "空态不一致（厂商 空 / 本地 有数据）",
+        "行数差异（厂商 0 / 本地 5）"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "序号",
+            "服务名称",
+            "服务标识",
+            "状态",
+            "镜像",
+            "创建时间",
+            "版本更新时间",
+            "操作"
+          ],
+          "local": [
+            "序号",
+            "服务名称",
+            "服务标识",
+            "状态",
+            "镜像",
+            "创建时间",
+            "版本更新时间",
+            "操作"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 0,
+          "local": 5,
+          "delta": 5
+        },
+        "empty": {
+          "vendor": true,
+          "local": false,
+          "same": false
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "same": true,
+          "vendorTests": [],
+          "localTests": []
+        },
+        "pageText": {
+          "vendorLength": 30,
+          "localLength": 433,
+          "ratio": 0.07
+        }
+      }
+    },
+    {
+      "id": "software-app-pod",
+      "module": "03-software",
+      "route": "/software/application/service-pod",
+      "title": "应用配置 / 容器",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "partial",
+      "reasons": [
+        "工具栏按钮不同（相似度 67%）"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "序号",
+            "容器名称",
+            "状态",
+            "所属服务",
+            "镜像",
+            "访问地址",
+            "创建时间",
+            "操作"
+          ],
+          "local": [
+            "序号",
+            "容器名称",
+            "状态",
+            "所属服务",
+            "镜像",
+            "访问地址",
+            "创建时间",
+            "操作"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [
+            "重新分配",
+            "强制删除"
+          ],
+          "local": [
+            "重新分配",
+            "强制删除",
+            "搜索"
+          ],
+          "same": false,
+          "similarity": 0.67,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "搜索"
+          ]
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 10,
+          "local": 10,
+          "delta": 0
+        },
+        "empty": {
+          "vendor": false,
+          "local": false,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "same": true,
+          "vendorTests": [],
+          "localTests": []
+        },
+        "pageText": {
+          "vendorLength": 1114,
+          "localLength": 1311,
+          "ratio": 0.85
+        }
+      }
+    },
+    {
+      "id": "software-app-service-config",
+      "module": "03-software",
+      "route": "/software/application/service-config",
+      "title": "应用配置 / 服务配置",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "partial",
+      "reasons": [
+        "弹窗字段不一致（厂商 2 个 / 本地 1 个）"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 0,
+          "local": 0,
+          "delta": 0
+        },
+        "empty": {
+          "vendor": false,
+          "local": false,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 2,
+            "labels": [
+              "配置组名称"
+            ],
+            "buttons": [
+              "close",
+              "取消",
+              "确定"
+            ],
+            "titles": [
+              "创建配置组",
+              "导入配置组"
+            ]
+          },
+          "local": {
+            "count": 1,
+            "labels": [
+              "配置组名称*小写字母、数字与短横线",
+              "service-config"
+            ],
+            "buttons": [
+              "取消",
+              "确定"
+            ],
+            "titles": [
+              "创建配置组"
+            ]
+          },
+          "same": false,
+          "vendorTests": [
+            {
+              "buttonText": "创建配置组",
+              "opened": true,
+              "title": "创建配置组",
+              "closed": true
+            },
+            {
+              "buttonText": "导入配置组",
+              "opened": true,
+              "title": "导入配置组",
+              "closed": true
+            }
+          ],
+          "localTests": [
+            {
+              "buttonText": "创建配置组",
+              "opened": true,
+              "title": "创建配置组",
+              "closed": true
+            },
+            {
+              "buttonText": "导入配置组",
+              "opened": false,
+              "title": ""
+            }
+          ]
+        },
+        "pageText": {
+          "vendorLength": 170,
+          "localLength": 170,
+          "ratio": 1
+        }
+      }
+    },
+    {
+      "id": "software-app-startup",
+      "module": "03-software",
+      "route": "/software/application/service-startup",
+      "title": "应用配置 / 服务延迟启动",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "mismatch",
+      "reasons": [
+        "工具栏按钮不同（相似度 67%）",
+        "空态不一致（厂商 空 / 本地 有数据）",
+        "行数差异（厂商 0 / 本地 6）"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "序号",
+            "服务名称",
+            "服务标识",
+            "服务类型",
+            "延迟时间"
+          ],
+          "local": [
+            "序号",
+            "服务名称",
+            "服务标识",
+            "服务类型",
+            "延迟时间"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [
+            "设置延迟",
+            "取消延迟"
+          ],
+          "local": [
+            "设置延迟",
+            "取消延迟",
+            "搜索"
+          ],
+          "same": false,
+          "similarity": 0.67,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "搜索"
+          ]
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 0,
+          "local": 6,
+          "delta": 6
+        },
+        "empty": {
+          "vendor": true,
+          "local": false,
+          "same": false
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "same": true,
+          "vendorTests": [],
+          "localTests": []
+        },
+        "pageText": {
+          "vendorLength": 30,
+          "localLength": 26,
+          "ratio": 0.87
+        }
+      }
+    },
+    {
+      "id": "software-app-autoscale",
+      "module": "03-software",
+      "route": "/software/application/autoscale",
+      "title": "应用配置 / 自动伸缩策略",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "partial",
+      "reasons": [
+        "工具栏按钮不同（相似度 50%）",
+        "弹窗字段不一致（厂商 1 个 / 本地 1 个）"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "序号",
+            "策略名称",
+            "服务标识",
+            "开启状态",
+            "阈值",
+            "最小实例数",
+            "最大实例数",
+            "操作"
+          ],
+          "local": [
+            "序号",
+            "策略名称",
+            "服务标识",
+            "开启状态",
+            "阈值",
+            "最小实例数",
+            "最大实例数",
+            "操作"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [
+            "创建策略"
+          ],
+          "local": [
+            "创建策略",
+            "搜索"
+          ],
+          "same": false,
+          "similarity": 0.5,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "搜索"
+          ]
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 1,
+          "local": 1,
+          "delta": 0
+        },
+        "empty": {
+          "vendor": false,
+          "local": false,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 1,
+            "labels": [
+              "策略名称",
+              "服务标识",
+              "最小实例数",
+              "最大实例数",
+              "阈值"
+            ],
+            "buttons": [
+              "close",
+              "删除",
+              "取消",
+              "确定"
+            ],
+            "titles": [
+              "创建自动伸缩策略"
+            ]
+          },
+          "local": {
+            "count": 1,
+            "labels": [],
+            "buttons": [
+              "输入服务标识或关键字搜索",
+              "cpu阈值",
+              "删除",
+              "添加阈值",
+              "取消",
+              "确定"
+            ],
+            "titles": [
+              "创建自动伸缩策略"
+            ]
+          },
+          "same": false,
+          "vendorTests": [
+            {
+              "buttonText": "创建策略",
+              "opened": true,
+              "title": "创建自动伸缩策略",
+              "closed": true
+            }
+          ],
+          "localTests": [
+            {
+              "buttonText": "创建策略",
+              "opened": true,
+              "title": "创建自动伸缩策略",
+              "closed": true
+            }
+          ]
+        },
+        "pageText": {
+          "vendorLength": 87,
+          "localLength": 91,
+          "ratio": 0.96
+        }
+      }
+    },
+    {
+      "id": "software-workloads",
+      "module": "03-software",
+      "route": "/software/workloads",
+      "title": "工作负载 / 部署文件",
+      "manifestStatus": "blocked",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "mismatch",
+      "reasons": [
+        "表头序列不同（相似度 0%）",
+        "本地多列: 序号 / 服务标识 / 状态 / 镜像 / 创建时间 / 操作",
+        "工具栏按钮不同（相似度 0%）",
+        "行数差异（厂商 0 / 本地 6）",
+        "本地多出表格"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [],
+          "local": [
+            "序号",
+            "服务标识",
+            "状态",
+            "镜像",
+            "创建时间",
+            "操作"
+          ],
+          "same": false,
+          "similarity": 0,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "序号",
+            "服务标识",
+            "状态",
+            "镜像",
+            "创建时间",
+            "操作"
+          ]
+        },
+        "toolbar": {
+          "vendor": [],
+          "local": [
+            "创建部署文件",
+            "搜索"
+          ],
+          "same": false,
+          "similarity": 0,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "创建部署文件",
+            "搜索"
+          ]
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 0,
+          "local": 6,
+          "delta": 6
+        },
+        "empty": {
+          "vendor": false,
+          "local": false,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "same": true,
+          "vendorTests": [],
+          "localTests": []
+        },
+        "pageText": {
+          "vendorLength": 69,
+          "localLength": 26,
+          "ratio": 0.38
+        }
+      }
+    },
+    {
+      "id": "software-hall",
+      "module": "03-software",
+      "route": "/operate/home",
+      "title": "应用门户",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "mismatch",
+      "reasons": [
+        "空态不一致（厂商 空 / 本地 有数据）",
+        "弹窗字段不一致（厂商 1 个 / 本地 0 个）",
+        "行数差异（厂商 0 / 本地 1）"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "名称/IP",
+            "状态",
+            "角色",
+            "容器数量",
+            "CPU",
+            "内存",
+            "调度状态",
+            "磁盘情况",
+            "文件系统",
+            "创建时间",
+            "操作"
+          ],
+          "local": [
+            "名称/IP",
+            "状态",
+            "角色",
+            "容器数量",
+            "CPU",
+            "内存",
+            "调度状态",
+            "磁盘情况",
+            "文件系统",
+            "创建时间",
+            "操作"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [
+            "添加主机节点",
+            "终端登录",
+            "均衡",
+            "节点重启",
+            "节点告警设置"
+          ],
+          "local": [
+            "添加主机节点",
+            "终端登录",
+            "均衡",
+            "节点重启",
+            "节点告警设置"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 0,
+          "local": 1,
+          "delta": 1
+        },
+        "empty": {
+          "vendor": true,
+          "local": false,
+          "same": false
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 1,
+            "labels": [
+              "节点ip",
+              "节点名称",
+              "是否具备显卡",
+              "否",
+              "是",
+              "清理系统环境",
+              "例如kylin-worker01"
+            ],
+            "buttons": [
+              "close",
+              "连接测试",
+              "取消",
+              "确定"
+            ],
+            "titles": [
+              "添加主机节点"
+            ]
+          },
+          "local": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "same": false,
+          "vendorTests": [
+            {
+              "buttonText": "添加主机节点",
+              "opened": true,
+              "title": "添加主机节点",
+              "closed": false
+            }
+          ],
+          "localTests": [
+            {
+              "buttonText": "添加主机节点",
+              "opened": false,
+              "title": ""
+            }
+          ]
+        },
+        "pageText": {
+          "vendorLength": 214,
+          "localLength": 330,
+          "ratio": 0.65
+        }
+      }
+    },
+    {
+      "id": "network-netservice",
+      "module": "04-network",
+      "route": "/netmanager/netservice",
+      "title": "服务发现",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "partial",
+      "reasons": [
+        "工具栏按钮不同（相似度 50%）",
+        "弹窗字段不一致（厂商 0 个 / 本地 1 个）"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "序号",
+            "服务标识",
+            "集群IP",
+            "集群内地址",
+            "创建时间",
+            "操作"
+          ],
+          "local": [
+            "序号",
+            "服务标识",
+            "集群IP",
+            "集群内地址",
+            "创建时间",
+            "操作"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [
+            "创建服务发现"
+          ],
+          "local": [
+            "创建服务发现",
+            "搜索"
+          ],
+          "same": false,
+          "similarity": 0.5,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "搜索"
+          ]
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 10,
+          "local": 10,
+          "delta": 0
+        },
+        "empty": {
+          "vendor": false,
+          "local": false,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 1,
+            "labels": [],
+            "buttons": [
+              "取消",
+              "保存"
+            ],
+            "titles": [
+              "创建服务发现"
+            ]
+          },
+          "same": false,
+          "vendorTests": [
+            {
+              "buttonText": "创建服务发现",
+              "opened": false,
+              "title": ""
+            }
+          ],
+          "localTests": [
+            {
+              "buttonText": "创建服务发现",
+              "opened": true,
+              "title": "创建服务发现",
+              "closed": true
+            }
+          ]
+        },
+        "pageText": {
+          "vendorLength": 605,
+          "localLength": 605,
+          "ratio": 1
+        }
+      }
+    },
+    {
+      "id": "network-vip",
+      "module": "04-network",
+      "route": "/netmanager/vipmanage",
+      "title": "虚拟IP",
+      "manifestStatus": "blocked",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "aligned",
+      "reasons": [],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "序号",
+            "虚拟IP",
+            "绑定网卡",
+            "操作"
+          ],
+          "local": [
+            "序号",
+            "虚拟IP",
+            "绑定网卡",
+            "操作"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [
+            "新增虚拟ip"
+          ],
+          "local": [
+            "新增虚拟ip"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 0,
+          "local": 0,
+          "delta": 0
+        },
+        "empty": {
+          "vendor": true,
+          "local": true,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "same": true,
+          "vendorTests": [],
+          "localTests": []
+        },
+        "pageText": {
+          "vendorLength": 22,
+          "localLength": 22,
+          "ratio": 1
+        }
+      }
+    },
+    {
+      "id": "storage-local",
+      "module": "05-storage",
+      "route": "/storage/localstorage",
+      "title": "本地存储",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "partial",
+      "reasons": [
+        "工具栏按钮不同（相似度 50%）",
+        "行数差异（厂商 5 / 本地 6）"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "服务",
+            "类型",
+            "存储节点",
+            "宿主机目录",
+            "容器挂载目录",
+            "创建时间"
+          ],
+          "local": [
+            "服务",
+            "类型",
+            "存储节点",
+            "宿主机目录",
+            "容器挂载目录",
+            "创建时间"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [
+            "刷新"
+          ],
+          "local": [
+            "刷新",
+            "搜索"
+          ],
+          "same": false,
+          "similarity": 0.5,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "搜索"
+          ]
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 5,
+          "local": 6,
+          "delta": 1
+        },
+        "empty": {
+          "vendor": false,
+          "local": false,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "same": true,
+          "vendorTests": [],
+          "localTests": []
+        },
+        "pageText": {
+          "vendorLength": 416,
+          "localLength": 25,
+          "ratio": 0.06
+        }
+      }
+    },
+    {
+      "id": "storage-pv",
+      "module": "05-storage",
+      "route": "/storage/persistent-volume",
+      "title": "持久卷",
+      "manifestStatus": "blocked",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "aligned",
+      "reasons": [],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "序号",
+            "卷名称",
+            "申领卷",
+            "存储路径",
+            "状态",
+            "创建时间"
+          ],
+          "local": [
+            "序号",
+            "卷名称",
+            "申领卷",
+            "存储路径",
+            "状态",
+            "创建时间"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 0,
+          "local": 0,
+          "delta": 0
+        },
+        "empty": {
+          "vendor": true,
+          "local": true,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "same": true,
+          "vendorTests": [],
+          "localTests": []
+        },
+        "pageText": {
+          "vendorLength": 22,
+          "localLength": 22,
+          "ratio": 1
+        }
+      }
+    },
+    {
+      "id": "storage-pvc",
+      "module": "05-storage",
+      "route": "/storage/persistent-volume-claim",
+      "title": "持久卷申领",
+      "manifestStatus": "blocked",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "aligned",
+      "reasons": [],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "序号",
+            "名称",
+            "申领卷",
+            "状态",
+            "创建时间"
+          ],
+          "local": [
+            "序号",
+            "名称",
+            "申领卷",
+            "状态",
+            "创建时间"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 0,
+          "local": 0,
+          "delta": 0
+        },
+        "empty": {
+          "vendor": true,
+          "local": true,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "same": true,
+          "vendorTests": [],
+          "localTests": []
+        },
+        "pageText": {
+          "vendorLength": 17,
+          "localLength": 17,
+          "ratio": 1
+        }
+      }
+    },
+    {
+      "id": "licensing-service-auth",
+      "module": "06-licensing",
+      "route": "/auth-manager",
+      "title": "服务授权",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "partial",
+      "reasons": [
+        "工具栏按钮不同（相似度 75%）",
+        "行数差异（厂商 1 / 本地 6）"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "全选",
+            "序号",
+            "服务名称",
+            "服务标识",
+            "服务类型",
+            "授权状态",
+            "认证方式",
+            "授权时间",
+            "过期时间",
+            "操作"
+          ],
+          "local": [
+            "全选",
+            "序号",
+            "服务名称",
+            "服务标识",
+            "服务类型",
+            "授权状态",
+            "认证方式",
+            "授权时间",
+            "过期时间",
+            "操作"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [
+            "获取申请码",
+            "取消授权",
+            "授权服务"
+          ],
+          "local": [
+            "获取申请码",
+            "取消授权",
+            "授权服务",
+            "搜索"
+          ],
+          "same": false,
+          "similarity": 0.75,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "搜索"
+          ]
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 1,
+          "local": 6,
+          "delta": 5
+        },
+        "empty": {
+          "vendor": false,
+          "local": false,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "same": true,
+          "vendorTests": [],
+          "localTests": []
+        },
+        "pageText": {
+          "vendorLength": 82,
+          "localLength": 47,
+          "ratio": 0.57
+        }
+      }
+    },
+    {
+      "id": "access-users",
+      "module": "07-access",
+      "route": "/usermanage/account",
+      "title": "用户管理",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "partial",
+      "reasons": [
+        "工具栏按钮不同（相似度 83%）",
+        "弹窗字段不一致（厂商 2 个 / 本地 2 个）",
+        "行数差异（厂商 10 / 本地 6）",
+        "正文内容差异较大（厂商 634 字 / 本地 55 字）"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "序号",
+            "用户名",
+            "用户昵称",
+            "关联角色",
+            "关联席位",
+            "关联子角色",
+            "描述",
+            "更新时间",
+            "禁用/启用",
+            "操作"
+          ],
+          "local": [
+            "序号",
+            "用户名",
+            "用户昵称",
+            "关联角色",
+            "关联席位",
+            "关联子角色",
+            "描述",
+            "更新时间",
+            "禁用/启用",
+            "操作"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [
+            "新增用户",
+            "导入用户",
+            "导出用户",
+            "删除用户",
+            "下载模板"
+          ],
+          "local": [
+            "新增用户",
+            "导入用户",
+            "导出用户",
+            "删除用户",
+            "下载模板",
+            "搜索"
+          ],
+          "same": false,
+          "similarity": 0.83,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "搜索"
+          ]
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 10,
+          "local": 6,
+          "delta": -4
+        },
+        "empty": {
+          "vendor": false,
+          "local": false,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 2,
+            "labels": [
+              "用户名",
+              "用户昵称",
+              "密码",
+              "关联角色",
+              "关联席位",
+              "关联子角色",
+              "描述",
+              "请输入密码",
+              "是",
+              "否"
+            ],
+            "buttons": [
+              "close",
+              "取消",
+              "确定"
+            ],
+            "titles": [
+              "新增用户",
+              "导入用户"
+            ]
+          },
+          "local": {
+            "count": 2,
+            "labels": [
+              "请输入用户名",
+              "请输入用户昵称",
+              "请输入密码",
+              "覆盖同名用户"
+            ],
+            "buttons": [
+              "显示密码",
+              "请选择关联角色",
+              "取消",
+              "确定",
+              "单击或拖动文件到该区域以上传xls/xlsx"
+            ],
+            "titles": [
+              "新增用户",
+              "导入用户"
+            ]
+          },
+          "same": false,
+          "vendorTests": [
+            {
+              "buttonText": "新增用户",
+              "opened": true,
+              "title": "新增用户",
+              "closed": true
+            },
+            {
+              "buttonText": "导入用户",
+              "opened": true,
+              "title": "导入用户",
+              "closed": true
+            }
+          ],
+          "localTests": [
+            {
+              "buttonText": "新增用户",
+              "opened": true,
+              "title": "新增用户",
+              "closed": true
+            },
+            {
+              "buttonText": "导入用户",
+              "opened": true,
+              "title": "导入用户",
+              "closed": true
+            }
+          ]
+        },
+        "pageText": {
+          "vendorLength": 634,
+          "localLength": 55,
+          "ratio": 0.09
+        }
+      }
+    },
+    {
+      "id": "access-roles",
+      "module": "07-access",
+      "route": "/usermanage/role",
+      "title": "席位管理",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "partial",
+      "reasons": [
+        "工具栏按钮不同（相似度 83%）",
+        "弹窗字段不一致（厂商 2 个 / 本地 2 个）",
+        "行数差异（厂商 2 / 本地 6）",
+        "正文内容差异较大（厂商 176 字 / 本地 54 字）"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "序号",
+            "席位名称",
+            "唯一标识",
+            "关联应用",
+            "关联子角色",
+            "更新时间",
+            "已登录用户",
+            "席位描述",
+            "操作"
+          ],
+          "local": [
+            "序号",
+            "席位名称",
+            "唯一标识",
+            "关联应用",
+            "关联子角色",
+            "更新时间",
+            "已登录用户",
+            "席位描述",
+            "操作"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [
+            "新增席位",
+            "导入席位",
+            "导出席位",
+            "下载模板",
+            "删除席位"
+          ],
+          "local": [
+            "新增席位",
+            "导入席位",
+            "导出席位",
+            "下载模板",
+            "删除席位",
+            "搜索"
+          ],
+          "same": false,
+          "similarity": 0.83,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "搜索"
+          ]
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 2,
+          "local": 6,
+          "delta": 4
+        },
+        "empty": {
+          "vendor": false,
+          "local": false,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 2,
+            "labels": [
+              "席位名称",
+              "英文名称",
+              "法文名称",
+              "唯一标识",
+              "关联子角色",
+              "关联应用",
+              "席位描述",
+              "是",
+              "否"
+            ],
+            "buttons": [
+              "close",
+              "取消",
+              "确定"
+            ],
+            "titles": [
+              "新增席位",
+              "导入席位"
+            ]
+          },
+          "local": {
+            "count": 2,
+            "labels": [
+              "请输入席位名称",
+              "请输入唯一标识",
+              "覆盖同名席位"
+            ],
+            "buttons": [
+              "取消",
+              "确定",
+              "单击或拖动文件到该区域以上传xls/xlsx"
+            ],
+            "titles": [
+              "新增席位",
+              "导入席位"
+            ]
+          },
+          "same": false,
+          "vendorTests": [
+            {
+              "buttonText": "新增席位",
+              "opened": true,
+              "title": "新增席位",
+              "closed": true
+            },
+            {
+              "buttonText": "导入席位",
+              "opened": true,
+              "title": "导入席位",
+              "closed": true
+            }
+          ],
+          "localTests": [
+            {
+              "buttonText": "新增席位",
+              "opened": true,
+              "title": "新增席位",
+              "closed": true
+            },
+            {
+              "buttonText": "导入席位",
+              "opened": true,
+              "title": "导入席位",
+              "closed": true
+            }
+          ]
+        },
+        "pageText": {
+          "vendorLength": 176,
+          "localLength": 54,
+          "ratio": 0.31
+        }
+      }
+    },
+    {
+      "id": "access-subroles",
+      "module": "07-access",
+      "route": "/usermanage/subrole",
+      "title": "子角色管理",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "partial",
+      "reasons": [
+        "工具栏按钮不同（相似度 83%）",
+        "弹窗字段不一致（厂商 2 个 / 本地 2 个）",
+        "行数差异（厂商 2 / 本地 6）",
+        "正文内容差异较大（厂商 168 字 / 本地 49 字）"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "序号",
+            "子角色名",
+            "唯一标识",
+            "关联用户",
+            "关联席位",
+            "描述",
+            "更新时间",
+            "操作"
+          ],
+          "local": [
+            "序号",
+            "子角色名",
+            "唯一标识",
+            "关联用户",
+            "关联席位",
+            "描述",
+            "更新时间",
+            "操作"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [
+            "新增子角色",
+            "导入子角色",
+            "导出子角色",
+            "删除角色",
+            "下载模板"
+          ],
+          "local": [
+            "新增子角色",
+            "导入子角色",
+            "导出子角色",
+            "删除角色",
+            "下载模板",
+            "搜索"
+          ],
+          "same": false,
+          "similarity": 0.83,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "搜索"
+          ]
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 2,
+          "local": 6,
+          "delta": 4
+        },
+        "empty": {
+          "vendor": false,
+          "local": false,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 2,
+            "labels": [
+              "唯一标识",
+              "子角色名",
+              "英文名称",
+              "法文名称",
+              "关联用户",
+              "描述",
+              "是",
+              "否"
+            ],
+            "buttons": [
+              "close",
+              "取消",
+              "确定"
+            ],
+            "titles": [
+              "新增子角色",
+              "导入子角色"
+            ]
+          },
+          "local": {
+            "count": 2,
+            "labels": [
+              "覆盖同名子角色"
+            ],
+            "buttons": [
+              "取消",
+              "确定",
+              "单击或拖动文件到该区域以上传xls/xlsx"
+            ],
+            "titles": [
+              "新增子角色",
+              "导入子角色"
+            ]
+          },
+          "same": false,
+          "vendorTests": [
+            {
+              "buttonText": "新增子角色",
+              "opened": true,
+              "title": "新增子角色",
+              "closed": true
+            },
+            {
+              "buttonText": "导入子角色",
+              "opened": true,
+              "title": "导入子角色",
+              "closed": true
+            }
+          ],
+          "localTests": [
+            {
+              "buttonText": "新增子角色",
+              "opened": true,
+              "title": "新增子角色",
+              "closed": true
+            },
+            {
+              "buttonText": "导入子角色",
+              "opened": true,
+              "title": "导入子角色",
+              "closed": true
+            }
+          ]
+        },
+        "pageText": {
+          "vendorLength": 168,
+          "localLength": 49,
+          "ratio": 0.29
+        }
+      }
+    },
+    {
+      "id": "access-audit",
+      "module": "07-access",
+      "route": "/usermanage/log",
+      "title": "行为审计",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "partial",
+      "reasons": [
+        "工具栏按钮不同（相似度 25%）",
+        "行数差异（厂商 10 / 本地 6）"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "序号",
+            "用户名",
+            "关联席位",
+            "行为",
+            "行为类型",
+            "主机IP",
+            "行为时间"
+          ],
+          "local": [
+            "序号",
+            "用户名",
+            "关联席位",
+            "行为",
+            "行为类型",
+            "主机IP",
+            "行为时间"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [
+            "导出"
+          ],
+          "local": [
+            "导出",
+            "请选择行为类型",
+            "选择时间范围",
+            "搜索"
+          ],
+          "same": false,
+          "similarity": 0.25,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "请选择行为类型",
+            "选择时间范围",
+            "搜索"
+          ]
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 10,
+          "local": 6,
+          "delta": -4
+        },
+        "empty": {
+          "vendor": false,
+          "local": false,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "same": true,
+          "vendorTests": [],
+          "localTests": []
+        },
+        "pageText": {
+          "vendorLength": 517,
+          "localLength": 33,
+          "ratio": 0.06
+        }
+      }
+    },
+    {
+      "id": "ops-monitor",
+      "module": "08-operations",
+      "route": "/ops/status-monitor",
+      "title": "状态监控",
+      "manifestStatus": "blocked",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "partial",
+      "reasons": [
+        "正文内容差异较大（厂商 92 字 / 本地 515 字）"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 0,
+          "local": 0,
+          "delta": 0
+        },
+        "empty": {
+          "vendor": false,
+          "local": false,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "same": true,
+          "vendorTests": [],
+          "localTests": []
+        },
+        "pageText": {
+          "vendorLength": 92,
+          "localLength": 515,
+          "ratio": 0.18
+        }
+      }
+    },
+    {
+      "id": "ops-monitor-resources",
+      "module": "08-operations",
+      "route": "/ops/status-monitor/resources",
+      "title": "资源概览",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "partial",
+      "reasons": [
+        "正文内容差异较大（厂商 200 字 / 本地 515 字）"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 0,
+          "local": 0,
+          "delta": 0
+        },
+        "empty": {
+          "vendor": false,
+          "local": false,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "same": true,
+          "vendorTests": [],
+          "localTests": []
+        },
+        "pageText": {
+          "vendorLength": 200,
+          "localLength": 515,
+          "ratio": 0.39
+        }
+      }
+    },
+    {
+      "id": "ops-monitor-labels",
+      "module": "08-operations",
+      "route": "/ops/status-monitor/labels",
+      "title": "标签管理",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "partial",
+      "reasons": [
+        "工具栏按钮不同（相似度 0%）",
+        "行数差异（厂商 7 / 本地 6）"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "标签键",
+            "属性",
+            "标签值",
+            "绑定实例"
+          ],
+          "local": [
+            "标签键",
+            "属性",
+            "标签值",
+            "绑定实例"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [],
+          "local": [
+            "维护标签",
+            "刷新",
+            "搜索"
+          ],
+          "same": false,
+          "similarity": 0,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "维护标签",
+            "刷新",
+            "搜索"
+          ]
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 7,
+          "local": 6,
+          "delta": -1
+        },
+        "empty": {
+          "vendor": false,
+          "local": false,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "same": true,
+          "vendorTests": [],
+          "localTests": []
+        },
+        "pageText": {
+          "vendorLength": 276,
+          "localLength": 18,
+          "ratio": 0.07
+        }
+      }
+    },
+    {
+      "id": "ops-monitor-sys-service",
+      "module": "08-operations",
+      "route": "/ops/status-monitor/sys-service-manage",
+      "title": "系统服务管理",
+      "manifestStatus": "partial",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "error",
+      "reasons": [
+        "本地页面空白"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 0,
+          "local": 0,
+          "delta": 0
+        },
+        "empty": {
+          "vendor": false,
+          "local": false,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "same": true,
+          "vendorTests": [],
+          "localTests": []
+        },
+        "pageText": {
+          "vendorLength": 431,
+          "localLength": 9,
+          "ratio": 0.02
+        }
+      }
+    },
+    {
+      "id": "ops-base-service",
+      "module": "08-operations",
+      "route": "/ops/base-service",
+      "title": "框架服务",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "partial",
+      "reasons": [
+        "行数差异（厂商 7 / 本地 6）"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "序号",
+            "服务名称",
+            "服务标识",
+            "状态",
+            "镜像",
+            "创建时间",
+            "版本更新时间",
+            "操作"
+          ],
+          "local": [
+            "序号",
+            "服务名称",
+            "服务标识",
+            "状态",
+            "镜像",
+            "创建时间",
+            "版本更新时间",
+            "操作"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [
+            "系统镜像组"
+          ],
+          "local": [
+            "系统镜像组"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 7,
+          "local": 6,
+          "delta": -1
+        },
+        "empty": {
+          "vendor": false,
+          "local": false,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "same": true,
+          "vendorTests": [],
+          "localTests": []
+        },
+        "pageText": {
+          "vendorLength": 621,
+          "localLength": 31,
+          "ratio": 0.05
+        }
+      }
+    },
+    {
+      "id": "ops-backup",
+      "module": "08-operations",
+      "route": "/ops/Backup-sync/backup",
+      "title": "平台备份还原 / 备份还原",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "aligned",
+      "reasons": [],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "数据名称",
+            "数据大小",
+            "最后一次保存时间",
+            "操作"
+          ],
+          "local": [
+            "数据名称",
+            "数据大小",
+            "最后一次保存时间",
+            "操作"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [
+            "一键备份",
+            "一键导出",
+            "一键还原",
+            "一键重置",
+            "查看备份日志",
+            "查看还原日志"
+          ],
+          "local": [
+            "一键备份",
+            "一键导出",
+            "一键还原",
+            "一键重置",
+            "查看备份日志",
+            "查看还原日志"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 8,
+          "local": 8,
+          "delta": 0
+        },
+        "empty": {
+          "vendor": false,
+          "local": false,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "same": true,
+          "vendorTests": [],
+          "localTests": []
+        },
+        "pageText": {
+          "vendorLength": 330,
+          "localLength": 330,
+          "ratio": 1
+        }
+      }
+    },
+    {
+      "id": "ops-sync",
+      "module": "08-operations",
+      "route": "/ops/Backup-sync/sync",
+      "title": "平台备份还原 / 数据同步",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "aligned",
+      "reasons": [],
+      "diffs": {
+        "headers": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 0,
+          "local": 0,
+          "delta": 0
+        },
+        "empty": {
+          "vendor": false,
+          "local": false,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "same": true,
+          "vendorTests": [],
+          "localTests": []
+        },
+        "pageText": {
+          "vendorLength": 93,
+          "localLength": 99,
+          "ratio": 0.94
+        }
+      }
+    },
+    {
+      "id": "ops-alert-resource",
+      "module": "08-operations",
+      "route": "/ops/alert-setting/resource",
+      "title": "告警设置 / 资源告警",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "partial",
+      "reasons": [
+        "工具栏按钮不同（相似度 50%）"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "序号",
+            "策略名称",
+            "告警对象",
+            "状态",
+            "告警周期",
+            "创建时间",
+            "操作"
+          ],
+          "local": [
+            "序号",
+            "策略名称",
+            "告警对象",
+            "状态",
+            "告警周期",
+            "创建时间",
+            "操作"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [
+            "创建策略"
+          ],
+          "local": [
+            "创建策略",
+            "搜索"
+          ],
+          "same": false,
+          "similarity": 0.5,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "搜索"
+          ]
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 0,
+          "local": 0,
+          "delta": 0
+        },
+        "empty": {
+          "vendor": true,
+          "local": true,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "same": true,
+          "vendorTests": [],
+          "localTests": []
+        },
+        "pageText": {
+          "vendorLength": 30,
+          "localLength": 30,
+          "ratio": 1
+        }
+      }
+    },
+    {
+      "id": "ops-alert-log",
+      "module": "08-operations",
+      "route": "/ops/alert-setting/log",
+      "title": "告警设置 / 日志告警",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "partial",
+      "reasons": [
+        "工具栏按钮不同（相似度 50%）"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "序号",
+            "策略名称",
+            "告警对象",
+            "状态",
+            "告警周期",
+            "创建时间",
+            "操作"
+          ],
+          "local": [
+            "序号",
+            "策略名称",
+            "告警对象",
+            "状态",
+            "告警周期",
+            "创建时间",
+            "操作"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [
+            "创建策略"
+          ],
+          "local": [
+            "创建策略",
+            "搜索"
+          ],
+          "same": false,
+          "similarity": 0.5,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "搜索"
+          ]
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 0,
+          "local": 0,
+          "delta": 0
+        },
+        "empty": {
+          "vendor": true,
+          "local": true,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "same": true,
+          "vendorTests": [],
+          "localTests": []
+        },
+        "pageText": {
+          "vendorLength": 30,
+          "localLength": 30,
+          "ratio": 1
+        }
+      }
+    },
+    {
+      "id": "ops-alert-record-resource",
+      "module": "08-operations",
+      "route": "/ops/alert-record/resource",
+      "title": "告警记录 / 资源告警",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "partial",
+      "reasons": [
+        "工具栏按钮不同（相似度 33%）"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "序号",
+            "策略名称",
+            "告警对象",
+            "告警时间",
+            "状态",
+            "告警规则",
+            "告警当前值"
+          ],
+          "local": [
+            "序号",
+            "策略名称",
+            "告警对象",
+            "告警时间",
+            "状态",
+            "告警规则",
+            "告警当前值"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [
+            "立即查询",
+            "删除记录"
+          ],
+          "local": [
+            "输入策略名搜索",
+            "输入服务名搜索",
+            "选择告警指标",
+            "状态",
+            "立即查询",
+            "删除记录"
+          ],
+          "same": false,
+          "similarity": 0.33,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "输入策略名搜索",
+            "输入服务名搜索",
+            "选择告警指标",
+            "状态"
+          ]
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 0,
+          "local": 0,
+          "delta": 0
+        },
+        "empty": {
+          "vendor": true,
+          "local": true,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "same": true,
+          "vendorTests": [],
+          "localTests": []
+        },
+        "pageText": {
+          "vendorLength": 59,
+          "localLength": 73,
+          "ratio": 0.81
+        }
+      }
+    },
+    {
+      "id": "ops-alert-record-log",
+      "module": "08-operations",
+      "route": "/ops/alert-record/log",
+      "title": "告警记录 / 日志告警",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "partial",
+      "reasons": [
+        "工具栏按钮不同（相似度 40%）"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "序号",
+            "策略名称",
+            "告警对象",
+            "告警时间",
+            "状态",
+            "告警规则",
+            "告警当前值"
+          ],
+          "local": [
+            "序号",
+            "策略名称",
+            "告警对象",
+            "告警时间",
+            "状态",
+            "告警规则",
+            "告警当前值"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [
+            "立即查询",
+            "删除记录"
+          ],
+          "local": [
+            "输入策略名搜索",
+            "输入服务名搜索",
+            "状态",
+            "立即查询",
+            "删除记录"
+          ],
+          "same": false,
+          "similarity": 0.4,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "输入策略名搜索",
+            "输入服务名搜索",
+            "状态"
+          ]
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 0,
+          "local": 0,
+          "delta": 0
+        },
+        "empty": {
+          "vendor": true,
+          "local": true,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "same": true,
+          "vendorTests": [],
+          "localTests": []
+        },
+        "pageText": {
+          "vendorLength": 53,
+          "localLength": 67,
+          "ratio": 0.79
+        }
+      }
+    },
+    {
+      "id": "ops-whitelist",
+      "module": "08-operations",
+      "route": "/ops/whitelist",
+      "title": "白名单",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "partial",
+      "reasons": [
+        "弹窗字段不一致（厂商 1 个 / 本地 1 个）"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "序号",
+            "路径",
+            "操作"
+          ],
+          "local": [
+            "序号",
+            "路径",
+            "操作"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [
+            "新增白名单"
+          ],
+          "local": [
+            "新增白名单"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 3,
+          "local": 3,
+          "delta": 0
+        },
+        "empty": {
+          "vendor": false,
+          "local": false,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 1,
+            "labels": [
+              "路径",
+              "以/开头，由数字、字母和中划线组成"
+            ],
+            "buttons": [
+              "close",
+              "取消",
+              "确定"
+            ],
+            "titles": [
+              "新增白名单"
+            ]
+          },
+          "local": {
+            "count": 1,
+            "labels": [
+              "以/开头，由数字、字母和中划线组成"
+            ],
+            "buttons": [
+              "取消",
+              "确定"
+            ],
+            "titles": [
+              "新增白名单"
+            ]
+          },
+          "same": false,
+          "vendorTests": [
+            {
+              "buttonText": "新增白名单",
+              "opened": true,
+              "title": "新增白名单",
+              "closed": true
+            }
+          ],
+          "localTests": [
+            {
+              "buttonText": "新增白名单",
+              "opened": true,
+              "title": "新增白名单",
+              "closed": true
+            }
+          ]
+        },
+        "pageText": {
+          "vendorLength": 51,
+          "localLength": 51,
+          "ratio": 1
+        }
+      }
+    },
+    {
+      "id": "ops-map",
+      "module": "08-operations",
+      "route": "/map-setting/data/dataType/map",
+      "title": "地图配置",
+      "manifestStatus": "blocked",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "blocked",
+      "reasons": [
+        "厂商页面空白"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 0,
+          "local": 0,
+          "delta": 0
+        },
+        "empty": {
+          "vendor": false,
+          "local": false,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "same": true,
+          "vendorTests": [],
+          "localTests": []
+        },
+        "pageText": {
+          "vendorLength": 0,
+          "localLength": 277,
+          "ratio": 0
+        }
+      }
+    },
+    {
+      "id": "database-info",
+      "module": "09-database",
+      "route": "/database-setting/database-info",
+      "title": "数据库信息",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "partial",
+      "reasons": [
+        "工具栏按钮不同（相似度 75%）",
+        "弹窗字段不一致（厂商 1 个 / 本地 1 个）"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "序号",
+            "数据库名",
+            "表数",
+            "所属服务",
+            "初始化SQL文件",
+            "更新用户",
+            "描述",
+            "操作"
+          ],
+          "local": [
+            "序号",
+            "数据库名",
+            "表数",
+            "所属服务",
+            "初始化SQL文件",
+            "更新用户",
+            "描述",
+            "操作"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [
+            "新建数据库",
+            "数据容灾备份",
+            "删除数据库"
+          ],
+          "local": [
+            "新建数据库",
+            "数据容灾备份",
+            "删除数据库",
+            "搜索"
+          ],
+          "same": false,
+          "similarity": 0.75,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "搜索"
+          ]
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 0,
+          "local": 0,
+          "delta": 0
+        },
+        "empty": {
+          "vendor": true,
+          "local": true,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 1,
+            "labels": [
+              "数据库名",
+              "所属服务",
+              "初始化sql文件",
+              "描述"
+            ],
+            "buttons": [
+              "close",
+              "点击上传",
+              "取消",
+              "确定"
+            ],
+            "titles": [
+              "新建数据库"
+            ]
+          },
+          "local": {
+            "count": 1,
+            "labels": [
+              "请输入数据库名",
+              "请输入所属服务"
+            ],
+            "buttons": [
+              "点击上传",
+              "取消",
+              "确定"
+            ],
+            "titles": [
+              "新建数据库"
+            ]
+          },
+          "same": false,
+          "vendorTests": [
+            {
+              "buttonText": "新建数据库",
+              "opened": true,
+              "title": "新建数据库",
+              "closed": true
+            }
+          ],
+          "localTests": [
+            {
+              "buttonText": "新建数据库",
+              "opened": true,
+              "title": "新建数据库",
+              "closed": true
+            }
+          ]
+        },
+        "pageText": {
+          "vendorLength": 48,
+          "localLength": 88,
+          "ratio": 0.55
+        }
+      }
+    },
+    {
+      "id": "database-users",
+      "module": "09-database",
+      "route": "/database-setting/user-info",
+      "title": "数据库用户",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "partial",
+      "reasons": [
+        "工具栏按钮不同（相似度 67%）",
+        "弹窗字段不一致（厂商 0 个 / 本地 1 个）"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "序号",
+            "用户名",
+            "密码",
+            "更新时间",
+            "描述",
+            "操作"
+          ],
+          "local": [
+            "序号",
+            "用户名",
+            "密码",
+            "更新时间",
+            "描述",
+            "操作"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [
+            "新增用户",
+            "删除用户"
+          ],
+          "local": [
+            "新增用户",
+            "删除用户",
+            "搜索"
+          ],
+          "same": false,
+          "similarity": 0.67,
+          "onlyVendor": [],
+          "onlyLocal": [
+            "搜索"
+          ]
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 0,
+          "local": 0,
+          "delta": 0
+        },
+        "empty": {
+          "vendor": true,
+          "local": true,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 1,
+            "labels": [
+              "请输入用户名",
+              "请输入密码"
+            ],
+            "buttons": [
+              "取消",
+              "确定"
+            ],
+            "titles": [
+              "新增数据库用户"
+            ]
+          },
+          "same": false,
+          "vendorTests": [],
+          "localTests": [
+            {
+              "buttonText": "新增用户",
+              "opened": true,
+              "title": "新增数据库用户",
+              "closed": true
+            }
+          ]
+        },
+        "pageText": {
+          "vendorLength": 27,
+          "localLength": 59,
+          "ratio": 0.46
+        }
+      }
+    },
+    {
+      "id": "database-sql-log",
+      "module": "09-database",
+      "route": "/database-setting/sql-log",
+      "title": "SQL日志",
+      "manifestStatus": "documented",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "aligned",
+      "reasons": [],
+      "diffs": {
+        "headers": {
+          "vendor": [
+            "序号",
+            "数据库",
+            "SQL文件",
+            "时间",
+            "执行状态",
+            "错误信息",
+            "操作"
+          ],
+          "local": [
+            "序号",
+            "数据库",
+            "SQL文件",
+            "时间",
+            "执行状态",
+            "错误信息",
+            "操作"
+          ],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 1,
+          "local": 1,
+          "delta": 0
+        },
+        "empty": {
+          "vendor": false,
+          "local": false,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "same": true,
+          "vendorTests": [],
+          "localTests": []
+        },
+        "pageText": {
+          "vendorLength": 77,
+          "localLength": 50,
+          "ratio": 0.65
+        }
+      }
+    },
+    {
+      "id": "database-table-size",
+      "module": "09-database",
+      "route": "/database-setting/table-size",
+      "title": "表容量",
+      "manifestStatus": "partial",
+      "vendorOk": true,
+      "localOk": true,
+      "vendorError": null,
+      "localError": null,
+      "verdict": "partial",
+      "reasons": [
+        "正文内容差异较大（厂商 68 字 / 本地 748 字）"
+      ],
+      "diffs": {
+        "headers": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "toolbar": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1,
+          "onlyVendor": [],
+          "onlyLocal": []
+        },
+        "tabs": {
+          "vendor": [],
+          "local": [],
+          "same": true,
+          "similarity": 1
+        },
+        "rows": {
+          "vendor": 0,
+          "local": 0,
+          "delta": 0
+        },
+        "empty": {
+          "vendor": false,
+          "local": false,
+          "same": true
+        },
+        "dialogs": {
+          "vendor": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "local": {
+            "count": 0,
+            "labels": [],
+            "buttons": [],
+            "titles": []
+          },
+          "same": true,
+          "vendorTests": [],
+          "localTests": []
+        },
+        "pageText": {
+          "vendorLength": 68,
+          "localLength": 748,
+          "ratio": 0.09
+        }
+      }
+    }
+  ]
+}

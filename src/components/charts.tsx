@@ -31,6 +31,12 @@ function smoothPath(points: Array<[number, number]>) {
   return d
 }
 
+/** 折线路径（厂商 ECharts 默认的直线段） */
+function polyPath(points: Array<[number, number]>) {
+  if (points.length === 0) return ''
+  return points.map(([px, py], i) => `${i === 0 ? 'M' : 'L'} ${px} ${py}`).join(' ')
+}
+
 /* ------------------------------------------------------------------ */
 /* Sparkline                                                           */
 /* ------------------------------------------------------------------ */
@@ -92,34 +98,84 @@ export function AreaTrend({
   className,
   legend = true,
   reference,
+  area = true,
+  legendDot = false,
+  legendAlign = 'left',
+  yAxisSide,
+  ticks = 4,
+  axisFontSize = 9,
+  xAxisFontSize = 8.5,
+  nice = false,
+  dark = false,
+  valueDecimals = 1,
+  smooth = true,
 }: {
-  series: Array<{ name: string; points: TrendPoint[]; color?: string; dashed?: boolean }>
+  series: Array<{
+    name: string
+    points: TrendPoint[]
+    color?: string
+    dashed?: boolean
+    percentBase?: number
+    /** 双轴图表：right 使用右侧独立量程 */
+    axis?: 'left' | 'right'
+  }>
   height?: number
   unit?: string
   yMax?: number
   className?: string
   legend?: boolean
   reference?: number
+  /** 是否绘制曲线下方的渐变面积 */
+  area?: boolean
+  /** 图例使用圆点（默认使用短横线） */
+  legendDot?: boolean
+  legendAlign?: 'left' | 'right'
+  yAxisSide?: 'left' | 'right'
+  ticks?: number
+  axisFontSize?: number
+  xAxisFontSize?: number
+  /** 将纵轴上限取整为 1/2/2.5/5 × 10^n 的刻度 */
+  nice?: boolean
+  /** 深色页面下的深色 Tooltip */
+  dark?: boolean
+  /** Tooltip 数值小数位 */
+  valueDecimals?: number
+  /** 是否平滑曲线；厂商 ECharts 默认使用直线段 */
+  smooth?: boolean
 }) {
   const { ref, width } = useMeasure<HTMLDivElement>()
   const gid = useId().replace(/:/g, '')
   const [hover, setHover] = useState<number | null>(null)
-  const pad = { top: 16, right: 34, bottom: 24, left: 8 }
+  const hasRightAxis = series.some((s) => s.axis === 'right')
+  const labelSide = yAxisSide ?? (hasRightAxis ? 'left' : 'right')
+  const pad = { top: 16, right: 34, bottom: 24, left: hasRightAxis ? 42 : labelSide === 'left' ? 34 : 8 }
   const w = Math.max(280, width)
   const innerW = w - pad.left - pad.right
   const innerH = height - pad.top - pad.bottom
   const count = Math.max(...series.map((s) => s.points.length), 1)
-  const allValues = series.flatMap((s) => s.points.map((p) => p.value))
-  const maxValue = yMax || Math.max(...allValues, 1) * 1.15
-  const ticks = 4
+  const leftValues = series.filter((s) => s.axis !== 'right').flatMap((s) => s.points.map((p) => p.value))
+  const rightValues = series.filter((s) => s.axis === 'right').flatMap((s) => s.points.map((p) => p.value))
+  let maxValue = yMax || Math.max(...leftValues, 1) * 1.15
+  let tickValues: number[] | null = null
+  if (nice && !yMax) {
+    const rawStep = maxValue / ticks
+    const magnitude = Math.pow(10, Math.floor(Math.log10(rawStep)))
+    const normalized = rawStep / magnitude
+    const step = (normalized <= 1 ? 1 : normalized <= 2 ? 2 : normalized <= 2.5 ? 2.5 : normalized <= 5 ? 5 : 10) * magnitude
+    maxValue = step * ticks
+    tickValues = Array.from({ length: ticks + 1 }, (_, i) => Number((step * i).toFixed(6)))
+  }
+  // 右轴多留余量，避免两组量程的峰值线落在同一高度而互相遮挡
+  const rightMax = Math.max(...rightValues, 1) * 1.45
 
   const colors = ['var(--color-signal)', 'var(--color-ink)', 'var(--color-info)', 'var(--color-ok)']
 
   function x(i: number) {
     return pad.left + (i / Math.max(1, count - 1)) * innerW
   }
-  function y(v: number) {
-    return pad.top + innerH - (Math.max(0, v) / maxValue) * innerH
+  function y(v: number, axis?: 'left' | 'right') {
+    const scaleMax = axis === 'right' ? rightMax : maxValue
+    return pad.top + innerH - (Math.max(0, v) / scaleMax) * innerH
   }
 
   const labels = series[0]?.points.map((p) => p.label) || []
@@ -127,10 +183,22 @@ export function AreaTrend({
   return (
     <div className={cn('relative', className)} ref={ref}>
       {legend && (
-        <div className="mb-2 flex flex-wrap items-center gap-4">
+        <div
+          className={cn(
+            'mb-2 flex flex-wrap items-center gap-4',
+            legendAlign === 'right' && 'justify-end',
+          )}
+        >
           {series.map((s, i) => (
             <span key={s.name} className="flex items-center gap-1.5">
-              <span className="h-[2px] w-4" style={{ background: s.color || colors[i % colors.length] }} />
+              {legendDot ? (
+                <span
+                  className="h-2 w-2 flex-none rounded-full border border-white/50"
+                  style={{ background: s.color || colors[i % colors.length] }}
+                />
+              ) : (
+                <span className="h-[2px] w-4" style={{ background: s.color || colors[i % colors.length] }} />
+              )}
               <span className="label">{s.name}</span>
             </span>
           ))}
@@ -146,7 +214,8 @@ export function AreaTrend({
           ))}
         </defs>
         {Array.from({ length: ticks + 1 }).map((_, i) => {
-          const value = (maxValue / ticks) * i
+          const value = tickValues ? tickValues[i] : (maxValue / ticks) * i
+          const rightValue = (rightMax / ticks) * i
           const yy = y(value)
           return (
             <g key={i}>
@@ -161,14 +230,26 @@ export function AreaTrend({
                 opacity={i === 0 ? 0.9 : 0.55}
               />
               <text
-                x={w - pad.right + 6}
+                x={labelSide === 'left' ? pad.left - 6 : w - pad.right + 6}
                 y={yy + 3}
-                fontSize={9}
+                fontSize={axisFontSize}
                 fill="var(--color-mute)"
                 fontFamily="var(--font-mono)"
+                textAnchor={labelSide === 'left' ? 'end' : 'start'}
               >
                 {formatNumber(value, value >= 100 ? 0 : 1)}
               </text>
+              {hasRightAxis && (
+                <text
+                  x={w - pad.right + 6}
+                  y={yy + 3}
+                  fontSize={axisFontSize}
+                  fill="var(--color-mute)"
+                  fontFamily="var(--font-mono)"
+                >
+                  {formatNumber(rightValue, rightValue >= 100 ? 0 : 1)}
+                </text>
+              )}
             </g>
           )
         })}
@@ -186,13 +267,13 @@ export function AreaTrend({
         )}
         {series.map((s, si) => {
           const color = s.color || colors[si % colors.length]
-          const points = s.points.map<[number, number]>((p, i) => [x(i), y(p.value)])
-          const line = smoothPath(points)
+          const points = s.points.map<[number, number]>((p, i) => [x(i), y(p.value, s.axis)])
+          const line = smooth ? smoothPath(points) : polyPath(points)
           if (points.length === 0) return null
-          const area = `${line} L ${points[points.length - 1][0]} ${pad.top + innerH} L ${points[0][0]} ${pad.top + innerH} Z`
+          const areaPath = `${line} L ${points[points.length - 1][0]} ${pad.top + innerH} L ${points[0][0]} ${pad.top + innerH} Z`
           return (
             <g key={s.name}>
-              <path d={area} fill={`url(#area-${gid}-${si})`} />
+              {area && <path d={areaPath} fill={`url(#area-${gid}-${si})`} />}
               <path
                 d={line}
                 fill="none"
@@ -201,7 +282,8 @@ export function AreaTrend({
                 strokeLinecap="round"
                 strokeDasharray={s.dashed ? '4 4' : undefined}
                 className={s.dashed ? undefined : 'chart-line'}
-                style={{ ['--len' as string]: 2400 }}
+                /* 以 1 为单位归一化路径长度，画线动画对任意长度都精确，不会再出现尾部断线 */
+                pathLength={s.dashed ? undefined : 1}
               />
               {points.length <= 40 &&
                 points.map(([px, py], i) => (
@@ -221,7 +303,7 @@ export function AreaTrend({
               key={`${label}-${i}`}
               x={x(i)}
               y={height - 6}
-              fontSize={8.5}
+              fontSize={xAxisFontSize}
               fill="var(--color-mute)"
               fontFamily="var(--font-mono)"
               textAnchor={i === 0 ? 'start' : i === count - 1 ? 'end' : 'middle'}
@@ -249,7 +331,7 @@ export function AreaTrend({
                 <circle
                   key={s.name}
                   cx={x(hover)}
-                  cy={y(p.value)}
+                  cy={y(p.value, s.axis)}
                   r={3}
                   fill="var(--color-paper)"
                   stroke={s.color || colors[si % colors.length]}
@@ -275,25 +357,39 @@ export function AreaTrend({
       </svg>
       {hover !== null && (
         <div
-          className="pointer-events-none absolute z-10 border border-ink bg-paper px-2 py-1.5 shadow-[3px_3px_0_rgba(21,24,27,0.12)]"
+          className={cn(
+            'pointer-events-none absolute z-10 border px-2 py-1.5',
+            dark
+              ? 'border-[#2b3f5c] bg-[#1b2740] shadow-[0_4px_16px_rgba(0,0,0,0.45)]'
+              : 'border-ink bg-paper shadow-[3px_3px_0_rgba(21,24,27,0.12)]',
+          )}
           style={{
             left: Math.min(Math.max(x(hover) + 12, 8), w - 130),
             top: 18,
           }}
         >
-          <div className="mono text-[12px] tracking-wider text-mute">
+          <div className={cn('mono text-[12px] tracking-wider', dark ? 'text-[#8fa1b6]' : 'text-mute')}>
             {series[0]?.points[hover]?.tip ?? labels[hover]}
           </div>
-          {series.map((s, si) => (
-            <div key={s.name} className="mt-0.5 flex items-center gap-1.5 whitespace-nowrap">
-              <span className="h-1.5 w-1.5" style={{ background: s.color || colors[si % colors.length] }} />
-              <span className="text-[12px] text-ink-3">{s.name}</span>
-              <span className="num ml-auto text-[14px] text-ink">
-                {formatNumber(s.points[hover]?.value ?? 0, 1)}
-                {unit}
-              </span>
-            </div>
-          ))}
+          {series
+            .map((s, si) => ({ s, si, top: y(s.points[hover]?.value ?? 0, s.axis) }))
+            // 按曲线在画布上的位置排序：越靠上（y 越小）越靠前，保证悬浮项与曲线位置一致
+            .sort((a, b) => a.top - b.top)
+            .map(({ s, si }) => (
+              <div key={s.name} className="mt-0.5 flex items-center gap-1.5 whitespace-nowrap">
+                <span className="h-1.5 w-1.5" style={{ background: s.color || colors[si % colors.length] }} />
+                <span className={cn('text-[12px]', dark ? 'text-[#c9d6e3]' : 'text-ink-3')}>{s.name}</span>
+                <span className={cn('num ml-auto text-[14px]', dark ? 'text-white' : 'text-ink')}>
+                  {formatNumber(s.points[hover]?.value ?? 0, valueDecimals)}
+                  {unit}
+                  {s.percentBase ? (
+                    <span className="ml-1 text-[12px] text-mute">
+                      （{formatNumber(((s.points[hover]?.value ?? 0) / s.percentBase) * 100, 1)}%）
+                    </span>
+                  ) : null}
+                </span>
+              </div>
+            ))}
         </div>
       )}
     </div>

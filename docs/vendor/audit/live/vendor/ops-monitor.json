@@ -1,0 +1,42 @@
+{
+  "id": "ops-monitor",
+  "route": "/ops/status-monitor",
+  "env": "vendor",
+  "requestedUrl": "http://172.16.209.170/gaop/ops/status-monitor",
+  "capturedAt": "2026-11-25T15:34:23.003Z",
+  "httpStatus": 200,
+  "finalUrl": "http://172.16.209.170/gaop/ops/status-monitor",
+  "blockingModal": null,
+  "url": "http://172.16.209.170/gaop/ops/status-monitor",
+  "title": "状态监控",
+  "heading": "",
+  "mainRect": {
+    "x": 0,
+    "y": 0,
+    "width": 1440,
+    "height": 900
+  },
+  "headerCount": 0,
+  "headers": [],
+  "tables": [],
+  "tableCount": 0,
+  "tableTop": 0,
+  "rowCount": 0,
+  "empty": false,
+  "toolbarButtons": [],
+  "allButtons": [],
+  "tabs": [],
+  "inputs": [],
+  "modals": [],
+  "pageText": "微服务公共平台 训练模式 admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 状态监控 资源概览 标签管理 系统服务管理 框架服务 平台备份还原 告警设置 告警记录 白名单",
+  "textLength": 92,
+  "menuItems": [
+    "资源概览",
+    "标签管理",
+    "系统服务管理",
+    "框架服务",
+    "白名单"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

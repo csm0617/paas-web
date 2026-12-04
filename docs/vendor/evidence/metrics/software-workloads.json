@@ -1,0 +1,22 @@
+{
+  "url": "http://172.16.209.170/gaop/software/workloads",
+  "route": "/software/workloads",
+  "pageId": "software-workloads",
+  "title": "工作负载",
+  "capturedAt": "2026-11-22T13:39:59.754Z",
+  "viewport": {
+    "width": 1440,
+    "height": 800
+  },
+  "menu": [
+    "容器概览"
+  ],
+  "tabs": [],
+  "tables": [],
+  "buttons": [],
+  "inputs": [],
+  "modals": [],
+  "canvases": [],
+  "pagination": "",
+  "pageText": "微服务公共平台 训练模式 admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 容器概览 应用配置 工作负载"
+}

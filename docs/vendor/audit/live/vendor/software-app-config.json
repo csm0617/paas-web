@@ -1,0 +1,250 @@
+{
+  "id": "software-app-config",
+  "route": "/software/application/config",
+  "env": "vendor",
+  "requestedUrl": "http://172.16.209.170/gaop/software/application/config",
+  "capturedAt": "2026-11-25T15:31:28.686Z",
+  "httpStatus": 200,
+  "finalUrl": "http://172.16.209.170/gaop/software/application/config",
+  "blockingModal": null,
+  "url": "http://172.16.209.170/gaop/software/application/config",
+  "title": "应用",
+  "heading": "",
+  "mainRect": {
+    "x": 200,
+    "y": 132,
+    "width": 1240,
+    "height": 768
+  },
+  "headerCount": 11,
+  "headers": [
+    {
+      "text": "",
+      "width": 48,
+      "align": "left",
+      "fixed": false
+    },
+    {
+      "text": "序号",
+      "width": 80,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "名称",
+      "width": 200,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "标识",
+      "width": 200,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "关联席位",
+      "width": 200,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "更新时间",
+      "width": 180,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "描述",
+      "width": 150,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "置顶",
+      "width": 80,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "创建时间",
+      "width": 180,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "操作",
+      "width": 220,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "",
+      "width": 7,
+      "align": "left",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 198,
+      "colCount": 11,
+      "rowCount": 0,
+      "header": [
+        "",
+        "序号",
+        "名称",
+        "标识",
+        "关联席位",
+        "更新时间",
+        "描述",
+        "置顶",
+        "创建时间",
+        "操作",
+        ""
+      ]
+    },
+    {
+      "index": 1,
+      "top": 253,
+      "colCount": 10,
+      "rowCount": 0,
+      "header": []
+    }
+  ],
+  "tableCount": 2,
+  "tableTop": 198,
+  "rowCount": 0,
+  "empty": true,
+  "toolbarButtons": [
+    {
+      "text": "新增应用",
+      "disabled": false,
+      "rect": {
+        "x": 220,
+        "y": 142,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "导入应用",
+      "disabled": false,
+      "rect": {
+        "x": 335,
+        "y": 142,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "导出应用",
+      "disabled": false,
+      "rect": {
+        "x": 450,
+        "y": 142,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "运行最小集",
+      "disabled": false,
+      "rect": {
+        "x": 565,
+        "y": 142,
+        "width": 124,
+        "height": 32
+      }
+    },
+    {
+      "text": "切换显示",
+      "disabled": false,
+      "rect": {
+        "x": 694,
+        "y": 142,
+        "width": 110,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "新增应用",
+      "disabled": false,
+      "rect": {
+        "x": 220,
+        "y": 142,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "导入应用",
+      "disabled": false,
+      "rect": {
+        "x": 335,
+        "y": 142,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "导出应用",
+      "disabled": false,
+      "rect": {
+        "x": 450,
+        "y": 142,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "运行最小集",
+      "disabled": false,
+      "rect": {
+        "x": 565,
+        "y": 142,
+        "width": 124,
+        "height": 32
+      }
+    },
+    {
+      "text": "切换显示",
+      "disabled": false,
+      "rect": {
+        "x": 694,
+        "y": 142,
+        "width": 110,
+        "height": 32
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "text",
+      "placeholder": "请输入应用名搜索",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "新增应用导入应用导出应用运行最小集切换显示 序号 名称 标识 关联席位 更新时间 描述 置顶 创建时间 操作 暂无数据",
+  "textLength": 49,
+  "menuItems": [
+    "容器概览",
+    "应用",
+    "应用服务",
+    "基础服务",
+    "容器",
+    "服务配置",
+    "服务延迟启动",
+    "自动伸缩策略"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

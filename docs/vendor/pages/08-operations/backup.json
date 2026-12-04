@@ -1,0 +1,545 @@
+{
+  "meta": {
+    "id": "ops-backup",
+    "module": "08-operations",
+    "route": "/ops/Backup-sync/backup",
+    "title": "平台备份还原 / 备份还原",
+    "entry": "侧边菜单：运维管理 / 平台备份还原 / 备份还原",
+    "status": "documented",
+    "breadcrumb": [
+      "运维管理",
+      "平台备份还原 / 备份还原"
+    ]
+  },
+  "permissions": {
+    "visibleRoles": [
+      "运维管理员"
+    ],
+    "rules": [
+      {
+        "target": "一键重置 / 行内重置",
+        "condition": "必须二次输入当前登录密码后才能提交，密码校验通过再调用重置接口",
+        "evidence": "evidence/metrics/ops-backup.json"
+      },
+      {
+        "target": "一键导出",
+        "condition": "点击后先弹出提示，确认后才打开导出列表",
+        "evidence": "evidence/metrics/ops-backup.json"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      {
+        "id": "toolbar",
+        "description": "顶部操作条：一键备份、一键导出、一键还原、一键重置（红色）、查看备份日志、查看还原日志",
+        "position": "top",
+        "height": "44px"
+      },
+      {
+        "id": "table",
+        "description": "数据备份列表：数据名称、数据大小、最后一次保存时间、操作（备份/导出/还原/重置），无分页条",
+        "position": "center",
+        "height": "auto"
+      }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "表格四列宽度 198.4 / 171.3 / 320.3 / 540，总宽 1230px；行高 65px，表头 30px，无固定列。"
+  },
+  "toolbar": [
+    {
+      "id": "backup-all",
+      "label": "一键备份",
+      "kind": "button",
+      "icon": "cloud-upload",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "POST /v1/backup，提交后 toast「备份任务已提交，平台将在后台生成数据归档」并刷新列表",
+      "dialog": ""
+    },
+    {
+      "id": "export-all",
+      "label": "一键导出",
+      "kind": "button",
+      "icon": "download",
+      "enabledWhen": "存在可导出数据",
+      "visibleWhen": "始终可见",
+      "action": "先确认「在导出之前，请确保已进行备份操作，否则将会导出上次的备份数据！」后打开导出数据列表弹窗",
+      "dialog": "export-list"
+    },
+    {
+      "id": "restore-all",
+      "label": "一键还原",
+      "kind": "button",
+      "icon": "upload",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "打开一键还原弹窗，可选择多个备份文件并批量上传",
+      "dialog": "one-key-restore"
+    },
+    {
+      "id": "reset-all",
+      "label": "一键重置",
+      "kind": "button",
+      "icon": "trash",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "打开密码确认弹窗「确认重置平台数据？重置之后平台数据将恢复到初始状态。」，校验后 POST /v1/backup/reset",
+      "dialog": "reset-password"
+    },
+    {
+      "id": "backup-logs",
+      "label": "查看备份日志",
+      "kind": "button",
+      "icon": "align-left",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "打开日志弹窗并轮询 GET /v1/backup/backupLogs",
+      "dialog": "log-viewer"
+    },
+    {
+      "id": "recovery-logs",
+      "label": "查看还原日志",
+      "kind": "button",
+      "icon": "align-left",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "打开日志弹窗并轮询 GET /v1/backup/recoveryLogs",
+      "dialog": "log-viewer"
+    }
+  ],
+  "tables": [
+    {
+      "id": "main",
+      "selectable": false,
+      "pageSize": 100,
+      "rowHeight": 65,
+      "headerHeight": 30,
+      "emptyText": "暂无数据",
+      "pagination": "无分页条（hidePager），一次展示全部数据",
+      "columns": [
+        {
+          "key": "name",
+          "title": "数据名称",
+          "width": 198.4,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "用户数据 / 席位数据 / 子角色数据 / 软件数据 / 负载均衡 / 服务配置 / 服务镜像 / 业务数据"
+        },
+        {
+          "key": "size",
+          "title": "数据大小",
+          "width": 171.3,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "0 B；小于 1MB 显示 kB（两位小数），小于 1GB 显示 MB，否则 GB"
+        },
+        {
+          "key": "time",
+          "title": "最后一次保存时间",
+          "width": 320.3,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "dateTime",
+          "format": "YYYY-MM-DD HH:mm:ss；空值显示 --"
+        },
+        {
+          "key": "actions",
+          "title": "操作",
+          "width": 540,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "buttonGroup",
+          "format": "备份（蓝）+ 导出（蓝）+ 还原（蓝）+ 重置（红 #a61d24）"
+        }
+      ]
+    }
+  ],
+  "rowActions": [
+    {
+      "id": "backup",
+      "label": "备份",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用",
+      "action": "基础数据 POST /v1/backup/singleBaseData，其余 POST /v1/backup/singleService，body {\"key\":\"<databaseKey>\"}；成功后 toast「备份任务已提交」"
+    },
+    {
+      "id": "export",
+      "label": "导出",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用",
+      "action": "POST /v1/backup/singleDownload，body {\"dataKey\":\"<databaseKey>\"}，以 blob 下载并以 databaseFilename 命名"
+    },
+    {
+      "id": "restore",
+      "label": "还原",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用",
+      "action": "打开「数据还原」弹窗；database 类型直接调接口，其余需选择文件后上传",
+      "dialog": "restore"
+    },
+    {
+      "id": "reset",
+      "label": "重置",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用",
+      "action": "打开密码确认弹窗，校验后 POST /v1/backup/singleReset，body {\"key\":\"<databaseKey>\"}",
+      "dialog": "reset-password",
+      "confirm": "确认重置{数据名称}？重置之后{数据名称}将恢复到初始状态。"
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "export-list",
+      "title": "导出数据列表",
+      "width": 1200,
+      "titleAlign": "center",
+      "headerStyle": "background:#28538f; border-bottom-color:#28538f",
+      "fields": [],
+      "submit": {
+        "method": "POST",
+        "path": "/v1/backup/singleDownload",
+        "body": "{\"dataKey\":\"<databaseKey>\"}（逐行串行下载；文件名为 databaseFilename）",
+        "successToast": "导出任务已完成",
+        "refreshAfter": "无（仅本地下载，不刷新列表）"
+      },
+      "evidence": ""
+    },
+    {
+      "id": "restore",
+      "title": "数据还原",
+      "width": 520,
+      "titleAlign": "center",
+      "headerStyle": "background:#28538f; border-bottom-color:#28538f",
+      "fields": [
+        {
+          "key": "file",
+          "label": "还原文件",
+          "type": "file",
+          "required": true,
+          "default": "",
+          "placeholder": "单击或拖动文件到该区域以上传",
+          "optionsSource": ".xls / .xlsx / .json / .zip / .tar / .gz",
+          "validation": "database 类型可不上传；其他类型必选",
+          "disabledWhen": "database 类型隐藏"
+        }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "user：/v1/user/import?isCover=true；role：/v1/role/import?isCover=true；sub_role：/v1/sub_role/import?isCover=true；configmap：/v1/config_map/import；database：/v1/backup/singleService；image：/v1/image/upload?storage=<前缀>&username=<user>&type=2；其他：/v1/pub/import",
+        "body": "multipart/form-data：file=<文件>（database 类型为 {\"key\":\"database\"}）",
+        "successToast": "数据还原完成（{数据名称}）",
+        "refreshAfter": "invalidate ['backups']"
+      },
+      "evidence": ""
+    },
+    {
+      "id": "one-key-restore",
+      "title": "一键还原",
+      "width": 1168,
+      "titleAlign": "center",
+      "headerStyle": "background:#28538f; border-bottom-color:#28538f",
+      "fields": [
+        {
+          "key": "files",
+          "label": "备份文件",
+          "type": "file",
+          "required": true,
+          "default": "[]",
+          "placeholder": "选择文件（支持多选）",
+          "optionsSource": ".xls / .xlsx / .json / .zip / .tar / .gz",
+          "validation": "至少选择 1 个文件；按文件名推断数据类别后依次上传",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "按文件名推断：user/role/sub_role/import；configmap；image/upload；其他 /v1/pub/import；database 走 /v1/backup/singleService",
+        "body": "multipart/form-data：file；图片包为 /v1/image/upload?storage=<_前缀或 gaop>&username=<user>&type=2",
+        "successToast": "数据还原完成；存在失败时「部分文件还原失败，N 个文件未导入」",
+        "refreshAfter": "invalidate ['backups']"
+      },
+      "evidence": ""
+    },
+    {
+      "id": "log-viewer",
+      "title": "查看日志",
+      "width": 1168,
+      "titleAlign": "center",
+      "headerStyle": "background:#28538f; border-bottom-color:#28538f",
+      "fields": [],
+      "submit": {
+        "method": "GET",
+        "path": "备份日志：/v1/backup/backupLogs；还原日志：/v1/backup/recoveryLogs",
+        "body": "无（只读请求）",
+        "successToast": "无（只读）",
+        "refreshAfter": "弹窗打开期间每 2s 轮询"
+      },
+      "evidence": ""
+    },
+    {
+      "id": "reset-password",
+      "title": "重置平台数据 / 重置{数据名称}",
+      "width": 420,
+      "titleAlign": "center",
+      "headerStyle": "",
+      "fields": [
+        {
+          "key": "password",
+          "label": "密码",
+          "type": "password",
+          "required": true,
+          "default": "",
+          "placeholder": "请输入密码",
+          "optionsSource": "",
+          "validation": "校验当前登录用户密码，校验通过后才提交重置",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "全部重置：/v1/backup/reset；单行重置：/v1/backup/singleReset（body {\"key\":\"<databaseKey>\"}）",
+        "body": "全部重置无 body；单行重置 {\"key\":\"<databaseKey>\"}",
+        "successToast": "重置任务已提交",
+        "refreshAfter": "单行重置后 invalidate ['backups']；全部重置不强制刷新"
+      },
+      "evidence": ""
+    }
+  ],
+  "states": {
+    "loading": "表格显示加载骨架；备份/重置按钮提交中显示 loading",
+    "empty": "无数据时显示「暂无数据」；日志弹窗无内容显示「暂无日志」",
+    "error": "备份失败 toast「备份失败」、重置失败「重置失败」、导出失败「导出失败」、还原失败「还原失败」，均附带接口错误信息",
+    "disabled": "一键导出在无数据时不可用；导出弹窗未勾选文件时「删除文件」禁用；上传中删除按钮禁用；还原弹窗未选文件（非 database）时「确定」禁用"
+  },
+  "api": [
+    {
+      "id": "backup-list",
+      "method": "GET",
+      "path": "/v1/backup/list",
+      "query": "page=1&size=100",
+      "body": "",
+      "responseKeys": [
+        "list[].id",
+        "list[].databaseKey",
+        "list[].databaseName",
+        "list[].databaseFilename",
+        "list[].size",
+        "list[].updatedAt",
+        "total"
+      ],
+      "refreshAfter": "页面加载；备份/还原/重置后刷新"
+    },
+    {
+      "id": "backup-all",
+      "method": "POST",
+      "path": "/v1/backup",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['backups']"
+    },
+    {
+      "id": "backup-single-base",
+      "method": "POST",
+      "path": "/v1/backup/singleBaseData",
+      "query": "",
+      "body": "{\"key\":\"<user|role|sub_role|software>\"}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['backups']"
+    },
+    {
+      "id": "backup-single-service",
+      "method": "POST",
+      "path": "/v1/backup/singleService",
+      "query": "",
+      "body": "{\"key\":\"<databaseKey>\"}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['backups']"
+    },
+    {
+      "id": "backup-download",
+      "method": "POST",
+      "path": "/v1/backup/singleDownload",
+      "query": "",
+      "body": "{\"dataKey\":\"<databaseKey>\"}",
+      "responseKeys": [
+        "二进制文件流"
+      ],
+      "refreshAfter": "无"
+    },
+    {
+      "id": "backup-reset-all",
+      "method": "POST",
+      "path": "/v1/backup/reset",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "无（本地不强制刷新）"
+    },
+    {
+      "id": "backup-reset-single",
+      "method": "POST",
+      "path": "/v1/backup/singleReset",
+      "query": "",
+      "body": "{\"key\":\"<databaseKey>\"}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['backups']"
+    },
+    {
+      "id": "backup-logs",
+      "method": "GET",
+      "path": "/v1/backup/backupLogs",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "list[].timestamp",
+        "list[].module",
+        "list[].message"
+      ],
+      "refreshAfter": "弹窗打开期间 2s 轮询"
+    },
+    {
+      "id": "recovery-logs",
+      "method": "GET",
+      "path": "/v1/backup/recoveryLogs",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "list[].timestamp",
+        "list[].module",
+        "list[].message"
+      ],
+      "refreshAfter": "弹窗打开期间 2s 轮询"
+    },
+    {
+      "id": "user-import",
+      "method": "POST",
+      "path": "/v1/user/import",
+      "query": "isCover=true",
+      "body": "multipart/form-data：file",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['backups']"
+    },
+    {
+      "id": "role-import",
+      "method": "POST",
+      "path": "/v1/role/import",
+      "query": "isCover=true",
+      "body": "multipart/form-data：file",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['backups']"
+    },
+    {
+      "id": "subrole-import",
+      "method": "POST",
+      "path": "/v1/sub_role/import",
+      "query": "isCover=true",
+      "body": "multipart/form-data：file",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['backups']"
+    },
+    {
+      "id": "configmap-import",
+      "method": "POST",
+      "path": "/v1/config_map/import",
+      "query": "",
+      "body": "multipart/form-data：file",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['backups']"
+    },
+    {
+      "id": "pub-import",
+      "method": "POST",
+      "path": "/v1/pub/import",
+      "query": "",
+      "body": "multipart/form-data：file",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['backups']"
+    },
+    {
+      "id": "image-upload",
+      "method": "POST",
+      "path": "/v1/image/upload",
+      "query": "storage=<文件名_前缀或 gaop>&username=<当前用户>&type=2",
+      "body": "multipart/form-data：file",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['backups']"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/ops-backup.png",
+    "metrics": "evidence/metrics/ops-backup.json",
+    "capturedAt": "2026-11-22T13:41:28.297Z",
+    "sourceUrl": "http://172.16.209.170/gaop/ops/Backup-sync/backup",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "列宽",
+      "localFile": "src/pages/ops/BackupSync.tsx",
+      "status": "aligned",
+      "detail": "已按实测设置数据名称 198.4、数据大小 171.3、保存时间 320.3、操作 540"
+    },
+    {
+      "item": "数据大小格式",
+      "localFile": "src/pages/ops/BackupSync.tsx",
+      "status": "aligned",
+      "detail": "本地 formatBackupSize 输出 0 B / 4.61 kB / 24.70 MB，与实测 4.61 kB、54 B、24.7 MB 口径一致"
+    },
+    {
+      "item": "分页",
+      "localFile": "src/pages/ops/BackupSync.tsx",
+      "status": "aligned",
+      "detail": "本地 DataTable hidePager，实测无分页条"
+    },
+    {
+      "item": "一键重置确认",
+      "localFile": "src/pages/ops/BackupSync.tsx",
+      "status": "aligned",
+      "detail": "本地使用 PasswordPrompt 二次输入密码，确认文案与规格一致"
+    }
+  ],
+  "notes": [
+    "实测表格 8 行：用户数据 4.61 kB、席位数据 4.1 kB、子角色数据 4.1 kB、软件数据 17.31 kB、负载均衡 54 B、服务配置 10.05 kB、服务镜像 24.7 MB、业务数据 0 B，保存时间均为 2026-11-22 12:10:01。",
+    "行内操作实测为「备份 导出 还原 重置」，重置为红色；一键重置按钮背景 rgb(166,29,36)。",
+    "一键导出确认文案：「在导出之前，请确保已进行备份操作，否则将会导出上次的备份数据！」以及下载卡住时关闭弹窗重试的红色提示。",
+    "本地导出状态枚举：0 未开始、1 导出中、2 已完成、3 导出失败、4 校验失败、5 获取文件信息失败、6 文件不存在、7 生成临时文件失败。",
+    "还原文件按名称推断类型：.tar/.tar.gz/.gz → image；sub_role* → sub_role；user* → user；role* → role；software* → software；含 configmap → configmap；含 database/business/paas → database；其余 warehouse。"
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "meta": {
+    "id": "ops-whitelist",
+    "module": "08-operations",
+    "route": "/ops/whitelist",
+    "title": "白名单",
+    "entry": "侧边菜单：运维管理 / 白名单",
+    "status": "documented",
+    "breadcrumb": [
+      "运维管理",
+      "白名单"
+    ]
+  },
+  "permissions": {
+    "visibleRoles": [
+      "运维管理员"
+    ],
+    "rules": [
+      {
+        "target": "删除",
+        "condition": "始终可见；删除前确认「确认删除路径「{path}」？删除后该路径将重新经过网关鉴权。」",
+        "evidence": "evidence/metrics/ops-whitelist.json"
+      },
+      {
+        "target": "新增白名单",
+        "condition": "路径必须以 / 开头，仅允许数字、字母、中划线、/ 与 *",
+        "evidence": "evidence/metrics/ops-whitelist.json"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      {
+        "id": "toolbar",
+        "description": "顶部工具栏：左侧「新增白名单」按钮",
+        "position": "top",
+        "height": "44px"
+      },
+      {
+        "id": "table",
+        "description": "白名单表格：序号、路径、操作三列等宽；无固定列；底部完整分页",
+        "position": "center",
+        "height": "auto"
+      },
+      {
+        "id": "pager",
+        "description": "底部分页：当前第 1 / 1 页，本地每页 10 条",
+        "position": "bottom",
+        "height": "44px"
+      }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "表格总宽 1230px，可视宽 1222px；三列均 407.3px，行高 65px，表头 30px。实测 1 条数据：序号 1、路径 /paas/**、操作「删除」。"
+  },
+  "toolbar": [
+    {
+      "id": "create",
+      "label": "新增白名单",
+      "kind": "button",
+      "icon": "plus-square",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "打开「新增白名单」弹窗",
+      "dialog": "whitelist-form"
+    }
+  ],
+  "tables": [
+    {
+      "id": "main",
+      "selectable": false,
+      "pageSize": 10,
+      "rowHeight": 65,
+      "headerHeight": 30,
+      "emptyText": "暂无数据",
+      "pagination": "当前第 1 / 1 页（本地每页 10 条）",
+      "columns": [
+        {
+          "key": "index",
+          "title": "序号",
+          "width": 407.3,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "number",
+          "format": "行号，从 1 递增"
+        },
+        {
+          "key": "path",
+          "title": "路径",
+          "width": 407.3,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "如 /paas/**，网关对该路径放行"
+        },
+        {
+          "key": "actions",
+          "title": "操作",
+          "width": 407.3,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "buttonGroup",
+          "format": "删除（红 #a61d24）"
+        }
+      ]
+    }
+  ],
+  "rowActions": [
+    {
+      "id": "delete",
+      "label": "删除",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用",
+      "action": "确认后 DELETE /v1/white_list?pathId=<id>",
+      "confirm": "确认删除路径「{path}」？删除后该路径将重新经过网关鉴权。"
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "whitelist-form",
+      "title": "新增白名单",
+      "width": 400,
+      "titleAlign": "center",
+      "headerStyle": "background:#28538f; border-bottom-color:#28538f",
+      "fields": [
+        {
+          "key": "path",
+          "label": "路径",
+          "type": "input",
+          "required": true,
+          "default": "",
+          "placeholder": "以 / 开头，由数字、字母和中划线组成",
+          "optionsSource": "",
+          "validation": "非空；必须以 / 开头；仅允许数字、字母、中划线、/ 与 *；示例 /xx/**、/xx/yy/**",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "/v1/white_list",
+        "body": "{\"path\":\"<路径>\"}",
+        "successToast": "白名单已添加",
+        "refreshAfter": "invalidate ['whitelist']"
+      },
+      "evidence": ""
+    }
+  ],
+  "states": {
+    "loading": "表格显示加载骨架；提交按钮 loading",
+    "empty": "无数据时显示「暂无数据」",
+    "error": "新增失败在弹窗内显示接口错误文本；删除失败 toast「删除失败」",
+    "disabled": "新增提交中按钮 loading；路径校验不通过时展示红色错误提示并不提交"
+  },
+  "api": [
+    {
+      "id": "whitelist-list",
+      "method": "GET",
+      "path": "/v1/white_list/list",
+      "query": "page=1&size=200",
+      "body": "",
+      "responseKeys": [
+        "list[].id",
+        "list[].path",
+        "total"
+      ],
+      "refreshAfter": "页面加载；增删后刷新"
+    },
+    {
+      "id": "whitelist-create",
+      "method": "POST",
+      "path": "/v1/white_list",
+      "query": "",
+      "body": "{\"path\":\"<路径>\"}",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['whitelist']"
+    },
+    {
+      "id": "whitelist-delete",
+      "method": "DELETE",
+      "path": "/v1/white_list",
+      "query": "pathId=<id>",
+      "body": "",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['whitelist']"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/ops-whitelist.png",
+    "metrics": "evidence/metrics/ops-whitelist.json",
+    "capturedAt": "2026-11-22T13:41:55.404Z",
+    "sourceUrl": "http://172.16.209.170/gaop/ops/whitelist",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "三列等宽",
+      "localFile": "src/pages/ops/Whitelist.tsx",
+      "status": "aligned",
+      "detail": "本地三列均为 33.33%，实测 407.3px 等宽，一致"
+    },
+    {
+      "item": "新增弹窗",
+      "localFile": "src/pages/ops/Whitelist.tsx",
+      "status": "aligned",
+      "detail": "本地弹窗宽 400、标题居中、表头 #28538f，路径校验规则与规格一致"
+    },
+    {
+      "item": "表格高度",
+      "localFile": "src/pages/ops/Whitelist.tsx",
+      "status": "aligned",
+      "detail": "已移除 h-[calc(100vh-160px)] 撑满高度，表格高度随内容自适应"
+    }
+  ],
+  "notes": [
+    "实测表格 1 行：序号 1，路径 /paas/**，操作「删除」。",
+    "新增弹窗示例文案：「/xx/**，表示网关对xx应用下,所有服务放行」「/xx/yy/**，表示网关对xx应用下的yy服务的所有路径放行」。",
+    "本地路由同时注册 /ops/whiteList 与 /ops/whitelist。"
+  ]
+}

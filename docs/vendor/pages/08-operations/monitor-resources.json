@@ -1,0 +1,221 @@
+{
+  "meta": {
+    "id": "ops-monitor-resources",
+    "module": "08-operations",
+    "route": "/ops/status-monitor/resources",
+    "title": "资源概览",
+    "entry": "侧边菜单：运维管理 / 资源概览",
+    "status": "documented",
+    "breadcrumb": [
+      "运维管理",
+      "资源概览"
+    ]
+  },
+  "permissions": {
+    "visibleRoles": [
+      "运维管理员"
+    ],
+    "rules": [
+      {
+        "target": "资源概览页面",
+        "condition": "仅运维管理员菜单可见；其余角色无入口",
+        "evidence": "evidence/metrics/ops-monitor-resources.json"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      {
+        "id": "header",
+        "description": "页头：标题「资源概览」、CLUSTER ONLINE / METRICS DEGRADED 状态、采样步长 STEP 1 MIN、右侧「刷新」按钮",
+        "position": "top",
+        "height": "88px"
+      },
+      {
+        "id": "range-toolbar",
+        "description": "时间范围分段控件与「自定义日期」按钮：最近1小时 / 最近6小时 / 最近24小时 / 最近7天 / 最近30天；自定义日期行位于 ETCD 与 APIServer 图表上方，两处各一枚",
+        "position": "top",
+        "height": "32px"
+      },
+      {
+        "id": "summary",
+        "description": "四张集群指标卡（画布区域，297×180）：主机状态（运行/总数、可调度数）、CPU 分配（已分配/总核数 + 进度条）、内存分配（已分配/总量 G + 进度条）、容器（Running / 总数、Pending/Failed）",
+        "position": "center",
+        "height": "180px"
+      },
+      {
+        "id": "utilization",
+        "description": "集群资源使用情况（画布区域）：CPU 与内存双环形仪表，展示 Prometheus 实际使用率",
+        "position": "center",
+        "height": "180px"
+      },
+      {
+        "id": "log-capacity",
+        "description": "日志存储容量（画布区域）：当前占用 GiB、告警值 MB、进度条与 NORMAL/告警状态徽标",
+        "position": "center",
+        "height": "180px"
+      },
+      {
+        "id": "log-retention",
+        "description": "日志存储时长（画布区域）：当前保留天数 / 最大天数、保留策略状态徽标与进度条",
+        "position": "center",
+        "height": "180px"
+      },
+      {
+        "id": "etcd-monitor",
+        "description": "ETCD 监控大画布（1222×400）：Raft 提议（次/秒，APPLIED/COMMIT/FAILED/PENDING 多线）、数据库大小（MB）、客户端流量（IN/OUT）三张面积趋势图",
+        "position": "center",
+        "height": "400px"
+      },
+      {
+        "id": "apiserver-monitor",
+        "description": "APIServer 监控大画布（1222×400）：请求速率（次/秒）与请求延迟（毫秒）两张面积趋势图",
+        "position": "center",
+        "height": "400px"
+      }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "实测 10 个 canvas：首行 4 个 297×180（x=210/518/826/1134，y=202.3），次行 4 个 297×180（y=438.6/460.6），下方 ETCD 与 APIServer 各 1 个 1222×400（y=770.8、1323.1）。页面纵向滚动，刷新周期 60s。"
+  },
+  "toolbar": [
+    {
+      "id": "range",
+      "label": "最近1小时 / 最近6小时 / 最近24小时 / 最近7天 / 最近30天",
+      "kind": "segment",
+      "icon": "",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "切换统计区间，默认最近1小时；影响 ETCD 与 APIServer 图表请求的 start/end"
+    },
+    {
+      "id": "custom-date",
+      "label": "自定义日期",
+      "kind": "button",
+      "icon": "",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见（ETCD、APIServer 图表上方各一枚）",
+      "action": "打开日期时间范围选择，按 start/end 查询指标"
+    },
+    {
+      "id": "refresh",
+      "label": "刷新",
+      "kind": "button",
+      "icon": "refresh",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "重新请求集群概览、Loki、ETCD、APIServer 四个接口"
+    }
+  ],
+  "tables": [],
+  "rowActions": [],
+  "dialogs": [],
+  "states": {
+    "loading": "环形仪表与趋势图显示空图表/加载占位，页头状态保持 CLUSTER ONLINE",
+    "empty": "指标为空时数值显示「—」，图表为空坐标系",
+    "error": "概览接口失败时页头显示 METRICS DEGRADED；单图接口失败仅该图空态，不影响其他区域",
+    "disabled": "刷新进行中按钮显示 loading 并禁用重复点击；时间范围按钮当前项高亮"
+  },
+  "api": [
+    {
+      "id": "cluster-summary",
+      "method": "GET",
+      "path": "/cloud/summary",
+      "query": "query={\"excludeTainted\":false}",
+      "body": "",
+      "responseKeys": [
+        "static.node.nodeRunning",
+        "static.node.nodeSum",
+        "static.node.schedulable",
+        "static.resource.allocatedCPU",
+        "static.resource.cupSum",
+        "static.resource.allocatedMemByKB",
+        "static.resource.memSumByKB",
+        "static.pod.Running",
+        "static.pod.Pending",
+        "static.pod.Failed",
+        "dynamic.useRate.cpu",
+        "dynamic.useRate.mem"
+      ],
+      "refreshAfter": "60s 轮询"
+    },
+    {
+      "id": "loki-info",
+      "method": "GET",
+      "path": "/loki/logs/getLogsAssertInfo",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "totalMemory",
+        "logMaxMemory",
+        "logRetainDay",
+        "logRetainMaxDay",
+        "logMaxMemoryStatus",
+        "logRetainDayStatus"
+      ],
+      "refreshAfter": "60s 轮询"
+    },
+    {
+      "id": "dashboard-apiserver",
+      "method": "GET",
+      "path": "/api/v2/dashboards/apiServer",
+      "query": "queryTimeType=false&start=<ISO>&end=<ISO>",
+      "body": "",
+      "responseKeys": [
+        "requestRate[].timestamp",
+        "requestRate[].value",
+        "requestDelay.delayAvg[].timestamp",
+        "requestDelay.delayAvg[].floatValue"
+      ],
+      "refreshAfter": "60s 轮询；切换时间范围立即刷新"
+    },
+    {
+      "id": "dashboard-etcd",
+      "method": "GET",
+      "path": "/api/v2/dashboards/etcd",
+      "query": "queryTimeType=false&start=<ISO>&end=<ISO>",
+      "body": "",
+      "responseKeys": [
+        "raft.applied[].floatValue",
+        "raft.commit[].floatValue",
+        "raft.failed[].floatValue",
+        "raft.pending[].floatValue",
+        "db[].floatValue",
+        "clientNetwork.networkIn[].floatValue",
+        "clientNetwork.networkOut[].floatValue"
+      ],
+      "refreshAfter": "60s 轮询；切换时间范围立即刷新"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/ops-monitor-resources.png",
+    "metrics": "evidence/metrics/ops-monitor-resources.json",
+    "capturedAt": "2026-11-22T13:41:07.134Z",
+    "sourceUrl": "http://172.16.209.170/gaop/ops/status-monitor/resources",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "画布数量与分区",
+      "localFile": "src/pages/ops/ResourcesOverview.tsx",
+      "status": "aligned",
+      "detail": "已按实测 4+4+2 共 10 个画布分区：首行 4 张集群指标卡；次行拆为 CPU 使用率、内存使用率、日志存储容量、日志存储时长 4 个面板；下方 ETCD 1 个与 APIServer 1 个大画布。数据来源与接口保持不变"
+    },
+    {
+      "item": "指标口径说明",
+      "localFile": "src/pages/ops/ResourcesOverview.tsx",
+      "status": "aligned",
+      "detail": "使用率由 Prometheus 采集，与上方「分配」口径不同，本地在集群资源使用情况面板有同义提示"
+    },
+    {
+      "item": "采样步长",
+      "localFile": "src/pages/ops/ResourcesOverview.tsx",
+      "status": "aligned",
+      "detail": "本地页头标注 STEP 1 MIN，页脚标注采样步长 1 分钟"
+    }
+  ],
+  "notes": [
+    "实测页面全为图表/指标卡，无表格，故 tables 为空数组。",
+    "「自定义日期」按钮在 ETCD 与 APIServer 两个图表区各出现一次（metrics.buttons 两枚，y 分别为 738.8 与 1291.1）。",
+    "厂商图表未渲染出具体数据，指标序列口径依据本地实现记录。"
+  ]
+}

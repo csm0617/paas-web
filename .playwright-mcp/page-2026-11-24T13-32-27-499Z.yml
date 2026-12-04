@@ -1,0 +1,17 @@
+- generic [ref=f2e1]:
+  - generic [ref=f2e3]:
+    - generic [ref=f2e4]:
+      - generic [ref=f2e5]: M
+      - heading "微服务公共平台" [level=1] [ref=f2e6]
+    - generic [ref=f2e13]:
+      - generic [ref=f2e14]:
+        - generic [ref=f2e15]: 账号
+        - textbox "请输入账号" [ref=f2e22]: admin
+      - generic [ref=f2e23]:
+        - generic [ref=f2e24]: 密码
+        - textbox "请输入密码" [ref=f2e30]: "123456"
+      - generic [ref=f2e31]:
+        - generic [ref=f2e32]: 门户
+        - button "运维管理员" [active] [ref=f2e42]
+      - button "登 录" [ref=f2e41] [cursor=pointer]
+  - button "运维管理员" [ref=f2e44]

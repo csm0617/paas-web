@@ -1,77 +1,353 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Copy, FileCode2, FolderPlus, Hammer, RefreshCw, Tag, Trash2, Upload } from 'lucide-react'
-import { useMemo, useState, useEffect, useRef } from 'react'
-import { useLocation, useParams } from 'react-router-dom'
+import { Trash2, Upload, UploadCloud } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { useNavigate, useParams } from 'react-router-dom'
 import { api, API_BASE, errorMessage } from '@/lib/api'
-import { formatDate, relativeTime } from '@/lib/format'
-import type { ImageLogItem, ImageProject } from '@/types'
+import type { ImageProject } from '@/types'
 import { DataTable, type Column } from '@/components/DataTable'
-import {
-  ActionMenu,
-  Badge,
-  Button,
-  Drawer,
-  Field,
-  Modal,
-  PageHeader,
-  Panel,
-  StatusDot,
-  TabStrip,
-  useConfirm,
-} from '@/components/ui'
+import { Button, Drawer, Modal, PageToolbar, Panel, Tip, useConfirm } from '@/components/ui'
 import { toast } from '@/stores/toast'
 import { useAuthStore } from '@/stores/auth'
 
-interface RepoItem {
+export interface RepoItem {
   id: number
   name: string
   tags_count?: number
-  lastVersion?: string
-  update_time?: string
-  relateSoftwareList?: Array<{ serviceName?: string; serviceKey?: string }>
+  description?: string | null
+  lastVersion?: string | null
+  lastUserName?: string | null
+  update_time?: string | null
+  relateSoftwareList?: Array<{ serviceName?: string; serviceKey?: string }> | null
 }
 
-const registryHost = '172.16.209.25:1080'
+interface TagItem {
+  name: string
+  push_time?: string | null
+  workLoad?: number | null
+}
 
-export default function MirrorPage() {
+function formatDateTime(value?: string | number | null) {
+  if (value === undefined || value === null || value === '') return '--'
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return '--'
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`
+}
+
+/* ------------------------------------------------------------------ */
+/* 所属服务标签（镜像仓库 / 系统镜像组共用）                            */
+/* ------------------------------------------------------------------ */
+export function serviceTags(image: RepoItem) {
+  return (image.relateSoftwareList ?? [])
+    .map((item) => item.serviceName || item.serviceKey || '')
+    .filter(Boolean) as string[]
+}
+
+export function ServiceTagList({ names }: { names: string[] }) {
+  if (names.length === 0) return <span className="text-[14px] text-ink">暂无服务使用</span>
+  return (
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5">
+      {names.slice(0, 2).map((name) => (
+        <span
+          key={name}
+          className="inline-flex h-[22px] max-w-[160px] items-center truncate rounded-[2px] border border-[#15395b] bg-[#111d2c] px-[7px] text-[12px] text-[#3c9ae8]"
+        >
+          {name}
+        </span>
+      ))}
+      {names.length > 2 && (
+        <Tip
+          bare
+          clickable
+          content={
+            <div className="flex flex-col items-start">
+              {/* 只展示被收起的服务，已显示的不再重复 */}
+              {names.slice(2).map((name) => (
+                <span
+                  key={name}
+                  className="mb-2 mr-2 block h-[22px] max-w-[220px] truncate rounded-[2px] border border-[#15395b] bg-[#111d2c] px-[7px] text-[12px] leading-5 text-[#3c9ae8] last:mb-0"
+                >
+                  {name}
+                </span>
+              ))}
+            </div>
+          }
+        >
+          <span className="inline-flex h-[22px] cursor-default items-center rounded-[2px] border border-[#15395b] bg-[#111d2c] px-[7px] text-[12px] text-[#3c9ae8]">
+            + {names.length - 2} ...
+          </span>
+        </Tip>
+      )}
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* 镜像详情抽屉（镜像仓库 / 镜像构建共用）                              */
+/* ------------------------------------------------------------------ */
+export function ImageDetailDrawer({
+  open,
+  imageName,
+  onOpenChange,
+}: {
+  open: boolean
+  imageName: string
+  onOpenChange: (open: boolean) => void
+}) {
   const queryClient = useQueryClient()
   const confirm = useConfirm()
-  const location = useLocation()
-  const params = useParams()
-  const [tab, setTab] = useState<'repos' | 'builds'>(
-    location.pathname.includes('/build') || location.pathname.includes('/record') ? 'builds' : 'repos',
+  const token = useAuthStore((state) => state.token)
+  const [keyword, setKeyword] = useState('')
+  const [selected, setSelected] = useState<string[]>([])
+
+  useEffect(() => {
+    if (!open) {
+      setKeyword('')
+      setSelected([])
+    }
+  }, [open])
+
+  const tagsQuery = useQuery({
+    queryKey: ['image-tags', imageName],
+    queryFn: () => api.get<TagItem[]>('/v1/image/tags', { name: imageName }),
+    enabled: open && !!imageName,
+    refetchInterval: 30_000,
+  })
+
+  const tags = tagsQuery.data ?? []
+
+  const filtered = useMemo(() => {
+    const text = keyword.trim().toLowerCase()
+    if (!text) return tags
+    return tags.filter((tag) => tag.name.toLowerCase().includes(text))
+  }, [tags, keyword])
+
+  const deleteMutation = useMutation({
+    mutationFn: (tagNames: string[]) =>
+      api.del('/v1/image', undefined, { name: imageName, tag: tagNames.join(',') }),
+    onSuccess: () => {
+      toast.success('镜像版本已删除')
+      setSelected([])
+      queryClient.invalidateQueries({ queryKey: ['image-tags', imageName] })
+      queryClient.invalidateQueries({ queryKey: ['images'] })
+    },
+    onError: (error) => toast.error('删除失败', errorMessage(error)),
+  })
+
+  async function removeTags(tagNames: string[]) {
+    const ok = await confirm({
+      title: tagNames.length > 1 ? `删除 ${tagNames.length} 个镜像版本？` : `删除版本「${tagNames[0]}」？`,
+      description: '删除后使用该版本的服务将无法再次拉取，操作不可恢复。',
+      danger: true,
+      confirmText: '删除',
+    })
+    if (ok) deleteMutation.mutate(tagNames)
+  }
+
+  function download(tag: string) {
+    const url = `${API_BASE}/v1/image/download?name=${encodeURIComponent(imageName)}&tag=${encodeURIComponent(tag)}&token=${encodeURIComponent(token || '')}`
+    window.open(url, '_blank')
+  }
+
+  const columns: Array<Column<TagItem>> = [
+    {
+      key: 'index',
+      header: '序号',
+      width: 80,
+      align: 'center',
+      cell: (_row, index) => <span className="text-[14px] text-ink">{index + 1}</span>,
+    },
+    {
+      key: 'name',
+      header: '版本',
+      width: 220,
+      cell: (row) => <span className="text-[14px] text-ink">{row.name}</span>,
+    },
+    {
+      key: 'workLoad',
+      header: '已创建服务',
+      width: 200,
+      align: 'center',
+      cell: (row) => <span className="text-[14px] text-ink">{row.workLoad ?? 0}</span>,
+    },
+    {
+      key: 'time',
+      header: '构建时间',
+      width: 180,
+      cell: (row) => <span className="whitespace-nowrap text-[14px] text-ink">{formatDateTime(row.push_time)}</span>,
+    },
+    {
+      key: 'actions',
+      header: '操作',
+      width: 150,
+      align: 'center',
+      cell: (row) => (
+        <div className="flex items-center justify-center gap-3 text-[14px]">
+          <button
+            type="button"
+            className="text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+            onClick={() => download(row.name)}
+          >
+            下载
+          </button>
+          <button
+            type="button"
+            className="text-[#ff7b7b] transition-colors hover:text-[#ff9a9a]"
+            onClick={() => removeTags([row.name])}
+          >
+            删除
+          </button>
+        </div>
+      ),
+    },
+  ]
+
+  return (
+    <Drawer
+      open={open}
+      onOpenChange={onOpenChange}
+      title={`镜像名称: ${imageName}`}
+      width={1200}
+    >
+      <div className="mb-2.5 flex flex-wrap items-center gap-2">
+        <Button
+          size="sm"
+          disabled={selected.length === 0}
+          onClick={() => removeTags(selected)}
+        >
+          <Trash2 size={11} /> 删除
+        </Button>
+        <div className="ml-auto flex h-8">
+          <input
+            className="field h-8 rounded-r-none text-[14px]"
+            style={{ width: 280 }}
+            placeholder="请输入版本号搜索"
+            value={keyword}
+            onChange={(event) => setKeyword(event.target.value)}
+          />
+          <span className="flex w-9 items-center justify-center rounded-r-[3px] border border-l-0 border-[#1a7ad1] bg-[#1670c2] text-white">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" />
+            </svg>
+          </span>
+        </div>
+      </div>
+
+      <DataTable
+        columns={columns}
+        rows={filtered}
+        rowKey={(row) => row.name}
+        loading={tagsQuery.isLoading}
+        pageSize={10}
+        selectable
+        selectedKeys={selected}
+        onSelectionChange={setSelected}
+        emptyTitle="暂无数据"
+      />
+    </Drawer>
   )
+}
 
-  useEffect(() => {
-    if (location.pathname.includes('/build') || location.pathname.includes('/record')) setTab('builds')
-  }, [location.pathname])
-  const [projectFilter, setProjectFilter] = useState(() => params.name || 'ALL')
-
-  useEffect(() => {
-    if (params.name) setProjectFilter(params.name)
-  }, [params.name])
-
-  const [projectModal, setProjectModal] = useState(false)
-  const [projectName, setProjectName] = useState('')
-  const [logItem, setLogItem] = useState<ImageLogItem | null>(null)
-  const uploadRef = useRef<HTMLInputElement | null>(null)
+/* ------------------------------------------------------------------ */
+/* 镜像仓库                                                             */
+/* ------------------------------------------------------------------ */
+export default function MirrorPage() {
+  const params = useParams()
+  const navigate = useNavigate()
+  const queryClient = useQueryClient()
+  const confirm = useConfirm()
+  const user = useAuthStore((state) => state.user)
+  const [keyword, setKeyword] = useState('')
+  const [selected, setSelected] = useState<string[]>([])
+  const [uploadOpen, setUploadOpen] = useState(false)
+  const [uploadFiles, setUploadFiles] = useState<File[]>([])
   const [uploading, setUploading] = useState(false)
   const [uploadProgress, setUploadProgress] = useState(0)
-  const [detailImage, setDetailImage] = useState<RepoItem | null>(null)
-  const [detailTag, setDetailTag] = useState('')
+  const [detailName, setDetailName] = useState<string | null>(null)
 
-  async function uploadImages(files: FileList) {
-    const storage = projectFilter === 'ALL' ? 'gaop' : projectFilter
-    const username = useAuthStore.getState().user?.username || 'admin'
-    const token = useAuthStore.getState().token
+  const projectsQuery = useQuery({
+    queryKey: ['image-projects'],
+    queryFn: () => api.get<{ list: ImageProject[]; total: number }>('/v1/image/projectList', { page: 1, size: 999 }),
+  })
+
+  const projects = projectsQuery.data?.list ?? []
+  const group = params.name || projects[0]?.name || 'library'
+
+  useEffect(() => {
+    if (params.name || projects.length === 0) return
+    navigate(`/mirror/group/${projects[0].name}`, { replace: true })
+  }, [params.name, projects, navigate])
+
+  useEffect(() => {
+    setKeyword('')
+    setSelected([])
+  }, [group])
+
+  const imagesQuery = useQuery({
+    queryKey: ['images', group],
+    queryFn: () =>
+      api.get<{ list: RepoItem[]; total: number }>('/v1/image/repositories', {
+        storage: group,
+        page: 1,
+        size: 100,
+        keyword: '',
+      }),
+    refetchInterval: 60_000,
+  })
+
+  const storageQuery = useQuery({
+    queryKey: ['image-storage'],
+    queryFn: () => api.get<{ free?: number; total?: number }>('/v1/service/imageStorage'),
+    refetchInterval: 60_000,
+  })
+
+  const images = imagesQuery.data?.list ?? []
+  const storage = storageQuery.data
+  const used = (storage?.total ?? 0) - (storage?.free ?? 0)
+  const usedGb = Math.round(used / 1024 / 1024 / 1024)
+  const totalGb = Math.round((storage?.total ?? 0) / 1024 / 1024 / 1024)
+  const usedPercent = storage?.total ? (used / storage.total) * 100 : 0
+
+  const filtered = useMemo(() => {
+    const text = keyword.trim().toLowerCase()
+    if (!text) return images
+    return images.filter((image) => image.name.toLowerCase().includes(text))
+  }, [images, keyword])
+
+  const deleteMutation = useMutation({
+    mutationFn: (names: string[]) => Promise.all(names.map((name) => api.del('/v1/image', undefined, { name }))),
+    onSuccess: () => {
+      toast.success('镜像已删除')
+      setSelected([])
+      queryClient.invalidateQueries({ queryKey: ['images', group] })
+    },
+    onError: (error) => toast.error('删除失败', errorMessage(error)),
+  })
+
+  async function removeImages(names: string[]) {
+    if (names.length === 0) return
+    const ok = await confirm({
+      title: names.length > 1 ? `删除 ${names.length} 个镜像？` : `删除镜像「${names[0]}」？`,
+      description: '删除后使用该镜像的服务将无法再次拉取，操作不可恢复。',
+      danger: true,
+      confirmText: '删除',
+    })
+    if (ok) deleteMutation.mutate(names)
+  }
+
+  async function upload() {
+    if (uploadFiles.length === 0) return
+    const username = user?.username || 'admin'
     setUploading(true)
     let failed = 0
-    for (const file of Array.from(files)) {
+    for (const file of uploadFiles) {
       const formData = new FormData()
       formData.append('file', file)
       try {
+        const token = useAuthStore.getState().token
         const response = await fetch(
-          `${API_BASE}/v1/image/upload?storage=${encodeURIComponent(storage)}&username=${encodeURIComponent(username)}&type=1`,
+          `${API_BASE}/v1/image/upload?storage=${encodeURIComponent(group)}&username=${encodeURIComponent(username)}&type=1`,
           {
             method: 'POST',
             credentials: 'include',
@@ -83,562 +359,219 @@ export default function MirrorPage() {
         if (!response.ok || (payload && typeof payload === 'object' && 'code' in payload && Number(payload.code) !== 0)) {
           failed += 1
         }
-        setUploadProgress((value) => Math.min(100, value + Math.round(100 / files.length)))
       } catch {
         failed += 1
       }
+      setUploadProgress((value) => Math.min(100, value + Math.round(100 / uploadFiles.length)))
     }
     setUploading(false)
     setUploadProgress(0)
     if (failed > 0) toast.error('部分镜像上传失败', `${failed} 个文件未导入`)
-    else toast.success('镜像包上传完成', `已提交 ${files.length} 个文件，构建记录将随后更新`)
-    queryClient.invalidateQueries({ queryKey: ['images'] })
-    queryClient.invalidateQueries({ queryKey: ['image-builds'] })
+    else toast.success('镜像包上传完成', `已提交 ${uploadFiles.length} 个文件`)
+    setUploadOpen(false)
+    setUploadFiles([])
+    queryClient.invalidateQueries({ queryKey: ['images', group] })
   }
 
-  const projectsQuery = useQuery({
-    queryKey: ['image-projects'],
-    queryFn: () => api.get<{ list: ImageProject[]; total: number }>('/v1/image/projectList', { page: 1, size: 100 }),
-  })
-  const imagesQuery = useQuery({
-    queryKey: ['images'],
-    queryFn: () => api.get<{ list: RepoItem[]; total: number }>('/v1/image/imageList', { page: 1, size: 200 }),
-    refetchInterval: 60_000,
-  })
-  const buildsQuery = useQuery({
-    queryKey: ['image-builds'],
-    queryFn: () => api.get<{ list: ImageLogItem[]; total: number }>('/v1/image/imageLog', { page: 1, size: 200 }),
-    refetchInterval: 60_000,
-  })
-  const detailTagsQuery = useQuery({
-    queryKey: ['image-tags', detailImage?.name],
-    queryFn: () =>
-      api.get<Array<{ name: string; push_time?: string; pull_time?: string }>>('/v1/image/tags', {
-        name: detailImage?.name,
-      }),
-    enabled: !!detailImage,
-  })
-  const detailEnvQuery = useQuery({
-    queryKey: ['image-env', detailImage?.name, detailTag],
-    queryFn: () =>
-      api.get<Array<{ name: string; value: string }>>('/v1/image/image_env', {
-        name: detailImage?.name,
-        tag: detailTag,
-      }),
-    enabled: !!detailImage && !!detailTag,
-  })
-  const detailPortsQuery = useQuery({
-    queryKey: ['image-ports', detailImage?.name, detailTag],
-    queryFn: () =>
-      api.get<{ list?: Array<{ port: number; protocol: string }> }>('/v1/image/expose', {
-        name: detailImage?.name,
-        tag: detailTag,
-      }),
-    enabled: !!detailImage && !!detailTag,
-  })
-
-  useEffect(() => {
-    if (!detailImage) return
-    const tags = detailTagsQuery.data ?? []
-    if (detailTag && tags.some((tag) => tag.name === detailTag)) return
-    if (tags.length > 0) setDetailTag(tags[0].name)
-    else if (detailImage.lastVersion) setDetailTag(detailImage.lastVersion)
-  }, [detailImage, detailTagsQuery.data, detailTag])
-
-  const projects = projectsQuery.data?.list ?? []
-  const images = imagesQuery.data?.list ?? []
-  const builds = buildsQuery.data?.list ?? []
-
-  const filteredImages = useMemo(() => {
-    if (projectFilter === 'ALL') return images
-    return images.filter((image) => image.name.startsWith(`${projectFilter}/`))
-  }, [images, projectFilter])
-
-  const createProject = useMutation({
-    mutationFn: () => api.post('/v1/image/project', undefined, { name: projectName.trim() }),
-    onSuccess: () => {
-      toast.success('仓库组已创建')
-      setProjectModal(false)
-      setProjectName('')
-      queryClient.invalidateQueries({ queryKey: ['image-projects'] })
-    },
-    onError: (error) => toast.error('创建失败', errorMessage(error)),
-  })
-
-  const deleteProject = useMutation({
-    mutationFn: (projectId: number) => api.del('/v1/image/project', undefined, { projectId }),
-    onSuccess: () => {
-      toast.success('仓库组已删除')
-      queryClient.invalidateQueries({ queryKey: ['image-projects'] })
-    },
-    onError: (error) => toast.error('删除失败', errorMessage(error)),
-  })
-
-  const deleteImage = useMutation({
-    mutationFn: (image: RepoItem) =>
-      api.del('/v1/image', undefined, { name: image.name, tag: image.lastVersion || '' }),
-    onSuccess: () => {
-      toast.success('镜像标签已删除')
-      queryClient.invalidateQueries({ queryKey: ['images'] })
-    },
-    onError: (error) => toast.error('删除失败', errorMessage(error)),
-  })
-
-  async function removeProject(project: ImageProject) {
-    const ok = await confirm({
-      title: `删除仓库组「${project.name}」？`,
-      description: '删除前请确认组内镜像已迁移或不再使用。该操作不可恢复。',
-      danger: true,
-      confirmText: '删除仓库组',
-    })
-    if (ok) deleteProject.mutate(project.project_id)
+  function pickFiles(files: FileList | null) {
+    if (!files) return
+    setUploadFiles(Array.from(files))
   }
 
-  async function removeImage(image: RepoItem) {
-    const ok = await confirm({
-      title: `删除镜像 ${image.name}:${image.lastVersion || 'latest'}？`,
-      description: '将删除该镜像的当前标签，使用该镜像的服务将无法再次拉取。',
-      danger: true,
-      confirmText: '删除标签',
-    })
-    if (ok) deleteImage.mutate(image)
-  }
-
-  const buildColumns: Array<Column<ImageLogItem>> = [
+  const columns: Array<Column<RepoItem>> = [
+    {
+      key: 'index',
+      header: '序号',
+      width: 70,
+      align: 'center',
+      fixed: 'left',
+      cell: (_row, index) => <span className="text-[14px] text-ink">{index + 1}</span>,
+    },
     {
       key: 'name',
-      header: '镜像 / IMAGE',
+      header: '镜像名称',
+      width: 220,
+      fixed: 'left',
       cell: (row) => (
-        <div>
-          <div className="font-mono text-[12px] text-ink">{row.name}</div>
-          <div className="mono mt-0.5 text-[12px] tracking-wider text-mute">{row.fileName}</div>
-        </div>
+        <button
+          type="button"
+          className="text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+          onClick={() => setDetailName(row.name)}
+        >
+          {row.name.split('/').pop()}
+        </button>
       ),
     },
     {
-      key: 'version',
-      header: '版本',
-      cell: (row) => <Badge>{row.version}</Badge>,
+      key: 'services',
+      header: '所属服务',
+      width: 200,
+      cell: (row) => <ServiceTagList names={serviceTags(row)} />,
     },
     {
-      key: 'status',
-      header: '状态',
-      cell: (row) => (
-        <Badge tone={row.status === 1 ? 'ok' : row.status === 0 ? 'bad' : 'warn'}>
-          {row.status === 1 ? 'SUCCESS' : row.status === 0 ? 'FAILED' : 'PROCESSING'}
-        </Badge>
-      ),
+      key: 'tags',
+      header: '版本数量',
+      width: 100,
+      align: 'center',
+      cell: (row) => <span className="text-[14px] text-ink">{row.tags_count ?? 0}</span>,
+    },
+    {
+      key: 'last',
+      header: '最新版本',
+      width: 150,
+      cell: (row) => <span className="text-[14px] text-ink">{row.lastVersion || '--'}</span>,
     },
     {
       key: 'user',
-      header: '操作人',
-      cell: (row) => <span className="mono text-[12px] text-ink-3">{row.username || '—'}</span>,
+      header: '上传用户',
+      width: 120,
+      align: 'center',
+      cell: (row) => <span className="text-[14px] text-ink">{row.lastUserName || '--'}</span>,
     },
     {
-      key: 'time',
-      header: '完成时间',
-      sortValue: (row) => row.updatedAt ?? 0,
-      cell: (row) => <span className="mono text-[12px] text-ink-3">{relativeTime(row.updatedAt ?? row.createdAt)}</span>,
+      key: 'updated',
+      header: '更新时间',
+      width: 180,
+      cell: (row) => (
+        <span className="whitespace-nowrap text-[14px] text-ink">{formatDateTime(row.update_time)}</span>
+      ),
+    },
+    {
+      key: 'desc',
+      header: '描述',
+      width: 200,
+      cell: (row) => <span className="block max-w-[260px] truncate text-[14px] text-ink">{row.description || ''}</span>,
     },
     {
       key: 'actions',
-      header: '',
-      align: 'right',
+      header: '操作',
+      width: 120,
+      align: 'center',
+      fixed: 'right',
       cell: (row) => (
-        <ActionMenu
-          items={[
-            { label: '查看构建日志', onSelect: () => setLogItem(row), icon: <FileCode2 size={12} /> },
-            {
-              label: '复制镜像地址',
-              icon: <Copy size={12} />,
-              onSelect: async () => {
-                await navigator.clipboard.writeText(`${registryHost}/${row.name}:${row.version}`)
-                toast.success('镜像地址已复制')
-              },
-            },
-          ]}
-        />
+        <button
+          type="button"
+          className="text-[14px] text-[#ff7b7b] transition-colors hover:text-[#ff9a9a]"
+          onClick={() => removeImages([row.name])}
+        >
+          删除
+        </button>
       ),
     },
   ]
 
   return (
     <div>
-      <PageHeader
-        index="03 / 01"
-        en="REGISTRY · IMAGE REPOSITORY"
-        title="镜像仓库"
-        description="统一管理 Harbor 镜像仓库组、镜像标签与构建记录。镜像由 CI/CD 流水线推送，可在服务编排中直接引用。"
-        meta={
-          <>
-            <span className="flex items-center gap-1.5">
-              <StatusDot tone="ok" />
-              <span className="mono text-[12px] tracking-widest text-ink-3">REGISTRY ONLINE · {registryHost}</span>
-            </span>
-            <span className="mono text-[12px] tracking-widest text-mute">
-              {projects.length} PROJECTS · {images.length} IMAGES
-            </span>
-          </>
-        }
-        actions={
-          <>
-            <Button size="sm" loading={imagesQuery.isFetching} onClick={() => {
-              imagesQuery.refetch()
-              buildsQuery.refetch()
-            }}>
-              <RefreshCw size={11} /> 刷新
-            </Button>
-            <Button size="sm" variant="signal" onClick={() => setProjectModal(true)}>
-              <FolderPlus size={11} /> 新建仓库组
-            </Button>
-            <input
-              ref={uploadRef}
-              type="file"
-              accept=".tar.gz,.tar,.gz"
-              multiple
-              className="hidden"
-              onChange={(event) => {
-                if (event.target.files?.length) uploadImages(event.target.files)
-                event.target.value = ''
-              }}
-            />
-            <Button size="sm" loading={uploading} onClick={() => uploadRef.current?.click()}>
-              <Upload size={11} /> {uploading ? `上传中 ${uploadProgress}%` : '上传镜像包'}
-            </Button>
-          </>
-        }
-      />
-
-      <section className="panel mb-4 grid grid-cols-2 divide-line md:grid-cols-4 md:divide-x">
-        {[
-          ['仓库组', projects.length, 'PROJECTS'],
-          ['镜像总数', images.length, 'REPOSITORIES'],
-          ['构建记录', builds.length, 'BUILD JOBS'],
-          [
-            '最近构建',
-            builds[0] ? relativeTime(builds[0].updatedAt ?? builds[0].createdAt) : '—',
-            builds[0]?.name?.toUpperCase() || 'NO BUILD',
-          ],
-        ].map(([label, value, hint]) => (
-          <div key={label} className="px-4 py-3.5">
-            <div className="label">{label}</div>
-            <div className="num mt-1.5 truncate text-[28px] leading-none text-ink">{value}</div>
-            <div className="mono mt-2 truncate text-[12px] tracking-[0.14em] text-mute">{hint}</div>
-          </div>
-        ))}
-      </section>
-
-      <div className="mb-4">
-        <TabStrip
-          value={tab}
-          onChange={setTab}
-          tabs={[
-            { value: 'repos', label: '镜像仓库', count: images.length },
-            { value: 'builds', label: '构建记录', count: builds.length },
-          ]}
-        />
-      </div>
-
-      {tab === 'repos' ? (
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-[220px_1fr]">
-          <Panel kicker="PROJECTS" title="仓库组" bodyClassName="p-0">
-            <button
-              onClick={() => setProjectFilter('ALL')}
-              className={`flex w-full items-center justify-between border-b border-line px-3.5 py-2.5 text-left transition-colors ${
-                projectFilter === 'ALL' ? 'bg-signal text-white' : 'hover:bg-paper-2'
-              }`}
-            >
-              <span className="text-[12px]">全部镜像</span>
-              <span className="mono text-[12px] opacity-70">{images.length}</span>
-            </button>
-            {projects.map((project) => (
-              <div
-                key={project.project_id}
-                className={`flex items-center gap-1 border-b border-line/70 pr-2 transition-colors ${
-                  projectFilter === project.name ? 'bg-signal text-white' : 'hover:bg-paper-2'
-                }`}
-              >
-                <button
-                  onClick={() => setProjectFilter(project.name)}
-                  className="flex flex-1 items-center justify-between px-3.5 py-2.5 text-left"
-                >
-                  <span className="truncate text-[12px]">{project.name}</span>
-                  <span className="mono text-[12px] opacity-70">
-                    {images.filter((image) => image.name.startsWith(`${project.name}/`)).length}
-                  </span>
-                </button>
-                <button
-                  onClick={() => removeProject(project)}
-                  className="flex h-6 w-6 flex-none items-center justify-center text-mute transition-colors hover:text-signal"
-                  aria-label="删除仓库组"
-                >
-                  <Trash2 size={11} />
-                </button>
-              </div>
-            ))}
-            <div className="px-3 py-2">
-              <button
-                onClick={() => setProjectModal(true)}
-                className="mono flex w-full items-center justify-center gap-1 rounded-md border border-dashed border-line-strong py-2 text-[12px] tracking-widest text-mute transition-colors hover:border-signal hover:text-signal"
-              >
-                <FolderPlus size={10} /> NEW PROJECT
-              </button>
-            </div>
-          </Panel>
-
-          <Panel kicker="IMAGES" title="镜像清单" bodyClassName="p-0">
-            <div className="divide-y divide-line/70">
-              {filteredImages.map((image) => (
-                <div key={image.id} className="flex flex-col gap-2 px-4 py-3 transition-colors hover:bg-[#16304a] sm:flex-row sm:items-center">
-                  <div className="flex min-w-0 flex-1 items-center gap-3">
-                    <div className="flex h-8 w-8 flex-none items-center justify-center border border-line-strong bg-paper-2">
-                      <Tag size={13} className="text-ink-3" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="truncate font-mono text-[12px] text-ink">{image.name}</div>
-                      <div className="mono mt-0.5 flex flex-wrap items-center gap-2 text-[12px] tracking-wider text-mute">
-                        <span>UPDATED {formatDate(image.update_time)}</span>
-                        {image.relateSoftwareList && image.relateSoftwareList.length > 0 && (
-                          <span className="text-info">
-                            USED BY {image.relateSoftwareList.map((item) => item.serviceName).filter(Boolean).join(', ')}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                  <div className="flex flex-none items-center gap-2">
-                    {image.lastVersion && <Badge tone="info">{image.lastVersion}</Badge>}
-                    <Badge>{image.tags_count ?? 0} TAGS</Badge>
-                    <button
-                      onClick={() => {
-                        setDetailImage(image)
-                        setDetailTag(image.lastVersion || '')
-                      }}
-                      className="flex h-6 w-6 items-center justify-center rounded border border-line-strong text-ink-3 transition-colors hover:border-signal hover:bg-signal hover:text-white"
-                      title="镜像详情"
-                    >
-                      <FileCode2 size={10} />
-                    </button>
-                    <button
-                      onClick={async () => {
-                        await navigator.clipboard.writeText(`${registryHost}/${image.name}:${image.lastVersion || 'latest'}`)
-                        toast.success('镜像地址已复制')
-                      }}
-                      className="flex h-6 w-6 items-center justify-center rounded border border-line-strong text-ink-3 transition-colors hover:border-signal hover:bg-signal hover:text-white"
-                      title="复制镜像地址"
-                    >
-                      <Copy size={10} />
-                    </button>
-                    <button
-                      onClick={() => removeImage(image)}
-                      className="flex h-6 w-6 items-center justify-center rounded border border-line-strong text-ink-3 transition-colors hover:border-signal hover:bg-signal hover:text-white"
-                      title="删除镜像标签"
-                    >
-                      <Trash2 size={10} />
-                    </button>
-                  </div>
-                </div>
-              ))}
-              {filteredImages.length === 0 && (
-                <div className="px-4 py-12 text-center text-[12px] text-mute">该仓库组下暂无镜像</div>
-              )}
-            </div>
-          </Panel>
-        </div>
-      ) : (
-        <Panel bodyClassName="p-0">
-          <DataTable
-            columns={buildColumns}
-            rows={builds}
-            rowKey={(row) => String(row.id)}
-            loading={buildsQuery.isLoading}
-            pageSize={12}
-            emptyTitle="暂无构建记录"
-            emptyDescription="通过 CI/CD 流水线推送镜像后，构建记录会出现在这里。"
+      <PageToolbar
+        search={{
+          value: keyword,
+          onChange: setKeyword,
+          placeholder: '请输入镜像名搜索',
+          width: 280,
+        }}
+      >
+        <Button size="sm" variant="signal" onClick={() => setUploadOpen(true)}>
+          <Upload size={11} /> 上传镜像包
+        </Button>
+        <Button size="sm" disabled={selected.length === 0} onClick={() => removeImages(selected)}>
+          <Trash2 size={11} /> 删除镜像包
+        </Button>
+        <Button size="sm" variant="primary" onClick={() => navigate('/mirror/record')}>
+          上传记录
+        </Button>
+        <span className="ml-1 text-[14px] text-ink-3">
+          存储容量（{usedGb} G / {totalGb} G）
+        </span>
+        <span className="h-[10px] w-[180px] overflow-hidden rounded-[2px] bg-[#0d2033]">
+          <span
+            className="block h-full bg-[#1670c2]"
+            style={{ width: `${Math.min(100, usedPercent)}%` }}
           />
-        </Panel>
-      )}
+        </span>
+        <span className="text-[14px] text-ink">{usedPercent.toFixed(2)}%</span>
+        <span className="ml-2 text-[14px] text-ink">镜像数量：{images.length}</span>
+      </PageToolbar>
 
-      <Drawer
-        open={projectModal}
-        onOpenChange={setProjectModal}
-        kicker="REGISTRY / PROJECT"
-        title="新建镜像仓库组"
-        description="仓库组用于隔离不同业务域的镜像。名称创建后不可修改。"
-        width={430}
+      <Panel bodyClassName="p-0">
+        <DataTable
+          columns={columns}
+          rows={filtered}
+          rowKey={(row) => String(row.id ?? row.name)}
+          loading={imagesQuery.isLoading}
+          pageSize={10}
+          scrollBodyHeight="auto"
+          selectable
+          selectedKeys={selected}
+          onSelectionChange={setSelected}
+          emptyTitle="暂无数据"
+        />
+      </Panel>
+
+      <Modal
+        open={uploadOpen}
+        onOpenChange={(open) => {
+          setUploadOpen(open)
+          if (!open) {
+            setUploadFiles([])
+            setUploadProgress(0)
+          }
+        }}
+        title="上传镜像包"
+        width={520}
         footer={
           <>
-            <Button size="sm" onClick={() => setProjectModal(false)}>
+            <Button size="sm" onClick={() => setUploadOpen(false)}>
               取消
             </Button>
             <Button
               size="sm"
               variant="signal"
-              loading={createProject.isPending}
-              disabled={!projectName.trim()}
-              onClick={() => createProject.mutate()}
+              disabled={uploadFiles.length === 0}
+              loading={uploading}
+              onClick={upload}
             >
-              创建仓库组
+              确定
             </Button>
           </>
         }
       >
-        <Field label="仓库组名称" required hint="仅支持小写字母、数字和短横线，例如：situation-map">
-          <input
-            className="field"
-            value={projectName}
-            onChange={(event) => setProjectName(event.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ''))}
-            placeholder="project-name"
-            autoFocus
-          />
-        </Field>
-      </Drawer>
-
-      <Modal
-        open={!!logItem}
-        onOpenChange={(open) => !open && setLogItem(null)}
-        kicker="BUILD / LOG"
-        title={logItem ? `${logItem.name}:${logItem.version}` : '构建日志'}
-        description={logItem ? `${logItem.fileName} · ${logItem.username || 'system'}` : undefined}
-        width={760}
-        footer={
-          <Button size="sm" onClick={() => setLogItem(null)}>
-            关闭
-          </Button>
-        }
-      >
-        <div className="mb-3 flex items-center gap-2">
-          <Hammer size={12} className="text-mute" />
-          <Badge tone={logItem?.status === 1 ? 'ok' : 'bad'}>
-            {logItem?.status === 1 ? 'BUILD SUCCESS' : 'BUILD FAILED'}
-          </Badge>
-          <span className="mono text-[12px] tracking-widest text-mute">
-            {formatDate(logItem?.updatedAt ?? logItem?.createdAt)}
+        <label
+          onDragOver={(event) => event.preventDefault()}
+          onDrop={(event) => {
+            event.preventDefault()
+            pickFiles(event.dataTransfer.files)
+          }}
+          className="flex min-h-[260px] cursor-pointer flex-col items-center justify-center gap-3 border border-dashed border-line-strong px-4 py-10 text-mute transition-colors hover:border-signal hover:text-signal"
+        >
+          <UploadCloud size={30} strokeWidth={1.3} />
+          <span className="text-[14px]">
+            {uploadFiles.length > 0
+              ? uploadFiles.map((file) => file.name).join('、')
+              : '单击或拖动文件到该区域以上传'}
           </span>
-        </div>
-        <pre className="max-h-[52vh] overflow-auto border border-line bg-deck p-4 font-mono text-[12px] leading-relaxed text-[#b9c0c2]">
-          {logItem?.log || '无日志输出'}
-        </pre>
+          <input
+            type="file"
+            multiple
+            accept=".tar,.tar.gz,.gz"
+            className="hidden"
+            onChange={(event) => {
+              pickFiles(event.target.files)
+              event.target.value = ''
+            }}
+          />
+        </label>
+        {uploading && (
+          <div className="mt-3 h-[6px] w-full bg-paper-2">
+            <div className="h-full bg-signal" style={{ width: `${uploadProgress}%` }} />
+          </div>
+        )}
       </Modal>
 
-      <Drawer
-        open={!!detailImage}
-        onOpenChange={(open) => {
-          if (!open) {
-            setDetailImage(null)
-            setDetailTag('')
-          }
-        }}
-        kicker="REGISTRY / IMAGE DETAIL"
-        title={detailImage?.name || '镜像详情'}
-        description="查看镜像标签、环境变量与声明端口，并复制可直接使用的拉取地址。"
-        width={760}
-        footer={
-          <Button size="sm" onClick={() => setDetailImage(null)}>
-            关闭
-          </Button>
-        }
-      >
-        <div className="space-y-4">
-          <div className="border border-line px-3 py-2.5">
-            <div className="mb-2 flex items-center justify-between">
-              <span className="label">拉取地址</span>
-              <Button
-                size="sm"
-                variant="ghost"
-                onClick={() => {
-                  navigator.clipboard?.writeText(`${registryHost}/${detailImage?.name}:${detailTag || 'latest'}`)
-                  toast.success('拉取地址已复制')
-                }}
-              >
-                <Copy size={10} /> 复制
-              </Button>
-            </div>
-            <div className="mono break-all text-[12px] text-ink-3">
-              {registryHost}/{detailImage?.name}:{detailTag || 'latest'}
-            </div>
-          </div>
-
-          <div>
-            <div className="label mb-1.5">
-              标签 / TAGS
-              {detailTagsQuery.isLoading && <span className="ml-2 text-mute">加载中…</span>}
-            </div>
-            <div className="flex flex-wrap gap-1.5">
-              {(detailTagsQuery.data ?? []).map((tag) => (
-                <button
-                  key={tag.name}
-                  onClick={() => setDetailTag(tag.name)}
-                  className={`mono border px-2 py-1 text-[12px] tracking-wider transition-colors ${
-                    detailTag === tag.name
-                      ? 'border-signal bg-signal text-white'
-                      : 'border-line-strong text-ink-3 hover:border-signal hover:text-signal'
-                  }`}
-                >
-                  {tag.name}
-                </button>
-              ))}
-              {(detailTagsQuery.data ?? []).length === 0 && !detailTagsQuery.isLoading && (
-                <span className="text-[12px] text-mute">暂无标签信息</span>
-              )}
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div className="border border-line">
-              <div className="border-b border-line bg-paper-2/50 px-3 py-1.5">
-                <span className="label">环境变量 / ENV</span>
-              </div>
-              <div className="max-h-[180px] overflow-y-auto">
-                {(detailEnvQuery.data ?? []).map((env) => (
-                  <div key={env.name} className="grid grid-cols-[1fr_1fr] gap-2 border-b border-line/50 px-3 py-1.5 last:border-b-0">
-                    <span className="mono truncate text-[12px] text-ink">{env.name}</span>
-                    <span className="mono truncate text-[12px] text-mute">{env.value || '—'}</span>
-                  </div>
-                ))}
-                {(detailEnvQuery.data ?? []).length === 0 && (
-                  <div className="px-3 py-6 text-center text-[12px] text-mute">
-                    {detailEnvQuery.isLoading ? '正在读取…' : '未声明环境变量'}
-                  </div>
-                )}
-              </div>
-            </div>
-
-            <div className="border border-line">
-              <div className="border-b border-line bg-paper-2/50 px-3 py-1.5">
-                <span className="label">声明端口 / EXPOSE</span>
-              </div>
-              <div className="max-h-[180px] overflow-y-auto">
-                {(detailPortsQuery.data?.list ?? []).map((port) => (
-                  <div key={`${port.port}-${port.protocol}`} className="flex items-center justify-between border-b border-line/50 px-3 py-1.5 last:border-b-0">
-                    <span className="mono text-[12px] text-ink">{port.port}</span>
-                    <Badge>{port.protocol || 'TCP'}</Badge>
-                  </div>
-                ))}
-                {(detailPortsQuery.data?.list ?? []).length === 0 && (
-                  <div className="px-3 py-6 text-center text-[12px] text-mute">
-                    {detailPortsQuery.isLoading ? '正在读取…' : '未声明端口'}
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-
-          <div className="border border-line px-3 py-2">
-            <div className="label mb-1">关联服务</div>
-            <div className="flex flex-wrap gap-1.5">
-              {(detailImage?.relateSoftwareList ?? []).map((item, index) => (
-                <Badge key={`${item.serviceName}-${index}`} tone="info">
-                  {item.serviceName || item.serviceKey || '—'}
-                </Badge>
-              ))}
-              {(detailImage?.relateSoftwareList ?? []).length === 0 && (
-                <span className="text-[12px] text-mute">暂无服务引用该镜像</span>
-              )}
-            </div>
-          </div>
-        </div>
-      </Drawer>
+      <ImageDetailDrawer
+        open={!!detailName}
+        imageName={detailName || ''}
+        onOpenChange={(open) => !open && setDetailName(null)}
+      />
     </div>
   )
 }

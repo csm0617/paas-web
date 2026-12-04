@@ -254,7 +254,7 @@ export function PodTerminal({
         <span className="inline-flex items-center gap-1.5">
           <StatusDot tone={stateTone[status]} pulse={status === 'live'} />
           {stateText[status]}
-          {error && <span className="text-[#e08b8b]">· {error}</span>}
+          {error && <span className="text-danger">· {error}</span>}
         </span>
         {(status === 'error' || status === 'closed') && (
           <Button size="sm" variant="ghost" onClick={reconnect}>
@@ -264,7 +264,7 @@ export function PodTerminal({
       </div>
       <div
         ref={hostRef}
-        className="h-[calc(70vh)] w-full overflow-hidden border border-line bg-[#071722] p-1.5"
+        className="h-[calc(70vh)] w-full overflow-hidden border border-line bg-paper p-1.5"
       />
     </div>
   )

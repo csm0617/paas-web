@@ -1,0 +1,2078 @@
+{
+  "generatedAt": "2026-11-23T14:53:42.301Z",
+  "source": "docs/vendor/audit/global-overview/details/local-metrics.json",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "tolerance": {
+    "sizePx": 2,
+    "color": "hex/rgba 完全一致"
+  },
+  "summary": {
+    "total": 215,
+    "fix": 86,
+    "accept": 129,
+    "byPage": {
+      "system-overview": {
+        "total": 98,
+        "fix": 42,
+        "accept": 56
+      },
+      "host-service": {
+        "total": 77,
+        "fix": 28,
+        "accept": 49
+      },
+      "cockpit": {
+        "total": 40,
+        "fix": 16,
+        "accept": 24
+      }
+    },
+    "dialogCount": 11,
+    "dialogFixCount": 30
+  },
+  "items": [
+    {
+      "page": "system-overview",
+      "element": "主内容区 padding-top",
+      "expected": 16,
+      "actual": 12,
+      "delta": -4,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "主内容区 padding-right",
+      "expected": 24,
+      "actual": 12,
+      "delta": -12,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "主内容区 padding-bottom",
+      "expected": 16,
+      "actual": 12,
+      "delta": -4,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "主内容区 padding-left",
+      "expected": 24,
+      "actual": 12,
+      "delta": -12,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "表头 th 高度",
+      "expected": 30,
+      "actual": 30,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "表头 th 背景色",
+      "expected": "rgb(29, 51, 93)",
+      "actual": "rgb(20, 41, 62)",
+      "delta": null,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "表头 th 文字色",
+      "expected": "rgba(255, 255, 255, 0.85)",
+      "actual": "rgb(157, 180, 202)",
+      "delta": null,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "表头 th 字号",
+      "expected": 14,
+      "actual": 14,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "表头 th 字重",
+      "expected": 600,
+      "actual": 600,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "表格横向滚动条高度",
+      "expected": 8,
+      "actual": 0,
+      "delta": null,
+      "verdict": "accept",
+      "note": "macOS 覆盖式滚动条，offsetHeight 与 clientHeight 相等，无法测得滚动条高度"
+    },
+    {
+      "page": "system-overview",
+      "element": "面板标题栏高度 / 内边距",
+      "expected": "厂商未提供基线",
+      "actual": "height 42px / padding 10px 14px",
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商页面 JSON 与 metrics 未给出面板标题栏基线，仅记录本地值"
+    },
+    {
+      "page": "system-overview",
+      "element": "工具栏按钮「添加主机节点」高度",
+      "expected": 32,
+      "actual": 32,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "工具栏按钮「添加主机节点」字号",
+      "expected": 14,
+      "actual": 14,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "工具栏按钮「添加主机节点」字重",
+      "expected": 400,
+      "actual": 400,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "工具栏按钮「添加主机节点」背景",
+      "expected": "rgb(23, 125, 220)",
+      "actual": "rgb(22, 112, 194)",
+      "delta": null,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "工具栏按钮「添加主机节点」文字",
+      "expected": "rgb(255, 255, 255)",
+      "actual": "rgb(255, 255, 255)",
+      "delta": null,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "工具栏按钮「终端登录」高度",
+      "expected": 32,
+      "actual": 32,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "工具栏按钮「终端登录」字号",
+      "expected": 14,
+      "actual": 14,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "工具栏按钮「终端登录」字重",
+      "expected": 400,
+      "actual": 400,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "工具栏按钮「终端登录」背景",
+      "expected": "rgb(23, 125, 220)",
+      "actual": "rgb(22, 112, 194)",
+      "delta": null,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "工具栏按钮「终端登录」文字",
+      "expected": "rgb(255, 255, 255)",
+      "actual": "rgb(255, 255, 255)",
+      "delta": null,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "工具栏按钮「均衡」高度",
+      "expected": 32,
+      "actual": 32,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "工具栏按钮「均衡」字号",
+      "expected": 14,
+      "actual": 14,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "工具栏按钮「均衡」字重",
+      "expected": 400,
+      "actual": 400,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "工具栏按钮「均衡」背景",
+      "expected": "rgb(23, 125, 220)",
+      "actual": "rgb(22, 112, 194)",
+      "delta": null,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "工具栏按钮「均衡」文字",
+      "expected": "rgb(255, 255, 255)",
+      "actual": "rgb(255, 255, 255)",
+      "delta": null,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "工具栏按钮「节点重启」高度",
+      "expected": 32,
+      "actual": 32,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "工具栏按钮「节点重启」字号",
+      "expected": 14,
+      "actual": 14,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "工具栏按钮「节点重启」字重",
+      "expected": 400,
+      "actual": 400,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "工具栏按钮「节点重启」禁用背景",
+      "expected": "rgba(255, 255, 255, 0.08)",
+      "actual": "rgb(18, 36, 52)",
+      "delta": null,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "工具栏按钮「节点重启」禁用文字",
+      "expected": "rgba(255, 255, 255, 0.3)",
+      "actual": "rgb(79, 106, 130)",
+      "delta": null,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "工具栏按钮「节点告警设置」高度",
+      "expected": 32,
+      "actual": 32,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "工具栏按钮「节点告警设置」字号",
+      "expected": 14,
+      "actual": 14,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "工具栏按钮「节点告警设置」字重",
+      "expected": 400,
+      "actual": 400,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "工具栏按钮「节点告警设置」背景",
+      "expected": "rgb(23, 125, 220)",
+      "actual": "rgb(22, 112, 194)",
+      "delta": null,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "工具栏按钮「节点告警设置」文字",
+      "expected": "rgb(255, 255, 255)",
+      "actual": "rgb(255, 255, 255)",
+      "delta": null,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "工具栏按钮间距 添加主机节点 → 终端登录",
+      "expected": 15,
+      "actual": 8,
+      "delta": -7,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "工具栏按钮间距 终端登录 → 均衡",
+      "expected": 15,
+      "actual": 8,
+      "delta": -7,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "工具栏按钮间距 均衡 → 节点重启",
+      "expected": 15,
+      "actual": 8,
+      "delta": -7,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "工具栏按钮间距 节点重启 → 节点告警设置",
+      "expected": 15,
+      "actual": 8,
+      "delta": -7,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "行内操作「监控」宽度",
+      "expected": 60,
+      "actual": 28,
+      "delta": -32,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "行内操作「监控」高度",
+      "expected": 32,
+      "actual": 22,
+      "delta": -10,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "行内操作「监控」背景",
+      "expected": "rgba(0, 0, 0, 0)",
+      "actual": "rgba(0, 0, 0, 0)",
+      "delta": null,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "行内操作「监控」文字色",
+      "expected": "rgb(23, 125, 220)",
+      "actual": "rgb(74, 163, 240)",
+      "delta": null,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "行内操作「更多」宽度",
+      "expected": 60,
+      "actual": 28,
+      "delta": -32,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "行内操作「更多」高度",
+      "expected": 32,
+      "actual": 22,
+      "delta": -10,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "行内操作「更多」背景",
+      "expected": "rgba(0, 0, 0, 0)",
+      "actual": "rgba(0, 0, 0, 0)",
+      "delta": null,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "行内操作「更多」文字色",
+      "expected": "rgb(23, 125, 220)",
+      "actual": "rgb(74, 163, 240)",
+      "delta": null,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "操作列固定宽度",
+      "expected": 160,
+      "actual": 160,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "操作列 fixed 方式",
+      "expected": "sticky",
+      "actual": "sticky",
+      "delta": null,
+      "verdict": "accept",
+      "note": "position=sticky，right:0 生效（sticky right）"
+    },
+    {
+      "page": "system-overview",
+      "element": "数据行高度",
+      "expected": 126,
+      "actual": 126,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "状态卡片单项高度",
+      "expected": 37,
+      "actual": 38,
+      "delta": 1,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "主内容区 padding-top",
+      "expected": 16,
+      "actual": 12,
+      "delta": -4,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "主内容区 padding-right",
+      "expected": 24,
+      "actual": 12,
+      "delta": -12,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "主内容区 padding-bottom",
+      "expected": 16,
+      "actual": 12,
+      "delta": -4,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "主内容区 padding-left",
+      "expected": 24,
+      "actual": 12,
+      "delta": -12,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "表头 th 高度",
+      "expected": 30,
+      "actual": 30,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "表头 th 背景色",
+      "expected": "rgb(29, 51, 93)",
+      "actual": "rgb(20, 41, 62)",
+      "delta": null,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "表头 th 文字色",
+      "expected": "rgba(255, 255, 255, 0.85)",
+      "actual": "rgb(157, 180, 202)",
+      "delta": null,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "表头 th 字号",
+      "expected": 14,
+      "actual": 14,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "表头 th 字重",
+      "expected": 600,
+      "actual": 600,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "表格横向滚动条高度",
+      "expected": 8,
+      "actual": 0,
+      "delta": null,
+      "verdict": "accept",
+      "note": "macOS 覆盖式滚动条，offsetHeight 与 clientHeight 相等，无法测得滚动条高度"
+    },
+    {
+      "page": "host-service",
+      "element": "工具栏按钮「告警设置」高度",
+      "expected": 32,
+      "actual": 32,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "工具栏按钮「告警设置」字号",
+      "expected": 14,
+      "actual": 14,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "工具栏按钮「告警设置」字重",
+      "expected": 400,
+      "actual": 400,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "工具栏按钮「告警设置」背景",
+      "expected": "rgb(23, 125, 220)",
+      "actual": "rgb(22, 112, 194)",
+      "delta": null,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "工具栏按钮「告警设置」文字",
+      "expected": "rgb(255, 255, 255)",
+      "actual": "rgb(255, 255, 255)",
+      "delta": null,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "工具栏按钮「刷新」高度",
+      "expected": 32,
+      "actual": 32,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "工具栏按钮「刷新」字号",
+      "expected": 14,
+      "actual": 14,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "工具栏按钮「刷新」字重",
+      "expected": 400,
+      "actual": 400,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "工具栏按钮「刷新」背景",
+      "expected": "rgb(23, 125, 220)",
+      "actual": "rgb(22, 112, 194)",
+      "delta": null,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "工具栏按钮「刷新」文字",
+      "expected": "rgb(255, 255, 255)",
+      "actual": "rgb(255, 255, 255)",
+      "delta": null,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "工具栏按钮间距 告警设置 → 刷新",
+      "expected": 15,
+      "actual": 8,
+      "delta": -7,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "行内操作「配置」宽度",
+      "expected": 35,
+      "actual": 28,
+      "delta": -7,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "行内操作「配置」高度",
+      "expected": 32,
+      "actual": 22,
+      "delta": -10,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "行内操作「配置」背景",
+      "expected": "rgba(0, 0, 0, 0)",
+      "actual": "rgba(0, 0, 0, 0)",
+      "delta": null,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "行内操作「配置」文字色",
+      "expected": "rgb(23, 125, 220)",
+      "actual": "rgb(74, 163, 240)",
+      "delta": null,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "行内操作「停止」宽度",
+      "expected": 35,
+      "actual": 28,
+      "delta": -7,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "行内操作「停止」高度",
+      "expected": 32,
+      "actual": 22,
+      "delta": -10,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "行内操作「停止」背景",
+      "expected": "rgba(0, 0, 0, 0)",
+      "actual": "rgba(0, 0, 0, 0)",
+      "delta": null,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "行内操作「停止」文字色",
+      "expected": "rgb(166, 29, 36)",
+      "actual": "rgb(166, 29, 36)",
+      "delta": null,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "行内操作「更多」宽度",
+      "expected": 35,
+      "actual": 28,
+      "delta": -7,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "行内操作「更多」高度",
+      "expected": 32,
+      "actual": 22,
+      "delta": -10,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "行内操作「更多」背景",
+      "expected": "rgba(0, 0, 0, 0)",
+      "actual": "rgba(0, 0, 0, 0)",
+      "delta": null,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "行内操作「更多」文字色",
+      "expected": "rgb(23, 125, 220)",
+      "actual": "rgb(74, 163, 240)",
+      "delta": null,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "操作列固定宽度",
+      "expected": 180,
+      "actual": 180,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "操作列 fixed 方式",
+      "expected": "sticky",
+      "actual": "sticky",
+      "delta": null,
+      "verdict": "accept",
+      "note": "position=sticky，right:0 生效（sticky right）"
+    },
+    {
+      "page": "host-service",
+      "element": "数据行高度",
+      "expected": 95.8,
+      "actual": 99,
+      "delta": 3.2,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "cockpit",
+      "element": "主内容区 padding-top",
+      "expected": 16,
+      "actual": 12,
+      "delta": -4,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "cockpit",
+      "element": "主内容区 padding-right",
+      "expected": 24,
+      "actual": 12,
+      "delta": -12,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "cockpit",
+      "element": "主内容区 padding-bottom",
+      "expected": 16,
+      "actual": 12,
+      "delta": -4,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "cockpit",
+      "element": "主内容区 padding-left",
+      "expected": 24,
+      "actual": 12,
+      "delta": -12,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "cockpit",
+      "element": "表头 th 高度",
+      "expected": 30,
+      "actual": 30,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "cockpit",
+      "element": "表头 th 背景色",
+      "expected": "rgb(29, 51, 93)",
+      "actual": "rgb(20, 41, 62)",
+      "delta": null,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "cockpit",
+      "element": "表头 th 文字色",
+      "expected": "rgba(255, 255, 255, 0.85)",
+      "actual": "rgb(157, 180, 202)",
+      "delta": null,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "cockpit",
+      "element": "表头 th 字号",
+      "expected": 14,
+      "actual": 14,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "cockpit",
+      "element": "表头 th 字重",
+      "expected": 600,
+      "actual": 600,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "cockpit",
+      "element": "表格横向滚动条高度",
+      "expected": 8,
+      "actual": 0,
+      "delta": null,
+      "verdict": "accept",
+      "note": "macOS 覆盖式滚动条，offsetHeight 与 clientHeight 相等，无法测得滚动条高度"
+    },
+    {
+      "page": "cockpit",
+      "element": "面板标题栏高度 / 内边距",
+      "expected": "厂商未提供基线",
+      "actual": "height 42px / padding 10px 14px",
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商页面 JSON 与 metrics 未给出面板标题栏基线，仅记录本地值"
+    },
+    {
+      "page": "cockpit",
+      "element": "告警表列「对象」宽度",
+      "expected": 303.5,
+      "actual": 303.5,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "cockpit",
+      "element": "告警表列「策略」宽度",
+      "expected": 303.5,
+      "actual": 303.5,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "cockpit",
+      "element": "告警表列「内容」宽度",
+      "expected": 303.5,
+      "actual": 303.5,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "cockpit",
+      "element": "告警表列「时间」宽度",
+      "expected": 303.5,
+      "actual": 303.5,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "cockpit",
+      "element": "告警表表头高度",
+      "expected": 30,
+      "actual": 30,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "cockpit",
+      "element": "告警表空态行高",
+      "expected": 155,
+      "actual": 155,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "cockpit",
+      "element": "底部四组面板标题",
+      "expected": [
+        "集群节点状态",
+        "镜像仓库服务",
+        "集群系统服务",
+        "容器健康率"
+      ],
+      "actual": [
+        "集群节点状态",
+        "镜像仓库服务",
+        "集群系统服务",
+        "容器健康率"
+      ],
+      "delta": null,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "cockpit",
+      "element": "底部四组面板行间距",
+      "expected": "厂商未提供基线",
+      "actual": 16,
+      "delta": null,
+      "verdict": "accept",
+      "note": "已记录两行面板间距，厂商 metrics 仅给出 canvas 坐标，未定义间距基线"
+    },
+    {
+      "page": "cockpit",
+      "element": "canvas 面板标题与顺序",
+      "expected": [
+        "请求 CPU 最多服务",
+        "Pod CPU 使用率排行",
+        "请求内存最多服务",
+        "Pod 内存使用率排行",
+        "CPU",
+        "内存",
+        "网络",
+        "应用",
+        "服务",
+        "容器"
+      ],
+      "actual": [
+        "请求 CPU 最多服务",
+        "Pod CPU 使用率排行",
+        "请求内存最多服务",
+        "Pod 内存使用率排行",
+        "CPU",
+        "内存",
+        "网络",
+        "应用",
+        "服务",
+        "容器"
+      ],
+      "delta": null,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "cockpit",
+      "element": "canvas「请求 CPU 最多服务」宽度",
+      "expected": 403,
+      "actual": 387.33,
+      "delta": -15.67,
+      "verdict": "fix",
+      "note": "厂商 metrics 记录 canvas 403 / 608 宽；本地面板内边距 p-2 与 1px 边框占去宽度"
+    },
+    {
+      "page": "cockpit",
+      "element": "canvas「请求 CPU 最多服务」高度",
+      "expected": 173,
+      "actual": 173,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "cockpit",
+      "element": "canvas「Pod CPU 使用率排行」宽度",
+      "expected": 403,
+      "actual": 387.33,
+      "delta": -15.67,
+      "verdict": "fix",
+      "note": "厂商 metrics 记录 canvas 403 / 608 宽；本地面板内边距 p-2 与 1px 边框占去宽度"
+    },
+    {
+      "page": "cockpit",
+      "element": "canvas「Pod CPU 使用率排行」高度",
+      "expected": 173,
+      "actual": 173,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "cockpit",
+      "element": "canvas「请求内存最多服务」宽度",
+      "expected": 403,
+      "actual": 387.34,
+      "delta": -15.66,
+      "verdict": "fix",
+      "note": "厂商 metrics 记录 canvas 403 / 608 宽；本地面板内边距 p-2 与 1px 边框占去宽度"
+    },
+    {
+      "page": "cockpit",
+      "element": "canvas「请求内存最多服务」高度",
+      "expected": 173,
+      "actual": 173,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "cockpit",
+      "element": "canvas「Pod 内存使用率排行」宽度",
+      "expected": 403,
+      "actual": 387.33,
+      "delta": -15.67,
+      "verdict": "fix",
+      "note": "厂商 metrics 记录 canvas 403 / 608 宽；本地面板内边距 p-2 与 1px 边框占去宽度"
+    },
+    {
+      "page": "cockpit",
+      "element": "canvas「Pod 内存使用率排行」高度",
+      "expected": 153,
+      "actual": 153,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "cockpit",
+      "element": "canvas「CPU」宽度",
+      "expected": 403,
+      "actual": 387.33,
+      "delta": -15.67,
+      "verdict": "fix",
+      "note": "厂商 metrics 记录 canvas 403 / 608 宽；本地面板内边距 p-2 与 1px 边框占去宽度"
+    },
+    {
+      "page": "cockpit",
+      "element": "canvas「CPU」高度",
+      "expected": 153,
+      "actual": 153,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "cockpit",
+      "element": "canvas「内存」宽度",
+      "expected": 403,
+      "actual": 387.34,
+      "delta": -15.66,
+      "verdict": "fix",
+      "note": "厂商 metrics 记录 canvas 403 / 608 宽；本地面板内边距 p-2 与 1px 边框占去宽度"
+    },
+    {
+      "page": "cockpit",
+      "element": "canvas「内存」高度",
+      "expected": 153,
+      "actual": 153,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "cockpit",
+      "element": "canvas「网络」宽度",
+      "expected": 608,
+      "actual": 598,
+      "delta": -10,
+      "verdict": "fix",
+      "note": "厂商 metrics 记录 canvas 403 / 608 宽；本地面板内边距 p-2 与 1px 边框占去宽度"
+    },
+    {
+      "page": "cockpit",
+      "element": "canvas「网络」高度",
+      "expected": 197,
+      "actual": 197,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "cockpit",
+      "element": "canvas「应用」宽度",
+      "expected": 608,
+      "actual": 598,
+      "delta": -10,
+      "verdict": "fix",
+      "note": "厂商 metrics 记录 canvas 403 / 608 宽；本地面板内边距 p-2 与 1px 边框占去宽度"
+    },
+    {
+      "page": "cockpit",
+      "element": "canvas「应用」高度",
+      "expected": 197,
+      "actual": 197,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "cockpit",
+      "element": "canvas「服务」宽度",
+      "expected": 608,
+      "actual": 598,
+      "delta": -10,
+      "verdict": "fix",
+      "note": "厂商 metrics 记录 canvas 403 / 608 宽；本地面板内边距 p-2 与 1px 边框占去宽度"
+    },
+    {
+      "page": "cockpit",
+      "element": "canvas「服务」高度",
+      "expected": 99,
+      "actual": 99,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "cockpit",
+      "element": "canvas「容器」宽度",
+      "expected": 608,
+      "actual": 598,
+      "delta": -10,
+      "verdict": "fix",
+      "note": "厂商 metrics 记录 canvas 403 / 608 宽；本地面板内边距 p-2 与 1px 边框占去宽度"
+    },
+    {
+      "page": "cockpit",
+      "element": "canvas「容器」高度",
+      "expected": 99,
+      "actual": 99,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「均衡」宽度",
+      "expected": 900,
+      "actual": 900,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「均衡」标题",
+      "expected": "节点资源均衡",
+      "actual": "节点资源均衡",
+      "delta": null,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「均衡」标题对齐",
+      "expected": "left",
+      "actual": "left",
+      "delta": null,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「均衡」字段 labels 顺序",
+      "expected": [],
+      "actual": [],
+      "delta": null,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「均衡」页脚按钮文案与顺序",
+      "expected": "厂商未定义",
+      "actual": [
+        "关闭",
+        "重启所选（0）"
+      ],
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商 JSON 未记录页脚按钮"
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「均衡」页脚按钮「关闭」高度",
+      "expected": 32,
+      "actual": 26,
+      "delta": -6,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「均衡」页脚按钮「重启所选（0）」高度",
+      "expected": 32,
+      "actual": 26,
+      "delta": -6,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「均衡」禁用主按钮「重启所选（0）」背景",
+      "expected": "rgba(255, 255, 255, 0.08)",
+      "actual": "rgb(18, 36, 52)",
+      "delta": null,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「均衡」禁用主按钮「重启所选（0）」文字",
+      "expected": "rgba(255, 255, 255, 0.3)",
+      "actual": "rgb(79, 106, 130)",
+      "delta": null,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「均衡」标题栏背景色",
+      "expected": "厂商未定义",
+      "actual": "rgb(15, 33, 51)",
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商页面 JSON 未记录弹窗标题栏底色，仅记录本地值"
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「添加主机节点」宽度",
+      "expected": 620,
+      "actual": 620,
+      "delta": 0,
+      "verdict": "accept",
+      "note": "厂商将添加节点记录为 Dialog，本地为 620px Drawer 侧滑"
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「添加主机节点」标题",
+      "expected": "添加主机节点",
+      "actual": "添加主机节点",
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商将添加节点记录为 Dialog，本地为 620px Drawer 侧滑"
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「添加主机节点」标题对齐",
+      "expected": "left",
+      "actual": "left",
+      "delta": null,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「添加主机节点」字段 labels 顺序",
+      "expected": [
+        "节点 IP",
+        "节点名称",
+        "是否具备显卡",
+        "清理系统环境",
+        "网络接口"
+      ],
+      "actual": [
+        "节点 IP",
+        "节点名称",
+        "是否具备显卡",
+        "清理系统环境"
+      ],
+      "delta": null,
+      "verdict": "fix",
+      "note": "缺少字段：网络接口"
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「添加主机节点」页脚按钮文案与顺序",
+      "expected": "厂商未定义",
+      "actual": [
+        "取消",
+        "开始接入"
+      ],
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商页面 JSON 未记录页脚按钮文案；权限规则中流程按钮为「开始接入」"
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「添加主机节点」页脚按钮「取消」高度",
+      "expected": 32,
+      "actual": 26,
+      "delta": -6,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「添加主机节点」页脚按钮「开始接入」高度",
+      "expected": 32,
+      "actual": 26,
+      "delta": -6,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「添加主机节点」禁用主按钮「开始接入」背景",
+      "expected": "rgba(255, 255, 255, 0.08)",
+      "actual": "rgb(18, 36, 52)",
+      "delta": null,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「添加主机节点」禁用主按钮「开始接入」文字",
+      "expected": "rgba(255, 255, 255, 0.3)",
+      "actual": "rgb(79, 106, 130)",
+      "delta": null,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「添加主机节点」标题栏背景色",
+      "expected": "厂商未定义",
+      "actual": "rgba(0, 0, 0, 0)",
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商页面 JSON 未记录弹窗标题栏底色，仅记录本地值"
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「终端登录」宽度",
+      "expected": "厂商未定义",
+      "actual": 1180,
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商 JSON 未采集节点 SSH 终端弹窗结构与尺寸"
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「终端登录」标题",
+      "expected": "厂商未定义",
+      "actual": "NODE SSH CONSOLE / SOCKJS k8s-master 172.16.209.25 / root 等待凭据",
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商 JSON 未采集节点 SSH 终端弹窗结构与尺寸"
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「终端登录」标题对齐",
+      "expected": "厂商未定义",
+      "actual": null,
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商 JSON 未采集节点 SSH 终端弹窗结构与尺寸"
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「终端登录」页脚按钮文案与顺序",
+      "expected": "厂商未定义",
+      "actual": "无页脚按钮",
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商 JSON 未采集节点 SSH 终端弹窗结构与尺寸"
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「终端登录」标题栏背景色",
+      "expected": "厂商未定义",
+      "actual": "rgb(23, 27, 31)",
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商页面 JSON 未记录弹窗标题栏底色，仅记录本地值"
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「节点重启」宽度",
+      "expected": 480,
+      "actual": 480,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「节点重启」标题",
+      "expected": "重启节点组件 / 卸载节点",
+      "actual": "重启节点组件",
+      "delta": null,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「节点重启」标题对齐",
+      "expected": "left",
+      "actual": "left",
+      "delta": null,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「节点重启」字段 labels 顺序",
+      "expected": [
+        "操作类型"
+      ],
+      "actual": [],
+      "delta": null,
+      "verdict": "fix",
+      "note": "缺少字段：操作类型；本地未显示「操作类型」标签，直接展示两个单选卡片"
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「节点重启」「操作类型」选项",
+      "expected": [
+        "Worker 组件",
+        "Master 组件",
+        "卸载节点"
+      ],
+      "actual": [
+        "Worker 组件",
+        "Master 组件"
+      ],
+      "delta": null,
+      "verdict": "fix",
+      "note": "本地未提供「卸载节点」选项（厂商操作类型含 restart-worker / restart-master / uninstall）"
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「节点重启」页脚按钮文案与顺序",
+      "expected": "厂商未定义",
+      "actual": [
+        "取消",
+        "执行重启"
+      ],
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商 JSON 未记录页脚按钮"
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「节点重启」页脚按钮「取消」高度",
+      "expected": 32,
+      "actual": 26,
+      "delta": -6,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「节点重启」页脚按钮「执行重启」高度",
+      "expected": 32,
+      "actual": 26,
+      "delta": -6,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「节点重启」主按钮「执行重启」背景",
+      "expected": "rgb(23, 125, 220)",
+      "actual": "rgb(22, 112, 194)",
+      "delta": null,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「节点重启」主按钮「执行重启」文字",
+      "expected": "rgb(255, 255, 255)",
+      "actual": "rgb(255, 255, 255)",
+      "delta": null,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「节点重启」标题栏背景色",
+      "expected": "厂商未定义",
+      "actual": "rgb(15, 33, 51)",
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商页面 JSON 未记录弹窗标题栏底色，仅记录本地值"
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「节点告警设置」宽度",
+      "expected": 520,
+      "actual": 520,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「节点告警设置」标题",
+      "expected": "节点告警设置",
+      "actual": "节点告警设置",
+      "delta": null,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「节点告警设置」标题对齐",
+      "expected": "left",
+      "actual": "left",
+      "delta": null,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「节点告警设置」字段 labels 顺序",
+      "expected": [
+        "CPU 告警 (%)",
+        "内存告警 (%)",
+        "磁盘告警 (%)"
+      ],
+      "actual": [
+        "节点",
+        "CPU 告警 (%)",
+        "内存告警 (%)",
+        "磁盘告警 (%)"
+      ],
+      "delta": null,
+      "verdict": "fix",
+      "note": "多出字段：节点"
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「节点告警设置」页脚按钮文案与顺序",
+      "expected": [
+        "取消",
+        "确定"
+      ],
+      "actual": [
+        "取消",
+        "保存阈值"
+      ],
+      "delta": null,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「节点告警设置」页脚按钮「取消」高度",
+      "expected": 32,
+      "actual": 26,
+      "delta": -6,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「节点告警设置」页脚按钮「保存阈值」高度",
+      "expected": 32,
+      "actual": 26,
+      "delta": -6,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「节点告警设置」主按钮「保存阈值」背景",
+      "expected": "rgb(23, 125, 220)",
+      "actual": "rgb(22, 112, 194)",
+      "delta": null,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「节点告警设置」主按钮「保存阈值」文字",
+      "expected": "rgb(255, 255, 255)",
+      "actual": "rgb(255, 255, 255)",
+      "delta": null,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "system-overview",
+      "element": "弹窗「节点告警设置」标题栏背景色",
+      "expected": "厂商未定义",
+      "actual": "rgb(15, 33, 51)",
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商页面 JSON 未记录弹窗标题栏底色，仅记录本地值"
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「告警设置」宽度",
+      "expected": 520,
+      "actual": 520,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「告警设置」标题",
+      "expected": "节点告警设置",
+      "actual": "节点告警设置",
+      "delta": null,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「告警设置」标题对齐",
+      "expected": "left",
+      "actual": "left",
+      "delta": null,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「告警设置」字段 labels 顺序",
+      "expected": [
+        "CPU 告警 (%)",
+        "内存告警 (%)",
+        "磁盘告警 (%)"
+      ],
+      "actual": [
+        "节点",
+        "CPU 告警 (%)",
+        "内存告警 (%)",
+        "磁盘告警 (%)"
+      ],
+      "delta": null,
+      "verdict": "fix",
+      "note": "多出字段：节点"
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「告警设置」页脚按钮文案与顺序",
+      "expected": [
+        "取消",
+        "确定"
+      ],
+      "actual": [
+        "取消",
+        "保存阈值"
+      ],
+      "delta": null,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「告警设置」页脚按钮「取消」高度",
+      "expected": 32,
+      "actual": 26,
+      "delta": -6,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「告警设置」页脚按钮「保存阈值」高度",
+      "expected": 32,
+      "actual": 26,
+      "delta": -6,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「告警设置」主按钮「保存阈值」背景",
+      "expected": "rgb(23, 125, 220)",
+      "actual": "rgb(22, 112, 194)",
+      "delta": null,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「告警设置」主按钮「保存阈值」文字",
+      "expected": "rgb(255, 255, 255)",
+      "actual": "rgb(255, 255, 255)",
+      "delta": null,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「告警设置」标题栏背景色",
+      "expected": "厂商未定义",
+      "actual": "rgb(15, 33, 51)",
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商页面 JSON 未记录弹窗标题栏底色，仅记录本地值"
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「版本切换」宽度",
+      "expected": 620,
+      "actual": 620,
+      "delta": 0,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「版本切换」标题",
+      "expected": "版本切换",
+      "actual": "版本切换",
+      "delta": null,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「版本切换」标题对齐",
+      "expected": "center",
+      "actual": "center",
+      "delta": null,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「版本切换」字段 labels 顺序",
+      "expected": [
+        "滚动策略",
+        "目标版本"
+      ],
+      "actual": [
+        "滚动策略",
+        "目标版本"
+      ],
+      "delta": null,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「版本切换」页脚按钮文案与顺序",
+      "expected": [
+        "取消",
+        "确定"
+      ],
+      "actual": [
+        "取消",
+        "确定"
+      ],
+      "delta": null,
+      "verdict": "accept",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「版本切换」页脚按钮「取消」高度",
+      "expected": 32,
+      "actual": 26,
+      "delta": -6,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「版本切换」页脚按钮「确定」高度",
+      "expected": 32,
+      "actual": 26,
+      "delta": -6,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「版本切换」禁用主按钮「确定」背景",
+      "expected": "rgba(255, 255, 255, 0.08)",
+      "actual": "rgb(18, 36, 52)",
+      "delta": null,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「版本切换」禁用主按钮「确定」文字",
+      "expected": "rgba(255, 255, 255, 0.3)",
+      "actual": "rgb(79, 106, 130)",
+      "delta": null,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「版本切换」标题栏背景色",
+      "expected": "厂商未定义",
+      "actual": "rgb(15, 33, 51)",
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商页面 JSON 未记录弹窗标题栏底色，仅记录本地值"
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「监控」宽度",
+      "expected": "厂商未定义",
+      "actual": 980,
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商 JSON 未记录服务监控弹窗宽度与字段"
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「监控」标题",
+      "expected": "厂商未定义",
+      "actual": "test2 · 服务监控",
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商 JSON 未记录服务监控弹窗宽度与字段"
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「监控」标题对齐",
+      "expected": "厂商未定义",
+      "actual": "left",
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商 JSON 未记录服务监控弹窗宽度与字段"
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「监控」页脚按钮文案与顺序",
+      "expected": "厂商未定义",
+      "actual": [
+        "关闭"
+      ],
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商 JSON 未记录服务监控弹窗宽度与字段"
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「监控」页脚按钮「关闭」高度",
+      "expected": 32,
+      "actual": 26,
+      "delta": -6,
+      "verdict": "fix",
+      "note": ""
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「监控」标题栏背景色",
+      "expected": "厂商未定义",
+      "actual": "rgb(15, 33, 51)",
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商页面 JSON 未记录弹窗标题栏底色，仅记录本地值"
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「历史日志」宽度",
+      "expected": "厂商未定义",
+      "actual": 1100,
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商 JSON 未记录历史日志控制台尺寸与页脚"
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「历史日志」标题",
+      "expected": "厂商未定义",
+      "actual": "CONTAINER CONSOLE / HISTORY test2 NO POD / test2 历史日志 实时日志 容器终端 历史记录 · 0 行",
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商 JSON 未记录历史日志控制台尺寸与页脚"
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「历史日志」标题对齐",
+      "expected": "厂商未定义",
+      "actual": null,
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商 JSON 未记录历史日志控制台尺寸与页脚"
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「历史日志」页脚按钮文案与顺序",
+      "expected": "厂商未定义",
+      "actual": "无页脚按钮",
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商 JSON 未记录历史日志控制台尺寸与页脚"
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「历史日志」标题栏背景色",
+      "expected": "厂商未定义",
+      "actual": "rgb(23, 27, 31)",
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商页面 JSON 未记录弹窗标题栏底色，仅记录本地值"
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「实时日志」宽度",
+      "expected": "厂商未定义",
+      "actual": 1100,
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商 JSON 未记录实时日志控制台尺寸与页脚"
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「实时日志」标题",
+      "expected": "厂商未定义",
+      "actual": "CONTAINER CONSOLE / SOCKJS test2 NO POD / test2 历史日志 实时日志 容器终端 待连接",
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商 JSON 未记录实时日志控制台尺寸与页脚"
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「实时日志」标题对齐",
+      "expected": "厂商未定义",
+      "actual": null,
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商 JSON 未记录实时日志控制台尺寸与页脚"
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「实时日志」页脚按钮文案与顺序",
+      "expected": "厂商未定义",
+      "actual": "无页脚按钮",
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商 JSON 未记录实时日志控制台尺寸与页脚"
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「实时日志」标题栏背景色",
+      "expected": "厂商未定义",
+      "actual": "rgb(23, 27, 31)",
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商页面 JSON 未记录弹窗标题栏底色，仅记录本地值"
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「终端登录」宽度",
+      "expected": "厂商未定义",
+      "actual": 1100,
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商 JSON 未记录容器终端控制台尺寸与页脚"
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「终端登录」标题",
+      "expected": "厂商未定义",
+      "actual": "CONTAINER CONSOLE / SHELL test2 NO POD / test2 历史日志 实时日志 容器终端 待连接",
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商 JSON 未记录容器终端控制台尺寸与页脚"
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「终端登录」标题对齐",
+      "expected": "厂商未定义",
+      "actual": null,
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商 JSON 未记录容器终端控制台尺寸与页脚"
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「终端登录」页脚按钮文案与顺序",
+      "expected": "厂商未定义",
+      "actual": "无页脚按钮",
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商 JSON 未记录容器终端控制台尺寸与页脚"
+    },
+    {
+      "page": "host-service",
+      "element": "弹窗「终端登录」标题栏背景色",
+      "expected": "厂商未定义",
+      "actual": "rgb(23, 27, 31)",
+      "delta": null,
+      "verdict": "accept",
+      "note": "厂商页面 JSON 未记录弹窗标题栏底色，仅记录本地值"
+    }
+  ]
+}

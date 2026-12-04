@@ -1,0 +1,236 @@
+{
+  "meta": {
+    "id": "network-netservice",
+    "module": "04-network",
+    "route": "/netmanager/netservice",
+    "title": "服务发现",
+    "entry": "侧边菜单：网络管理 / 服务发现",
+    "status": "documented",
+    "breadcrumb": ["网络管理", "服务发现"]
+  },
+  "permissions": {
+    "visibleRoles": ["运维管理员"],
+    "rules": [
+      {
+        "target": "创建服务发现",
+        "condition": "始终可见且可用（实测 disabled=false）",
+        "evidence": "evidence/metrics/network-netservice.json"
+      },
+      {
+        "target": "集群内地址列「查看访问地址」",
+        "condition": "每一行始终显示为链接，点击后在按钮右侧弹层展示地址列表并支持逐条复制",
+        "evidence": "evidence/metrics/network-netservice.json"
+      },
+      {
+        "target": "查看/编辑Yaml、删除",
+        "condition": "每一行始终可见且可用（实测 disabled=false）",
+        "evidence": "evidence/metrics/network-netservice.json"
+      },
+      {
+        "target": "页面访问",
+        "condition": "本地仅校验登录态，未做席位级路由/按钮权限拦截；厂商角色差异未取证"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      { "id": "toolbar", "description": "顶部工具栏：左侧「创建服务发现」按钮，右侧搜索框", "position": "top", "height": "56px" },
+      { "id": "table", "description": "服务发现列表：无勾选列、无固定列、6 列等宽铺满、底部分页", "position": "center", "height": "auto" },
+      { "id": "pager", "description": "右下角分页：首页 / 上一页 / 当前第 N / M 页 / 下一页 / 末页", "position": "bottom", "height": "44px" }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "表头 6 列宽度合计 1222px，与可视宽一致（scrollWidth=clientWidth=1222），无横向滚动、无固定列；metrics 将表头与表体拆为两个 table，规格已合并。"
+  },
+  "toolbar": [
+    {
+      "id": "search",
+      "label": "请输入服务发现名称搜索",
+      "kind": "search",
+      "icon": "search",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "按服务标识或集群IP 本地过滤列表（本地实现同时匹配 name 与 clusterIP）"
+    },
+    {
+      "id": "create",
+      "label": "创建服务发现",
+      "kind": "button",
+      "icon": "plus",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "打开「创建服务发现」YAML 弹窗并载入默认 Service 模板",
+      "dialog": "service-yaml"
+    }
+  ],
+  "tables": [
+    {
+      "id": "main",
+      "selectable": false,
+      "pageSize": 10,
+      "rowHeight": 65,
+      "headerHeight": 30,
+      "emptyText": "暂无数据",
+      "pagination": "当前第 1 / 3 页（底部右侧，含首页/上一页/下一页/末页）",
+      "columns": [
+        { "key": "index", "title": "序号", "width": 117.5, "align": "center", "fixed": "none", "renderer": "number", "format": "按当前页行号从 1 递增" },
+        { "key": "name", "title": "服务标识", "width": 300.2, "align": "center", "fixed": "none", "renderer": "text", "format": "Service 的 metadata.name" },
+        { "key": "clusterIP", "title": "集群IP", "width": 176.3, "align": "center", "fixed": "none", "renderer": "text", "format": "spec.clusterIP；空值显示 --" },
+        { "key": "address", "title": "集群内地址", "width": 217.5, "align": "center", "fixed": "none", "renderer": "link", "format": "固定显示「查看访问地址」；点击在右侧弹层列出 `<service>.<namespace>:<port>`（无端口时仅 `<service>.<namespace>`），每行可复制" },
+        { "key": "created", "title": "创建时间", "width": 176.3, "align": "center", "fixed": "none", "renderer": "dateTime", "format": "YYYY-MM-DD HH:mm:ss" },
+        { "key": "actions", "title": "操作", "width": 234.2, "align": "center", "fixed": "none", "renderer": "buttonGroup", "format": "查看/编辑Yaml（蓝 #177ddc）+ 删除（红 #a61d24）" }
+      ]
+    }
+  ],
+  "rowActions": [
+    {
+      "id": "edit-yaml",
+      "label": "查看/编辑Yaml",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用",
+      "action": "GET Service 详情，移除 metadata.managedFields 后序列化为 YAML 并打开编辑弹窗",
+      "dialog": "service-yaml"
+    },
+    {
+      "id": "delete",
+      "label": "删除",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用",
+      "action": "删除确认后 DELETE /k8s/api/v1/namespaces/{namespace}/services/{name}",
+      "confirm": "删除后该服务的集群内访问地址将立即失效，依赖它的应用可能中断。"
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "service-yaml",
+      "title": "创建服务发现 / 查看/编辑 Yaml · <服务名>",
+      "width": 960,
+      "titleAlign": "left",
+      "headerStyle": "",
+      "fields": [
+        {
+          "key": "yaml",
+          "label": "YAML",
+          "type": "textarea",
+          "required": true,
+          "default": "apiVersion: v1\nkind: Service\nmetadata:\n  name: ''\n  namespace: gaop-namespace\nspec:\n  type: ClusterIP\n  selector: {}\n  ports:\n    - name: tcp-8080\n      protocol: TCP\n      port: 8080\n      targetPort: 8080",
+          "placeholder": "请输入 Service YAML",
+          "optionsSource": "",
+          "validation": "必填；YAML 必须可解析为对象；kind 为空或必须为 Service；metadata.name 不能为空",
+          "disabledWhen": "查看/编辑模式下正在读取详情时只读"
+        }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "新建：/k8s/api/v1/namespaces/{namespace}/services；编辑：PUT /k8s/api/v1/namespaces/{namespace}/services/{name}",
+        "body": "YAML 解析后的 Service manifest（JSON）；namespace 取 metadata.namespace，缺省为 gaop-namespace",
+        "successToast": "服务发现已创建 / Service 配置已更新",
+        "refreshAfter": "invalidate ['k8s-services']"
+      },
+      "evidence": ""
+    }
+  ],
+  "states": {
+    "loading": "表格区域显示骨架屏（每列随机宽度占位条）",
+    "empty": "无数据时表格下方显示「暂无数据」空态",
+    "error": "接口失败时 toast 提示错误信息，保留当前搜索词；YAML 保存失败时错误同时写入弹窗底部「错误调试窗口」",
+    "disabled": "工具栏与行操作无禁用态；正在读取 Service 详情时保存按钮禁用，YAML 为空时保存禁用"
+  },
+  "api": [
+    {
+      "id": "service-list",
+      "method": "GET",
+      "path": "/k8s/api/v1/namespaces/gaop-namespace/services",
+      "query": "pretty=true",
+      "body": "",
+      "responseKeys": ["items[].metadata.name", "items[].metadata.namespace", "items[].metadata.creationTimestamp", "items[].spec.type", "items[].spec.clusterIP", "items[].spec.ports[].name", "items[].spec.ports[].port", "items[].spec.ports[].protocol", "items[].spec.ports[].targetPort", "items[].spec.selector"],
+      "refreshAfter": "查询接口（30 秒轮询）"
+    },
+    {
+      "id": "service-detail",
+      "method": "GET",
+      "path": "/k8s/api/v1/namespaces/{namespace}/services/{name}",
+      "query": "",
+      "body": "",
+      "responseKeys": ["metadata.name", "metadata.namespace", "metadata.creationTimestamp", "spec.type", "spec.clusterIP", "spec.ports[]", "spec.selector"],
+      "refreshAfter": "查询接口（打开查看/编辑 Yaml 弹窗时）"
+    },
+    {
+      "id": "service-create",
+      "method": "POST",
+      "path": "/k8s/api/v1/namespaces/{namespace}/services",
+      "query": "",
+      "body": "Service manifest（YAML 解析后的 JSON）",
+      "responseKeys": ["metadata.name", "metadata.namespace"],
+      "refreshAfter": "invalidate ['k8s-services']"
+    },
+    {
+      "id": "service-update",
+      "method": "PUT",
+      "path": "/k8s/api/v1/namespaces/{namespace}/services/{name}",
+      "query": "",
+      "body": "Service manifest（YAML 解析后的 JSON）",
+      "responseKeys": ["metadata.name", "metadata.namespace"],
+      "refreshAfter": "invalidate ['k8s-services']"
+    },
+    {
+      "id": "service-delete",
+      "method": "DELETE",
+      "path": "/k8s/api/v1/namespaces/{namespace}/services/{name}",
+      "query": "",
+      "body": "",
+      "responseKeys": ["code", "msg"],
+      "refreshAfter": "invalidate ['k8s-services']"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/network-netservice.png",
+    "metrics": "evidence/metrics/network-netservice.json",
+    "capturedAt": "2026-11-22T13:40:22.340Z",
+    "sourceUrl": "http://172.16.209.170/gaop/netmanager/netservice",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "列宽与固定策略",
+      "localFile": "src/pages/net/NetworkPage.tsx",
+      "status": "aligned",
+      "detail": "厂商实测 117.5 / 300.2 / 176.3 / 217.5 / 176.3 / 234.2 且无固定列；本地已按同宽设置 6 列并全部居中对齐，未启用 fixed。"
+    },
+    {
+      "item": "分页方式",
+      "localFile": "src/pages/net/NetworkPage.tsx",
+      "status": "unknown",
+      "detail": "厂商实测共 3 页；本地通过 K8s Service 列表接口一次拉取全部数据，再由 DataTable 按每页 10 条前端分页。该列表接口不支持 page/size 参数，且 DataTable 仅提供前端分页（禁止修改），无法对齐为服务端分页，故保留前端分页。"
+    },
+    {
+      "item": "搜索框宽度与匹配范围",
+      "localFile": "src/pages/net/NetworkPage.tsx",
+      "status": "aligned",
+      "detail": "本地输入框宽已对齐为 349px，占位「请输入服务发现名称搜索」，按服务标识或集群IP 前端过滤，与页面 JSON toolbar.action 一致。"
+    },
+    {
+      "item": "行高与行操作",
+      "localFile": "src/pages/net/NetworkPage.tsx",
+      "status": "aligned",
+      "detail": "行高 65px；操作列均为「查看/编辑Yaml + 删除」，「查看访问地址」位于集群内地址列。"
+    },
+    {
+      "item": "列表/详情接口",
+      "localFile": "src/pages/net/NetworkPage.tsx",
+      "status": "unknown",
+      "detail": "本地通过 K8s 代理 /k8s/api/v1/namespaces/gaop-namespace/services 读取并 30 秒轮询；厂商实际接口未在 metrics 中体现。"
+    },
+    {
+      "item": "YAML 弹窗",
+      "localFile": "src/pages/net/NetworkPage.tsx",
+      "status": "unknown",
+      "detail": "厂商未采集弹窗；本地为 960px 单 YAML 文本域 + 错误调试窗口，保存时校验 kind=Service 与 metadata.name。"
+    }
+  ],
+  "notes": [
+    "页面标题：服务发现；metrics 表头与表体拆为两个 table，规格已合并。",
+    "实测第 1 / 3 页，单页 10 行；样例行包含 test2、test3、gaop-mysql、test-nginx 等。",
+    "集群内地址列固定显示「查看访问地址」，点击后在按钮右侧弹层展示地址并可逐条复制，不是弹窗。",
+    "列宽、对齐严格取自 metrics；本地实现差异见 knownDeltas。"
+  ]
+}

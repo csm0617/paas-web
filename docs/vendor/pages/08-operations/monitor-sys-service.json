@@ -1,0 +1,216 @@
+{
+  "meta": {
+    "id": "ops-monitor-sys-service",
+    "module": "08-operations",
+    "route": "/ops/status-monitor/sys-service-manage",
+    "title": "系统服务管理",
+    "entry": "侧边菜单：运维管理 / 系统服务管理",
+    "status": "partial",
+    "breadcrumb": [
+      "运维管理",
+      "系统服务管理"
+    ]
+  },
+  "permissions": {
+    "visibleRoles": [
+      "运维管理员"
+    ],
+    "rules": [
+      {
+        "target": "系统服务管理页面",
+        "condition": "仅运维管理员菜单可见",
+        "evidence": "evidence/metrics/ops-monitor-sys-service.json"
+      },
+      {
+        "target": "实时日志 / 容器终端",
+        "condition": "组件详情内提供，需具备对应命名空间 Pod 访问权限"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      {
+        "id": "header",
+        "description": "页头：标题「系统组件」、HEALTHY 计数、类型分段筛选、右侧刷新按钮",
+        "position": "top",
+        "height": "88px"
+      },
+      {
+        "id": "stat-cards",
+        "description": "四张统计卡：组件总数、Deployment、DaemonSet、StatefulSet",
+        "position": "center",
+        "height": "104px"
+      },
+      {
+        "id": "core-components",
+        "description": "K8s 核心组件面板：核心 Pod 状态网格，最多 12 个，显示名称与 Running 等状态徽标",
+        "position": "center",
+        "height": "auto"
+      },
+      {
+        "id": "component-list",
+        "description": "组件清单表格：组件/命名空间、类型、就绪数、镜像、创建时间、事件操作",
+        "position": "center",
+        "height": "auto"
+      },
+      {
+        "id": "vendor-groups",
+        "description": "厂商实测为分组卡片：Kubernetes基础组件、网络组件、监控组件、日志组件、其他组件；每张卡显示组件名、实例数 x / y 与「全部运行 / 未运行」状态",
+        "position": "center",
+        "height": "auto"
+      },
+      {
+        "id": "detail-drawer",
+        "description": "组件详情抽屉：类型/命名空间/就绪/创建时间、镜像、Pod 实例列表、最近事件；顶部提供实时日志与容器终端入口",
+        "position": "right",
+        "height": "auto"
+      }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "厂商实测无 table、button、canvas，仅返回分组卡片文案（约 30 张卡），因此标记 partial；卡片结构由 pageText 推导，表格与详情抽屉依据本地 src/pages/global/SystemServices.tsx 记录。"
+  },
+  "toolbar": [
+    {
+      "id": "kind-filter",
+      "label": "全部 / Deployment / DaemonSet / StatefulSet",
+      "kind": "tabs",
+      "icon": "",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "按工作负载类型过滤组件清单，并显示各类型数量"
+    },
+    {
+      "id": "refresh",
+      "label": "刷新",
+      "kind": "button",
+      "icon": "refresh",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "重新请求 GET /v1/service/otherPlugin 与核心组件接口"
+    }
+  ],
+  "tables": [],
+  "rowActions": [],
+  "dialogs": [
+    {
+      "id": "component-detail",
+      "title": "组件详情",
+      "width": 760,
+      "titleAlign": "left",
+      "headerStyle": "",
+      "fields": [],
+      "submit": {
+        "method": "GET",
+        "path": "/v1/service/event",
+        "body": "无（只读请求）",
+        "successToast": "无（只读）",
+        "refreshAfter": "无（只读详情，Pod 列表 15s、事件手动刷新）"
+      },
+      "evidence": ""
+    }
+  ],
+  "states": {
+    "loading": "组件清单显示加载态；核心组件区域显示「正在读取 K8s 核心组件…」",
+    "empty": "无组件时显示「暂无系统组件」；核心组件为空显示「未返回 K8s 核心组件状态」",
+    "error": "接口失败时表格空态，页头 HEALTHY 计数为 0/N 并显示 warn 状态点",
+    "disabled": "刷新进行中按钮 loading；详情抽屉无 Pod 时日志/终端入口按空目标处理"
+  },
+  "api": [
+    {
+      "id": "workloads",
+      "method": "GET",
+      "path": "/v1/service/otherPlugin",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "deploymentList[].metadata.name",
+        "deploymentList[].metadata.namespace",
+        "deploymentList[].spec.replicas",
+        "deploymentList[].status.readyReplicas",
+        "daemonSetList[].status.numberReady",
+        "daemonSetList[].status.desiredNumberScheduled",
+        "statefulSetList[].spec.template.spec.containers[0].image"
+      ],
+      "refreshAfter": "30s 轮询"
+    },
+    {
+      "id": "core-components",
+      "method": "GET",
+      "path": "/v1/k8s/components",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "metadata.name",
+        "metadata.namespace",
+        "status.phase",
+        "status.containerStatuses[].ready"
+      ],
+      "refreshAfter": "30s 轮询"
+    },
+    {
+      "id": "events",
+      "method": "GET",
+      "path": "/v1/service/event",
+      "query": "name=<组件名>",
+      "body": "",
+      "responseKeys": [
+        "type",
+        "reason",
+        "message",
+        "count",
+        "lastTimestamp",
+        "firstTimestamp"
+      ],
+      "refreshAfter": "打开详情时请求；手动刷新事件"
+    },
+    {
+      "id": "pods",
+      "method": "GET",
+      "path": "/k8s/api/v1/pods",
+      "query": "pretty=true&fieldSelector=metadata.namespace=<namespace>",
+      "body": "",
+      "responseKeys": [
+        "items[].metadata.name",
+        "items[].metadata.labels",
+        "items[].spec.nodeName",
+        "items[].spec.containers[].name",
+        "items[].status.phase",
+        "items[].status.containerStatuses[].restartCount"
+      ],
+      "refreshAfter": "15s 轮询（详情打开期间）"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/ops-monitor-sys-service.png",
+    "metrics": "evidence/metrics/ops-monitor-sys-service.json",
+    "capturedAt": "2026-11-22T13:41:13.193Z",
+    "sourceUrl": "http://172.16.209.170/gaop/ops/status-monitor/sys-service-manage",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "页面结构",
+      "localFile": "src/pages/global/SystemServices.tsx",
+      "status": "aligned",
+      "detail": "已用 useLocation 识别路由 /ops/status-monitor/sys-service-manage，在核心组件面板与组件清单之间补充分组卡片墙（Kubernetes 基础组件 / 网络组件 / 监控组件 / 日志组件 / 其他组件）；卡片展示组件名、实例数 ready / desired 与「全部运行 / 部分运行 / 未运行」徽标，数据复用 /v1/service/otherPlugin 的 workloads，点击卡片沿用原详情抽屉；/global/system-service 不渲染卡片墙，保持原布局"
+    },
+    {
+      "item": "实例数口径",
+      "localFile": "src/pages/global/SystemServices.tsx",
+      "status": "unknown",
+      "detail": "厂商卡片显示「实例数：0 / 0」与「全部运行 / 未运行」；本地区分 readyReplicas / desired 并展示「部分运行」，分母口径仍未确认"
+    },
+    {
+      "item": "详情与日志入口",
+      "localFile": "src/pages/global/SystemServices.tsx",
+      "status": "unknown",
+      "detail": "厂商 metrics 未捕获任何按钮；本地组件详情提供 Pod 列表、事件、实时日志与容器终端，厂商是否具备同等入口仍未确认"
+    }
+  ],
+  "notes": [
+    "厂商实测 tables/buttons/canvases 均为空，但 pageText 含完整组件分组与实例数，说明页面为纯卡片布局或尚未加载出交互控件。",
+    "实测分组：Kubernetes基础组件（kube-apiserver / kube-controller-manager / kube-scheduler）、网络组件（coredns / kube-proxy）、监控组件（prometheus 系列、cadvisor）、日志组件（loki、promtail）、其他组件（calico、higress、minio 等）。",
+    "多数组件显示「实例数：0 / 0 未运行」，cadvisor、calico-node、minio、higress 等显示「1 / 1 全部运行」。",
+    "本地路由 /global/system-service 与 /ops/status-monitor/sys-service-manage 复用同一 SystemServicesPage。"
+  ]
+}

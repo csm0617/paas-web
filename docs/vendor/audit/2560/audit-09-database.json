@@ -1,0 +1,584 @@
+[
+ {
+  "id": "database-info",
+  "module": "09-database",
+  "title": "数据库信息",
+  "route": "/database-setting/database-info",
+  "vendor": {
+   "url": "http://172.16.209.170/gaop/database-setting/database-info",
+   "text": "微服务公共平台 训练模式 admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 数据库信息 数据库用户 SQL日志 新建数据库数据容灾备份删除数据库 序号 数据库名 表数 所属服务 初始化SQL文件 更新用户 描述 操作 暂无数据",
+   "buttons": [
+    {
+     "text": "新建数据库",
+     "x": 210,
+     "y": 132,
+     "w": 124,
+     "h": 32
+    },
+    {
+     "text": "数据容灾备份",
+     "x": 339,
+     "y": 132,
+     "w": 138,
+     "h": 32
+    },
+    {
+     "text": "删除数据库",
+     "x": 482,
+     "y": 132,
+     "w": 124,
+     "h": 32
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      {
+       "text": "序号",
+       "w": 235
+      },
+      {
+       "text": "数据库名",
+       "w": 235
+      },
+      {
+       "text": "表数",
+       "w": 235
+      },
+      {
+       "text": "所属服务",
+       "w": 235
+      },
+      {
+       "text": "初始化SQL文件",
+       "w": 235
+      },
+      {
+       "text": "更新用户",
+       "w": 235
+      },
+      {
+       "text": "描述",
+       "w": 235
+      },
+      {
+       "text": "操作",
+       "w": 235
+      }
+     ],
+     "widths": [
+      235,
+      235,
+      235,
+      235,
+      235,
+      235,
+      235,
+      235,
+      235,
+      235
+     ],
+     "rowH": [],
+     "scrollW": 2350,
+     "clientW": 2350
+    }
+   ],
+   "inputs": [
+    {
+     "ph": "请输入数据库名搜索",
+     "type": "text",
+     "x": 2160,
+     "w": 354
+    },
+    {
+     "ph": "",
+     "type": "checkbox",
+     "x": 320,
+     "w": 16
+    }
+   ],
+   "dialogs": 0,
+   "viewport": [
+    2560,
+    1296
+   ]
+  },
+  "vendorNavUrl": "http://172.16.209.170/gaop/database-setting/database-info",
+  "local": {
+   "url": "http://localhost:5173/database-setting/database-info",
+   "text": "微服务公共平台 训练模式 qa_ai_admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 数据库信息 数据库用户 SQL日志 新建数据库 数据容灾备份 删除数据库 序号 数据库名 表数 所属服务 初始化SQL文件 更新用户 描述 操作 暂无业务数据库 创建数据库并上传初始化 SQL 文件，平台将自动完成建库与账号授权。 新建数据库",
+   "buttons": [
+    {
+     "text": "新建数据库",
+     "x": 210,
+     "y": 132,
+     "w": 119,
+     "h": 32
+    },
+    {
+     "text": "数据容灾备份",
+     "x": 337,
+     "y": 132,
+     "w": 133,
+     "h": 32
+    },
+    {
+     "text": "删除数据库",
+     "x": 478,
+     "y": 132,
+     "w": 119,
+     "h": 32
+    },
+    {
+     "text": "新建数据库",
+     "x": 1332,
+     "y": 395,
+     "w": 107,
+     "h": 26
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      {
+       "text": "序号",
+       "w": 288
+      },
+      {
+       "text": "数据库名",
+       "w": 288
+      },
+      {
+       "text": "表数",
+       "w": 288
+      },
+      {
+       "text": "所属服务",
+       "w": 288
+      },
+      {
+       "text": "初始化SQL文件",
+       "w": 288
+      },
+      {
+       "text": "更新用户",
+       "w": 288
+      },
+      {
+       "text": "描述",
+       "w": 288
+      },
+      {
+       "text": "操作",
+       "w": 288
+      }
+     ],
+     "widths": [
+      44,
+      288,
+      288,
+      288,
+      288,
+      288,
+      288,
+      288,
+      288
+     ],
+     "rowH": [],
+     "scrollW": 2348,
+     "clientW": 2348
+    }
+   ],
+   "inputs": [
+    {
+     "ph": "请输入数据库名搜索",
+     "type": "text",
+     "x": 2170,
+     "w": 354
+    },
+    {
+     "ph": "",
+     "type": "checkbox",
+     "x": 232,
+     "w": 15
+    }
+   ],
+   "dialogs": 0,
+   "viewport": [
+    2560,
+    1296
+   ]
+  }
+ },
+ {
+  "id": "database-users",
+  "module": "09-database",
+  "title": "数据库用户",
+  "route": "/database-setting/user-info",
+  "vendor": {
+   "url": "http://172.16.209.170/gaop/database-setting/user-info",
+   "text": "微服务公共平台 训练模式 admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 数据库信息 数据库用户 SQL日志 新增用户删除用户 序号 用户名 密码 更新时间 描述 操作 暂无数据",
+   "buttons": [
+    {
+     "text": "新增用户",
+     "x": 210,
+     "y": 132,
+     "w": 110,
+     "h": 32
+    },
+    {
+     "text": "删除用户",
+     "x": 325,
+     "y": 132,
+     "w": 110,
+     "h": 32
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      {
+       "text": "序号",
+       "w": 237
+      },
+      {
+       "text": "用户名",
+       "w": 356
+      },
+      {
+       "text": "密码",
+       "w": 356
+      },
+      {
+       "text": "更新时间",
+       "w": 356
+      },
+      {
+       "text": "描述",
+       "w": 356
+      },
+      {
+       "text": "操作",
+       "w": 594
+      }
+     ],
+     "widths": [
+      95,
+      237,
+      356,
+      356,
+      356,
+      356,
+      594
+     ],
+     "rowH": [
+      167
+     ],
+     "scrollW": 2350,
+     "clientW": 2350
+    }
+   ],
+   "inputs": [
+    {
+     "ph": "请输入用户名搜索",
+     "type": "text",
+     "x": 2160,
+     "w": 354
+    },
+    {
+     "ph": "",
+     "type": "checkbox",
+     "x": 249,
+     "w": 16
+    }
+   ],
+   "dialogs": 0,
+   "viewport": [
+    2560,
+    1296
+   ]
+  },
+  "vendorNavUrl": "http://172.16.209.170/gaop/database-setting/user-info",
+  "local": {
+   "url": "http://localhost:5173/database-setting/user-info",
+   "text": "微服务公共平台 训练模式 qa_ai_admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 数据库信息 数据库用户 SQL日志 新增用户 删除用户 序号 用户名 密码 更新时间 描述 操作 暂无数据库用户 创建数据库账户后，业务服务可使用该账户连接数据库。 新增用户",
+   "buttons": [
+    {
+     "text": "新增用户",
+     "x": 210,
+     "y": 132,
+     "w": 105,
+     "h": 32
+    },
+    {
+     "text": "删除用户",
+     "x": 323,
+     "y": 132,
+     "w": 105,
+     "h": 32
+    },
+    {
+     "text": "更新时间",
+     "x": 1375,
+     "y": 174,
+     "w": 56,
+     "h": 21
+    },
+    {
+     "text": "新增用户",
+     "x": 1339,
+     "y": 372,
+     "w": 93,
+     "h": 26
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      {
+       "text": "序号",
+       "w": 243
+      },
+      {
+       "text": "用户名",
+       "w": 365
+      },
+      {
+       "text": "密码",
+       "w": 365
+      },
+      {
+       "text": "更新时间",
+       "w": 365
+      },
+      {
+       "text": "描述",
+       "w": 365
+      },
+      {
+       "text": "操作",
+       "w": 609
+      }
+     ],
+     "widths": [
+      37,
+      243,
+      365,
+      365,
+      365,
+      365,
+      609
+     ],
+     "rowH": [],
+     "scrollW": 2348,
+     "clientW": 2348
+    }
+   ],
+   "inputs": [
+    {
+     "ph": "请输入用户名搜索",
+     "type": "text",
+     "x": 2170,
+     "w": 354
+    },
+    {
+     "ph": "",
+     "type": "checkbox",
+     "x": 228,
+     "w": 15
+    }
+   ],
+   "dialogs": 0,
+   "viewport": [
+    2560,
+    1296
+   ]
+  }
+ },
+ {
+  "id": "database-sql-log",
+  "module": "09-database",
+  "title": "SQL日志",
+  "route": "/database-setting/sql-log",
+  "vendor": {
+   "url": "http://172.16.209.170/gaop/database-setting/sql-log",
+   "text": "微服务公共平台 训练模式 admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 数据库信息 数据库用户 SQL日志 序号 数据库 SQL文件 时间 执行状态 错误信息 操作 1 qa_verify_db qa_verify.sql 2026-11-12 00:05:09 成功 下载 当前第 1 / 1 页",
+   "buttons": [
+    {
+     "text": "下载",
+     "x": 2425,
+     "y": 179,
+     "w": 60,
+     "h": 32
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      {
+       "text": "序号",
+       "w": 126
+      },
+      {
+       "text": "数据库",
+       "w": 252
+      },
+      {
+       "text": "SQL文件",
+       "w": 420
+      },
+      {
+       "text": "时间",
+       "w": 252
+      },
+      {
+       "text": "执行状态",
+       "w": 252
+      },
+      {
+       "text": "错误信息",
+       "w": 839
+      },
+      {
+       "text": "操作",
+       "w": 210
+      }
+     ],
+     "widths": [
+      126,
+      252,
+      420,
+      252,
+      252,
+      839,
+      210,
+      8
+     ],
+     "rowH": [],
+     "scrollW": 2358,
+     "clientW": 2350
+    }
+   ],
+   "inputs": [],
+   "dialogs": 0,
+   "viewport": [
+    2560,
+    1296
+   ]
+  },
+  "vendorNavUrl": "http://172.16.209.170/gaop/database-setting/sql-log",
+  "local": {
+   "url": "http://localhost:5173/database-setting/sql-log",
+   "text": "微服务公共平台 训练模式 qa_ai_admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 数据库信息 数据库用户 SQL日志 序号 数据库 SQL文件 时间 执行状态 错误信息 操作 1 qa_verify_db -- — 1 -- 下载 当前第 1 / 1 页",
+   "buttons": [
+    {
+     "text": "时间",
+     "x": 1120,
+     "y": 137,
+     "w": 28,
+     "h": 21
+    },
+    {
+     "text": "下载",
+     "x": 2442,
+     "y": 188,
+     "w": 24,
+     "h": 19
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      {
+       "text": "序号",
+       "w": 126
+      },
+      {
+       "text": "数据库",
+       "w": 252
+      },
+      {
+       "text": "SQL文件",
+       "w": 419
+      },
+      {
+       "text": "时间",
+       "w": 252
+      },
+      {
+       "text": "执行状态",
+       "w": 252
+      },
+      {
+       "text": "错误信息",
+       "w": 838
+      },
+      {
+       "text": "操作",
+       "w": 210
+      }
+     ],
+     "widths": [
+      126,
+      252,
+      419,
+      252,
+      252,
+      838,
+      210
+     ],
+     "rowH": [
+      65
+     ],
+     "scrollW": 2348,
+     "clientW": 2348
+    }
+   ],
+   "inputs": [],
+   "dialogs": 0,
+   "viewport": [
+    2560,
+    1296
+   ]
+  }
+ },
+ {
+  "id": "database-table-size",
+  "module": "09-database",
+  "title": "表容量",
+  "route": "/database-setting/table-size",
+  "vendor": {
+   "url": "http://172.16.209.170/gaop/database-setting/table-size",
+   "text": "微服务公共平台 训练模式 admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 数据库信息 数据库用户 SQL日志",
+   "buttons": [],
+   "tables": [],
+   "inputs": [],
+   "dialogs": 0,
+   "viewport": [
+    2560,
+    1296
+   ]
+  },
+  "vendorNavUrl": "http://172.16.209.170/gaop/database-setting/table-size",
+  "local": {
+   "url": "http://localhost:5173/database-setting/table-size",
+   "text": "微服务公共平台 训练模式 qa_ai_admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 数据库信息 数据库用户 SQL日志 表容量 1 DATABASES · 1.56 MB MYSQL / PLATFORM 按数据库与数据表统计占用空间，用于容量规划与历史数据清理。 刷新 gaop 39 TABLES 1.56 MB g_user_audit 0.38 MB g_image_log 0.17 MB g_user 0.09 MB g_file 0.06 MB g_role_software 0.05 MB g_user_role 0.05 MB g_sub_role_role 0.05 MB g_language_version 0.05 MB g_role 0.03 MB g_oauth_code 0.03 MB g_sub_role 0.03 MB g_language 0.03 MB g_software 0.02 MB g_service 0.02 MB g_service_auth 0.02 MB g_service_port 0.02 MB g_setting 0.02 MB g_mode 0.02 MB g_software_app 0.02 MB g_upload_store_record 0.02 MB g_user_login 0.02 MB g_user_sub_role 0.02 MB g_white_list 0.02 MB g_pod_event 0.02 MB g_activate 0.02 MB g_group 0.02 MB g_file_project 0.02 MB g_dictionary 0.02 MB g_database_user 0.02 MB g_database_record 0.02 MB g_database 0.02 MB g_client 0.02 MB g_ci_cd 0.02 MB g_backup_setting 0.02 MB g_backup 0.02 MB g_auth 0.02 MB g_alert_strategy 0.02 MB g_alert_rule 0.02 MB g_alert_record 0.02 MB",
+   "buttons": [
+    {
+     "text": "刷新",
+     "x": 2483,
+     "y": 132,
+     "w": 77,
+     "h": 32
+    }
+   ],
+   "tables": [],
+   "inputs": [],
+   "dialogs": 0,
+   "viewport": [
+    2560,
+    1296
+   ]
+  }
+ }
+]

@@ -1,0 +1,313 @@
+{
+  "meta": {
+    "id": "ops-alert-record-log",
+    "module": "08-operations",
+    "route": "/ops/alert-record/log",
+    "title": "告警记录 / 日志告警",
+    "entry": "侧边菜单：运维管理 / 告警记录 / 日志告警",
+    "status": "documented",
+    "breadcrumb": [
+      "运维管理",
+      "告警记录 / 日志告警"
+    ]
+  },
+  "permissions": {
+    "visibleRoles": [
+      "运维管理员"
+    ],
+    "rules": [
+      {
+        "target": "删除记录",
+        "condition": "未勾选任何记录时置灰；勾选后可用，删除前确认「确认删除选中的 N 条告警记录？该操作不可恢复。」",
+        "evidence": "evidence/metrics/ops-alert-record-log.json"
+      },
+      {
+        "target": "返回按钮",
+        "condition": "仅当 URL 携带 strategyName（从日志告警设置「查看记录」进入）时显示",
+        "evidence": "evidence/metrics/ops-alert-record-log.json"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      {
+        "id": "filter-bar",
+        "description": "筛选区：策略名称下拉（400）、服务名下拉（400）、状态下拉（150）、起始日期、结束日期、立即查询、删除记录",
+        "position": "top",
+        "height": "100px"
+      },
+      {
+        "id": "table",
+        "description": "日志告警记录表：勾选列、序号、策略名称、告警对象、告警时间、状态、告警规则、告警当前值；左右固定列；空态显示「暂无数据」",
+        "position": "center",
+        "height": "auto"
+      },
+      {
+        "id": "pager",
+        "description": "底部分页：本地每页 20 条",
+        "position": "bottom",
+        "height": "44px"
+      }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "筛选区两行：第一行策略/服务/状态与立即查询、删除记录（按钮 y=174），第二行起止日期（y=179）；表格表头 y=230。"
+  },
+  "toolbar": [
+    {
+      "id": "back",
+      "label": "返回",
+      "kind": "button",
+      "icon": "arrow-left",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "URL 携带 strategyName 时显示",
+      "action": "浏览器返回上一页"
+    },
+    {
+      "id": "strategy-filter",
+      "label": "输入策略名搜索",
+      "kind": "select",
+      "icon": "",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "可搜索下拉，选项来自 GET /cloud/alert?alertType=1；选中后作为 strategyName 查询条件"
+    },
+    {
+      "id": "service-filter",
+      "label": "输入服务名搜索",
+      "kind": "select",
+      "icon": "",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "可搜索下拉，选项来自 GET /v1/service；选中后作为 targetName 查询条件"
+    },
+    {
+      "id": "status-filter",
+      "label": "状态",
+      "kind": "select",
+      "icon": "",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "下拉选项：未处理(firing) / 已处理(resolved)"
+    },
+    {
+      "id": "start-date",
+      "label": "请选择起始日期",
+      "kind": "search",
+      "icon": "calendar",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "选择告警起始日期，作为 startTime 查询条件"
+    },
+    {
+      "id": "end-date",
+      "label": "请选择结束日期",
+      "kind": "search",
+      "icon": "calendar",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "选择告警结束日期，作为 endTime 查询条件"
+    },
+    {
+      "id": "query",
+      "label": "立即查询",
+      "kind": "button",
+      "icon": "search",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "将当前筛选条件写入查询并 POST /cloud/alert/record 重新拉取"
+    },
+    {
+      "id": "delete-records",
+      "label": "删除记录",
+      "kind": "button",
+      "icon": "trash",
+      "enabledWhen": "已勾选至少 1 条记录",
+      "visibleWhen": "始终可见",
+      "action": "确认「确认删除选中的 N 条告警记录？该操作不可恢复。」后 DELETE /cloud/alert/record"
+    }
+  ],
+  "tables": [
+    {
+      "id": "main",
+      "selectable": true,
+      "pageSize": 20,
+      "rowHeight": 167,
+      "headerHeight": 30,
+      "emptyText": "暂无数据",
+      "pagination": "当前第 1 / 1 页（本地每页 20 条）",
+      "columns": [
+        {
+          "key": "selection",
+          "title": "选择",
+          "width": 47.3,
+          "align": "center",
+          "fixed": "left",
+          "renderer": "custom",
+          "format": "行勾选框（16×16），列头全选"
+        },
+        {
+          "key": "index",
+          "title": "序号",
+          "width": 118.3,
+          "align": "center",
+          "fixed": "left",
+          "renderer": "number",
+          "format": "行号，从 1 递增"
+        },
+        {
+          "key": "strategyName",
+          "title": "策略名称",
+          "width": 177.4,
+          "align": "center",
+          "fixed": "left",
+          "renderer": "text",
+          "format": "空值显示 --，超长截断并 title 提示"
+        },
+        {
+          "key": "targetName",
+          "title": "告警对象",
+          "width": 177.4,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "服务名，空值显示 --"
+        },
+        {
+          "key": "alertTime",
+          "title": "告警时间",
+          "width": 177.4,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "dateTime",
+          "format": "YYYY-MM-DD HH:mm:ss"
+        },
+        {
+          "key": "status",
+          "title": "状态",
+          "width": 177.4,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "statusDot",
+          "format": "未处理（红 #ff7b7b）/ 已处理（绿 #6cc06c）"
+        },
+        {
+          "key": "rule",
+          "title": "告警规则",
+          "width": 177.4,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "日志正则 + 比较符 + 命中次数，如「error > 80」"
+        },
+        {
+          "key": "currentValue",
+          "title": "告警当前值",
+          "width": 177.5,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "接口 currentValue，空值显示 --"
+        }
+      ]
+    }
+  ],
+  "rowActions": [],
+  "dialogs": [],
+  "states": {
+    "loading": "表格显示加载骨架",
+    "empty": "无记录时显示「暂无数据」",
+    "error": "删除失败 toast「删除失败」；查询失败保留筛选条件并显示空态",
+    "disabled": "未勾选记录时「删除记录」置灰（实测 disabled=true）"
+  },
+  "api": [
+    {
+      "id": "alert-records",
+      "method": "POST",
+      "path": "/cloud/alert/record",
+      "query": "",
+      "body": "{\"alertType\":1,\"page\":1,\"pageSize\":100,\"strategyName\":\"<可选>\",\"targetName\":\"<可选>\",\"status\":\"<可选>\",\"startTime\":\"<可选>\",\"endTime\":\"<可选>\"}",
+      "responseKeys": [
+        "data[].id",
+        "data[].strategyName",
+        "data[].targetName",
+        "data[].alertTime",
+        "data[].startTime",
+        "data[].createdAt",
+        "data[].status",
+        "data[].metric",
+        "data[].operator",
+        "data[].value",
+        "data[].currentValue",
+        "total"
+      ],
+      "refreshAfter": "30s 轮询；点击立即查询立即刷新"
+    },
+    {
+      "id": "alert-record-delete",
+      "method": "DELETE",
+      "path": "/cloud/alert/record",
+      "query": "",
+      "body": "[\"<recordId>\", ...]",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['alert-records']，清空勾选"
+    },
+    {
+      "id": "strategy-options",
+      "method": "GET",
+      "path": "/cloud/alert",
+      "query": "alertType=1&page=1&pageSize=1000&keyword=",
+      "body": "",
+      "responseKeys": [
+        "data[].strategyName"
+      ],
+      "refreshAfter": "页面加载时请求"
+    },
+    {
+      "id": "service-options",
+      "method": "GET",
+      "path": "/v1/service",
+      "query": "page=1&size=200&keyword=",
+      "body": "",
+      "responseKeys": [
+        "services[].nameUs",
+        "services[].nameFr"
+      ],
+      "refreshAfter": "页面加载时请求"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/ops-alert-record-log.png",
+    "metrics": "evidence/metrics/ops-alert-record-log.json",
+    "capturedAt": "2026-11-22T13:41:52.375Z",
+    "sourceUrl": "http://172.16.209.170/gaop/ops/alert-record/log",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "告警指标筛选",
+      "localFile": "src/pages/ops/AlertsPage.tsx",
+      "status": "aligned",
+      "detail": "已按 alertType 条件渲染：日志告警记录页隐藏「选择告警指标」下拉，并在提交筛选条件时剔除 metric"
+    },
+    {
+      "item": "数据列宽",
+      "localFile": "src/pages/ops/AlertsPage.tsx",
+      "status": "aligned",
+      "detail": "已按实测设置 118.3 + 177.4×5 + 177.5"
+    },
+    {
+      "item": "勾选与删除",
+      "localFile": "src/pages/ops/AlertsPage.tsx",
+      "status": "aligned",
+      "detail": "本地 selectable 表格 + 删除记录需勾选，未勾选禁用"
+    }
+  ],
+  "notes": [
+    "实测列表为空（仅「暂无数据」），未渲染数据行。",
+    "日志告警记录 alertType=1；筛选条件不含 metric，仅策略名、服务名、状态、起止日期。",
+    "日志规则文案由正则、比较符与命中次数拼装。"
+  ]
+}

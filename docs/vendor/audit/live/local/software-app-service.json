@@ -1,0 +1,807 @@
+{
+  "id": "software-app-service",
+  "route": "/software/application/service",
+  "env": "local",
+  "requestedUrl": "http://localhost:5173/software/application/service",
+  "capturedAt": "2026-11-25T15:29:59.433Z",
+  "httpStatus": 200,
+  "finalUrl": "http://localhost:5173/software/application/service",
+  "blockingModal": null,
+  "url": "http://localhost:5173/software/application/service",
+  "title": "MSOP · 机动微服务运行框架",
+  "heading": "",
+  "mainRect": {
+    "x": 210,
+    "y": 132,
+    "width": 1230,
+    "height": 768
+  },
+  "headerCount": 12,
+  "headers": [
+    {
+      "text": "",
+      "width": 32,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "序号",
+      "width": 80,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "服务名称",
+      "width": 200,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "服务标识",
+      "width": 200,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "服务类型",
+      "width": 120,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "所属应用",
+      "width": 202,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "状态",
+      "width": 140,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "镜像",
+      "width": 200,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "授权状态",
+      "width": 120,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "版本更新时间",
+      "width": 180,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "创建时间",
+      "width": 180,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "操作",
+      "width": 208,
+      "align": "center",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 170,
+      "colCount": 12,
+      "rowCount": 5,
+      "header": [
+        "",
+        "序号",
+        "服务名称",
+        "服务标识",
+        "服务类型",
+        "所属应用",
+        "状态",
+        "镜像",
+        "授权状态",
+        "版本更新时间",
+        "创建时间",
+        "操作"
+      ]
+    }
+  ],
+  "tableCount": 1,
+  "tableTop": 170,
+  "rowCount": 5,
+  "empty": false,
+  "toolbarButtons": [
+    {
+      "text": "创建服务",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "配置导入",
+      "disabled": false,
+      "rect": {
+        "x": 323,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除服务",
+      "disabled": true,
+      "rect": {
+        "x": 436,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "批量操作",
+      "disabled": false,
+      "rect": {
+        "x": 549,
+        "y": 137.5,
+        "width": 56,
+        "height": 21
+      }
+    },
+    {
+      "text": "搜索",
+      "disabled": false,
+      "rect": {
+        "x": 1404,
+        "y": 132,
+        "width": 36,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "创建服务",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "配置导入",
+      "disabled": false,
+      "rect": {
+        "x": 323,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除服务",
+      "disabled": true,
+      "rect": {
+        "x": 436,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "批量操作",
+      "disabled": false,
+      "rect": {
+        "x": 549,
+        "y": 137.5,
+        "width": 56,
+        "height": 21
+      }
+    },
+    {
+      "text": "搜索",
+      "disabled": false,
+      "rect": {
+        "x": 1404,
+        "y": 132,
+        "width": 36,
+        "height": 32
+      }
+    },
+    {
+      "text": "服务名称",
+      "disabled": false,
+      "rect": {
+        "x": 395,
+        "y": 174,
+        "width": 56,
+        "height": 21
+      }
+    },
+    {
+      "text": "版本更新时间",
+      "disabled": false,
+      "rect": {
+        "x": 1553,
+        "y": 174,
+        "width": 84,
+        "height": 21
+      }
+    },
+    {
+      "text": "创建时间",
+      "disabled": false,
+      "rect": {
+        "x": 1747,
+        "y": 174,
+        "width": 56,
+        "height": 21
+      }
+    },
+    {
+      "text": "test2",
+      "disabled": false,
+      "rect": {
+        "x": 406.5,
+        "y": 238,
+        "width": 33,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看服务详细事件",
+      "disabled": false,
+      "rect": {
+        "x": 1132,
+        "y": 221,
+        "width": 12,
+        "height": 12
+      }
+    },
+    {
+      "text": "查看服务重启记录",
+      "disabled": false,
+      "rect": {
+        "x": 1147.1,
+        "y": 265,
+        "width": 12,
+        "height": 12
+      }
+    },
+    {
+      "text": "配置",
+      "disabled": false,
+      "rect": {
+        "x": 1264,
+        "y": 238,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "停止",
+      "disabled": false,
+      "rect": {
+        "x": 1302,
+        "y": 238,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1340,
+        "y": 238,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1378,
+        "y": 238,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "123",
+      "disabled": false,
+      "rect": {
+        "x": 411.4,
+        "y": 337,
+        "width": 23.3,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看服务详细事件",
+      "disabled": false,
+      "rect": {
+        "x": 1132,
+        "y": 320,
+        "width": 12,
+        "height": 12
+      }
+    },
+    {
+      "text": "查看服务重启记录",
+      "disabled": false,
+      "rect": {
+        "x": 1147.1,
+        "y": 364,
+        "width": 12,
+        "height": 12
+      }
+    },
+    {
+      "text": "配置",
+      "disabled": false,
+      "rect": {
+        "x": 1264,
+        "y": 337,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "停止",
+      "disabled": false,
+      "rect": {
+        "x": 1302,
+        "y": 337,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1340,
+        "y": 337,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1378,
+        "y": 337,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "test-nginx",
+      "disabled": false,
+      "rect": {
+        "x": 390.1,
+        "y": 436,
+        "width": 65.8,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看服务详细事件",
+      "disabled": false,
+      "rect": {
+        "x": 1132,
+        "y": 419,
+        "width": 12,
+        "height": 12
+      }
+    },
+    {
+      "text": "查看服务重启记录",
+      "disabled": false,
+      "rect": {
+        "x": 1147.1,
+        "y": 463,
+        "width": 12,
+        "height": 12
+      }
+    },
+    {
+      "text": "配置",
+      "disabled": false,
+      "rect": {
+        "x": 1264,
+        "y": 436,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "停止",
+      "disabled": false,
+      "rect": {
+        "x": 1302,
+        "y": 436,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1340,
+        "y": 436,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1378,
+        "y": 436,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "paas-web-preview",
+      "disabled": false,
+      "rect": {
+        "x": 362.7,
+        "y": 535,
+        "width": 120.6,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看服务详细事件",
+      "disabled": false,
+      "rect": {
+        "x": 1132,
+        "y": 518,
+        "width": 12,
+        "height": 12
+      }
+    },
+    {
+      "text": "查看服务重启记录",
+      "disabled": false,
+      "rect": {
+        "x": 1147.1,
+        "y": 562,
+        "width": 12,
+        "height": 12
+      }
+    },
+    {
+      "text": "配置",
+      "disabled": false,
+      "rect": {
+        "x": 1264,
+        "y": 535,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "停止",
+      "disabled": false,
+      "rect": {
+        "x": 1302,
+        "y": 535,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1340,
+        "y": 535,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1378,
+        "y": 535,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "paas-web",
+      "disabled": false,
+      "rect": {
+        "x": 391.1,
+        "y": 634,
+        "width": 63.8,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看服务详细事件",
+      "disabled": false,
+      "rect": {
+        "x": 1132,
+        "y": 617,
+        "width": 12,
+        "height": 12
+      }
+    },
+    {
+      "text": "查看服务重启记录",
+      "disabled": false,
+      "rect": {
+        "x": 1147.1,
+        "y": 661,
+        "width": 12,
+        "height": 12
+      }
+    },
+    {
+      "text": "配置",
+      "disabled": false,
+      "rect": {
+        "x": 1264,
+        "y": 634,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "停止",
+      "disabled": false,
+      "rect": {
+        "x": 1302,
+        "y": 634,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1340,
+        "y": 634,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1378,
+        "y": 634,
+        "width": 28,
+        "height": 22
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "",
+      "placeholder": "请输入服务名/服务标识搜索",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "全选",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "选择 test2",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "选择 test3",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "选择 test-nginx",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "选择 paas-web-preview",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "选择 paas-web",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "创建服务 配置导入 删除服务 批量操作 序号 服务名称 服务标识 服务类型 所属应用 状态 镜像 授权状态 版本更新时间 创建时间 操作 1 test2 test2 前台服务 — 运行中 1/1全部运行 已重启 0 次 gaop/nginx:alpine-arm64 已授权 2026-11-21 23:05:54 2026-11-21 23:05:54 配置 停止 删除 更多 2 123 test3 前台服务 — 运行中 1/1全部运行 已重启 0 次 gaop/nginx:alpine-arm64 未授权 2026-11-21 16:57:11 2026-11-21 16:57:11 配置 停止 删除 更多 3 test-nginx test-nginx 前台服务 test2 运行中 1/1全部运行 已重启 0 次 gaop/nginx:alpine-arm64 已授权 2026-11-10 03:29:38 2026-11-10 03:29:38 配置 停止 删除 更多 4 paas-web-preview paas-web-preview — paas 运行中 1/1全部运行 已重启 0 次 paas-web:0.8.4-arm64 未授权 2026-11-08 10:16:08 2026-11-08 10:16:08 配置 停止 删除 更多 5 paas-web paas-web — paas 运行中 1/1全部运行 已重启 0 次 paas-web:0.8.5-arm64 未授权 2026-11-08 00:30:00 2026-11-08 00:30:00 配置 停止 删除 更多 当前第 1 / 1 页",
+  "textLength": 600,
+  "menuItems": [
+    "容器概览",
+    "应用配置",
+    "应用",
+    "应用服务",
+    "基础服务",
+    "容器",
+    "服务配置",
+    "服务延迟启动",
+    "自动伸缩策略",
+    "工作负载"
+  ],
+  "dialogTests": [
+    {
+      "n": 1,
+      "buttonText": "创建服务",
+      "opened": true,
+      "dialog": {
+        "kind": "dialog",
+        "title": "创建服务",
+        "labels": [],
+        "placeholders": [
+          "小写字母、数字、中划线，字母开头"
+        ],
+        "buttons": [
+          {
+            "text": "后台服务",
+            "disabled": false
+          },
+          {
+            "text": "前台服务",
+            "disabled": false
+          },
+          {
+            "text": "读取中…",
+            "disabled": false
+          },
+          {
+            "text": "请选择镜像版本",
+            "disabled": false
+          },
+          {
+            "text": "无",
+            "disabled": false
+          },
+          {
+            "text": "添加环境变量",
+            "disabled": false
+          },
+          {
+            "text": "X86计算",
+            "disabled": false
+          },
+          {
+            "text": "高性能计算GPU",
+            "disabled": false
+          },
+          {
+            "text": "1X 128M 内存 0.1-0.5CPU",
+            "disabled": false
+          },
+          {
+            "text": "4X 1GB 内存 0.4-1CPU",
+            "disabled": false
+          },
+          {
+            "text": "8X 2GB 内存 0.8-1CPU",
+            "disabled": false
+          },
+          {
+            "text": "16X 4GB 内存 1CPU",
+            "disabled": false
+          },
+          {
+            "text": "32X 8GB 内存 2CPU",
+            "disabled": false
+          },
+          {
+            "text": "添加映射端口",
+            "disabled": false
+          },
+          {
+            "text": "镜像默认",
+            "disabled": false
+          },
+          {
+            "text": "自定义",
+            "disabled": false
+          },
+          {
+            "text": "镜像默认",
+            "disabled": false
+          },
+          {
+            "text": "镜像默认",
+            "disabled": false
+          },
+          {
+            "text": "自定义",
+            "disabled": false
+          },
+          {
+            "text": "镜像默认",
+            "disabled": false
+          },
+          {
+            "text": "添加配置目录",
+            "disabled": false
+          },
+          {
+            "text": "禁用",
+            "disabled": false
+          },
+          {
+            "text": "启用",
+            "disabled": false
+          },
+          {
+            "text": "系统默认调度",
+            "disabled": false
+          },
+          {
+            "text": "指定主机名及IP上运行",
+            "disabled": false
+          },
+          {
+            "text": "提交",
+            "disabled": false
+          }
+        ],
+        "text": "创建服务 *服务名称： 英文名称： 法文名称： *服务标识： 服务类型： 后台服务 前台服务 所属可操作服务： *镜像选择： 读取中… 请选择镜像版本 资源优先级： 无 环境变量： 变量名 类型 变量值 操作 添加环境变量 资源分配： X86计算 高性能计算GPU 1X 128M 内存 0.1-0.5CPU 4X 1GB 内存 0.4-1CPU 8X 2GB 内存 0.8-1CPU 16X 4GB 内存 1CPU 32X 8GB 内存 2CPU 自定义 ~ MB内存 ~ 核CPU 访问方式： 容器端口 协议 操作 添加映射端口 进入点： 镜像默认 自定义 镜像默认 启动命令： 镜像默认 自定义 镜像默认 文件映射： 挂载目录 配置组 配置文件 操作 添加配置目录 NodePort： 禁用 启用 节点调度： 系统默认调度 指定主机名及IP上运行 提交"
+      },
+      "closed": true
+    },
+    {
+      "n": 2,
+      "buttonText": "配置导入",
+      "opened": false
+    }
+  ],
+  "ok": true
+}

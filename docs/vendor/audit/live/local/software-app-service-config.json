@@ -1,0 +1,284 @@
+{
+  "id": "software-app-service-config",
+  "route": "/software/application/service-config",
+  "env": "local",
+  "requestedUrl": "http://localhost:5173/software/application/service-config",
+  "capturedAt": "2026-11-25T15:30:14.952Z",
+  "httpStatus": 200,
+  "finalUrl": "http://localhost:5173/software/application/service-config",
+  "blockingModal": null,
+  "url": "http://localhost:5173/software/application/service-config",
+  "title": "MSOP · 机动微服务运行框架",
+  "heading": "",
+  "mainRect": {
+    "x": 210,
+    "y": 132,
+    "width": 1230,
+    "height": 768
+  },
+  "headerCount": 0,
+  "headers": [],
+  "tables": [],
+  "tableCount": 0,
+  "tableTop": 132,
+  "rowCount": 0,
+  "empty": false,
+  "toolbarButtons": [],
+  "allButtons": [
+    {
+      "text": "创建配置组",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 119,
+        "height": 32
+      }
+    },
+    {
+      "text": "导出配置组",
+      "disabled": false,
+      "rect": {
+        "x": 337,
+        "y": 132,
+        "width": 119,
+        "height": 32
+      }
+    },
+    {
+      "text": "导入配置组",
+      "disabled": false,
+      "rect": {
+        "x": 464,
+        "y": 132,
+        "width": 119,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除配置组",
+      "disabled": true,
+      "rect": {
+        "x": 591,
+        "y": 132,
+        "width": 119,
+        "height": 32
+      }
+    },
+    {
+      "text": "搜索",
+      "disabled": false,
+      "rect": {
+        "x": 1404,
+        "y": 132,
+        "width": 36,
+        "height": 32
+      }
+    },
+    {
+      "text": "gaop-mysql-init-script",
+      "disabled": false,
+      "rect": {
+        "x": 284,
+        "y": 189.5,
+        "width": 145.8,
+        "height": 21
+      }
+    },
+    {
+      "text": "创建配置文件",
+      "disabled": false,
+      "rect": {
+        "x": 1119.5,
+        "y": 187,
+        "width": 120,
+        "height": 26
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1239.5,
+        "y": 187,
+        "width": 20,
+        "height": 26
+      }
+    },
+    {
+      "text": "展开",
+      "disabled": false,
+      "rect": {
+        "x": 1390,
+        "y": 188,
+        "width": 24,
+        "height": 24
+      }
+    },
+    {
+      "text": "paas-web-preview-conf",
+      "disabled": false,
+      "rect": {
+        "x": 284,
+        "y": 245.5,
+        "width": 155.6,
+        "height": 21
+      }
+    },
+    {
+      "text": "创建配置文件",
+      "disabled": false,
+      "rect": {
+        "x": 1119.5,
+        "y": 243,
+        "width": 120,
+        "height": 26
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1239.5,
+        "y": 243,
+        "width": 20,
+        "height": 26
+      }
+    },
+    {
+      "text": "展开",
+      "disabled": false,
+      "rect": {
+        "x": 1390,
+        "y": 244,
+        "width": 24,
+        "height": 24
+      }
+    },
+    {
+      "text": "vip-daemon-config",
+      "disabled": false,
+      "rect": {
+        "x": 284,
+        "y": 301.5,
+        "width": 124.5,
+        "height": 21
+      }
+    },
+    {
+      "text": "创建配置文件",
+      "disabled": false,
+      "rect": {
+        "x": 1119.5,
+        "y": 299,
+        "width": 120,
+        "height": 26
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1239.5,
+        "y": 299,
+        "width": 20,
+        "height": 26
+      }
+    },
+    {
+      "text": "展开",
+      "disabled": false,
+      "rect": {
+        "x": 1390,
+        "y": 300,
+        "width": 24,
+        "height": 24
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "",
+      "placeholder": "请输入配置组名搜索",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "选择 gaop-mysql-init-script",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "选择 paas-web-preview-conf",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "选择 vip-daemon-config",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "创建配置组 导出配置组 导入配置组 删除配置组 gaop-mysql-init-script 配置文件 1个 2026-11-10 03:28:04 创建配置文件 paas-web-preview-conf 配置文件 1个 2026-11-08 10:16:08 创建配置文件 vip-daemon-config 配置文件 1个 2026-11-10 00:06:13 创建配置文件",
+  "textLength": 170,
+  "menuItems": [
+    "容器概览",
+    "应用配置",
+    "应用",
+    "应用服务",
+    "基础服务",
+    "容器",
+    "服务配置",
+    "服务延迟启动",
+    "自动伸缩策略",
+    "工作负载"
+  ],
+  "dialogTests": [
+    {
+      "n": 1,
+      "buttonText": "创建配置组",
+      "opened": true,
+      "dialog": {
+        "kind": "dialog",
+        "title": "创建配置组",
+        "labels": [
+          "配置组名称 * 小写字母、数字与短横线"
+        ],
+        "placeholders": [
+          "service-config"
+        ],
+        "buttons": [
+          {
+            "text": "取消",
+            "disabled": false
+          },
+          {
+            "text": "确定",
+            "disabled": true
+          }
+        ],
+        "text": "创建配置组 配置组名称 * 小写字母、数字与短横线 取消 确定"
+      },
+      "closed": true
+    },
+    {
+      "n": 2,
+      "buttonText": "导入配置组",
+      "opened": false
+    }
+  ],
+  "ok": true
+}

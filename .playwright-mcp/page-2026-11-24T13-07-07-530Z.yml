@@ -1,0 +1,23 @@
+- generic [ref=f1e5]:
+  - img "translation" [ref=f1e7] [cursor=pointer]
+  - generic [ref=f1e11]:
+    - generic [ref=f1e21]:
+      - generic [ref=f1e22]:
+        - img "user" [ref=f1e23]
+        - text: 账号
+      - generic [ref=f1e32] [cursor=pointer]:
+        - generic: admin
+        - combobox [active] [ref=f1e35]: admin
+    - generic [ref=f1e41]:
+      - generic [ref=f1e42]:
+        - img "lock" [ref=f1e43]
+        - generic [ref=f1e46]: 密码
+      - textbox [ref=f1e53]
+    - generic [ref=f1e59]:
+      - generic [ref=f1e60]:
+        - img "desktop" [ref=f1e61]
+        - generic [ref=f1e64]: 门户
+      - generic [ref=f1e72] [cursor=pointer]:
+        - combobox [ref=f1e74]
+        - generic "运维管理员" [ref=f1e111]
+    - button "登 录" [ref=f1e81] [cursor=pointer]

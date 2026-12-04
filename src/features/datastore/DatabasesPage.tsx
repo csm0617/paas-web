@@ -147,7 +147,7 @@ export default function DatabasesPage() {
       />
 
       {message && (
-        <div className="mt-3 border border-[#7a3b3b] bg-[#2a1414] px-3 py-2 text-[12px] text-[#e08b8b]">
+        <div className="mt-3 border border-line bg-danger-bg px-3 py-2 text-[12px] text-danger">
           {message}
         </div>
       )}
@@ -340,8 +340,8 @@ export default function DatabasesPage() {
         width={820}
       >
         {secret && (
-          <div className="mb-3 border border-[#2f5e46] bg-[#0e2a1e] px-3 py-2.5">
-            <div className="mb-1 text-[11px] text-[#7ec699]">
+          <div className="mb-3 border border-line bg-ok-bg px-3 py-2.5">
+            <div className="mb-1 text-[11px] text-ok">
               {secret.username} 的口令（仅此时显示，关闭后需重新查看）
             </div>
             <div className="flex items-center gap-3">
@@ -546,7 +546,7 @@ function HistoryList({ id }: { id: string | null }) {
     return <div className="text-[12px] text-mute">正在读取…</div>
   }
   if (changes.isError) {
-    return <div className="text-[12px] text-[#e08b8b]">{errorMessage(changes.error)}</div>
+    return <div className="text-[12px] text-danger">{errorMessage(changes.error)}</div>
   }
   if ((changes.data ?? []).length === 0) {
     return (

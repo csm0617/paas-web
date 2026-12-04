@@ -1,0 +1,233 @@
+{
+  "meta": {
+    "id": "registry-record",
+    "module": "02-registry",
+    "route": "/mirror/record",
+    "title": "上传记录",
+    "entry": "侧边菜单：镜像管理 / 上传记录",
+    "status": "documented",
+    "breadcrumb": ["镜像管理", "上传记录"]
+  },
+  "permissions": {
+    "visibleRoles": ["运维管理员"],
+    "rules": [
+      {
+        "target": "上传记录列表",
+        "condition": "展示全部镜像上传记录（GET /v1/image/imageLog?page=1&size=200）",
+        "evidence": "src/pages/mirror/MirrorRecord.tsx"
+      },
+      {
+        "target": "行操作「查看日志」",
+        "condition": "每行始终可用，打开只读日志弹窗",
+        "evidence": "src/pages/mirror/MirrorRecord.tsx"
+      },
+      {
+        "target": "顶部「返回」",
+        "condition": "始终可用，返回镜像仓库 /mirror/group",
+        "evidence": "src/pages/mirror/MirrorRecord.tsx"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      {
+        "id": "toolbar",
+        "description": "顶部工具栏：左侧「返回」，右侧搜索框",
+        "position": "top",
+        "height": "32px"
+      },
+      {
+        "id": "table",
+        "description": "上传记录表格：序号 / 文件名 / 镜像名称 / 版本 / 上传用户 / 状态 / 右侧固定操作列",
+        "position": "center",
+        "height": "auto"
+      }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "视口 1440×800；表格总宽 1500px、可视宽 1222px，出现横向滚动；序号与文件名 sticky left，操作列 sticky right（225px）。"
+  },
+  "toolbar": [
+    {
+      "id": "search",
+      "label": "请输入文件名搜索",
+      "kind": "search",
+      "icon": "search",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "按文件名过滤上传记录（本地前端过滤）"
+    },
+    {
+      "id": "back",
+      "label": "返回",
+      "kind": "button",
+      "icon": "chevron-left",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "返回镜像仓库 /mirror/group"
+    }
+  ],
+  "tables": [
+    {
+      "id": "main",
+      "selectable": false,
+      "pageSize": 10,
+      "rowHeight": 99,
+      "headerHeight": 30,
+      "emptyText": "暂无数据",
+      "pagination": "当前第 1 / 2 页",
+      "columns": [
+        {
+          "key": "index",
+          "title": "序号",
+          "width": 150,
+          "align": "center",
+          "fixed": "left",
+          "renderer": "number",
+          "format": "行号，从 1 递增"
+        },
+        {
+          "key": "fileName",
+          "title": "文件名",
+          "width": 225,
+          "align": "center",
+          "fixed": "left",
+          "renderer": "text",
+          "format": "长文件名换行/截断，如 eclipse-temurin_8u432-b06-jdk-mysqlclient-noble_arm64.tar.gz"
+        },
+        {
+          "key": "imageName",
+          "title": "镜像名称",
+          "width": 225,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "空值显示 --"
+        },
+        {
+          "key": "version",
+          "title": "版本",
+          "width": 225,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "如 8u432-b06-jdk-mysqlclient-noble-arm64"
+        },
+        {
+          "key": "user",
+          "title": "上传用户",
+          "width": 225,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "如 admin；空值显示 --"
+        },
+        {
+          "key": "status",
+          "title": "状态",
+          "width": 225,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "statusDot",
+          "format": "成功=绿 / 失败=红 / 处理中=蓝"
+        },
+        {
+          "key": "actions",
+          "title": "操作",
+          "width": 225,
+          "align": "center",
+          "fixed": "right",
+          "renderer": "buttonGroup",
+          "format": "查看日志（蓝色文字）"
+        }
+      ]
+    }
+  ],
+  "rowActions": [
+    {
+      "id": "view-log",
+      "label": "查看日志",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用",
+      "action": "打开「查看日志」弹窗（1200px、标题居中），展示该记录的 log 文本；弹窗内提供刷新按钮重新请求列表"
+    }
+  ],
+  "dialogs": [],
+  "states": {
+    "loading": "表格显示加载骨架；日志弹窗无内容时显示「暂无日志输出」",
+    "empty": "无上传记录时表格显示「暂无数据」",
+    "error": "接口失败时提示错误信息；日志字段缺失时显示「暂无日志输出」",
+    "disabled": "无批量选择和禁用操作；查看日志始终可用"
+  },
+  "api": [
+    {
+      "id": "image-logs",
+      "method": "GET",
+      "path": "/v1/image/imageLog",
+      "query": "page=1&size=200",
+      "body": "",
+      "responseKeys": [
+        "list[].id",
+        "list[].fileName",
+        "list[].name",
+        "list[].version",
+        "list[].username",
+        "list[].status",
+        "list[].log",
+        "total"
+      ],
+      "refreshAfter": "每 60 秒自动刷新；日志弹窗内刷新按钮重新请求"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/registry-record.png",
+    "metrics": "evidence/metrics/registry-record.json",
+    "capturedAt": "2026-11-22T13:39:12.070Z",
+    "sourceUrl": "http://172.16.209.170/gaop/mirror/record",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "序号 / 文件名列宽与固定列",
+      "localFile": "src/pages/mirror/MirrorRecord.tsx",
+      "status": "aligned",
+      "detail": "序号 150、文件名 225，两列均 fixed left；与厂商实测一致。"
+    },
+    {
+      "item": "镜像名称 / 版本 / 上传用户 / 状态 / 操作列宽",
+      "localFile": "src/pages/mirror/MirrorRecord.tsx",
+      "status": "aligned",
+      "detail": "镜像名称、版本、上传用户、状态、操作五列均为 225px，操作列 fixed right；列宽合计 1500px，与厂商实测一致。"
+    },
+    {
+      "item": "工具栏",
+      "localFile": "src/pages/mirror/MirrorRecord.tsx",
+      "status": "aligned",
+      "detail": "搜索框占位「请输入文件名搜索」；返回按钮跳转 /mirror/group。"
+    },
+    {
+      "item": "日志弹窗",
+      "localFile": "src/pages/mirror/MirrorRecord.tsx",
+      "status": "aligned",
+      "detail": "Modal 1200px、标题居中，LogViewer 只读展示 log 字段，弹窗内提供刷新按钮；后端未提供单独日志接口。"
+    },
+    {
+      "item": "状态映射",
+      "localFile": "src/pages/mirror/MirrorRecord.tsx",
+      "status": "aligned",
+      "detail": "status=1 成功（绿）、status=0 失败（红）、其他处理中（蓝）。"
+    },
+    {
+      "item": "分页",
+      "localFile": "src/pages/mirror/MirrorRecord.tsx",
+      "status": "aligned",
+      "detail": "pageSize=10，接口一次取 200 条后由前端分页（厂商 metrics rowCount=11，显示 2 页），分页表现一致。"
+    }
+  ],
+  "notes": [
+    "metrics 中该表只有一张 tables[0]，表头与 sampleRows 表体在同一对象内；rowHeight=99，headerHeight=30，rowCount=11（pageText 实际列出 10 条，分页显示 2 页）。",
+    "表格总宽 1500px、可视宽 1222px，横向滚动；序号与文件名 sticky left，操作列 sticky right。",
+    "实测末两条记录 real-image.tar.gz / real-image.tar 仅显示文件名与「失败」，镜像名称、版本、上传用户为空。",
+    "分页文案为「当前第 1 / 2 页」。",
+    "「查看日志」为只读日志弹窗，没有表单提交，因此未列入 dialogs，交互记录在 rowActions 中。"
+  ]
+}

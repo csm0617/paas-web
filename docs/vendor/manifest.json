@@ -1,0 +1,535 @@
+{
+  "vendor": {
+    "name": "MSOP 微服务公共平台",
+    "baseUrl": "http://172.16.209.170/gaop/",
+    "loginPath": "/user/login",
+    "defaultViewport": {
+      "width": 1440,
+      "height": 900
+    }
+  },
+  "sourceOfTruth": [
+    "page-spec",
+    "metrics",
+    "screenshot",
+    "prose"
+  ],
+  "pages": [
+    {
+      "id": "global-system-overview",
+      "module": "01-global",
+      "route": "/global/system-overview",
+      "title": "系统概览",
+      "spec": "pages/01-global/system-overview.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "global-host-service",
+      "module": "01-global",
+      "route": "/global/host-service",
+      "title": "资源统计",
+      "spec": "pages/01-global/host-service.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "global-cockpit",
+      "module": "01-global",
+      "route": "/global/cockpit",
+      "title": "驾驶舱",
+      "spec": "pages/01-global/cockpit.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "partial"
+    },
+    {
+      "id": "registry-build",
+      "module": "02-registry",
+      "route": "/mirror/build",
+      "title": "镜像构建",
+      "spec": "pages/02-registry/build.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "registry-group",
+      "module": "02-registry",
+      "route": "/mirror/group",
+      "title": "镜像仓库",
+      "spec": "pages/02-registry/group.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "blocked"
+    },
+    {
+      "id": "registry-record",
+      "module": "02-registry",
+      "route": "/mirror/record",
+      "title": "上传记录",
+      "spec": "pages/02-registry/record.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": true,
+      "status": "documented"
+    },
+    {
+      "id": "software-overview",
+      "module": "03-software",
+      "route": "/software/overview",
+      "title": "容器概览",
+      "spec": "pages/03-software/overview.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "software-app-config",
+      "module": "03-software",
+      "route": "/software/application/config",
+      "title": "应用配置 / 应用",
+      "spec": "pages/03-software/application-config.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "software-app-service",
+      "module": "03-software",
+      "route": "/software/application/service",
+      "title": "应用配置 / 应用服务",
+      "spec": "pages/03-software/application-service.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "software-app-base-service",
+      "module": "03-software",
+      "route": "/software/application/base-service",
+      "title": "应用配置 / 基础服务",
+      "spec": "pages/03-software/application-base-service.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "software-app-pod",
+      "module": "03-software",
+      "route": "/software/application/service-pod",
+      "title": "应用配置 / 容器",
+      "spec": "pages/03-software/application-pod.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "software-app-service-config",
+      "module": "03-software",
+      "route": "/software/application/service-config",
+      "title": "应用配置 / 服务配置",
+      "spec": "pages/03-software/application-service-config.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "software-app-startup",
+      "module": "03-software",
+      "route": "/software/application/service-startup",
+      "title": "应用配置 / 服务延迟启动",
+      "spec": "pages/03-software/application-startup.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "software-app-autoscale",
+      "module": "03-software",
+      "route": "/software/application/autoscale",
+      "title": "应用配置 / 自动伸缩策略",
+      "spec": "pages/03-software/application-autoscale.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "software-workloads",
+      "module": "03-software",
+      "route": "/software/workloads",
+      "title": "工作负载 / 部署文件",
+      "spec": "pages/03-software/workloads.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "blocked"
+    },
+    {
+      "id": "software-hall",
+      "module": "03-software",
+      "route": "/operate/home",
+      "title": "应用门户",
+      "spec": "pages/03-software/hall.json",
+      "roles": [
+        "席位操作员"
+      ],
+      "hidden": true,
+      "status": "documented"
+    },
+    {
+      "id": "network-netservice",
+      "module": "04-network",
+      "route": "/netmanager/netservice",
+      "title": "服务发现",
+      "spec": "pages/04-network/netservice.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "network-vip",
+      "module": "04-network",
+      "route": "/netmanager/vipmanage",
+      "title": "虚拟IP",
+      "spec": "pages/04-network/vipmanage.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "blocked"
+    },
+    {
+      "id": "storage-local",
+      "module": "05-storage",
+      "route": "/storage/localstorage",
+      "title": "本地存储",
+      "spec": "pages/05-storage/localstorage.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "storage-pv",
+      "module": "05-storage",
+      "route": "/storage/persistent-volume",
+      "title": "持久卷",
+      "spec": "pages/05-storage/persistent-volume.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "blocked"
+    },
+    {
+      "id": "storage-pvc",
+      "module": "05-storage",
+      "route": "/storage/persistent-volume-claim",
+      "title": "持久卷申领",
+      "spec": "pages/05-storage/persistent-volume-claim.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "blocked"
+    },
+    {
+      "id": "licensing-service-auth",
+      "module": "06-licensing",
+      "route": "/auth-manager",
+      "title": "服务授权",
+      "spec": "pages/06-licensing/service-auth.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "access-users",
+      "module": "07-access",
+      "route": "/usermanage/account",
+      "title": "用户管理",
+      "spec": "pages/07-access/users.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "access-roles",
+      "module": "07-access",
+      "route": "/usermanage/role",
+      "title": "席位管理",
+      "spec": "pages/07-access/roles.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "access-subroles",
+      "module": "07-access",
+      "route": "/usermanage/subrole",
+      "title": "子角色管理",
+      "spec": "pages/07-access/subroles.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "access-audit",
+      "module": "07-access",
+      "route": "/usermanage/log",
+      "title": "行为审计",
+      "spec": "pages/07-access/audit.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "ops-monitor",
+      "module": "08-operations",
+      "route": "/ops/status-monitor",
+      "title": "状态监控",
+      "spec": "pages/08-operations/status-monitor.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "blocked"
+    },
+    {
+      "id": "ops-monitor-resources",
+      "module": "08-operations",
+      "route": "/ops/status-monitor/resources",
+      "title": "资源概览",
+      "spec": "pages/08-operations/monitor-resources.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "ops-monitor-labels",
+      "module": "08-operations",
+      "route": "/ops/status-monitor/labels",
+      "title": "标签管理",
+      "spec": "pages/08-operations/monitor-labels.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "ops-monitor-sys-service",
+      "module": "08-operations",
+      "route": "/ops/status-monitor/sys-service-manage",
+      "title": "系统服务管理",
+      "spec": "pages/08-operations/monitor-sys-service.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "partial"
+    },
+    {
+      "id": "ops-base-service",
+      "module": "08-operations",
+      "route": "/ops/base-service",
+      "title": "框架服务",
+      "spec": "pages/08-operations/base-service.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "ops-backup",
+      "module": "08-operations",
+      "route": "/ops/Backup-sync/backup",
+      "title": "平台备份还原 / 备份还原",
+      "spec": "pages/08-operations/backup.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "ops-sync",
+      "module": "08-operations",
+      "route": "/ops/Backup-sync/sync",
+      "title": "平台备份还原 / 数据同步",
+      "spec": "pages/08-operations/sync.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "ops-alert-resource",
+      "module": "08-operations",
+      "route": "/ops/alert-setting/resource",
+      "title": "告警设置 / 资源告警",
+      "spec": "pages/08-operations/alert-setting-resource.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "ops-alert-log",
+      "module": "08-operations",
+      "route": "/ops/alert-setting/log",
+      "title": "告警设置 / 日志告警",
+      "spec": "pages/08-operations/alert-setting-log.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "ops-alert-record-resource",
+      "module": "08-operations",
+      "route": "/ops/alert-record/resource",
+      "title": "告警记录 / 资源告警",
+      "spec": "pages/08-operations/alert-record-resource.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "ops-alert-record-log",
+      "module": "08-operations",
+      "route": "/ops/alert-record/log",
+      "title": "告警记录 / 日志告警",
+      "spec": "pages/08-operations/alert-record-log.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "ops-whitelist",
+      "module": "08-operations",
+      "route": "/ops/whitelist",
+      "title": "白名单",
+      "spec": "pages/08-operations/whitelist.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "ops-map",
+      "module": "08-operations",
+      "route": "/map-setting/data/dataType/map",
+      "title": "地图配置",
+      "spec": "pages/08-operations/map.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": true,
+      "status": "blocked"
+    },
+    {
+      "id": "database-info",
+      "module": "09-database",
+      "route": "/database-setting/database-info",
+      "title": "数据库信息",
+      "spec": "pages/09-database/database-info.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "database-users",
+      "module": "09-database",
+      "route": "/database-setting/user-info",
+      "title": "数据库用户",
+      "spec": "pages/09-database/user-info.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "database-sql-log",
+      "module": "09-database",
+      "route": "/database-setting/sql-log",
+      "title": "SQL日志",
+      "spec": "pages/09-database/sql-log.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": false,
+      "status": "documented"
+    },
+    {
+      "id": "database-table-size",
+      "module": "09-database",
+      "route": "/database-setting/table-size",
+      "title": "表容量",
+      "spec": "pages/09-database/table-size.json",
+      "roles": [
+        "运维管理员"
+      ],
+      "hidden": true,
+      "status": "partial"
+    }
+  ]
+}

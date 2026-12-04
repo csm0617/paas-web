@@ -1,0 +1,476 @@
+{
+  "url": "http://172.16.209.170/gaop/global/system-overview",
+  "route": "/global/system-overview",
+  "pageId": "global-system-overview",
+  "title": "系统概览",
+  "capturedAt": "2026-11-22T13:38:56.487Z",
+  "viewport": {
+    "width": 1440,
+    "height": 800
+  },
+  "menu": [
+    "系统概览",
+    "资源统计",
+    "驾驶舱"
+  ],
+  "tabs": [],
+  "tables": [
+    {
+      "index": 0,
+      "header": [
+        {
+          "text": "",
+          "x": 210,
+          "y": 177,
+          "width": 32,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "名称/IP",
+          "x": 242,
+          "y": 177,
+          "width": 200,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "状态",
+          "x": 442,
+          "y": 177,
+          "width": 80,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "角色",
+          "x": 522,
+          "y": 177,
+          "width": 80,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "容器数量",
+          "x": 602,
+          "y": 177,
+          "width": 80,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "CPU",
+          "x": 682,
+          "y": 177,
+          "width": 200,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "内存",
+          "x": 882,
+          "y": 177,
+          "width": 200,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "调度状态",
+          "x": 1082,
+          "y": 177,
+          "width": 100,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "磁盘情况",
+          "x": 1182,
+          "y": 177,
+          "width": 180,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "文件系统",
+          "x": 1362,
+          "y": 177,
+          "width": 190,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "创建时间",
+          "x": 1552,
+          "y": 177,
+          "width": 190,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "操作",
+          "x": 1272,
+          "y": 177,
+          "width": 160,
+          "height": 30,
+          "align": "center",
+          "position": "sticky",
+          "zIndex": "2",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "",
+          "x": 1432,
+          "y": 177,
+          "width": 8,
+          "height": 30,
+          "align": "center",
+          "position": "sticky",
+          "zIndex": "2",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        }
+      ],
+      "headerHeight": 30,
+      "rowHeight": 0,
+      "rowCount": 0,
+      "scroll": null,
+      "sampleRows": []
+    },
+    {
+      "index": 1,
+      "header": [],
+      "headerHeight": 0,
+      "rowHeight": 126,
+      "rowCount": 2,
+      "scroll": {
+        "className": "ant-table-body",
+        "scrollWidth": 1692,
+        "clientWidth": 1222
+      },
+      "sampleRows": [
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "k8s-master 172.16.209.25",
+          "运行中",
+          "worker",
+          "56",
+          "资源总量：4000 m 系统分配：3620 m 实际使用：72.33 %",
+          "资源总量：9.68 GB 系统分配：3.9 GB 实际使用：79.48 %",
+          "正常调度",
+          "健康41.72 % 存储容量：99 GB",
+          "无状态0 % 所属组：undefined 容量：NaN GB / NaN GB",
+          "2026-07-02 22:26:17",
+          "监控更多"
+        ]
+      ]
+    },
+    {
+      "index": 2,
+      "header": [],
+      "headerHeight": 0,
+      "rowHeight": 37,
+      "rowCount": 6,
+      "scroll": null,
+      "sampleRows": [
+        [
+          "k8s",
+          "正常"
+        ],
+        [
+          "dns",
+          "正常"
+        ],
+        [
+          "logging（日志）",
+          "正常"
+        ],
+        [
+          "monitor（监控）",
+          "正常"
+        ],
+        [
+          "apiserver",
+          "正常"
+        ]
+      ]
+    },
+    {
+      "index": 3,
+      "header": [],
+      "headerHeight": 0,
+      "rowHeight": 37,
+      "rowCount": 5,
+      "scroll": null,
+      "sampleRows": [
+        [
+          "框架后端",
+          "正常"
+        ],
+        [
+          "框架前端",
+          "正常"
+        ],
+        [
+          "框架数据库",
+          "正常"
+        ],
+        [
+          "网关",
+          "正常"
+        ],
+        [
+          "框架redis",
+          "正常"
+        ]
+      ]
+    },
+    {
+      "index": 4,
+      "header": [],
+      "headerHeight": 0,
+      "rowHeight": 37,
+      "rowCount": 5,
+      "scroll": null,
+      "sampleRows": [
+        [
+          "业务数据库",
+          "异常"
+        ],
+        [
+          "镜像服务",
+          "正常"
+        ],
+        [
+          "文件存储",
+          "正常"
+        ],
+        [
+          "业务redis",
+          "正常"
+        ],
+        [
+          "kafka",
+          "正常"
+        ]
+      ]
+    }
+  ],
+  "buttons": [
+    {
+      "text": "添加主机节点",
+      "disabled": false,
+      "x": 495.7,
+      "y": 136,
+      "width": 138,
+      "height": 32,
+      "align": "center",
+      "position": "relative",
+      "zIndex": "auto",
+      "bg": "rgb(23, 125, 220)",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    },
+    {
+      "text": "终端登录",
+      "disabled": false,
+      "x": 648.7,
+      "y": 136,
+      "width": 110,
+      "height": 32,
+      "align": "center",
+      "position": "relative",
+      "zIndex": "auto",
+      "bg": "rgb(23, 125, 220)",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    },
+    {
+      "text": "均衡",
+      "disabled": false,
+      "x": 773.7,
+      "y": 136,
+      "width": 82,
+      "height": 32,
+      "align": "center",
+      "position": "relative",
+      "zIndex": "auto",
+      "bg": "rgb(23, 125, 220)",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    },
+    {
+      "text": "节点重启",
+      "disabled": true,
+      "x": 870.7,
+      "y": 136,
+      "width": 110,
+      "height": 32,
+      "align": "center",
+      "position": "relative",
+      "zIndex": "0",
+      "bg": "rgba(255, 255, 255, 0.08)",
+      "color": "rgba(255, 255, 255, 0.3)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    },
+    {
+      "text": "节点告警设置",
+      "disabled": false,
+      "x": 1026.7,
+      "y": 136,
+      "width": 138,
+      "height": 32,
+      "align": "center",
+      "position": "relative",
+      "zIndex": "auto",
+      "bg": "rgb(23, 125, 220)",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    },
+    {
+      "text": "监控",
+      "disabled": false,
+      "x": 1292,
+      "y": 254.5,
+      "width": 60,
+      "height": 32,
+      "align": "center",
+      "position": "relative",
+      "zIndex": "auto",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(23, 125, 220)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "x": 1352,
+      "y": 254.5,
+      "width": 60,
+      "height": 32,
+      "align": "center",
+      "position": "relative",
+      "zIndex": "auto",
+      "bg": "rgba(0, 0, 0, 0)",
+      "color": "rgb(23, 125, 220)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    }
+  ],
+  "inputs": [
+    {
+      "tag": "INPUT",
+      "type": "checkbox",
+      "placeholder": "",
+      "value": "on",
+      "x": 218,
+      "y": 183.3,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "tag": "INPUT",
+      "type": "checkbox",
+      "placeholder": "",
+      "value": "on",
+      "x": 218,
+      "y": 262.3,
+      "width": 16,
+      "height": 16
+    }
+  ],
+  "modals": [],
+  "canvases": [],
+  "pagination": "",
+  "pageText": "微服务公共平台 训练模式 admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 系统概览 资源统计 驾驶舱 节点数量：1 正常节点：1 异常节点：0 添加主机节点 终端登录 均衡 节点重启 节点告警设置 名称/IP 状态 角色 容器数量 CPU 内存 调度状态 磁盘情况 文件系统 创建时间 操作 k8s-master 172.16.209.25 运行中 worker 56 资源总量：4000 m 系统分配：3620 m 实际使用：72.33 % 资源总量：9.68 GB 系统分配：3.9 GB 实际使用：79.48 % 正常调度 健康41.72 % 存储容量：99 GB 无状态0 % 所属组：undefined 容量：NaN GB / NaN GB 2026-07-02 22:26:17 监控更多 系统状态 k8s 正常 dns 正常 logging（日志） 正常 monitor（监控） 正常 apiserver 正常 etcd 正常 框架后端 正常 框架前端 正常 框架数据库 正常 网关 正常 框架redis 正常 基础服务状态 业务数据库 异常 镜像服务 正常 文件存储 正常 业务redis 正常 kafka 正常"
+}

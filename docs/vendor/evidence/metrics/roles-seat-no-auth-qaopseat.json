@@ -1,0 +1,36 @@
+{
+  "url": "http://172.16.209.170/gaop/no-auth",
+  "route": "/no-auth",
+  "pageId": "roles-seat-no-auth-qaopseat",
+  "title": "服务器已经收到请求，但拒绝执行。",
+  "capturedAt": "2026-11-22T16:17:55.995Z",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "menu": [],
+  "tabs": [],
+  "tables": [],
+  "buttons": [
+    {
+      "text": "返回首页",
+      "disabled": false,
+      "x": 676,
+      "y": 588.6,
+      "width": 88,
+      "height": 32,
+      "align": "center",
+      "position": "relative",
+      "zIndex": "auto",
+      "bg": "rgb(23, 125, 220)",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    }
+  ],
+  "inputs": [],
+  "modals": [],
+  "canvases": [],
+  "pagination": "",
+  "pageText": "微服务公共平台 训练模式 qaopseat 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 403 抱歉，您没有权限访问此页面 返回首页"
+}

@@ -1,0 +1,225 @@
+{
+  "id": "licensing-service-auth",
+  "route": "/auth-manager",
+  "env": "local",
+  "requestedUrl": "http://localhost:5173/auth-manager",
+  "capturedAt": "2026-11-25T15:30:59.906Z",
+  "httpStatus": 200,
+  "finalUrl": "http://localhost:5173/auth-manager",
+  "blockingModal": null,
+  "url": "http://localhost:5173/auth-manager",
+  "title": "MSOP · 机动微服务运行框架",
+  "heading": "",
+  "mainRect": {
+    "x": 0,
+    "y": 132,
+    "width": 1440,
+    "height": 768
+  },
+  "headerCount": 10,
+  "headers": [
+    {
+      "text": "全选",
+      "width": 80.5,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "序号",
+      "width": 151,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "服务名称",
+      "width": 151,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "服务标识",
+      "width": 151,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "服务类型",
+      "width": 151,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "授权状态",
+      "width": 151,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "认证方式",
+      "width": 151,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "授权时间",
+      "width": 151,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "过期时间",
+      "width": 151,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "操作",
+      "width": 151.1,
+      "align": "center",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 169,
+      "colCount": 10,
+      "rowCount": 6,
+      "header": [
+        "全选",
+        "序号",
+        "服务名称",
+        "服务标识",
+        "服务类型",
+        "授权状态",
+        "认证方式",
+        "授权时间",
+        "过期时间",
+        "操作"
+      ]
+    }
+  ],
+  "tableCount": 1,
+  "tableTop": 169,
+  "rowCount": 6,
+  "empty": false,
+  "toolbarButtons": [
+    {
+      "text": "获取申请码",
+      "disabled": true,
+      "rect": {
+        "x": 0,
+        "y": 132,
+        "width": 102,
+        "height": 32
+      }
+    },
+    {
+      "text": "取消授权",
+      "disabled": true,
+      "rect": {
+        "x": 110,
+        "y": 132,
+        "width": 88,
+        "height": 32
+      }
+    },
+    {
+      "text": "授权服务",
+      "disabled": false,
+      "rect": {
+        "x": 206,
+        "y": 132,
+        "width": 88,
+        "height": 32
+      }
+    },
+    {
+      "text": "搜索",
+      "disabled": false,
+      "rect": {
+        "x": 1404,
+        "y": 132,
+        "width": 36,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "获取申请码",
+      "disabled": true,
+      "rect": {
+        "x": 0,
+        "y": 132,
+        "width": 102,
+        "height": 32
+      }
+    },
+    {
+      "text": "取消授权",
+      "disabled": true,
+      "rect": {
+        "x": 110,
+        "y": 132,
+        "width": 88,
+        "height": 32
+      }
+    },
+    {
+      "text": "授权服务",
+      "disabled": false,
+      "rect": {
+        "x": 206,
+        "y": 132,
+        "width": 88,
+        "height": 32
+      }
+    },
+    {
+      "text": "搜索",
+      "disabled": false,
+      "rect": {
+        "x": 1404,
+        "y": 132,
+        "width": 36,
+        "height": 32
+      }
+    },
+    {
+      "text": "授权状态",
+      "disabled": false,
+      "rect": {
+        "x": 725.3,
+        "y": 173,
+        "width": 70,
+        "height": 21
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "",
+      "placeholder": "请输入服务名/服务标识搜索",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "checkbox",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "全选",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "获取申请码 取消授权 授权服务 全选 序号 服务名称 服务标识 服务类型 授权状态 认证方式 授权时间 过期时间 操作",
+  "textLength": 47,
+  "menuItems": [],
+  "dialogTests": [],
+  "ok": true
+}

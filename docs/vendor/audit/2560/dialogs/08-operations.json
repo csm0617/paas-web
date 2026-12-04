@@ -1,0 +1,376 @@
+[
+  {
+    "id": "ops-monitor",
+    "route": "/ops/status-monitor",
+    "dialogs": []
+  },
+  {
+    "id": "ops-monitor-resources",
+    "route": "/ops/status-monitor/resources",
+    "dialogs": []
+  },
+  {
+    "id": "ops-monitor-labels",
+    "route": "/ops/status-monitor/labels",
+    "dialogs": [
+      {
+        "trigger": "维护标签",
+        "title": "维护节点标签",
+        "labels": [
+          "目标节点*k8s-master"
+        ],
+        "buttons": [
+          "k8s-master",
+          "新增标签",
+          "重置",
+          "取消",
+          "保存标签"
+        ],
+        "inputs": [
+          {
+            "ph": "标签键，如 gpu-type",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "标签值",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "标签键，如 gpu-type",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "标签值",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "标签键，如 gpu-type",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "标签值",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "标签键，如 gpu-type",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "标签值",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "标签键，如 gpu-type",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "标签值",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "标签键，如 gpu-type",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "标签值",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "标签键，如 gpu-type",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "标签值",
+            "type": "text",
+            "label": ""
+          }
+        ],
+        "w": 680,
+        "h": 1296,
+        "text": "NODE LABEL MAINTENANCE维护节点标签直接写入节点 metadata.labels。kubernetes.io 等系统标签可能影响调度与存储，修改前请确认影响面。目标节点*k8s-master标签键值 / 7 ENTRIES 新增标签======= 重置取消保存标签"
+      }
+    ]
+  },
+  {
+    "id": "ops-monitor-sys-service",
+    "route": "/ops/status-monitor/sys-service-manage",
+    "dialogs": []
+  },
+  {
+    "id": "ops-base-service",
+    "route": "/ops/base-service",
+    "dialogs": []
+  },
+  {
+    "id": "ops-backup",
+    "route": "/ops/Backup-sync/backup",
+    "dialogs": [
+      {
+        "trigger": "一键导出",
+        "title": "提示",
+        "labels": [],
+        "buttons": [
+          "取消",
+          "确定"
+        ],
+        "inputs": [],
+        "w": 420,
+        "h": 233,
+        "text": "提示在导出之前，请确保已进行备份操作，否则将会导出上次的备份数据！注意：若在导出过程中出现某项的下载进度卡住了，请关闭弹窗，把已经下载好的文件从下载列表中删除，重新导出。取消确定"
+      },
+      {
+        "trigger": "一键还原",
+        "title": "一键还原",
+        "labels": [],
+        "buttons": [
+          "选择文件",
+          "查看还原日志",
+          "取消",
+          "上传"
+        ],
+        "inputs": [
+          {
+            "ph": "",
+            "type": "file",
+            "label": ""
+          }
+        ],
+        "w": 1168,
+        "h": 394,
+        "text": "一键还原备份文件 选择文件 查看还原日志上传文件名称上传进度状态操作暂无数据取消上传"
+      },
+      {
+        "trigger": "一键重置",
+        "title": "重置平台数据",
+        "labels": [],
+        "buttons": [
+          "取消",
+          "确定"
+        ],
+        "inputs": [
+          {
+            "ph": "请输入密码",
+            "type": "password",
+            "label": ""
+          }
+        ],
+        "w": 420,
+        "h": 183,
+        "text": "重置平台数据确认重置平台数据？重置之后平台数据将恢复到初始状态。*密码：取消确定"
+      },
+      {
+        "trigger": "查看备份日志",
+        "title": "查看日志",
+        "labels": [],
+        "buttons": [],
+        "inputs": [],
+        "w": 1168,
+        "h": 665,
+        "text": "查看日志1[2026-11-25 23:22:35] [gaop] 备份中2[2026-11-25 23:22:35] [gaop] backup.start.message3[2026-11-25 23:22:35] [image] 开始获取所有服务关联的镜像信息"
+      },
+      {
+        "trigger": "查看还原日志",
+        "title": "查看日志",
+        "labels": [],
+        "buttons": [],
+        "inputs": [],
+        "w": 1168,
+        "h": 665,
+        "text": "查看日志暂无日志"
+      },
+      {
+        "trigger": "导出",
+        "title": "提示",
+        "labels": [],
+        "buttons": [
+          "取消",
+          "确定"
+        ],
+        "inputs": [],
+        "w": 420,
+        "h": 233,
+        "text": "提示在导出之前，请确保已进行备份操作，否则将会导出上次的备份数据！注意：若在导出过程中出现某项的下载进度卡住了，请关闭弹窗，把已经下载好的文件从下载列表中删除，重新导出。取消确定"
+      },
+      {
+        "trigger": "还原",
+        "title": "一键还原",
+        "labels": [],
+        "buttons": [
+          "选择文件",
+          "查看还原日志",
+          "取消",
+          "上传"
+        ],
+        "inputs": [
+          {
+            "ph": "",
+            "type": "file",
+            "label": ""
+          }
+        ],
+        "w": 1168,
+        "h": 394,
+        "text": "一键还原备份文件 选择文件 查看还原日志上传文件名称上传进度状态操作暂无数据取消上传"
+      },
+      {
+        "trigger": "重置",
+        "title": "重置平台数据",
+        "labels": [],
+        "buttons": [
+          "取消",
+          "确定"
+        ],
+        "inputs": [
+          {
+            "ph": "请输入密码",
+            "type": "password",
+            "label": ""
+          }
+        ],
+        "w": 420,
+        "h": 183,
+        "text": "重置平台数据确认重置平台数据？重置之后平台数据将恢复到初始状态。*密码：取消确定"
+      }
+    ]
+  },
+  {
+    "id": "ops-sync",
+    "route": "/ops/Backup-sync/sync",
+    "dialogs": []
+  },
+  {
+    "id": "ops-alert-resource",
+    "route": "/ops/alert-setting/resource",
+    "dialogs": [
+      {
+        "trigger": "创建策略",
+        "title": "创建资源告警策略",
+        "labels": [],
+        "buttons": [
+          "输入服务名搜索",
+          "5分钟",
+          "CPU利用率",
+          ">",
+          "删除",
+          "添加告警规则",
+          "取消",
+          "确定"
+        ],
+        "inputs": [
+          {
+            "ph": "",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "text",
+            "label": ""
+          }
+        ],
+        "w": 650,
+        "h": 335,
+        "text": "创建资源告警策略*策略名称：*服务：输入服务名搜索*监控周期：5分钟告警规则：告警指标比较符阈值CPU利用率>%删除添加告警规则取消确定"
+      }
+    ]
+  },
+  {
+    "id": "ops-alert-log",
+    "route": "/ops/alert-setting/log",
+    "dialogs": [
+      {
+        "trigger": "创建策略",
+        "title": "创建日志告警策略",
+        "labels": [],
+        "buttons": [
+          "输入服务名搜索",
+          "5分钟",
+          ">",
+          "取消",
+          "确定"
+        ],
+        "inputs": [
+          {
+            "ph": "",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "请输入需要匹配的正则表达式",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "text",
+            "label": ""
+          }
+        ],
+        "w": 650,
+        "h": 378,
+        "text": "创建日志告警策略*策略名称：*服务：输入服务名搜索*监控周期：5分钟*日志正则：*比较符：>*命中次数阈值：次取消确定"
+      }
+    ]
+  },
+  {
+    "id": "ops-alert-record-resource",
+    "route": "/ops/alert-record/resource",
+    "dialogs": []
+  },
+  {
+    "id": "ops-alert-record-log",
+    "route": "/ops/alert-record/log",
+    "dialogs": []
+  },
+  {
+    "id": "ops-whitelist",
+    "route": "/ops/whitelist",
+    "dialogs": [
+      {
+        "trigger": "新增白名单",
+        "title": "新增白名单",
+        "labels": [],
+        "buttons": [
+          "取消",
+          "确定"
+        ],
+        "inputs": [
+          {
+            "ph": "以 / 开头，由数字、字母和中划线组成",
+            "type": "text",
+            "label": ""
+          }
+        ],
+        "w": 400,
+        "h": 242,
+        "text": "新增白名单*路径：例如：/xx/**，表示网关对xx应用下,所有服务放行/xx/yy/**，表示网关对xx应用下的yy服务的所有路径放行取消确定"
+      },
+      {
+        "trigger": "删除",
+        "title": "删除白名单",
+        "labels": [],
+        "buttons": [
+          "取消",
+          "删除"
+        ],
+        "inputs": [],
+        "w": 420,
+        "h": 161,
+        "text": "删除白名单确认删除路径「/test2/**」？删除后该路径将重新经过网关鉴权。取消删除"
+      }
+    ]
+  }
+]

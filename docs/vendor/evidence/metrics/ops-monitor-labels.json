@@ -1,0 +1,155 @@
+{
+  "url": "http://172.16.209.170/gaop/ops/status-monitor/labels",
+  "route": "/ops/status-monitor/labels",
+  "pageId": "ops-monitor-labels",
+  "title": "标签管理",
+  "capturedAt": "2026-11-22T13:41:10.165Z",
+  "viewport": {
+    "width": 1440,
+    "height": 800
+  },
+  "menu": [
+    "资源概览",
+    "标签管理",
+    "系统服务管理",
+    "框架服务",
+    "白名单"
+  ],
+  "tabs": [],
+  "tables": [
+    {
+      "index": 0,
+      "header": [
+        {
+          "text": "标签键",
+          "x": 210,
+          "y": 132,
+          "width": 463.6,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "属性",
+          "x": 673.6,
+          "y": 132,
+          "width": 252.8,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "标签值",
+          "x": 926.4,
+          "y": 132,
+          "width": 252.8,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "绑定实例",
+          "x": 1179.2,
+          "y": 132,
+          "width": 252.8,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "",
+          "x": 1432,
+          "y": 132,
+          "width": 8,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        }
+      ],
+      "headerHeight": 30,
+      "rowHeight": 0,
+      "rowCount": 0,
+      "scroll": {
+        "className": "ant-table ant-table-layout-fixed ant-table-fixed-header ant-table-scroll-horizontal",
+        "scrollWidth": 1230,
+        "clientWidth": 1230
+      },
+      "sampleRows": []
+    },
+    {
+      "index": 1,
+      "header": [],
+      "headerHeight": 0,
+      "rowHeight": 55,
+      "rowCount": 8,
+      "scroll": {
+        "className": "ant-table-body",
+        "scrollWidth": 1222,
+        "clientWidth": 1222
+      },
+      "sampleRows": [
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "beta.kubernetes.io/arch",
+          "系统创建",
+          "arm64",
+          "1 个"
+        ],
+        [
+          "beta.kubernetes.io/os",
+          "系统创建",
+          "linux",
+          "1 个"
+        ],
+        [
+          "kubernetes.io/arch",
+          "系统创建",
+          "arm64",
+          "1 个"
+        ],
+        [
+          "kubernetes.io/hostname",
+          "系统创建",
+          "k8s-master",
+          "1 个"
+        ]
+      ]
+    }
+  ],
+  "buttons": [],
+  "inputs": [],
+  "modals": [],
+  "canvases": [],
+  "pagination": "",
+  "pageText": "微服务公共平台 训练模式 admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 状态监控 资源概览 标签管理 系统服务管理 框架服务 平台备份还原 告警设置 告警记录 白名单 标签键 属性 标签值 绑定实例 beta.kubernetes.io/arch 系统创建 arm64 1 个 beta.kubernetes.io/os 系统创建 linux 1 个 kubernetes.io/arch 系统创建 arm64 1 个 kubernetes.io/hostname 系统创建 k8s-master 1 个 kubernetes.io/os 系统创建 linux 1 个 node-role.kubernetes.io/control-plane 系统创建 1 个 node.kubernetes.io/exclude-from-external-load-balancers 系统创建 1 个"
+}

@@ -68,7 +68,7 @@ export default function InfraPage() {
       />
 
       {message && (
-        <div className="mt-3 border border-[#7a3b3b] bg-[#2a1414] px-3 py-2 text-[12px] text-[#e08b8b]">
+        <div className="mt-3 border border-line bg-danger-bg px-3 py-2 text-[12px] text-danger">
           {message}
         </div>
       )}

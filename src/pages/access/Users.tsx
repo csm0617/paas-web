@@ -1,57 +1,91 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Download, FileDown, Plus, RefreshCw, Trash2, Upload, UserCog, Users } from 'lucide-react'
-import { useMemo, useRef, useState } from 'react'
+import { Download, Eye, EyeOff, FileDown, Plus, Upload } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { api, API_BASE, errorMessage } from '@/lib/api'
-import { formatDate, relativeTime } from '@/lib/format'
+import { DEFAULT_AVATAR } from '@/lib/defaultAvatar'
 import { useAuthStore } from '@/stores/auth'
 import { toast } from '@/stores/toast'
-import type { RoleItem, UserListItem } from '@/types'
+import type { RoleItem, UserInfo, UserListItem } from '@/types'
 import { DataTable, type Column } from '@/components/DataTable'
-import {
-  ActionMenu,
-  Badge,
-  Button,
-  Drawer,
-  Field,
-  Modal,
-  PageHeader,
-  Panel,
-  Select,
-  StatusDot,
-  useConfirm,
-} from '@/components/ui'
-import { cn } from '@/lib/utils'
+import { Button, FormRow, Modal, MultiSelect, PageToolbar, Panel, Select, TagList, useConfirm } from '@/components/ui'
+
+interface SubRoleOption {
+  id: string
+  name: string
+}
 
 interface UserFormState {
   username: string
   nickname: string
   password: string
-  email: string
-  phone: string
   desc: string
-  status: number
-  roleListKey: string[]
+  roleKey: string
+  seatKeys: string[]
+  subRoleIds: string[]
+  avatar: string
 }
 
 const emptyForm: UserFormState = {
   username: '',
   nickname: '',
   password: '',
-  email: '',
-  phone: '',
   desc: '',
-  status: 1,
-  roleListKey: [],
+  roleKey: '',
+  seatKeys: [],
+  subRoleIds: [],
+  avatar: DEFAULT_AVATAR,
 }
+
+type NameLike = string | { name?: string | null; key?: string | null; username?: string | null; nickname?: string | null }
+
+function userNameList(value?: NameLike[] | null) {
+  return (value ?? [])
+    .map((item) => (typeof item === 'string' ? item : item.name || item.key || item.nickname || item.username || ''))
+    .filter((item): item is string => !!item)
+}
+
+function seatKeyList(value: NameLike[] | null | undefined, seats: RoleItem[]) {
+  return userNameList(value)
+    .map((name) => seats.find((seat) => seat.name === name)?.key)
+    .filter((key): key is string => !!key)
+}
+
+function subRoleIdList(
+  value: Array<{ id?: string; name?: string } | string> | null | undefined,
+  subRoles: Array<{ id: string; name: string }>,
+) {
+  return (value ?? [])
+    .map((item) => (typeof item === 'string' ? subRoles.find((role) => role.name === item)?.id : item.id))
+    .filter((id): id is string => !!id)
+}
+
+function formatDateTime(value?: number | string | null) {
+  if (value === undefined || value === null || value === '') return '--'
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return '--'
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`
+}
+
+const tagClass =
+  'inline-flex h-5 items-center rounded-[2px] border border-[#2b6ea8] bg-[#12354f] px-1.5 text-[12px] text-[#7cc4ff]'
+
+const SEAT_OPERATOR = '席位操作员'
 
 export default function UsersPage() {
   const queryClient = useQueryClient()
   const confirm = useConfirm()
   const currentUser = useAuthStore((state) => state.user)
   const [keyword, setKeyword] = useState('')
+  const [selected, setSelected] = useState<string[]>([])
   const [modalOpen, setModalOpen] = useState(false)
   const [editing, setEditing] = useState<UserListItem | null>(null)
   const [form, setForm] = useState<UserFormState>(emptyForm)
+  const [showPassword, setShowPassword] = useState(false)
+  const [seatDialog, setSeatDialog] = useState<UserListItem | null>(null)
+  const [seatToBind, setSeatToBind] = useState('')
+  const [subRoleDialog, setSubRoleDialog] = useState<UserListItem | null>(null)
+  const [subRoleToBind, setSubRoleToBind] = useState('')
   const [importOpen, setImportOpen] = useState(false)
   const [importFile, setImportFile] = useState<File | null>(null)
   const [importCover, setImportCover] = useState(false)
@@ -62,13 +96,75 @@ export default function UsersPage() {
     queryKey: ['users'],
     queryFn: () => api.get<{ list: UserListItem[]; total: number }>('/v1/user/info', { page: 1, size: 200 }),
   })
+  // 与厂商一致：关联角色取 type=2，关联席位取 type=1
   const rolesQuery = useQuery({
-    queryKey: ['roles'],
-    queryFn: () => api.get<{ list: RoleItem[]; total: number }>('/v1/role', { page: 1, size: 100 }),
+    queryKey: ['user-role-options'],
+    queryFn: () =>
+      api.get<{ list: RoleItem[]; total: number }>('/v1/role/switchRole', { type: 2, size: 300 }),
+  })
+  const seatsQuery = useQuery({
+    queryKey: ['user-seat-options'],
+    queryFn: () =>
+      api.get<{ list: RoleItem[]; total: number }>('/v1/role/switchRole', { type: 1, size: 300 }),
+  })
+  const subRolesQuery = useQuery({
+    queryKey: ['user-subrole-options'],
+    queryFn: () => api.get<{ list: SubRoleOption[]; total: number }>('/v1/sub_role/switchRole', { page: 1, size: 300 }),
+  })
+  const detailQuery = useQuery({
+    queryKey: ['user-detail', editing?.id],
+    queryFn: () => api.get<UserInfo>('/v1/user/detailByUserId', { userId: editing?.id }),
+    enabled: modalOpen && !!editing?.id,
   })
 
   const users = usersQuery.data?.list ?? []
   const roles = rolesQuery.data?.list ?? []
+  const seats = seatsQuery.data?.list ?? []
+  const subRoles = subRolesQuery.data?.list ?? []
+  const detail = detailQuery.data
+
+  // 登录接口不返回 belongUsers，退回取列表中当前用户行的门户角色
+  const currentUserRow = users.find((row) => row.id === currentUser?.id)
+  const currentBelongUsers =
+    (currentUser?.belongUsers ?? []).length > 0 ? currentUser?.belongUsers ?? [] : currentUserRow?.belongUsers ?? []
+  const currentIsOpsAdmin =
+    currentBelongUsers.includes('运维管理员') && currentUser?.username !== 'admin'
+  const isOpsAdminRow = (row: UserListItem) => (row.belongUsers ?? []).includes('运维管理员')
+  const rowProtected = (row: UserListItem) => row.username === 'admin' || row.id === currentUser?.id
+  const rowLockedForOpsAdmin = (row: UserListItem) => currentIsOpsAdmin && isOpsAdminRow(row)
+
+  // 打开编辑时先用列表数据填充，详情返回后再对齐头像与关联项
+  useEffect(() => {
+    if (!modalOpen || !editing) return
+    setForm({
+      username: editing.username,
+      nickname: editing.nickname || '',
+      password: '',
+      desc: editing.desc || '',
+      roleKey: roles.find((role) => (editing.belongUsers ?? []).includes(role.name))?.key ?? '',
+      seatKeys: seatKeyList(editing.roles, seats),
+      subRoleIds: subRoleIdList(editing.subRoles, subRoles),
+      avatar: DEFAULT_AVATAR,
+    })
+    setShowPassword(false)
+  }, [modalOpen, editing, roles, seats, subRoles])
+
+  useEffect(() => {
+    if (!modalOpen || !detail) return
+    setForm((prev) => ({
+      ...prev,
+      nickname: detail.nickname || prev.nickname,
+      desc: detail.desc || '',
+      roleKey: detail.belongRole?.[0]?.key || prev.roleKey,
+      seatKeys: seatKeyList(detail.roles, seats),
+      subRoleIds: subRoleIdList(detail.subRoles, subRoles),
+      avatar: detail.avatar
+        ? detail.avatar.startsWith('data:')
+          ? detail.avatar
+          : `data:image/jpeg;base64,${detail.avatar}`
+        : DEFAULT_AVATAR,
+    }))
+  }, [modalOpen, detail, seats, subRoles])
 
   const filtered = useMemo(() => {
     const q = keyword.trim().toLowerCase()
@@ -152,20 +248,40 @@ export default function UsersPage() {
 
   const saveMutation = useMutation({
     mutationFn: async () => {
-      if (!form.username.trim()) throw new Error('用户名不能为空')
-      if (!editing && !form.password) throw new Error('新建用户必须设置密码')
-      const body: Record<string, unknown> = {
-        username: form.username.trim(),
-        nickname: form.nickname.trim() || null,
-        status: form.status,
-        email: form.email.trim() || null,
-        phone: form.phone.trim() || null,
-        desc: form.desc.trim() || null,
-        roleListKey: form.roleListKey,
-        password: form.password || null,
+      const role = roles.find((item) => item.key === form.roleKey)
+      if (!editing) {
+        if (!form.username.trim()) throw new Error('请输入用户名')
+        if (!/^[A-Za-z0-9]+$/.test(form.username.trim())) throw new Error('用户名不允许包含特殊字符')
+        if (!form.nickname.trim()) throw new Error('请输入用户昵称')
+        if (!form.password) throw new Error('请输入密码')
+        if (form.password.length < 6) throw new Error('密码长度不能小于 6 位')
+        if (!role) throw new Error('请选择关联角色')
       }
-      if (editing) return api.put(`/v1/user/${editing.id}`, body)
-      return api.post('/v1/user', body)
+      if (form.password && form.password.length < 6) throw new Error('密码长度不能小于 6 位')
+      if (!form.nickname.trim()) throw new Error('请输入用户昵称')
+      const avatar = form.avatar.startsWith('data:')
+        ? form.avatar.replace(/^data:image\/\w+;base64,/, '')
+        : form.avatar
+      // 与厂商请求体保持一致
+      const body: Record<string, unknown> = {
+        nickname: form.nickname.trim(),
+        userList: role?.name || '',
+        desc: form.desc.trim(),
+        roleListKey: form.seatKeys,
+        userListKey: role ? [role.key] : [],
+        avatar,
+      }
+      if (editing) {
+        if (form.password) body.password = form.password
+        return api.put(`/v1/user/${editing.id}`, { ...body, subRoleListId: form.subRoleIds })
+      }
+      return api.post('/v1/user', {
+        ...body,
+        username: form.username.trim(),
+        password: form.password,
+        status: 1,
+        subRoleListId: form.subRoleIds,
+      })
     },
     onSuccess: () => {
       toast.success(editing ? '用户信息已更新' : '用户已创建')
@@ -178,223 +294,319 @@ export default function UsersPage() {
   })
 
   const deleteMutation = useMutation({
-    mutationFn: (id: string) => api.del(`/v1/user/${id}`),
+    mutationFn: (ids: string[]) => Promise.all(ids.map((id) => api.del(`/v1/user/${id}`))),
     onSuccess: () => {
       toast.success('用户已删除')
+      setSelected([])
       queryClient.invalidateQueries({ queryKey: ['users'] })
     },
     onError: (error) => toast.error('删除失败', errorMessage(error)),
   })
 
+  const toggleStatusMutation = useMutation({
+    mutationFn: ({ user, status }: { user: UserListItem; status: number }) => {
+      const seatKeys = seatKeyList(user.roles, seats)
+      const roleKeys = (user.belongUsers ?? [])
+        .map((name) => roles.find((role) => role.name === name)?.key)
+        .filter((key): key is string => !!key)
+      return api.put(`/v1/user/${user.id}`, {
+        status,
+        username: null,
+        password: null,
+        roleListKey: seatKeys,
+        userListKey: roleKeys,
+      })
+    },
+    onSuccess: () => {
+      toast.success('用户状态已更新')
+      queryClient.invalidateQueries({ queryKey: ['users'] })
+    },
+    onError: (error) => toast.error('状态更新失败', errorMessage(error)),
+  })
+
+  const bindSeatMutation = useMutation({
+    mutationFn: ({ user, roleId }: { user: UserListItem; roleId: string }) => {
+      const existing = userNameList(user.roles)
+        .map((name) => seats.find((seat) => seat.name === name)?.id)
+        .filter((id): id is string => !!id)
+      const roleIds = (user.belongUsers ?? [])
+        .map((name) => roles.find((role) => role.name === name)?.id)
+        .filter((id): id is string => !!id)
+      return api.post('/v1/user/userToRole', {
+        userId: user.id,
+        roleIdList: Array.from(new Set([...roleIds, ...existing, roleId])),
+      })
+    },
+    onSuccess: () => {
+      toast.success('席位已关联')
+      setSeatDialog(null)
+      setSeatToBind('')
+      queryClient.invalidateQueries({ queryKey: ['users'] })
+    },
+    onError: (error) => toast.error('关联失败', errorMessage(error)),
+  })
+
+  const bindSubRoleMutation = useMutation({
+    mutationFn: ({ user, subRoleId }: { user: UserListItem; subRoleId: string }) => {
+      const existing = subRoleIdList(user.subRoles, subRoles)
+      return api.post(`/v1/sub_role/userAddRole/${user.id}`, {
+        subRoleIdList: Array.from(new Set([...existing, subRoleId])),
+      })
+    },
+    onSuccess: () => {
+      toast.success('子角色已关联')
+      setSubRoleDialog(null)
+      setSubRoleToBind('')
+      queryClient.invalidateQueries({ queryKey: ['users'] })
+    },
+    onError: (error) => toast.error('关联失败', errorMessage(error)),
+  })
+
   function openCreate() {
     setEditing(null)
     setForm(emptyForm)
+    setShowPassword(false)
     setModalOpen(true)
   }
 
   function openEdit(user: UserListItem) {
     setEditing(user)
-    setForm({
-      username: user.username,
-      nickname: user.nickname || '',
-      password: '',
-      email: user.email || '',
-      phone: user.phone || '',
-      desc: user.desc || '',
-      status: user.status ?? 1,
-      roleListKey: (user.roles ?? []).map((role) => role.key).filter(Boolean),
-    })
+    setShowPassword(false)
     setModalOpen(true)
   }
 
-  async function remove(user: UserListItem) {
+  async function remove(ids: string[]) {
+    if (ids.length === 0) return
     const ok = await confirm({
-      title: `删除用户「${user.username}」？`,
+      title: ids.length > 1 ? `删除 ${ids.length} 个用户？` : '删除该用户？',
       description: '删除后该账户将无法登录，相关审计记录仍会保留。',
       danger: true,
-      confirmText: '删除用户',
+      confirmText: '删除',
     })
-    if (ok) deleteMutation.mutate(user.id)
+    if (ok) deleteMutation.mutate(ids)
   }
 
   const columns: Array<Column<UserListItem>> = [
     {
-      key: 'user',
-      header: '用户 / USER',
-      sortValue: (row) => row.username,
-      cell: (row) => (
-        <div className="flex items-center gap-2.5">
-          <div className="relative flex h-8 w-8 flex-none items-center justify-center border border-line-strong bg-paper-2">
-            <span className="mono text-[12px] text-ink-3">{(row.nickname || row.username).slice(0, 2).toUpperCase()}</span>
-            <span className={cn('absolute -bottom-px -right-px h-1.5 w-1.5', row.status === 1 ? 'bg-ok' : 'bg-line-strong')} />
-          </div>
-          <div className="min-w-0">
-            <div className="flex items-center gap-1.5">
-              <span className="truncate text-[14px] text-ink">{row.nickname || row.username}</span>
-              {row.id === currentUser?.id && <Badge tone="info">YOU</Badge>}
-            </div>
-            <div className="mono mt-0.5 text-[12px] tracking-wider text-mute">{row.username}</div>
-          </div>
-        </div>
-      ),
+      key: 'index',
+      header: '序号',
+      width: 80,
+      align: 'center',
+      fixed: 'left',
+      cell: (_row, index) => <span className="text-[14px] text-ink">{index + 1}</span>,
     },
     {
-      key: 'contact',
-      header: '联系方式',
-      cell: (row) => (
-        <div className="mono text-[12px] text-ink-3">
-          <div>{row.email || '—'}</div>
-          <div className="mt-0.5 text-[12px] text-mute">{row.phone || '—'}</div>
-        </div>
-      ),
+      key: 'username',
+      header: '用户名',
+      width: 150,
+      align: 'center',
+      fixed: 'left',
+      cell: (row) => <span className="text-[14px] text-ink">{row.username}</span>,
+    },
+    {
+      key: 'nickname',
+      header: '用户昵称',
+      width: 150,
+      align: 'center',
+      cell: (row) => <span className="text-[14px] text-ink">{row.nickname || '--'}</span>,
     },
     {
       key: 'roles',
-      header: '席位',
+      header: '关联角色',
+      width: 202,
+      align: 'center',
+      tooltip: (row) =>
+        ((row.belongUsers ?? []).length ? row.belongUsers : userNameList(row.roles))?.join('、') || undefined,
       cell: (row) => {
-        const names = [
-          ...(row.roles ?? []).map((role) => role.name || role.key),
-          ...(row.belongUsers ?? []),
-        ].filter(Boolean)
-        const unique = Array.from(new Set(names))
+        const names = (row.belongUsers ?? []).length ? row.belongUsers : userNameList(row.roles)
+        if (!names?.length) return <span className="text-[14px] text-ink">--</span>
+        return <TagList names={names} tagClassName={tagClass} restClassName={tagClass} />
+      },
+    },
+    {
+      key: 'seats',
+      header: '关联席位',
+      width: 202,
+      align: 'center',
+      tooltip: (row) => userNameList(row.roles).join('、') || undefined,
+      cell: (row) => {
+        const names = userNameList(row.roles)
+        // 与厂商一致：已关联席位后「添加席位」按钮仍在，可继续追加
+        const canAdd = (row.belongUsers ?? []).includes(SEAT_OPERATOR)
+        if (names.length === 0 && !canAdd) return <span className="text-[14px] text-ink">--</span>
         return (
-          <div className="flex flex-wrap gap-1">
-            {unique.slice(0, 3).map((name) => (
-              <Badge key={name}>{name}</Badge>
-            ))}
-            {unique.length === 0 && <span className="text-mute">未分配</span>}
+          <div className="flex flex-col items-center gap-1">
+            {names.length > 0 && <TagList names={names} tagClassName={tagClass} restClassName={tagClass} />}
+            {canAdd && (
+              <button
+                type="button"
+                className="inline-flex h-5 items-center gap-1 rounded-[2px] border border-[#2b6ea8] px-1.5 text-[12px] text-[#7cc4ff] transition-colors hover:border-[#4aa3f0] hover:text-white"
+                onClick={() => {
+                  setSeatToBind('')
+                  setSeatDialog(row)
+                }}
+              >
+                <Plus size={10} /> 添加席位
+              </button>
+            )}
           </div>
         )
       },
     },
     {
-      key: 'status',
-      header: '状态',
+      key: 'subRoles',
+      header: '关联子角色',
+      width: 202,
+      align: 'center',
+      cell: (row) => {
+        const names = userNameList(row.subRoles)
+        // 与厂商一致：已关联子角色后「添加子角色」按钮仍在，可继续追加
+        const canAdd = (row.belongUsers ?? []).includes(SEAT_OPERATOR)
+        if (names.length === 0 && !canAdd) return <span className="text-[14px] text-ink">--</span>
+        return (
+          <div className="flex flex-col items-center gap-1">
+            {names.length > 0 && <TagList names={names} tagClassName={tagClass} restClassName={tagClass} />}
+            {canAdd && (
+              <button
+                type="button"
+                className="inline-flex h-5 items-center gap-1 rounded-[2px] border border-[#2b6ea8] px-1.5 text-[12px] text-[#7cc4ff] transition-colors hover:border-[#4aa3f0] hover:text-white"
+                onClick={() => {
+                  setSubRoleToBind('')
+                  setSubRoleDialog(row)
+                }}
+              >
+                <Plus size={10} /> 添加子角色
+              </button>
+            )}
+          </div>
+        )
+      },
+    },
+    {
+      key: 'desc',
+      header: '描述',
+      width: 120,
+      align: 'center',
+      cell: (row) => <span className="block truncate text-[14px] text-ink">{row.desc || ''}</span>,
+    },
+    {
+      key: 'updated',
+      header: '更新时间',
+      width: 200,
+      align: 'center',
       cell: (row) => (
-        <div className="flex items-center gap-1.5">
-          <StatusDot tone={row.status === 1 ? 'ok' : 'idle'} />
-          <span className="mono text-[12px] uppercase tracking-wider text-ink-3">{row.status === 1 ? 'ACTIVE' : 'DISABLED'}</span>
-        </div>
+        <span className="whitespace-nowrap text-[14px] text-ink">{formatDateTime(row.updatedAt ?? row.createdAt)}</span>
       ),
     },
     {
-      key: 'login',
-      header: '最近登录',
-      cell: (row) => (
-        <div>
-          <div className="mono text-[12px] text-ink-3">{relativeTime(row.updatedAt)}</div>
-          <div className="mono mt-0.5 text-[12px] text-mute">{formatDate(row.updatedAt, false)}</div>
-        </div>
-      ),
+      key: 'status',
+      header: '禁用/启用',
+      width: 120,
+      align: 'center',
+      cell: (row) => {
+        const enabled = row.status !== 0
+        const toggleDisabled =
+          toggleStatusMutation.isPending || row.username === 'admin' || rowLockedForOpsAdmin(row)
+        return (
+          <button
+            type="button"
+            role="switch"
+            aria-checked={enabled}
+            disabled={toggleDisabled}
+            className={`relative inline-flex h-[22px] w-[48px] flex-none items-center rounded-full px-0.5 text-[12px] text-white transition-colors ${
+              enabled ? 'bg-[#177ddc]' : 'bg-black/25'
+            } ${toggleDisabled ? 'opacity-40 cursor-not-allowed' : ''}`}
+            onClick={() => toggleStatusMutation.mutate({ user: row, status: enabled ? 0 : 1 })}
+          >
+            <span
+              className={`absolute top-[2px] h-[18px] w-[18px] rounded-full bg-white transition-all ${
+                enabled ? 'left-[28px]' : 'left-[2px]'
+              }`}
+            />
+            <span className={`w-full whitespace-nowrap text-center ${enabled ? 'pr-[18px]' : 'pl-[18px]'}`}>{enabled ? '启用' : '禁用'}</span>
+          </button>
+        )
+      },
     },
     {
       key: 'actions',
-      header: '',
-      align: 'right',
-      cell: (row) => (
-        <ActionMenu
-          items={[
-            { label: '编辑用户', onSelect: () => openEdit(row), icon: <UserCog size={12} /> },
-            { label: '删除用户', danger: true, onSelect: () => remove(row), icon: <Trash2 size={12} /> },
-          ]}
-        />
-      ),
+      header: '操作',
+      width: 200,
+      align: 'center',
+      fixed: 'right',
+      cell: (row) => {
+        const locked = rowProtected(row) || rowLockedForOpsAdmin(row)
+        return (
+          <div className="flex items-center justify-center gap-3 text-[14px]">
+            {rowLockedForOpsAdmin(row) ? (
+              <span className="text-mute/50">编辑</span>
+            ) : (
+              <button
+                type="button"
+                className="text-[#177ddc] transition-colors hover:text-[#7cc4ff]"
+                onClick={() => openEdit(row)}
+              >
+                编辑
+              </button>
+            )}
+            {locked ? (
+              <span className="text-mute/50">删除</span>
+            ) : (
+              <button
+                type="button"
+                className="text-[#a61d24] transition-colors hover:text-[#ff9a9a]"
+                onClick={() => remove([row.id])}
+              >
+                删除
+              </button>
+            )}
+          </div>
+        )
+      },
     },
   ]
 
   return (
     <div>
-      <PageHeader
-        index="07 / 01"
-        en="ACCESS · USER ACCOUNTS"
-        title="用户管理"
-        description="管理平台账户与席位绑定。用户通过席位获得应用与接口权限，权限变更即时生效。"
-        meta={
-          <>
-            <span className="flex items-center gap-1.5">
-              <StatusDot tone="ok" />
-              <span className="mono text-[12px] tracking-widest text-ink-3">{users.length} ACCOUNTS</span>
-            </span>
-            <span className="mono text-[12px] tracking-widest text-mute">
-              {users.filter((user) => user.status === 1).length} ACTIVE · {roles.length} SEATS
-            </span>
-          </>
-        }
-        search={{ value: keyword, onChange: setKeyword, placeholder: '搜索用户名 / 昵称 / 邮箱', width: 260 }}
-        actions={
-          <>
-            <Button size="sm" loading={usersQuery.isFetching} onClick={() => usersQuery.refetch()}>
-              <RefreshCw size={11} /> 刷新
-            </Button>
-            <Button size="sm" variant="signal" onClick={openCreate}>
-              <Plus size={11} /> 新建用户
-            </Button>
-            <Button size="sm" onClick={() => setImportOpen(true)}>
-              <Upload size={11} /> 导入用户
-            </Button>
-            <Button size="sm" onClick={exportUsers}>
-              <Download size={11} /> 导出用户
-            </Button>
-            <Button size="sm" onClick={downloadTemplate}>
-              <FileDown size={11} /> 下载模板
-            </Button>
-          </>
-        }
-      />
+      <PageToolbar
+        search={{ value: keyword, onChange: setKeyword, placeholder: '请输入用户名搜索', width: 349 }}
+      >
+        <Button size="sm" variant="signal" onClick={openCreate}>
+          <Plus size={11} /> 新增用户
+        </Button>
+        <Button size="sm" variant="signal" onClick={() => setImportOpen(true)}>
+          <Upload size={11} /> 导入用户
+        </Button>
+        <Button size="sm" variant="signal" onClick={exportUsers}>
+          <Download size={11} /> 导出用户
+        </Button>
+        <Button size="sm" disabled={selected.length === 0} onClick={() => remove(selected)}>
+          删除用户
+        </Button>
+        <Button size="sm" onClick={downloadTemplate}>
+          <FileDown size={11} /> 下载模板
+        </Button>
+      </PageToolbar>
 
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
-        <Panel className="xl:col-span-9" bodyClassName="p-0">
-          <DataTable
-            columns={columns}
-            rows={filtered}
-            rowKey={(row) => row.id}
-            loading={usersQuery.isLoading}
-            pageSize={10}
-            emptyTitle="没有匹配的用户"
-            emptyDescription="调整搜索条件，或创建新的平台账户。"
-          />
-        </Panel>
+      <Panel bodyClassName="p-0">
+        <DataTable
+          columns={columns}
+          rows={filtered}
+          rowKey={(row) => row.id}
+          loading={usersQuery.isLoading}
+          pageSize={10}
+          scrollBodyHeight="auto"
+          tableWidth={1665}
+          selectionWidth={32}
+          trailingSpacerWidth={7}
+          selectable
+          selectedKeys={selected}
+          onSelectionChange={setSelected}
+          emptyTitle="暂无数据"
+        />
+      </Panel>
 
-        <div className="flex flex-col gap-4 xl:col-span-3">
-          <Panel kicker="ACCESS SNAPSHOT" title="权限概况">
-            <div className="space-y-3">
-              <div className="flex items-center justify-between border-b border-line pb-3">
-                <div className="flex items-center gap-2">
-                  <Users size={14} className="text-mute" />
-                  <span className="label">平台账户</span>
-                </div>
-                <span className="num text-[24px] text-ink">{users.length}</span>
-              </div>
-              <div className="flex items-center justify-between border-b border-line pb-3">
-                <span className="label">启用账户</span>
-                <span className="num text-[24px] text-ok">{users.filter((user) => user.status === 1).length}</span>
-              </div>
-              <div className="flex items-center justify-between border-b border-line pb-3">
-                <span className="label">席位数量</span>
-                <span className="num text-[24px] text-ink">{roles.length}</span>
-              </div>
-              <div className="flex items-center justify-between">
-                <span className="label">当前席位</span>
-                <Badge tone="info">{useAuthStore.getState().role?.name || '—'}</Badge>
-              </div>
-            </div>
-          </Panel>
-          <Panel kicker="NOTICE" title="账户策略">
-            <ul className="space-y-2 text-[12px] leading-relaxed text-ink-3">
-              <li className="flex gap-2">
-                <span className="mt-1 h-1 w-1 flex-none bg-signal" />
-                新建账户必须设置初始密码，建议首次登录后修改。
-              </li>
-              <li className="flex gap-2">
-                <span className="mt-1 h-1 w-1 flex-none bg-signal" />
-                删除账户不会清理其历史审计记录。
-              </li>
-            </ul>
-          </Panel>
-        </div>
-      </div>
-
-      <Drawer
+      <Modal
         open={modalOpen}
         onOpenChange={(open) => {
           setModalOpen(open)
@@ -403,91 +615,186 @@ export default function UsersPage() {
             setForm(emptyForm)
           }
         }}
-        kicker={editing ? 'ACCESS / EDIT USER' : 'ACCESS / NEW USER'}
-        title={editing ? `编辑「${editing.username}」` : '新建平台用户'}
-        description="席位决定用户可见的应用与可调用的接口。可多选。"
-        width={720}
-        footer={
-          <>
-            <Button size="sm" onClick={() => setModalOpen(false)}>
-              取消
-            </Button>
-            <Button size="sm" variant="signal" loading={saveMutation.isPending} onClick={() => saveMutation.mutate()}>
-              {editing ? '保存修改' : '创建用户'}
-            </Button>
-          </>
-        }
+        title={editing ? '编辑用户' : '新增用户'}
+        titleAlign="center"
+        width={550}
+        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        bodyStyle={{ padding: 20 }}
       >
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <Field label="用户名" required>
-            <input
-              className="field"
-              value={form.username}
-              disabled={!!editing}
-              onChange={(event) => setForm({ ...form, username: event.target.value })}
-              placeholder="登录账户名"
-            />
-          </Field>
-          <Field label="昵称">
-            <input className="field" value={form.nickname} onChange={(event) => setForm({ ...form, nickname: event.target.value })} placeholder="显示名称" />
-          </Field>
-          <Field label={editing ? '重置密码（留空不变）' : '初始密码'} required={!editing}>
-            <input
-              className="field"
-              type="password"
-              value={form.password}
-              onChange={(event) => setForm({ ...form, password: event.target.value })}
-              placeholder={editing ? '不修改请留空' : '至少 6 位'}
-            />
-          </Field>
-          <Field label="账户状态">
-            <Select
-              value={String(form.status)}
-              options={[
-                { value: '1', label: '启用' },
-                { value: '0', label: '停用' },
-              ]}
-              onChange={(value) => setForm({ ...form, status: Number(value) })}
-            />
-          </Field>
-          <Field label="邮箱">
-            <input className="field" value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} placeholder="name@domain.com" />
-          </Field>
-          <Field label="手机号">
-            <input className="field" value={form.phone} onChange={(event) => setForm({ ...form, phone: event.target.value })} placeholder="可选" />
-          </Field>
-          <Field label="席位绑定" className="sm:col-span-2" hint="绑定席位后，用户登录时需选择对应席位。">
-            <div className="grid max-h-[168px] grid-cols-1 gap-1.5 overflow-y-auto border border-line p-2 sm:grid-cols-2">
-              {roles.map((role) => {
-                const checked = form.roleListKey.includes(role.key)
-                return (
-                  <label key={role.id || role.key} className="flex cursor-pointer items-center gap-2 border border-transparent px-2 py-1.5 hover:border-line">
-                    <input
-                      type="checkbox"
-                      className="check"
-                      checked={checked}
-                      onChange={() =>
-                        setForm((prev) => ({
-                          ...prev,
-                          roleListKey: checked
-                            ? prev.roleListKey.filter((key) => key !== role.key)
-                            : [...prev.roleListKey, role.key],
-                        }))
-                      }
-                    />
-                    <span className="flex-1 truncate text-[12px] text-ink">{role.name}</span>
-                    <span className="mono text-[12px] text-mute">{role.key}</span>
-                  </label>
-                )
-              })}
-              {roles.length === 0 && <div className="col-span-2 py-2 text-center text-[12px] text-mute">暂无可用席位</div>}
-            </div>
-          </Field>
-          <Field label="备注" className="sm:col-span-2">
-            <textarea className="field" rows={2} value={form.desc} onChange={(event) => setForm({ ...form, desc: event.target.value })} placeholder="可选" />
-          </Field>
+        <div className="mb-4 flex justify-center">
+          <img src={form.avatar} alt="用户头像" className="h-[72px] w-[72px] rounded-full object-cover" />
         </div>
-      </Drawer>
+        <div className="space-y-2.5">
+          {!editing && (
+            <FormRow label="用户名" required>
+              <input
+                className="field h-8"
+                value={form.username}
+                onChange={(event) => setForm({ ...form, username: event.target.value })}
+                placeholder="请输入用户名"
+              />
+            </FormRow>
+          )}
+          <FormRow label="用户昵称" required>
+            <input
+              className="field h-8"
+              value={form.nickname}
+              onChange={(event) => setForm({ ...form, nickname: event.target.value })}
+              placeholder="请输入用户昵称"
+            />
+          </FormRow>
+          <FormRow label="密码" required={!editing}>
+            <div className="relative">
+              <input
+                className="field h-8 pr-8"
+                type={showPassword ? 'text' : 'password'}
+                autoComplete="off"
+                value={form.password}
+                onChange={(event) => setForm({ ...form, password: event.target.value })}
+                placeholder={editing ? '不输入密码表示不修改密码' : '请输入密码'}
+              />
+              <button
+                type="button"
+                aria-label={showPassword ? '隐藏密码' : '显示密码'}
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-mute transition-colors hover:text-ink"
+                onClick={() => setShowPassword((value) => !value)}
+              >
+                {showPassword ? <EyeOff size={13} /> : <Eye size={13} />}
+              </button>
+            </div>
+          </FormRow>
+          <FormRow label="关联角色" required>
+            <Select
+              className="h-8"
+              value={form.roleKey}
+              disabled={!!editing && (editing.username === 'admin' || editing.username === 'dev' || editing.id === currentUser?.id)}
+              options={roles.map((role) => ({ value: role.key, label: role.name }))}
+              placeholder="请选择关联角色"
+              onChange={(value) => setForm({ ...form, roleKey: value })}
+            />
+          </FormRow>
+          <FormRow label="关联席位">
+            <MultiSelect
+              value={form.seatKeys}
+              options={seats.map((seat) => ({ value: seat.key, label: seat.name }))}
+              placeholder="请选择关联席位"
+              onChange={(value) => setForm({ ...form, seatKeys: value })}
+            />
+          </FormRow>
+          <FormRow label="关联子角色">
+            <MultiSelect
+              value={form.subRoleIds}
+              options={subRoles.map((role) => ({ value: role.id, label: role.name }))}
+              placeholder="请选择关联子角色"
+              onChange={(value) => setForm({ ...form, subRoleIds: value })}
+            />
+          </FormRow>
+          <FormRow label="描述">
+            <textarea
+              className="field"
+              rows={3}
+              value={form.desc}
+              onChange={(event) => setForm({ ...form, desc: event.target.value })}
+            />
+          </FormRow>
+        </div>
+        <div className="mt-4 flex items-center justify-end gap-2">
+          <Button size="sm" onClick={() => setModalOpen(false)}>
+            取消
+          </Button>
+          <Button size="sm" variant="primary" loading={saveMutation.isPending} onClick={() => saveMutation.mutate()}>
+            确定
+          </Button>
+        </div>
+      </Modal>
+
+      <Modal
+        open={!!seatDialog}
+        onOpenChange={(open) => {
+          if (!open) {
+            setSeatDialog(null)
+            setSeatToBind('')
+          }
+        }}
+        title="新增关联席位"
+        titleAlign="center"
+        width={550}
+        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        bodyStyle={{ padding: 20 }}
+      >
+        <FormRow label="关联席位">
+          <Select
+            className="h-8"
+            value={seatToBind}
+            options={seats
+              .filter((seat) => !userNameList(seatDialog?.roles).includes(seat.name))
+              .map((seat) => ({ value: seat.id, label: seat.name }))}
+            placeholder="请选择席位"
+            onChange={setSeatToBind}
+          />
+        </FormRow>
+        <div className="mt-4 flex items-center justify-end gap-2">
+          <Button size="sm" onClick={() => setSeatDialog(null)}>
+            取消
+          </Button>
+          <Button
+            size="sm"
+            variant="primary"
+            disabled={!seatToBind}
+            loading={bindSeatMutation.isPending}
+            onClick={() => {
+              if (seatDialog && seatToBind) bindSeatMutation.mutate({ user: seatDialog, roleId: seatToBind })
+            }}
+          >
+            确定
+          </Button>
+        </div>
+      </Modal>
+
+      <Modal
+        open={!!subRoleDialog}
+        onOpenChange={(open) => {
+          if (!open) {
+            setSubRoleDialog(null)
+            setSubRoleToBind('')
+          }
+        }}
+        title="新增关联子角色"
+        titleAlign="center"
+        width={520}
+        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        bodyStyle={{ padding: 20 }}
+      >
+        <FormRow label="关联子角色">
+          <Select
+            className="h-8"
+            value={subRoleToBind}
+            options={subRoles
+              .filter((role) => !userNameList(subRoleDialog?.subRoles).includes(role.name))
+              .map((role) => ({ value: role.id, label: role.name }))}
+            placeholder="请选择子角色"
+            onChange={setSubRoleToBind}
+          />
+        </FormRow>
+        <div className="mt-4 flex items-center justify-end gap-2">
+          <Button size="sm" onClick={() => setSubRoleDialog(null)}>
+            取消
+          </Button>
+          <Button
+            size="sm"
+            variant="primary"
+            disabled={!subRoleToBind}
+            loading={bindSubRoleMutation.isPending}
+            onClick={() => {
+              if (subRoleDialog && subRoleToBind) {
+                bindSubRoleMutation.mutate({ user: subRoleDialog, subRoleId: subRoleToBind })
+              }
+            }}
+          >
+            确定
+          </Button>
+        </div>
+      </Modal>
 
       <Modal
         open={importOpen}
@@ -498,17 +805,17 @@ export default function UsersPage() {
             setImportCover(false)
           }
         }}
-        kicker="ACCESS / IMPORT USERS"
         title="导入用户"
-        description="上传平台用户 Excel 模板。默认跳过同名用户，开启覆盖后同名账户将被模板内容更新。"
+        titleAlign="center"
         width={520}
+        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
         footer={
           <>
             <Button size="sm" onClick={() => setImportOpen(false)}>
               取消
             </Button>
             <Button size="sm" variant="signal" loading={importing} disabled={!importFile} onClick={importUsers}>
-              开始导入
+              确定
             </Button>
           </>
         }
@@ -529,15 +836,30 @@ export default function UsersPage() {
             className="flex w-full flex-col items-center gap-2 rounded-lg border border-dashed border-line-strong px-4 py-8 text-mute hover:border-signal hover:text-signal"
           >
             <Upload size={18} strokeWidth={1.4} />
-            <span className="text-[12px]">{importFile ? importFile.name : '点击选择 Excel 文件'}</span>
-            <span className="mono text-[12px] tracking-widest">XLS / XLSX</span>
+            <span className="text-[12px]">{importFile ? importFile.name : '单击或拖动文件到该区域以上传'}</span>
           </button>
-          <label className="flex items-center gap-2 border border-line px-3 py-2">
-            <input type="checkbox" className="check" checked={importCover} onChange={(event) => setImportCover(event.target.checked)} />
-            <span className="text-[12px] text-ink-3">覆盖同名用户</span>
-          </label>
-          <div className="mono border border-line bg-paper-2/40 px-3 py-2 text-[12px] leading-relaxed tracking-wider text-mute">
-            模板包含用户名、昵称、密码、邮箱、手机号、席位等列。请先下载模板填写后再上传。
+          <div className="flex items-center gap-4">
+            <span className="text-[14px] text-ink-3">导入的重复数据是否覆盖</span>
+            <label className="flex cursor-pointer items-center gap-1.5 text-[14px] text-ink-3">
+              <input
+                type="radio"
+                name="user-import-cover"
+                className="accent-[var(--color-signal)]"
+                checked={importCover}
+                onChange={() => setImportCover(true)}
+              />
+              是
+            </label>
+            <label className="flex cursor-pointer items-center gap-1.5 text-[14px] text-ink-3">
+              <input
+                type="radio"
+                name="user-import-cover"
+                className="accent-[var(--color-signal)]"
+                checked={!importCover}
+                onChange={() => setImportCover(false)}
+              />
+              否
+            </label>
           </div>
         </div>
       </Modal>

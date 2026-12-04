@@ -1,0 +1,192 @@
+{
+  "id": "global-host-service",
+  "route": "/global/host-service",
+  "env": "vendor",
+  "requestedUrl": "http://172.16.209.170/gaop/global/host-service",
+  "capturedAt": "2026-11-25T15:30:18.760Z",
+  "httpStatus": 200,
+  "finalUrl": "http://172.16.209.170/gaop/global/host-service",
+  "blockingModal": null,
+  "url": "http://172.16.209.170/gaop/global/host-service",
+  "title": "资源统计",
+  "heading": "",
+  "mainRect": {
+    "x": 200,
+    "y": 132,
+    "width": 1240,
+    "height": 768
+  },
+  "headerCount": 12,
+  "headers": [
+    {
+      "text": "序号",
+      "width": 80,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "服务名称",
+      "width": 200,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "节点",
+      "width": 200,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "服务标识",
+      "width": 200,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "状态",
+      "width": 140,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "镜像",
+      "width": 300,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "内存限制",
+      "width": 260,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "CPU配置",
+      "width": 200,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "GPU配置",
+      "width": 200,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "版本更新时间",
+      "width": 200,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "操作",
+      "width": 180,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "",
+      "width": 8,
+      "align": "center",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 188,
+      "colCount": 12,
+      "rowCount": 0,
+      "header": [
+        "序号",
+        "服务名称",
+        "节点",
+        "服务标识",
+        "状态",
+        "镜像",
+        "内存限制",
+        "CPU配置",
+        "GPU配置",
+        "版本更新时间",
+        "操作",
+        ""
+      ]
+    },
+    {
+      "index": 1,
+      "top": 218,
+      "colCount": 11,
+      "rowCount": 0,
+      "header": []
+    }
+  ],
+  "tableCount": 2,
+  "tableTop": 188,
+  "rowCount": 0,
+  "empty": true,
+  "toolbarButtons": [
+    {
+      "text": "告警设置",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "刷新",
+      "disabled": false,
+      "rect": {
+        "x": 325,
+        "y": 132,
+        "width": 82,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "告警设置",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 110,
+        "height": 32
+      }
+    },
+    {
+      "text": "刷新",
+      "disabled": false,
+      "rect": {
+        "x": 325,
+        "y": 132,
+        "width": 82,
+        "height": 32
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "text",
+      "placeholder": "请输入服务名/服务标识搜索",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "告警设置刷新 序号 服务名称 节点 服务标识 状态 镜像 内存限制 CPU配置 GPU配置 版本更新时间 操作 暂无数据",
+  "textLength": 48,
+  "menuItems": [
+    "系统概览",
+    "资源统计",
+    "驾驶舱"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

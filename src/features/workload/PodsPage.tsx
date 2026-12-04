@@ -119,7 +119,7 @@ export default function PodsPage() {
       />
 
       {pods.isError && (
-        <div className="mt-3 border border-[#7a3b3b] bg-[#2a1414] px-3 py-2 text-[12px] text-[#e08b8b]">
+        <div className="mt-3 border border-line bg-danger-bg px-3 py-2 text-[12px] text-danger">
           {errorMessage(pods.error)}
         </div>
       )}
@@ -215,7 +215,7 @@ export default function PodsPage() {
           <pre
             ref={logRef}
             onScroll={onScroll}
-            className="mono h-[70vh] overflow-auto whitespace-pre-wrap break-all border border-line bg-[#071722] p-3 text-[12px] leading-relaxed text-[#c7dbe8]"
+            className="mono h-[70vh] overflow-auto whitespace-pre-wrap break-all border border-line bg-paper p-3 text-[12px] leading-relaxed text-ink-2"
           >
             {log.lines.length > 0
               ? log.lines.join('\n')
@@ -296,10 +296,10 @@ export default function PodsPage() {
         }
       >
         {manifest.isError && (
-          <div className="text-[12px] text-[#e08b8b]">{errorMessage(manifest.error)}</div>
+          <div className="text-[12px] text-danger">{errorMessage(manifest.error)}</div>
         )}
         {manifest.data && (
-          <pre className="mono h-[70vh] overflow-auto whitespace-pre border border-line bg-[#071722] p-3 text-[11.5px] leading-relaxed text-[#c7dbe8]">
+          <pre className="mono h-[70vh] overflow-auto whitespace-pre border border-line bg-paper p-3 text-[11.5px] leading-relaxed text-ink-2">
             {manifest.data.manifest}
           </pre>
         )}

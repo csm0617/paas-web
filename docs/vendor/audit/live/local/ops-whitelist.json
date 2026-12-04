@@ -1,0 +1,152 @@
+{
+  "id": "ops-whitelist",
+  "route": "/ops/whitelist",
+  "env": "local",
+  "requestedUrl": "http://localhost:5173/ops/whitelist",
+  "capturedAt": "2026-11-25T15:32:21.660Z",
+  "httpStatus": 200,
+  "finalUrl": "http://localhost:5173/ops/whitelist",
+  "blockingModal": null,
+  "url": "http://localhost:5173/ops/whitelist",
+  "title": "MSOP · 机动微服务运行框架",
+  "heading": "",
+  "mainRect": {
+    "x": 210,
+    "y": 132,
+    "width": 1230,
+    "height": 768
+  },
+  "headerCount": 3,
+  "headers": [
+    {
+      "text": "序号",
+      "width": 410,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "路径",
+      "width": 410,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "操作",
+      "width": 410,
+      "align": "center",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 174,
+      "colCount": 3,
+      "rowCount": 3,
+      "header": [
+        "序号",
+        "路径",
+        "操作"
+      ]
+    }
+  ],
+  "tableCount": 1,
+  "tableTop": 174,
+  "rowCount": 3,
+  "empty": false,
+  "toolbarButtons": [
+    {
+      "text": "新增白名单",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 107,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "新增白名单",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 107,
+        "height": 32
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1221,
+        "y": 225,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1221,
+        "y": 290,
+        "width": 28,
+        "height": 22
+      }
+    },
+    {
+      "text": "删除",
+      "disabled": false,
+      "rect": {
+        "x": 1221,
+        "y": 355.5,
+        "width": 28,
+        "height": 22
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [],
+  "modals": [],
+  "pageText": "新增白名单 序号 路径 操作 1 /test2/** 删除 2 /api/** 删除 3 /paas/** 删除 当前第 1 / 1 页",
+  "textLength": 51,
+  "menuItems": [
+    "状态监控",
+    "框架服务",
+    "平台备份还原",
+    "告警设置",
+    "告警记录",
+    "白名单"
+  ],
+  "dialogTests": [
+    {
+      "n": 1,
+      "buttonText": "新增白名单",
+      "opened": true,
+      "dialog": {
+        "kind": "dialog",
+        "title": "新增白名单",
+        "labels": [],
+        "placeholders": [
+          "以 / 开头，由数字、字母和中划线组成"
+        ],
+        "buttons": [
+          {
+            "text": "取消",
+            "disabled": false
+          },
+          {
+            "text": "确定",
+            "disabled": false
+          }
+        ],
+        "text": "新增白名单 *路径： 例如： /xx/**，表示网关对xx应用下,所有服务放行 /xx/yy/**，表示网关对xx应用下的yy服务的所有路径放行 取消 确定"
+      },
+      "closed": true
+    }
+  ],
+  "ok": true
+}

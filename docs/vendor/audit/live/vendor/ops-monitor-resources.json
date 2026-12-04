@@ -1,0 +1,63 @@
+{
+  "id": "ops-monitor-resources",
+  "route": "/ops/status-monitor/resources",
+  "env": "vendor",
+  "requestedUrl": "http://172.16.209.170/gaop/ops/status-monitor/resources",
+  "capturedAt": "2026-11-25T15:34:24.909Z",
+  "httpStatus": 200,
+  "finalUrl": "http://172.16.209.170/gaop/ops/status-monitor/resources",
+  "blockingModal": null,
+  "url": "http://172.16.209.170/gaop/ops/status-monitor/resources",
+  "title": "资源概览",
+  "heading": "",
+  "mainRect": {
+    "x": 200,
+    "y": 132,
+    "width": 1240,
+    "height": 768
+  },
+  "headerCount": 0,
+  "headers": [],
+  "tables": [],
+  "tableCount": 0,
+  "tableTop": 132,
+  "rowCount": 0,
+  "empty": false,
+  "toolbarButtons": [],
+  "allButtons": [
+    {
+      "text": "自定义日期",
+      "disabled": false,
+      "rect": {
+        "x": 859.7,
+        "y": 738.8,
+        "width": 102,
+        "height": 32
+      }
+    },
+    {
+      "text": "自定义日期",
+      "disabled": false,
+      "rect": {
+        "x": 859.7,
+        "y": 1291.1,
+        "width": 102,
+        "height": 32
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [],
+  "modals": [],
+  "pageText": "集群资源分配情况 主机状态 CPU分配 (总数 : 4 核 ) 内存分配 (总数 : 9.69 G ) 容器 集群资源使用情况 日志存储容量(告警值 : 300 G) 日志存储时长(存储时长 : 7 天) ETCD监控 Raft 提议 数据库 大小 客户端 流量 Raft提议(次/秒) 自定义日期 最近1小时 最近6小时 最近24小时 最近7天 最近30天 APIServer监控 请求 速率 请求 延迟 请求速率(次/秒) 自定义日期 最近1小时 最近6小时 最近24小时 最近7天 最近30天",
+  "textLength": 200,
+  "menuItems": [
+    "资源概览",
+    "标签管理",
+    "系统服务管理",
+    "框架服务",
+    "白名单"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

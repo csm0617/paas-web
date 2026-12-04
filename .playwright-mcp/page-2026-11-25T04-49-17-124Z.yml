@@ -1,0 +1,78 @@
+- generic [ref=f35e12]:
+  - banner [ref=f35e13]:
+    - generic [ref=f35e14]: 微服务公共平台
+    - generic [ref=f35e15]:
+      - generic [ref=f35e16]: 训练模式
+      - button "admin" [ref=f35e17]
+      - button "平台设置" [ref=f35e22]
+      - button "退出登录" [ref=f35e26]
+  - navigation [ref=f35e30]:
+    - button "全局概览" [ref=f35e31]
+    - button "镜像管理" [ref=f35e35]
+    - button "应用管理" [ref=f35e41]
+    - button "网络管理" [ref=f35e45]
+    - button "存储管理" [ref=f35e52]
+    - button "授权管理" [ref=f35e56]
+    - button "权限管理" [ref=f35e61]
+    - button "运维管理" [ref=f35e68]
+    - button "数据库管理" [ref=f35e72]
+  - generic [ref=f35e78]:
+    - complementary [ref=f35e79]:
+      - generic [ref=f35e80]:
+        - navigation [ref=f35e81]:
+          - link "容器概览" [ref=f35e82] [cursor=pointer]:
+            - /url: /software/overview
+          - generic [ref=f35e94]:
+            - button "应用配置" [ref=f35e95]
+            - link "应用" [ref=f35e102] [cursor=pointer]:
+              - /url: /software/application/config
+            - link "应用服务" [ref=f35e104] [cursor=pointer]:
+              - /url: /software/application/service
+            - link "基础服务" [ref=f35e106] [cursor=pointer]:
+              - /url: /software/application/base-service
+            - link "容器" [ref=f35e108] [cursor=pointer]:
+              - /url: /software/application/service-pod
+            - link "服务配置" [ref=f35e110] [cursor=pointer]:
+              - /url: /software/application/service-config
+            - link "服务延迟启动" [ref=f35e112] [cursor=pointer]:
+              - /url: /software/application/service-startup
+            - link "自动伸缩策略" [ref=f35e114] [cursor=pointer]:
+              - /url: /software/application/autoscale
+          - button "工作负载" [ref=f35e117]
+        - button "收起菜单" [ref=f35e128]
+    - main [ref=f35e132]:
+      - generic [ref=f35e134]:
+        - generic [ref=f35e135]:
+          - button "创建策略" [ref=f35e136] [cursor=pointer]
+          - generic [ref=f35e139]:
+            - textbox "请输入策略或服务名称搜索" [ref=f35e140]
+            - button "搜索" [ref=f35e141]
+        - generic [ref=f35e145]:
+          - generic [ref=f35e146]: 策略清单
+          - generic [ref=f35e150]:
+            - table [ref=f35e152]:
+              - rowgroup [ref=f35e153]:
+                - row [ref=f35e154]:
+                  - columnheader "序号" [ref=f35e155]
+                  - columnheader "策略名称" [ref=f35e156]
+                  - columnheader "服务标识" [ref=f35e157]
+                  - columnheader "开启状态" [ref=f35e158]
+                  - columnheader "阈值" [ref=f35e159]
+                  - columnheader "最小实例数" [ref=f35e160]
+                  - columnheader "最大实例数" [ref=f35e161]
+                  - columnheader "操作" [ref=f35e162]
+              - rowgroup [ref=f35e163]:
+                - row [ref=f35e164]:
+                  - cell "1" [ref=f35e165]
+                  - cell "nginx" [ref=f35e166]
+                  - cell "test-nginx" [ref=f35e167]
+                  - cell "已启用" [ref=f35e168]
+                  - cell "CPU：0% / 80% 内存:5% / 80%" [ref=f35e169]
+                  - cell "1" [ref=f35e171]
+                  - cell "2" [ref=f35e172]
+                  - cell [ref=f35e173]:
+                    - generic [ref=f35e174]:
+                      - button "伸缩事件" [ref=f35e175]
+                      - button "编辑" [ref=f35e176]
+                      - button "更多" [ref=f35e177]
+            - generic [ref=f35e178]: 当前第 1 / 1 页

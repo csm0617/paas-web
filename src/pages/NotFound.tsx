@@ -9,7 +9,7 @@ export default function NotFoundPage() {
         <div className="mono text-[12px] tracking-[0.24em] text-signal">ERROR / 404</div>
         <h1 className="serif-title mt-3 text-[38px] leading-none text-ink">页面不存在</h1>
         <p className="mt-3 text-[14px] leading-relaxed text-ink-3">
-          请求的控制台资源不存在或已被移除。请检查地址，或返回系统总览继续操作。
+          请求的控制台资源不存在或已被移除。请检查地址，或返回系统概览继续操作。
         </p>
         <div className="mt-6 flex gap-2">
           <button className="btn btn-primary" onClick={() => navigate('/global/system-overview')}>

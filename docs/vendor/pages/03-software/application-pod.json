@@ -1,0 +1,417 @@
+{
+  "meta": {
+    "id": "software-app-pod",
+    "module": "03-software",
+    "route": "/software/application/service-pod",
+    "title": "应用配置 / 容器",
+    "entry": "侧边菜单：应用管理 / 应用配置 / 容器",
+    "status": "documented",
+    "breadcrumb": [
+      "应用管理",
+      "应用配置 / 容器"
+    ]
+  },
+  "permissions": {
+    "visibleRoles": [
+      "运维管理员"
+    ],
+    "rules": [
+      {
+        "target": "工具栏「重新分配」",
+        "condition": "未勾选任何行时置灰；勾选后可用（非强制删除，Deployment 自动重建）"
+      },
+      {
+        "target": "工具栏「强制删除」",
+        "condition": "未勾选任何行时置灰；勾选后可用（gracePeriodSeconds=0）"
+      },
+      {
+        "target": "行内「终端登录」",
+        "condition": "始终显示；容器无所属服务名称时点击 toast 报错「该容器没有关联服务名称」"
+      },
+      {
+        "target": "行内「删除容器」",
+        "condition": "「更多」菜单内红色 danger，需二次确认"
+      },
+      {
+        "target": "搜索框",
+        "condition": "本地按容器名称过滤，20 秒自动轮询刷新"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      {
+        "id": "toolbar",
+        "description": "顶部工具栏：左侧重新分配/强制删除，右侧容器名称搜索框",
+        "position": "top",
+        "height": "56px"
+      },
+      {
+        "id": "table",
+        "description": "容器列表：可选行、容器名称可点击打开 Pod 详情、操作列右固定、横向滚动",
+        "position": "center",
+        "height": "calc(100vh - 250px)"
+      },
+      {
+        "id": "pager",
+        "description": "右下角分页（每页 10 条）",
+        "position": "bottom",
+        "height": "44px"
+      }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "视口 1440×800。表格总宽 1607px，可视宽 1222px，出现横向滚动；操作列 sticky 固定右侧。列表共 11 行（分页后每页 10 条）。"
+  },
+  "toolbar": [
+    {
+      "id": "search",
+      "label": "请输入容器名称搜索",
+      "kind": "search",
+      "icon": "search",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "按 Pod 名称本地过滤"
+    },
+    {
+      "id": "reassign",
+      "label": "重新分配",
+      "kind": "button",
+      "icon": "",
+      "enabledWhen": "已选中至少 1 行",
+      "visibleWhen": "始终可见",
+      "action": "逐个删除选中 Pod（不传 gracePeriodSeconds），由 Deployment 自动重建；提示「容器已重新分配」"
+    },
+    {
+      "id": "force-delete",
+      "label": "强制删除",
+      "kind": "button",
+      "icon": "",
+      "enabledWhen": "已选中至少 1 行",
+      "visibleWhen": "始终可见",
+      "action": "逐个删除选中 Pod 并传 gracePeriodSeconds=0；提示「容器已强制删除」"
+    }
+  ],
+  "tables": [
+    {
+      "id": "main",
+      "selectable": true,
+      "pageSize": 10,
+      "rowHeight": 95.8,
+      "headerHeight": 30,
+      "emptyText": "暂无容器",
+      "pagination": "当前第 1 / 1 页（每页 10 条）",
+      "columns": [
+        {
+          "key": "select",
+          "title": "选择",
+          "width": 32,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "custom",
+          "format": "行选择复选框"
+        },
+        {
+          "key": "index",
+          "title": "序号",
+          "width": 80,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "number",
+          "format": "从 1 递增"
+        },
+        {
+          "key": "name",
+          "title": "容器名称",
+          "width": 328.9,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "link",
+          "format": "点击打开 Pod 详情抽屉；最大宽 220px 截断，蓝色 #4aa3f0"
+        },
+        {
+          "key": "status",
+          "title": "状态",
+          "width": 140,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "statusDot",
+          "format": "三行：Pod phase（Running/Pending/Failed/Succeeded/Terminating 等）/ running/total + 全部运行|部分运行 / 已重启 N 次"
+        },
+        {
+          "key": "service",
+          "title": "所属服务",
+          "width": 177.3,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "取 metadata.labels.name，缺失显示 --"
+        },
+        {
+          "key": "image",
+          "title": "镜像",
+          "width": 328.3,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "多容器镜像以逗号拼接；最大宽 190px 截断，hover 显示完整"
+        },
+        {
+          "key": "ip",
+          "title": "访问地址",
+          "width": 140,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "取 status.podIP，缺失显示 —"
+        },
+        {
+          "key": "createdAt",
+          "title": "创建时间",
+          "width": 180,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "dateTime",
+          "format": "YYYY-MM-DD HH:mm:ss；缺失显示 —"
+        },
+        {
+          "key": "actions",
+          "title": "操作",
+          "width": 200,
+          "align": "center",
+          "fixed": "right",
+          "renderer": "buttonGroup",
+          "format": "终端登录（蓝）+ 更多（下拉：删除容器/重启容器）"
+        }
+      ]
+    }
+  ],
+  "rowActions": [
+    {
+      "id": "detail",
+      "label": "容器名称",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用",
+      "action": "打开「Pod详情」抽屉，含 yaml / 监控 / 日志 / 事件 四个页签",
+      "dialog": "pod-detail"
+    },
+    {
+      "id": "terminal",
+      "label": "终端登录",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "容器存在所属服务名称",
+      "action": "打开 ServiceConsole 抽屉并进入 terminal 模式"
+    },
+    {
+      "id": "delete-container",
+      "label": "删除容器",
+      "visibleWhen": "「更多」菜单内",
+      "enabledWhen": "始终可用",
+      "action": "确认后 DELETE Pod 并传 gracePeriodSeconds=0",
+      "confirm": "删除后，所属 Deployment 会按副本数自动重建容器。"
+    },
+    {
+      "id": "restart-container",
+      "label": "重启容器",
+      "visibleWhen": "「更多」菜单内",
+      "enabledWhen": "始终可用",
+      "action": "确认后 DELETE Pod（不传 gracePeriodSeconds），由调度器重新创建",
+      "confirm": "重启将删除当前容器并由调度器重新创建。"
+    }
+  ],
+  "dialogs": [
+    {
+      "id": "pod-detail",
+      "title": "Pod详情：{podName}",
+      "width": 920,
+      "titleAlign": "left",
+      "headerStyle": "",
+      "fields": [
+        {
+          "key": "yaml",
+          "label": "yaml",
+          "type": "textarea",
+          "required": false,
+          "default": "Deployment/Pod YAML",
+          "placeholder": "",
+          "optionsSource": "GET /k8s/api/v1/namespaces/gaop-namespace/pods/{name}，去除 managedFields 后 dump",
+          "validation": "只读预览（本地以带行号代码视图展示）",
+          "disabledWhen": "只读"
+        },
+        {
+          "key": "monitor",
+          "label": "监控",
+          "type": "select",
+          "required": false,
+          "default": "最近1小时",
+          "placeholder": "",
+          "optionsSource": "时间范围：最近1/6/24小时、7天、30天、自定义；展示 CPU/内存/网络/磁盘 IO 四组趋势",
+          "validation": "",
+          "disabledWhen": ""
+        },
+        {
+          "key": "log",
+          "label": "日志",
+          "type": "textarea",
+          "required": false,
+          "default": "跟随最新",
+          "placeholder": "选择容器",
+          "optionsSource": "SockJS /logs?pod=&container=&namespace=；支持暂停/继续、自动滚底",
+          "validation": "日志缓冲上限约 900KB，超出截断保留最近 700KB",
+          "disabledWhen": ""
+        },
+        {
+          "key": "events",
+          "label": "事件",
+          "type": "textarea",
+          "required": false,
+          "default": "",
+          "placeholder": "",
+          "optionsSource": "GET /k8s/api/v1/namespaces/gaop-namespace/events?fieldSelector=involvedObject.kind=Pod,involvedObject.name={podName}",
+          "validation": "",
+          "disabledWhen": ""
+        }
+      ],
+      "submit": {
+        "method": "GET",
+        "path": "/k8s/api/v1/namespaces/gaop-namespace/pods/{name}",
+        "body": "无（只读请求）",
+        "successToast": "无（只读抽屉）",
+        "refreshAfter": "打开抽屉/切换页签时查询"
+      },
+      "evidence": ""
+    }
+  ],
+  "states": {
+    "loading": "表格显示加载骨架；详情抽屉 yaml 页显示内容加载，监控页显示「正在采集服务指标…」，日志页显示连接状态",
+    "empty": "无数据时显示 EmptyState「暂无容器」，描述「命名空间内没有正在运行的容器实例。」；详情日志无容器时下拉显示「暂无容器」",
+    "error": "删除/重启失败 toast「操作失败」；终端登录无归属服务 toast「该容器没有关联服务名称」；日志连接失败进入 error 状态",
+    "disabled": "重新分配/强制删除在未选中时置灰；日志下拉在单容器时仍可选中唯一项"
+  },
+  "api": [
+    {
+      "id": "pod-list",
+      "method": "GET",
+      "path": "/k8s/api/v1/namespaces/gaop-namespace/pods",
+      "query": "pretty=true",
+      "body": "",
+      "responseKeys": [
+        "data.items[].metadata.name",
+        "data.items[].metadata.namespace",
+        "data.items[].metadata.creationTimestamp",
+        "data.items[].metadata.deletionTimestamp",
+        "data.items[].metadata.labels.name",
+        "data.items[].spec.containers[]",
+        "data.items[].status.phase",
+        "data.items[].status.podIP",
+        "data.items[].status.containerStatuses[]"
+      ],
+      "refreshAfter": "每 20 秒轮询；删除/重启后 invalidate"
+    },
+    {
+      "id": "pod-detail",
+      "method": "GET",
+      "path": "/k8s/api/v1/namespaces/gaop-namespace/pods/{name}",
+      "query": "pretty=true",
+      "body": "",
+      "responseKeys": [
+        "data.metadata",
+        "data.spec",
+        "data.status"
+      ],
+      "refreshAfter": "打开详情抽屉时查询"
+    },
+    {
+      "id": "pod-delete",
+      "method": "DELETE",
+      "path": "/k8s/api/v1/namespaces/gaop-namespace/pods/{name}",
+      "query": "强制删除时 gracePeriodSeconds=0",
+      "body": "",
+      "responseKeys": [
+        "code",
+        "msg"
+      ],
+      "refreshAfter": "invalidate ['pods']"
+    },
+    {
+      "id": "pod-events",
+      "method": "GET",
+      "path": "/k8s/api/v1/namespaces/gaop-namespace/events",
+      "query": "pretty=true&fieldSelector=involvedObject.kind=Pod,involvedObject.name={podName}",
+      "body": "",
+      "responseKeys": [
+        "data.items[].reason",
+        "data.items[].message",
+        "data.items[].lastTimestamp",
+        "data.items[].type"
+      ],
+      "refreshAfter": "切换到事件页签时查询"
+    },
+    {
+      "id": "pod-monitor",
+      "method": "GET",
+      "path": "/v1/pub/serviceMonitor",
+      "query": "namespace=gaop-namespace&name={podName}&podName={podName}&queryTimeType=true&timeType=ONE_HOURS|SIX_HOURS|TWENTY_FOUR_HOURS|SEVEN_DAY|THIRTY_DAY；自定义时 queryTimeType=false&start&end",
+      "body": "",
+      "responseKeys": [
+        "data.cpu[]",
+        "data.memory[]",
+        "data.outboundNetwork[]",
+        "data.inboundNetwork[]",
+        "data.diskReadIo[]",
+        "data.diskWriteIo[]"
+      ],
+      "refreshAfter": "切换到监控页签/切换时间范围时查询"
+    },
+    {
+      "id": "pod-logs",
+      "method": "GET",
+      "path": "/logs（SockJS 流）",
+      "query": "pod={podName}&container={containerName}&namespace=gaop-namespace",
+      "body": "",
+      "responseKeys": [
+        "流式文本日志"
+      ],
+      "refreshAfter": "切换到日志页签时建立连接；切换容器时重连"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/software-app-pod.png",
+    "metrics": "evidence/metrics/software-app-pod.json",
+    "capturedAt": "2026-11-22T13:39:37.952Z",
+    "sourceUrl": "http://172.16.209.170/gaop/software/application/service-pod",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "工具栏按钮文案",
+      "localFile": "src/pages/software/PodsPage.tsx",
+      "status": "aligned",
+      "detail": "已改为「重新分配」「强制删除」，行为保持一致（force=false / force=true）"
+    },
+    {
+      "item": "容器名称/所属服务/镜像/访问地址列宽",
+      "localFile": "src/pages/software/PodsPage.tsx",
+      "status": "aligned",
+      "detail": "已按厂商实测调整为 328.9 / 177.3 / 328.3 / 140"
+    },
+    {
+      "item": "Pod 详情抽屉四个页签",
+      "localFile": "src/pages/software/PodsPage.tsx",
+      "status": "aligned",
+      "detail": "yaml / 监控 / 日志 / 事件，日志走 SockJS，支持暂停/继续"
+    },
+    {
+      "item": "容器名称列点击打开详情",
+      "localFile": "src/pages/software/PodsPage.tsx",
+      "status": "unknown",
+      "detail": "vendor metrics 中容器名称为按钮，点击目标未实测；本地点击打开 Pod 详情抽屉"
+    }
+  ],
+  "notes": [
+    "metrics 表头末尾 8px 空白列与 32px 勾选列已拆分为独立列定义。",
+    "状态列行高 95.8px 由状态/运行数/重启数三行撑开；Pod 数为 11 条，分页后每页 10 条。",
+    "所属服务取自 metadata.labels.name；镜像为 spec.containers 全部镜像拼接。",
+    "工具栏「重新分配」实际实现为不传 gracePeriodSeconds 的删除，「强制删除」传 gracePeriodSeconds=0。",
+    "详情抽屉内 yaml 只读，监控/日志/事件为独立页签，日志容器切换下拉在未获取到容器时显示「暂无容器」。"
+  ]
+}

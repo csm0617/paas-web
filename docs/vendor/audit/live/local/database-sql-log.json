@@ -1,0 +1,120 @@
+{
+  "id": "database-sql-log",
+  "route": "/database-setting/sql-log",
+  "env": "local",
+  "requestedUrl": "http://localhost:5173/database-setting/sql-log",
+  "capturedAt": "2026-11-25T15:32:39.815Z",
+  "httpStatus": 200,
+  "finalUrl": "http://localhost:5173/database-setting/sql-log",
+  "blockingModal": null,
+  "url": "http://localhost:5173/database-setting/sql-log",
+  "title": "MSOP · 机动微服务运行框架",
+  "heading": "",
+  "mainRect": {
+    "x": 210,
+    "y": 132,
+    "width": 1230,
+    "height": 768
+  },
+  "headerCount": 7,
+  "headers": [
+    {
+      "text": "序号",
+      "width": 65.8,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "数据库",
+      "width": 131.6,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "SQL文件",
+      "width": 219.4,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "时间",
+      "width": 131.6,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "执行状态",
+      "width": 131.6,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "错误信息",
+      "width": 438.2,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "操作",
+      "width": 109.7,
+      "align": "center",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 133,
+      "colCount": 7,
+      "rowCount": 1,
+      "header": [
+        "序号",
+        "数据库",
+        "SQL文件",
+        "时间",
+        "执行状态",
+        "错误信息",
+        "操作"
+      ]
+    }
+  ],
+  "tableCount": 1,
+  "tableTop": 133,
+  "rowCount": 1,
+  "empty": false,
+  "toolbarButtons": [],
+  "allButtons": [
+    {
+      "text": "时间",
+      "disabled": false,
+      "rect": {
+        "x": 679.6,
+        "y": 137,
+        "width": 28,
+        "height": 21
+      }
+    },
+    {
+      "text": "下载",
+      "disabled": false,
+      "rect": {
+        "x": 1372.1,
+        "y": 187.5,
+        "width": 24,
+        "height": 18.8
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [],
+  "modals": [],
+  "pageText": "序号 数据库 SQL文件 时间 执行状态 错误信息 操作 1 qa_verify_db -- — 1 -- 下载 当前第 1 / 1 页",
+  "textLength": 50,
+  "menuItems": [
+    "数据库信息",
+    "数据库用户",
+    "SQL日志"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

@@ -1,0 +1,140 @@
+{
+  "meta": {
+    "id": "ops-map",
+    "module": "08-operations",
+    "route": "/map-setting/data/dataType/map",
+    "title": "地图配置",
+    "entry": "侧边菜单：运维管理 / 地图配置（隐藏菜单，按 URL 进入）",
+    "status": "blocked",
+    "breadcrumb": [
+      "运维管理",
+      "地图配置"
+    ]
+  },
+  "permissions": {
+    "visibleRoles": [
+      "运维管理员"
+    ],
+    "rules": [
+      {
+        "target": "地图管理端 iframe",
+        "condition": "需 GIS 授权状态为 1（READY）；未授权时仍渲染 iframe，但顶部显示「GIS 授权状态为 N，管理端可能无法访问」警示",
+        "evidence": "evidence/metrics/ops-map.json"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      {
+        "id": "header",
+        "description": "页头：标题「地图配置」、GIS READY / CHECKING / NOT ACTIVATED 状态、FRAME / GIS-MANAGER-WEB 标识、检测状态与重新载入按钮",
+        "position": "top",
+        "height": "88px"
+      },
+      {
+        "id": "endpoint",
+        "description": "管理端地址面板：地址输入框（默认 <hostname>:63000/GIS-Manager-Web/#/）、保存地址按钮、授权状态徽标与部署说明",
+        "position": "top",
+        "height": "112px"
+      },
+      {
+        "id": "gis-console",
+        "description": "地图管理端：内嵌 iframe，路由 /map-setting/data/dataType/map 对应 DataManager?dataType=map；高度 calc(100vh-330px)，最小 520px",
+        "position": "center",
+        "height": "auto"
+      },
+      {
+        "id": "entry-cards",
+        "description": "无具体子路由时展示四个入口卡片：地图数据、地图服务、运行日志、操作记录",
+        "position": "center",
+        "height": "auto"
+      }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "本次实测该路由未返回任何表格、按钮、输入或画布（metrics 仅有左侧菜单与「数据管理页面 / 服务管理页面」文案），页面可能空白或 iframe 超时，故标记 blocked。布局依据本地 src/pages/global/MapSetting.tsx 记录。"
+  },
+  "toolbar": [
+    {
+      "id": "check-status",
+      "label": "检测状态",
+      "kind": "button",
+      "icon": "rotate-cw",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "重新请求 GET /v1/licence/gisStatus，刷新 GIS 授权状态"
+    },
+    {
+      "id": "reload",
+      "label": "重新载入",
+      "kind": "button",
+      "icon": "external-link",
+      "enabledWhen": "iframe src 已生成",
+      "visibleWhen": "存在有效管理端地址时显示",
+      "action": "递增 nonce 重建 iframe，强制刷新 GIS 管理端页面"
+    },
+    {
+      "id": "save-endpoint",
+      "label": "保存地址",
+      "kind": "button",
+      "icon": "save",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "将地址写入 localStorage['map'] 并重建 iframe；空值回退默认 <hostname>:63000/GIS-Manager-Web/#/"
+    }
+  ],
+  "tables": [],
+  "rowActions": [],
+  "dialogs": [],
+  "states": {
+    "loading": "GIS 状态徽标显示 CHECKING；iframe 区域显示纸色底等待加载",
+    "empty": "无子路由时显示四个入口卡片；子路由无对应 iframe 后缀时 iframe 区域为空",
+    "error": "GIS 状态非 1 时显示黄色警示条，提示先在「版本与授权」完成 GIS 授权；iframe 加载失败无额外兜底页",
+    "disabled": "未生成 iframe src 时「重新载入」不显示；检测状态请求中按钮 loading"
+  },
+  "api": [
+    {
+      "id": "gis-status",
+      "method": "GET",
+      "path": "/v1/licence/gisStatus",
+      "query": "",
+      "body": "",
+      "responseKeys": [
+        "number（1 表示已授权，其余为未授权状态码）"
+      ],
+      "refreshAfter": "页面加载一次性请求；点击检测状态重新请求"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/ops-map.png",
+    "metrics": "evidence/metrics/ops-map.json",
+    "capturedAt": "2026-11-22T13:41:58.456Z",
+    "sourceUrl": "http://172.16.209.170/gaop/map-setting/data/dataType/map",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "厂商页面内容",
+      "localFile": "src/pages/global/MapSetting.tsx",
+      "status": "unknown",
+      "detail": "metrics 中 tables/buttons/inputs/canvases 全为空，pageText 仅菜单与「数据管理页面/服务管理页面」，无法确认厂商实际是入口页还是 iframe 页；按任务要求厂商空白不改 UI"
+    },
+    {
+      "item": "管理端嵌入方式",
+      "localFile": "src/pages/global/MapSetting.tsx",
+      "status": "unknown",
+      "detail": "本地通过 iframe 复用独立部署的 GIS-Manager-Web（默认 63000 端口，localStorage['map'] 可改地址），厂商是否同源嵌入仍未确认"
+    },
+    {
+      "item": "菜单可见性",
+      "localFile": "src/navigation.ts",
+      "status": "aligned",
+      "detail": "本地地图配置菜单 hidden:true，仅按 URL 进入；厂商左侧菜单同样未出现「地图配置」一级项"
+    }
+  ],
+  "notes": [
+    "实测空白：metrics 无任何表格、按钮、输入、弹窗或画布，pageText 只有左侧菜单与「数据管理页面 / 服务管理页面」，判定 blocked。",
+    "厂商菜单还包含海图、实体模板类型、文件、栅格、瓦片、矢量数据集、点云、LOD模型、倾斜摄影、OSGB、街景、普通日志页面、操作日志页面等 GIS 子项。",
+    "本地路由 /map-setting/:section/:key/:value 映射到 GIS iframe：data?dataType=map → DataManager?dataType=map；service → Service；log → Log；operationLog → OperationLog。",
+    "该页面不属于 08-operations 的运维功能菜单，但因路由位于 /map-setting/data/dataType/map，按任务要求一并记录。"
+  ]
+}

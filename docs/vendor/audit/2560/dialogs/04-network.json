@@ -1,0 +1,88 @@
+[
+  {
+    "id": "network-netservice",
+    "route": "/netmanager/netservice",
+    "dialogs": [
+      {
+        "trigger": "创建服务发现",
+        "title": "创建服务发现",
+        "labels": [],
+        "buttons": [
+          "取消",
+          "保存"
+        ],
+        "inputs": [
+          {
+            "ph": "",
+            "type": "text",
+            "label": ""
+          }
+        ],
+        "w": 960,
+        "h": 657,
+        "text": "创建服务发现YAMLapiVersion: v1 kind: Service metadata: name: '' namespace: gaop-namespace spec: type: ClusterIP selector: {} ports: - name: tcp-8080 protocol: TCP port: 8080 targetPort: 8080 错误调试窗口暂未发现错误取消保存"
+      },
+      {
+        "trigger": "查看/编辑Yaml",
+        "title": "查看/编辑 Yaml · test2",
+        "labels": [],
+        "buttons": [
+          "取消",
+          "保存"
+        ],
+        "inputs": [
+          {
+            "ph": "",
+            "type": "text",
+            "label": ""
+          }
+        ],
+        "w": 960,
+        "h": 657,
+        "text": "查看/编辑 Yaml · test2YAMLkind: Service apiVersion: v1 metadata: name: test2 namespace: gaop-namespace uid: b3fddd93-e885-43f8-a31c-32af6619ad16 resourceVersion: '8918523' creationTimestamp: '2026-11-21T15:05:54Z' labels: name: test2 system/appName: test2 system/appType: business system/svcName: test2 spec: ports: - name: tcp-test2-0 protocol: TCP appProtocol: TCP port: 80 targetPort: 80 selector: name: test2 clusterIP: 10.96.2.248 clusterIPs: - 10.96.2.248 type: ClusterIP sessionAffinity: None ipFamilies: - IPv4 ipFamilyPolicy: SingleStack internalTrafficPolicy: Cluster status: loadBalancer: {} 错误调试窗口暂未发现错误取消保存"
+      },
+      {
+        "trigger": "删除",
+        "title": "删除服务发现「test2」？",
+        "labels": [],
+        "buttons": [
+          "取消",
+          "删除"
+        ],
+        "inputs": [],
+        "w": 420,
+        "h": 161,
+        "text": "删除服务发现「test2」？删除后该服务的集群内访问地址将立即失效，依赖它的应用可能中断。取消删除"
+      }
+    ]
+  },
+  {
+    "id": "network-vip",
+    "route": "/netmanager/vipmanage",
+    "dialogs": [
+      {
+        "trigger": "新增虚拟IP",
+        "title": "添加虚拟IP",
+        "labels": [
+          "绑定网卡*请选择网卡",
+          "IP地址*"
+        ],
+        "buttons": [
+          "请选择网卡",
+          "取消",
+          "确定"
+        ],
+        "inputs": [
+          {
+            "ph": "例如 172.16.209.100",
+            "type": "text",
+            "label": "IP地址*"
+          }
+        ],
+        "w": 520,
+        "h": 252,
+        "text": "添加虚拟IP绑定网卡*请选择网卡IP地址*取消确定"
+      }
+    ]
+  }
+]

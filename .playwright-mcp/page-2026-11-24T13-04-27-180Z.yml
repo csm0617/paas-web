@@ -1,0 +1,35 @@
+- generic [ref=f1e1]:
+  - generic [ref=f1e5]:
+    - img "translation" [ref=f1e7] [cursor=pointer]
+    - generic [ref=f1e11]:
+      - generic [ref=f1e21]:
+        - generic [ref=f1e22]:
+          - img "user" [ref=f1e23]
+          - text: 账号
+        - combobox [expanded] [active] [ref=f1e35]:
+          - listbox:
+            - option "qaopseat"
+      - generic [ref=f1e41]:
+        - generic [ref=f1e42]:
+          - img "lock" [ref=f1e43]
+          - generic [ref=f1e46]: 密码
+        - textbox [ref=f1e53]
+      - generic [ref=f1e59]:
+        - generic [ref=f1e60]:
+          - img "desktop" [ref=f1e61]
+          - generic [ref=f1e64]: 门户
+        - combobox [ref=f1e74] [cursor=pointer]
+      - button "登 录" [ref=f1e81] [cursor=pointer]
+  - generic [ref=f1e85]:
+    - generic [ref=f1e88]:
+      - generic "qaopseat" [ref=f1e89] [cursor=pointer]
+      - generic "qaopadmin" [ref=f1e91] [cursor=pointer]
+      - generic "qa_ai_disabled" [ref=f1e93] [cursor=pointer]
+      - generic "qa_ai_admin" [ref=f1e95] [cursor=pointer]
+      - generic "qa_ai_seat" [ref=f1e97] [cursor=pointer]
+      - generic "wangwu" [ref=f1e99] [cursor=pointer]
+      - generic "lisi" [ref=f1e101] [cursor=pointer]
+      - generic "zhangsan" [ref=f1e103] [cursor=pointer]
+      - generic "csm" [ref=f1e105] [cursor=pointer]
+      - generic "admin" [ref=f1e107] [cursor=pointer]
+    - generic [ref=f1e110] [cursor=pointer]

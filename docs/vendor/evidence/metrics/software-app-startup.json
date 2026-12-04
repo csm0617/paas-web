@@ -1,0 +1,291 @@
+{
+  "url": "http://172.16.209.170/gaop/software/application/service-startup",
+  "route": "/software/application/service-startup",
+  "pageId": "software-app-startup",
+  "title": "服务延迟启动",
+  "capturedAt": "2026-11-22T13:39:53.674Z",
+  "viewport": {
+    "width": 1440,
+    "height": 800
+  },
+  "menu": [
+    "容器概览"
+  ],
+  "tabs": [],
+  "tables": [
+    {
+      "index": 0,
+      "header": [
+        {
+          "text": "",
+          "x": 210,
+          "y": 188,
+          "width": 66,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "序号",
+          "x": 276,
+          "y": 188,
+          "width": 165.1,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "服务名称",
+          "x": 441.2,
+          "y": 188,
+          "width": 247.7,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "服务标识",
+          "x": 688.9,
+          "y": 188,
+          "width": 247.7,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "服务类型",
+          "x": 936.5,
+          "y": 188,
+          "width": 247.7,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "延迟时间",
+          "x": 1184.2,
+          "y": 188,
+          "width": 247.8,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "",
+          "x": 1432,
+          "y": 188,
+          "width": 8,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        }
+      ],
+      "headerHeight": 30,
+      "rowHeight": 0,
+      "rowCount": 0,
+      "scroll": {
+        "className": "ant-table ant-table-layout-fixed ant-table-fixed-header ant-table-scroll-horizontal",
+        "scrollWidth": 1230,
+        "clientWidth": 1230
+      },
+      "sampleRows": []
+    },
+    {
+      "index": 1,
+      "header": [],
+      "headerHeight": 0,
+      "rowHeight": 65,
+      "rowCount": 6,
+      "scroll": {
+        "className": "ant-table-body",
+        "scrollWidth": 1222,
+        "clientWidth": 1222
+      },
+      "sampleRows": [
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "1",
+          "test2",
+          "test2",
+          "前台服务",
+          "--"
+        ],
+        [
+          "",
+          "2",
+          "test3",
+          "test3",
+          "后台服务",
+          "--"
+        ],
+        [
+          "",
+          "3",
+          "test-nginx",
+          "test-nginx",
+          "前台服务",
+          "--"
+        ],
+        [
+          "",
+          "4",
+          "paas-web-preview",
+          "paas-web-preview",
+          "",
+          "--"
+        ]
+      ]
+    }
+  ],
+  "buttons": [
+    {
+      "text": "设置延迟",
+      "disabled": true,
+      "x": 210,
+      "y": 132,
+      "width": 88,
+      "height": 32,
+      "align": "center",
+      "position": "relative",
+      "zIndex": "auto",
+      "bg": "rgba(255, 255, 255, 0.08)",
+      "color": "rgba(255, 255, 255, 0.3)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    },
+    {
+      "text": "取消延迟",
+      "disabled": true,
+      "x": 303,
+      "y": 132,
+      "width": 88,
+      "height": 32,
+      "align": "center",
+      "position": "relative",
+      "zIndex": "auto",
+      "bg": "rgba(255, 255, 255, 0.08)",
+      "color": "rgba(255, 255, 255, 0.3)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    }
+  ],
+  "inputs": [
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "placeholder": "请输入服务名/服务标识搜索",
+      "value": "",
+      "x": 1040,
+      "y": 132,
+      "width": 349,
+      "height": 32
+    },
+    {
+      "tag": "INPUT",
+      "type": "checkbox",
+      "placeholder": "",
+      "value": "on",
+      "x": 235,
+      "y": 194.3,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "tag": "INPUT",
+      "type": "checkbox",
+      "placeholder": "",
+      "value": "on",
+      "x": 235,
+      "y": 242.8,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "tag": "INPUT",
+      "type": "checkbox",
+      "placeholder": "",
+      "value": "on",
+      "x": 235,
+      "y": 307.8,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "tag": "INPUT",
+      "type": "checkbox",
+      "placeholder": "",
+      "value": "on",
+      "x": 235,
+      "y": 372.8,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "tag": "INPUT",
+      "type": "checkbox",
+      "placeholder": "",
+      "value": "on",
+      "x": 235,
+      "y": 437.8,
+      "width": 16,
+      "height": 16
+    },
+    {
+      "tag": "INPUT",
+      "type": "checkbox",
+      "placeholder": "",
+      "value": "on",
+      "x": 235,
+      "y": 502.8,
+      "width": 16,
+      "height": 16
+    }
+  ],
+  "modals": [],
+  "canvases": [],
+  "pagination": "",
+  "pageText": "微服务公共平台 训练模式 admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 容器概览 应用配置 工作负载 设置延迟取消延迟 序号 服务名称 服务标识 服务类型 延迟时间 1 test2 test2 前台服务 -- 2 test3 test3 后台服务 -- 3 test-nginx test-nginx 前台服务 -- 4 paas-web-preview paas-web-preview -- 5 paas-web paas-web -- 当前第 1 / 1 页"
+}

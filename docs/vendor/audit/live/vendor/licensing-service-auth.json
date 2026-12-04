@@ -1,0 +1,207 @@
+{
+  "id": "licensing-service-auth",
+  "route": "/auth-manager",
+  "env": "vendor",
+  "requestedUrl": "http://172.16.209.170/gaop/auth-manager",
+  "capturedAt": "2026-11-25T15:33:53.771Z",
+  "httpStatus": 200,
+  "finalUrl": "http://172.16.209.170/gaop/auth-manager",
+  "blockingModal": null,
+  "url": "http://172.16.209.170/gaop/auth-manager",
+  "title": "授权管理",
+  "heading": "",
+  "mainRect": {
+    "x": 0,
+    "y": 132,
+    "width": 1440,
+    "height": 768
+  },
+  "headerCount": 10,
+  "headers": [
+    {
+      "text": "全选",
+      "width": 80,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "序号",
+      "width": 80,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "服务名称",
+      "width": 180,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "服务标识",
+      "width": 180,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "服务类型",
+      "width": 120,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "授权状态",
+      "width": 120,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "认证方式",
+      "width": 120,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "授权时间",
+      "width": 180,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "过期时间",
+      "width": 180,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "操作",
+      "width": 260,
+      "align": "center",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 188,
+      "colCount": 10,
+      "rowCount": 1,
+      "header": [
+        "全选",
+        "序号",
+        "服务名称",
+        "服务标识",
+        "服务类型",
+        "授权状态",
+        "认证方式",
+        "授权时间",
+        "过期时间",
+        "操作"
+      ]
+    }
+  ],
+  "tableCount": 1,
+  "tableTop": 188,
+  "rowCount": 1,
+  "empty": false,
+  "toolbarButtons": [
+    {
+      "text": "获取申请码",
+      "disabled": true,
+      "rect": {
+        "x": 10,
+        "y": 132,
+        "width": 102,
+        "height": 32
+      }
+    },
+    {
+      "text": "取消授权",
+      "disabled": true,
+      "rect": {
+        "x": 117,
+        "y": 132,
+        "width": 88,
+        "height": 32
+      }
+    },
+    {
+      "text": "授权服务",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 88,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "获取申请码",
+      "disabled": true,
+      "rect": {
+        "x": 10,
+        "y": 132,
+        "width": 102,
+        "height": 32
+      }
+    },
+    {
+      "text": "取消授权",
+      "disabled": true,
+      "rect": {
+        "x": 117,
+        "y": 132,
+        "width": 88,
+        "height": 32
+      }
+    },
+    {
+      "text": "授权服务",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 88,
+        "height": 32
+      }
+    },
+    {
+      "text": "全选",
+      "disabled": false,
+      "rect": {
+        "x": 20,
+        "y": 190,
+        "width": 60,
+        "height": 32
+      }
+    },
+    {
+      "text": "授权设置",
+      "disabled": false,
+      "rect": {
+        "x": 1278.5,
+        "y": 242,
+        "width": 63,
+        "height": 32
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "text",
+      "placeholder": "请输入服务名/服务标识搜索",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "获取申请码取消授权授权服务 全选 序号 服务名称 服务标识 服务类型 授权状态 认证方式 授权时间 过期时间 操作 1 test3 test3 后台服务 未授权 -- -- -- 授权设置 当前第 1 / 1 页",
+  "textLength": 82,
+  "menuItems": [],
+  "dialogTests": [],
+  "ok": true
+}

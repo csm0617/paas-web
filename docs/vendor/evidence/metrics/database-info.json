@@ -1,0 +1,274 @@
+{
+  "url": "http://172.16.209.170/gaop/database-setting/database-info",
+  "route": "/database-setting/database-info",
+  "pageId": "database-info",
+  "title": "数据库信息",
+  "capturedAt": "2026-11-22T13:42:11.672Z",
+  "viewport": {
+    "width": 1440,
+    "height": 800
+  },
+  "menu": [
+    "数据库信息",
+    "数据库用户",
+    "SQL日志"
+  ],
+  "tabs": [],
+  "tables": [
+    {
+      "index": 0,
+      "header": [
+        {
+          "text": "",
+          "x": 210,
+          "y": 188,
+          "width": 123,
+          "height": 30,
+          "align": "center",
+          "position": "sticky",
+          "zIndex": "3",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "序号",
+          "x": 333,
+          "y": 188,
+          "width": 123,
+          "height": 30,
+          "align": "center",
+          "position": "sticky",
+          "zIndex": "2",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "数据库名",
+          "x": 456,
+          "y": 188,
+          "width": 123,
+          "height": 30,
+          "align": "center",
+          "position": "sticky",
+          "zIndex": "2",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "表数",
+          "x": 579,
+          "y": 188,
+          "width": 123,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "所属服务",
+          "x": 702,
+          "y": 188,
+          "width": 123,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "初始化SQL文件",
+          "x": 825,
+          "y": 188,
+          "width": 123,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "更新用户",
+          "x": 948,
+          "y": 188,
+          "width": 123,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "描述",
+          "x": 1071,
+          "y": 188,
+          "width": 123,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "操作",
+          "x": 1194,
+          "y": 188,
+          "width": 123,
+          "height": 30,
+          "align": "center",
+          "position": "sticky",
+          "zIndex": "2",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "",
+          "x": 1317,
+          "y": 188,
+          "width": 123,
+          "height": 30,
+          "align": "center",
+          "position": "sticky",
+          "zIndex": "2",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        }
+      ],
+      "headerHeight": 30,
+      "rowHeight": 0,
+      "rowCount": 0,
+      "scroll": {
+        "className": "ant-table ant-table-empty ant-table-ping-right ant-table-layout-fixed ant-table-fixed-header ant-table-fixed-column ant-table-scroll-horizontal ant-table-has-fix-left ant-table-has-fix-right",
+        "scrollWidth": 1230,
+        "clientWidth": 1230
+      },
+      "sampleRows": []
+    },
+    {
+      "index": 1,
+      "header": [],
+      "headerHeight": 0,
+      "rowHeight": 167,
+      "rowCount": 2,
+      "scroll": {
+        "className": "ant-table-body",
+        "scrollWidth": 1452,
+        "clientWidth": 1222
+      },
+      "sampleRows": [
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "暂无数据"
+        ]
+      ]
+    }
+  ],
+  "buttons": [
+    {
+      "text": "新建数据库",
+      "disabled": false,
+      "x": 210,
+      "y": 132,
+      "width": 124,
+      "height": 32,
+      "align": "center",
+      "position": "relative",
+      "zIndex": "auto",
+      "bg": "rgb(23, 125, 220)",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    },
+    {
+      "text": "数据容灾备份",
+      "disabled": false,
+      "x": 339,
+      "y": 132,
+      "width": 138,
+      "height": 32,
+      "align": "center",
+      "position": "relative",
+      "zIndex": "auto",
+      "bg": "rgb(23, 125, 220)",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    },
+    {
+      "text": "删除数据库",
+      "disabled": true,
+      "x": 482,
+      "y": 132,
+      "width": 124,
+      "height": 32,
+      "align": "center",
+      "position": "relative",
+      "zIndex": "auto",
+      "bg": "rgba(255, 255, 255, 0.08)",
+      "color": "rgba(255, 255, 255, 0.3)",
+      "fontSize": "14px",
+      "fontWeight": "400"
+    }
+  ],
+  "inputs": [
+    {
+      "tag": "INPUT",
+      "type": "text",
+      "placeholder": "请输入数据库名搜索",
+      "value": "",
+      "x": 1040,
+      "y": 132,
+      "width": 354,
+      "height": 32
+    },
+    {
+      "tag": "INPUT",
+      "type": "checkbox",
+      "placeholder": "",
+      "value": "on",
+      "x": 263.5,
+      "y": 194.3,
+      "width": 16,
+      "height": 16
+    }
+  ],
+  "modals": [],
+  "canvases": [],
+  "pagination": "",
+  "pageText": "微服务公共平台 训练模式 admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 数据库信息 数据库用户 SQL日志 新建数据库数据容灾备份删除数据库 序号 数据库名 表数 所属服务 初始化SQL文件 更新用户 描述 操作 暂无数据"
+}

@@ -1,0 +1,260 @@
+{
+  "meta": {
+    "id": "software-overview",
+    "module": "03-software",
+    "route": "/software/overview",
+    "title": "容器概览",
+    "entry": "侧边菜单：应用管理 / 容器概览",
+    "status": "documented",
+    "breadcrumb": [
+      "应用管理",
+      "容器概览"
+    ]
+  },
+  "permissions": {
+    "visibleRoles": [
+      "运维管理员"
+    ],
+    "rules": [
+      {
+        "target": "顶部三张状态卡片（应用 / 服务 / 容器）",
+        "condition": "始终可见；数据来自 /v1/software/overView，运行中/停止/未知三类计数"
+      },
+      {
+        "target": "Top5 表格与图表",
+        "condition": "始终可见；无指标时显示「暂无容器指标，可能监控组件尚未就绪」"
+      },
+      {
+        "target": "刷新按钮",
+        "condition": "始终可用，同时刷新概览与 Top5 两个查询"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      {
+        "id": "cards",
+        "description": "顶部三列状态卡片：应用 / 服务 / 容器，每张卡片含环形占比图与运行中/停止/未知计数",
+        "position": "top",
+        "height": "255px"
+      },
+      {
+        "id": "toolbar",
+        "description": "Top5 面板标题行：资源使用量 Top5 标签、CPU/内存下拉、刷新按钮",
+        "position": "top",
+        "height": "40px"
+      },
+      {
+        "id": "table",
+        "description": "容器实例资源用量 Top5 表格（6 行，表头 30px、行高 99px）",
+        "position": "center",
+        "height": "auto"
+      },
+      {
+        "id": "pager",
+        "description": "表格底部分页：上一页 / 当前显示 1-5 共 5 条 / 下一页 / 每页显示 5 条下拉",
+        "position": "bottom",
+        "height": "44px"
+      },
+      {
+        "id": "footer",
+        "description": "页面底部提示条「内容仅显示资源使用前5名，如需查看更多，请进入容器页面」",
+        "position": "bottom",
+        "height": "32px"
+      }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "视口 1440×800。卡片区三张面板宽约 376px、高 255px，metrics 中 canvases 记录的三块画布即卡片内的运行状态环形图，不是趋势图。表格总宽 1198px，可视宽 1198px，无横向滚动。"
+  },
+  "toolbar": [
+    {
+      "id": "top-type",
+      "label": "CPU使用量 / 内存使用量",
+      "kind": "select",
+      "icon": "",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "切换 Top5 指标维度，重新请求 POST /v1/software/top（type=cpu|mem）"
+    },
+    {
+      "id": "refresh",
+      "label": "刷新",
+      "kind": "button",
+      "icon": "refresh",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "同时刷新概览与 Top5 数据；请求中图标旋转"
+    },
+    {
+      "id": "top5-tag",
+      "label": "资源使用量 Top5",
+      "kind": "link",
+      "icon": "",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "仅作标题标识，无点击行为"
+    }
+  ],
+  "tables": [
+    {
+      "id": "main",
+      "selectable": false,
+      "pageSize": 5,
+      "rowHeight": 99,
+      "headerHeight": 30,
+      "emptyText": "暂无容器指标，可能监控组件尚未就绪",
+      "pagination": "当前显示 1-5 共 5 条（本地文案；metrics.pagination 为空，分页按钮固定置灰）；每页显示 5 条（下拉可选 5 / 10）",
+      "columns": [
+        {
+          "key": "podName",
+          "title": "Top5 容器实例",
+          "width": 173.5,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "Pod 名称，如 gaop-be-797c488664-rwmfx"
+        },
+        {
+          "key": "cpu",
+          "title": "CPU使用量",
+          "width": 169.4,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "cpuUsageRate × 1000 取整后加 m，如 580m"
+        },
+        {
+          "key": "memory",
+          "title": "内存使用量",
+          "width": 169.4,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "字节格式化，如 0.29 MiB"
+        },
+        {
+          "key": "networkOut",
+          "title": "网络流出速率",
+          "width": 169.4,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "B/s 自动换算 KB/s、MB/s，保留 2 位小数"
+        },
+        {
+          "key": "networkIn",
+          "title": "网络流入速率",
+          "width": 169.4,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "B/s 自动换算 KB/s、MB/s，保留 2 位小数"
+        },
+        {
+          "key": "diskRead",
+          "title": "磁盘读取",
+          "width": 169.4,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "B/s 自动换算 KB/s、MB/s，保留 2 位小数"
+        },
+        {
+          "key": "diskWrite",
+          "title": "磁盘写入",
+          "width": 169.4,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "B/s 自动换算 KB/s、MB/s，保留 2 位小数"
+        }
+      ]
+    }
+  ],
+  "rowActions": [],
+  "dialogs": [],
+  "states": {
+    "loading": "表格体显示「正在采集容器指标…」；刷新期间刷新图标旋转",
+    "empty": "无数据时表格体显示「暂无容器指标，可能监控组件尚未就绪」",
+    "error": "接口失败时保留卡片空值，toast 提示错误；拦截器对超时提示「请求超时，服务或监控指标暂不可用」",
+    "disabled": "分页上一页/下一页按钮固定置灰；每页条数下拉可选 5/10 但当前仅 5 条"
+  },
+  "api": [
+    {
+      "id": "software-overview",
+      "method": "POST",
+      "path": "/v1/software/overView",
+      "query": "",
+      "body": "{}",
+      "responseKeys": [
+        "data.software.running",
+        "data.software.stop",
+        "data.software.pending",
+        "data.service.running",
+        "data.service.stop",
+        "data.service.pending",
+        "data.pod.running",
+        "data.pod.stop",
+        "data.pod.pending"
+      ],
+      "refreshAfter": "每 30 秒轮询；点击刷新按钮立即重新请求"
+    },
+    {
+      "id": "software-top",
+      "method": "POST",
+      "path": "/v1/software/top",
+      "query": "type=cpu|mem&namespace=gaop-namespace",
+      "body": "{}",
+      "responseKeys": [
+        "data[].podName",
+        "data[].cpuUsageRate",
+        "data[].memory",
+        "data[].networkOutBound",
+        "data[].networkInBound",
+        "data[].diskRead",
+        "data[].diskWrite"
+      ],
+      "refreshAfter": "每 30 秒轮询；切换指标或点击刷新时重新请求"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/software-overview.png",
+    "metrics": "evidence/metrics/software-overview.json",
+    "capturedAt": "2026-11-22T13:39:25.716Z",
+    "sourceUrl": "http://172.16.209.170/gaop/software/overview",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "三张状态卡片 + 状态环形图",
+      "localFile": "src/pages/software/ContainerOverview.tsx",
+      "status": "aligned",
+      "detail": "应用/服务/容器三张卡片，环形图按 running/stop/pending 三段着色，右侧列出运行中/停止/未知计数"
+    },
+    {
+      "item": "Top5 表格列顺序、列宽、居中",
+      "localFile": "src/pages/software/ContainerOverview.tsx",
+      "status": "aligned",
+      "detail": "173.5 + 169.4×6，表头/内容居中，em dash 兜底非法数值"
+    },
+    {
+      "item": "页面底部「仅显示前5名」提示条",
+      "localFile": "src/pages/software/ContainerOverview.tsx",
+      "status": "aligned",
+      "detail": "左右 « » 装饰 + 居中提示文案"
+    },
+    {
+      "item": "每页显示条数下拉可选 10 条",
+      "localFile": "src/pages/software/ContainerOverview.tsx",
+      "status": "aligned",
+      "detail": "已改为仅保留「每页显示 5 条」单选项，pageSize 改为受控状态并按所选条数切片，切换生效；与厂商实测仅 5 条一致"
+    }
+  ],
+  "notes": [
+    "metrics 中表格被拆为表头 table（index 0）与表体 table（index 1），规格已合并。",
+    "metrics.canvases 共 3 块（376×255），对应三张状态卡片内的 SVG 环形图，非趋势图。",
+    "metrics 表头末尾存在 8px 占位列，属于滚动条占位，未计入列定义。",
+    "厂商下拉文案为「CPU使用量」「内存使用量」，默认 CPU。",
+    "表格行高 99px 由卡片区域外的 Top5 行高实测值给出。"
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "id": "registry-record",
+  "route": "/mirror/record",
+  "env": "local",
+  "requestedUrl": "http://localhost:5173/mirror/record",
+  "capturedAt": "2026-11-25T15:29:48.709Z",
+  "httpStatus": 200,
+  "finalUrl": "http://localhost:5173/mirror/record",
+  "blockingModal": null,
+  "url": "http://localhost:5173/mirror/record",
+  "title": "MSOP · 机动微服务运行框架",
+  "heading": "",
+  "mainRect": {
+    "x": 210,
+    "y": 132,
+    "width": 1230,
+    "height": 768
+  },
+  "headerCount": 7,
+  "headers": [
+    {
+      "text": "序号",
+      "width": 123,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "文件名",
+      "width": 184.5,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "镜像名称",
+      "width": 184.5,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "版本",
+      "width": 184.5,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "上传用户",
+      "width": 184.5,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "状态",
+      "width": 184.5,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "操作",
+      "width": 184.5,
+      "align": "center",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 169,
+      "colCount": 7,
+      "rowCount": 10,
+      "header": [
+        "序号",
+        "文件名",
+        "镜像名称",
+        "版本",
+        "上传用户",
+        "状态",
+        "操作"
+      ]
+    }
+  ],
+  "tableCount": 1,
+  "tableTop": 169,
+  "rowCount": 10,
+  "empty": false,
+  "toolbarButtons": [
+    {
+      "text": "返回",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 77,
+        "height": 32
+      }
+    },
+    {
+      "text": "搜索",
+      "disabled": false,
+      "rect": {
+        "x": 1404,
+        "y": 132,
+        "width": 36,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "返回",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 77,
+        "height": 32
+      }
+    },
+    {
+      "text": "搜索",
+      "disabled": false,
+      "rect": {
+        "x": 1404,
+        "y": 132,
+        "width": 36,
+        "height": 32
+      }
+    },
+    {
+      "text": "查看日志",
+      "disabled": false,
+      "rect": {
+        "x": 1319.8,
+        "y": 237,
+        "width": 56,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看日志",
+      "disabled": false,
+      "rect": {
+        "x": 1319.8,
+        "y": 325,
+        "width": 56,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看日志",
+      "disabled": false,
+      "rect": {
+        "x": 1319.8,
+        "y": 396,
+        "width": 56,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看日志",
+      "disabled": false,
+      "rect": {
+        "x": 1319.8,
+        "y": 461,
+        "width": 56,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看日志",
+      "disabled": false,
+      "rect": {
+        "x": 1319.8,
+        "y": 526,
+        "width": 56,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看日志",
+      "disabled": false,
+      "rect": {
+        "x": 1319.8,
+        "y": 591,
+        "width": 56,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看日志",
+      "disabled": false,
+      "rect": {
+        "x": 1319.8,
+        "y": 656,
+        "width": 56,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看日志",
+      "disabled": false,
+      "rect": {
+        "x": 1319.8,
+        "y": 721,
+        "width": 56,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看日志",
+      "disabled": false,
+      "rect": {
+        "x": 1319.8,
+        "y": 786,
+        "width": 56,
+        "height": 22
+      }
+    },
+    {
+      "text": "查看日志",
+      "disabled": false,
+      "rect": {
+        "x": 1319.8,
+        "y": 851.5,
+        "width": 56,
+        "height": 22
+      }
+    },
+    {
+      "text": "首页",
+      "disabled": true,
+      "rect": {
+        "x": 1218,
+        "y": 908,
+        "width": 24,
+        "height": 24
+      }
+    },
+    {
+      "text": "上一页",
+      "disabled": true,
+      "rect": {
+        "x": 1244,
+        "y": 908,
+        "width": 24,
+        "height": 24
+      }
+    },
+    {
+      "text": "下一页",
+      "disabled": false,
+      "rect": {
+        "x": 1374,
+        "y": 908,
+        "width": 24,
+        "height": 24
+      }
+    },
+    {
+      "text": "末页",
+      "disabled": false,
+      "rect": {
+        "x": 1400,
+        "y": 908,
+        "width": 24,
+        "height": 24
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "",
+      "placeholder": "请输入文件名搜索",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "返回 序号 文件名 镜像名称 版本 上传用户 状态 操作 1 eclipse-temurin_8u432-b06-jdk-mysqlclient-noble_arm64.tar.gz eclipse-temurin 8u432-b06-jdk-mysqlclient-noble-arm64 admin 成功 查看日志 2 nginx_alpine_arm64.tar.gz nginx alpine-arm64 admin 成功 查看日志 3 real2.tar vip-daemon arm64-local admin 成功 查看日志 4 real2.tar vip-daemon arm64-local admin 成功 查看日志 5 real2.tar vip-daemon arm64-local admin 成功 查看日志 6 real2.tar vip-daemon arm64-local admin 成功 查看日志 7 real2.tar vip-daemon arm64-local admin 成功 查看日志 8 real2.tar vip-daemon arm64-local admin 成功 查看日志 9 real-image.tar.gz -- -- admin 失败 查看日志 10 real-image.tar -- -- admin 失败 查看日志 当前第 1 / 2 页",
+  "textLength": 522,
+  "menuItems": [
+    "镜像构建",
+    "镜像仓库",
+    "library",
+    "gaop",
+    "新增仓库组"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

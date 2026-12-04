@@ -1,0 +1,105 @@
+{
+  "meta": {
+    "id": "database-sql-log",
+    "module": "09-database",
+    "route": "/database-setting/sql-log",
+    "title": "SQL日志",
+    "entry": "侧边菜单：数据库管理 / SQL日志",
+    "status": "documented",
+    "breadcrumb": ["数据库管理", "SQL日志"]
+  },
+  "permissions": {
+    "visibleRoles": ["运维管理员"],
+    "rules": [
+      {
+        "target": "操作列「下载」",
+        "condition": "每行始终显示，可下载该条 SQL 文件；本地未实现该操作",
+        "evidence": "evidence/metrics/database-sql-log.json"
+      },
+      {
+        "target": "执行状态",
+        "condition": "按执行结果显示状态点（实测样本为「成功」）",
+        "evidence": "evidence/metrics/database-sql-log.json"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      { "id": "table", "description": "SQL 执行日志列表：左侧固定序号/数据库，右侧固定操作列，底部显示分页文案", "position": "center", "height": "auto" }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "视口 1440×800；实测 1 条记录，列宽合计 1230px（序号 65.5 + 数据库/SQL文件/时间/执行状态/错误信息/操作，末尾 8px sticky 填充列），与可视宽一致，无横向滚动；页面无工具栏按钮与搜索框。"
+  },
+  "toolbar": [],
+  "tables": [
+    {
+      "id": "main",
+      "selectable": false,
+      "pageSize": 10,
+      "rowHeight": 77,
+      "headerHeight": 30,
+      "emptyText": "暂无数据",
+      "pagination": "当前第 1 / 1 页（实测 pageText 文案；metrics.pagination 为空）",
+      "columns": [
+        { "key": "index", "title": "序号", "width": 65.5, "align": "center", "fixed": "left", "renderer": "number", "format": "行号，从 1 递增" },
+        { "key": "databaseName", "title": "数据库", "width": 130.9, "align": "center", "fixed": "left", "renderer": "text", "format": "数据库名，如 qa_verify_db" },
+        { "key": "sqlFile", "title": "SQL文件", "width": 218.2, "align": "center", "fixed": "none", "renderer": "text", "format": "SQL 文件名，如 qa_verify.sql；过长截断" },
+        { "key": "time", "title": "时间", "width": 130.9, "align": "center", "fixed": "none", "renderer": "dateTime", "format": "YYYY-MM-DD HH:mm:ss" },
+        { "key": "status", "title": "执行状态", "width": 130.9, "align": "center", "fixed": "none", "renderer": "statusDot", "format": "实测「成功」；失败样式与其他枚举未知" },
+        { "key": "error", "title": "错误信息", "width": 436.4, "align": "center", "fixed": "none", "renderer": "text", "format": "成功时为空；失败时展示具体错误，未知是否可展开" },
+        { "key": "actions", "title": "操作", "width": 109.2, "align": "center", "fixed": "right", "renderer": "buttonGroup", "format": "下载（蓝色文字按钮，实测 60×32）" }
+      ]
+    }
+  ],
+  "rowActions": [
+    {
+      "id": "download",
+      "label": "下载",
+      "visibleWhen": "始终可见",
+      "enabledWhen": "始终可用",
+      "action": "下载该条 SQL 文件（厂商实现）；接口未捕获，本地未实现此操作"
+    }
+  ],
+  "dialogs": [],
+  "states": {
+    "loading": "表格区域显示骨架行（6 行随机宽度占位条）",
+    "empty": "厂商空态为「暂无数据」；本地空态为「暂无SQL日志」+ 说明「数据库尚未开启 SQL 审计，或当前周期内没有执行记录。」",
+    "error": "接口失败时 toast 提示错误信息；保留当前筛选条件（页面本身无筛选控件）",
+    "disabled": "页面无批量操作与筛选控件；「下载」始终可用（本地无此按钮）"
+  },
+  "api": [
+    {
+      "id": "database-sql-logs",
+      "method": "GET",
+      "path": "/v1/database_record",
+      "query": "page=1&size=100",
+      "body": "",
+      "responseKeys": ["data.list[].id", "data.list[].databaseName", "data.list[].sql", "data.list[].statement", "data.list[].userName", "data.list[].username", "data.list[].executeTime", "data.list[].createdAt", "data.list[].time"],
+      "refreshAfter": "查询接口（本地刷新按钮重新请求）"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/database-sql-log.png",
+    "metrics": "evidence/metrics/database-sql-log.json",
+    "capturedAt": "2026-11-22T13:42:18.169Z",
+    "sourceUrl": "http://172.16.209.170/gaop/database-setting/sql-log",
+    "additional": []
+  },
+  "knownDeltas": [
+    { "item": "列定义", "localFile": "src/pages/database/DatabasePage.tsx", "status": "aligned", "detail": "已对齐：序号 / 数据库 / SQL文件 / 时间 / 执行状态 / 错误信息 / 操作（下载）" },
+    { "item": "「下载」接口", "localFile": "src/pages/database/DatabasePage.tsx", "status": "unknown", "detail": "已新增行内「下载」按钮，但采用本地生成 Blob 下载 sql/statement 文本，未接入厂商未知的下载接口；厂商原始接口仍未捕获" },
+    { "item": "查询参数", "localFile": "src/pages/database/DatabasePage.tsx", "status": "unknown", "detail": "本地为 GET /v1/database_record?page=1&size=100；厂商请求参数与分页大小未知" },
+    { "item": "字段映射", "localFile": "src/pages/database/DatabasePage.tsx", "status": "unknown", "detail": "本地按 userName/username、sql/statement、createdAt/time 做兼容取值；厂商「SQL文件」「错误信息」「执行状态」字段名未知" },
+    { "item": "执行状态枚举", "localFile": "src/pages/database/DatabasePage.tsx", "status": "unknown", "detail": "已新增执行状态列（成功/失败/执行中启发式映射）；厂商实测仅见「成功」，失败/执行中等枚举与颜色仍未确认" },
+    { "item": "工具栏", "localFile": "src/pages/database/DatabasePage.tsx", "status": "aligned", "detail": "已移除工具栏与刷新按钮，页面仅保留 SQL 日志表格" },
+    { "item": "行高", "localFile": "src/pages/database/DatabasePage.tsx", "status": "unknown", "detail": "实测 77px；本地行为自适应高度" },
+    { "item": "分页", "localFile": "src/pages/database/DatabasePage.tsx", "status": "unknown", "detail": "pageText 存在「当前第 1 / 1 页」但 metrics.pagination 为空；本地 DataTable 超过 10 条时显示分页条" },
+    { "item": "页面组织方式", "localFile": "src/pages/database/DatabasePage.tsx", "status": "aligned", "detail": "已改为独立路由页面 /database-setting/sql-log，由导航「09 数据库管理 / SQL日志」进入" }
+  ],
+  "notes": [
+    "metrics 中表格被拆为表头 table 与表体 table，规格已合并；表体 sampleRows 首行为空串脏数据，第二行为真实样本。",
+    "实测样本：序号 1、数据库 qa_verify_db、SQL文件 qa_verify.sql、时间 2026-11-12 00:05:09、执行状态 成功、错误信息为空、操作「下载」。",
+    "末尾 8px 空白列为右侧 sticky 填充列，不计入业务列。",
+    "evidence/screenshots/database-sql-log.png 在本地不存在（screenshots 目录无 database-* 文件），截图证据缺失，本规格以 metrics 与本地源码为准。"
+  ]
+}

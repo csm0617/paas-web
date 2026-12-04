@@ -1,0 +1,193 @@
+{
+  "url": "http://172.16.209.170/gaop/global/cockpit",
+  "route": "/global/cockpit",
+  "pageId": "global-cockpit",
+  "title": "驾驶舱",
+  "capturedAt": "2026-11-22T13:39:02.975Z",
+  "viewport": {
+    "width": 1440,
+    "height": 800
+  },
+  "menu": [
+    "系统概览",
+    "资源统计",
+    "驾驶舱"
+  ],
+  "tabs": [],
+  "tables": [
+    {
+      "index": 0,
+      "header": [
+        {
+          "text": "对象",
+          "x": 210,
+          "y": 1364,
+          "width": 303.5,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "策略",
+          "x": 513.5,
+          "y": 1364,
+          "width": 303.5,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "内容",
+          "x": 817,
+          "y": 1364,
+          "width": 303.5,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "时间",
+          "x": 1120.5,
+          "y": 1364,
+          "width": 303.5,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        },
+        {
+          "text": "",
+          "x": 1424,
+          "y": 1364,
+          "width": 8,
+          "height": 30,
+          "align": "center",
+          "position": "relative",
+          "zIndex": "auto",
+          "bg": "rgb(29, 51, 93)",
+          "color": "rgba(255, 255, 255, 0.85)",
+          "fontSize": "14px",
+          "fontWeight": "600"
+        }
+      ],
+      "headerHeight": 30,
+      "rowHeight": 0,
+      "rowCount": 0,
+      "scroll": {
+        "className": "ant-table ant-table-small ant-table-empty ant-table-layout-fixed ant-table-fixed-header ant-table-scroll-horizontal",
+        "scrollWidth": 1222,
+        "clientWidth": 1222
+      },
+      "sampleRows": []
+    },
+    {
+      "index": 1,
+      "header": [],
+      "headerHeight": 0,
+      "rowHeight": 155,
+      "rowCount": 2,
+      "scroll": {
+        "className": "ant-table-body",
+        "scrollWidth": 1214,
+        "clientWidth": 1214
+      },
+      "sampleRows": [
+        [
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "暂无数据"
+        ]
+      ]
+    }
+  ],
+  "buttons": [],
+  "inputs": [],
+  "modals": [],
+  "canvases": [
+    {
+      "x": 210,
+      "y": 558,
+      "width": 403,
+      "height": 173
+    },
+    {
+      "x": 619.3,
+      "y": 558,
+      "width": 403,
+      "height": 173
+    },
+    {
+      "x": 1028.7,
+      "y": 558,
+      "width": 403,
+      "height": 173
+    },
+    {
+      "x": 210,
+      "y": 1181.8,
+      "width": 403,
+      "height": 153
+    },
+    {
+      "x": 619.3,
+      "y": 1181.8,
+      "width": 403,
+      "height": 153
+    },
+    {
+      "x": 1028.7,
+      "y": 1181.8,
+      "width": 403,
+      "height": 153
+    },
+    {
+      "x": 210,
+      "y": 1670,
+      "width": 608,
+      "height": 197
+    },
+    {
+      "x": 824,
+      "y": 1670,
+      "width": 608,
+      "height": 197
+    },
+    {
+      "x": 210,
+      "y": 1901,
+      "width": 608,
+      "height": 99
+    },
+    {
+      "x": 824,
+      "y": 1901,
+      "width": 608,
+      "height": 99
+    }
+  ],
+  "pagination": "",
+  "pageText": "微服务公共平台 训练模式 admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 系统概览 资源统计 驾驶舱 请求 CPU 最多服务 Pod CPU 使用率排行 请求内存最多服务 Pod 内存使用率排行 CPU 内存 网络 应用 服务 容器 资源告警（5分钟内） 对象 策略 内容 时间 暂无数据 集群节点状态 镜像仓库服务 集群系统服务 容器健康率"
+}

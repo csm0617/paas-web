@@ -1,0 +1,141 @@
+{
+  "id": "software-overview",
+  "route": "/software/overview",
+  "env": "local",
+  "requestedUrl": "http://localhost:5173/software/overview",
+  "capturedAt": "2026-11-25T15:29:53.297Z",
+  "httpStatus": 200,
+  "finalUrl": "http://localhost:5173/software/overview",
+  "blockingModal": null,
+  "url": "http://localhost:5173/software/overview",
+  "title": "MSOP · 机动微服务运行框架",
+  "heading": "",
+  "mainRect": {
+    "x": 210,
+    "y": 132,
+    "width": 1230,
+    "height": 768
+  },
+  "headerCount": 7,
+  "headers": [
+    {
+      "text": "Top5 容器实例",
+      "width": 179.8,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "CPU使用量",
+      "width": 174.7,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "内存使用量",
+      "width": 174.7,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "网络流出速率",
+      "width": 174.7,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "网络流入速率",
+      "width": 174.7,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "磁盘读取",
+      "width": 174.7,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "磁盘写入",
+      "width": 174.7,
+      "align": "center",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 371,
+      "colCount": 7,
+      "rowCount": 1,
+      "header": [
+        "Top5 容器实例",
+        "CPU使用量",
+        "内存使用量",
+        "网络流出速率",
+        "网络流入速率",
+        "磁盘读取",
+        "磁盘写入"
+      ]
+    }
+  ],
+  "tableCount": 1,
+  "tableTop": 352,
+  "rowCount": 1,
+  "empty": false,
+  "toolbarButtons": [
+    {
+      "text": "刷新",
+      "disabled": false,
+      "rect": {
+        "x": 1228,
+        "y": 330,
+        "width": 57,
+        "height": 30
+      }
+    },
+    {
+      "text": "CPU使用量",
+      "disabled": false,
+      "rect": {
+        "x": 1293,
+        "y": 330,
+        "width": 132,
+        "height": 30
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "刷新",
+      "disabled": false,
+      "rect": {
+        "x": 1228,
+        "y": 330,
+        "width": 57,
+        "height": 30
+      }
+    },
+    {
+      "text": "CPU使用量",
+      "disabled": false,
+      "rect": {
+        "x": 1293,
+        "y": 330,
+        "width": 132,
+        "height": 30
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [],
+  "modals": [],
+  "pageText": "应用 运行中 2 个 操作中 0 个 已停止 0 个 服务 运行中 5 个 操作中 0 个 已停止 0 个 容器 运行中 15 个 操作中 0 个 已停止 1 个 容器实例资源用量Top5 (5分钟内) 刷新 CPU使用量 Top5 容器实例 CPU使用量 内存使用量 网络流出速率 网络流入速率 磁盘读取 磁盘写入 暂无容器指标，可能监控组件尚未就绪",
+  "textLength": 134,
+  "menuItems": [
+    "容器概览",
+    "应用配置",
+    "工作负载"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

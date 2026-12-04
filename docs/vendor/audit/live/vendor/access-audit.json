@@ -1,0 +1,169 @@
+{
+  "id": "access-audit",
+  "route": "/usermanage/log",
+  "env": "vendor",
+  "requestedUrl": "http://172.16.209.170/gaop/usermanage/log",
+  "capturedAt": "2026-11-25T15:34:17.593Z",
+  "httpStatus": 200,
+  "finalUrl": "http://172.16.209.170/gaop/usermanage/log",
+  "blockingModal": null,
+  "url": "http://172.16.209.170/gaop/usermanage/log",
+  "title": "行为审计",
+  "heading": "",
+  "mainRect": {
+    "x": 200,
+    "y": 132,
+    "width": 1240,
+    "height": 768
+  },
+  "headerCount": 8,
+  "headers": [
+    {
+      "text": "序号",
+      "width": 123,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "用户名",
+      "width": 184.5,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "关联席位",
+      "width": 184.5,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "行为",
+      "width": 184.5,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "行为类型",
+      "width": 184.5,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "主机IP",
+      "width": 185.5,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "行为时间",
+      "width": 184.4,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "",
+      "width": 8,
+      "align": "center",
+      "fixed": false
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 188,
+      "colCount": 8,
+      "rowCount": 0,
+      "header": [
+        "序号",
+        "用户名",
+        "关联席位",
+        "行为",
+        "行为类型",
+        "主机IP",
+        "行为时间",
+        ""
+      ]
+    },
+    {
+      "index": 1,
+      "top": 218,
+      "colCount": 7,
+      "rowCount": 10,
+      "header": []
+    }
+  ],
+  "tableCount": 2,
+  "tableTop": 188,
+  "rowCount": 10,
+  "empty": false,
+  "toolbarButtons": [
+    {
+      "text": "导出",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 82,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "导出",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 82,
+        "height": 32
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "search",
+      "placeholder": "",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "",
+      "placeholder": "开始日期",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "",
+      "placeholder": "结束日期",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    },
+    {
+      "tag": "input",
+      "type": "text",
+      "placeholder": "请输入用户名搜索",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "导出 请选择行为类型 序号 用户名 关联席位 行为 行为类型 主机IP 行为时间 1 admin 运维管理员 登录 用户 172.16.209.25 2026-11-25 23:30:15 2 admin 运维管理员 登录 用户 172.16.209.25 2026-11-25 23:29:23 3 admin 运维管理员 登录 用户 172.16.209.25 2026-11-25 23:28:01 4 admin 运维管理员 登录 用户 172.16.209.25 2026-11-25 23:27:04 5 admin 运维管理员 登录 用户 172.16.209.25 2026-11-25 23:24:08 6 admin 运维管理员 登录 用户 172.16.209.25 2026-11-25 23:23:15 7 admin 运维管理员 备份 备份 100.116.59.76 2026-11-25 23:22:34 8 admin 运维管理员 登录 用户 172.16.209.25 2026-11-25 23:22:11 9 qa_ai_admin 运维管理员 导出 服务配置组 100.116.59.76 2026-11-25 23:21:43 10 qa_ai_admin 运维管理员 更新 应用 100.116.59.76 2026-11-25 23:21:01 当前第 1 / 123 页",
+  "textLength": 517,
+  "menuItems": [
+    "用户管理",
+    "席位管理",
+    "子角色管理",
+    "行为审计"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

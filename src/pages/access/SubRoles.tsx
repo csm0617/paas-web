@@ -1,25 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Download, FileDown, Plus, RefreshCw, Search, Upload, UserRound, Users2 } from 'lucide-react'
+import { Download, FileDown, Plus, Upload } from 'lucide-react'
 import { useMemo, useRef, useState } from 'react'
 import { api, API_BASE, errorMessage } from '@/lib/api'
-import { formatDate } from '@/lib/format'
 import { toast } from '@/stores/toast'
 import { useAuthStore } from '@/stores/auth'
-import type { UserListItem } from '@/types'
+import type { RoleItem, UserListItem } from '@/types'
 import { DataTable, type Column } from '@/components/DataTable'
-import {
-  ActionMenu,
-  Badge,
-  Button,
-  Drawer,
-  Field,
-  Modal,
-  PageHeader,
-  Panel,
-  StatusDot,
-  useConfirm,
-} from '@/components/ui'
-import { cn } from '@/lib/utils'
+import { Button, FormRow, Modal, MultiSelect, PageToolbar, Panel, TagList, useConfirm } from '@/components/ui'
 
 interface SubRole {
   id: string
@@ -28,7 +15,7 @@ interface SubRole {
   nameUs?: string | null
   nameFr?: string | null
   desc?: string | null
-  userList?: Array<{ userId?: string; id?: string; username?: string; nickname?: string }> | null
+  userList?: Array<{ userId?: string; id?: string; userName?: string; username?: string; nickname?: string }> | null
   createdAt?: number
   updatedAt?: number
 }
@@ -47,19 +34,30 @@ const emptyForm = {
   userIds: [] as string[],
 }
 
-function memberName(user: { username?: string | null; nickname?: string | null }) {
-  return user.nickname || user.username || '—'
+function memberName(user: { userName?: string | null; username?: string | null; nickname?: string | null }) {
+  return user.nickname || user.userName || user.username || '—'
+}
+
+function formatDateTime(value?: number | null) {
+  if (value === undefined || value === null) return '--'
+  const date = new Date(value)
+  if (Number.isNaN(date.getTime())) return '--'
+  const pad = (n: number) => String(n).padStart(2, '0')
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`
 }
 
 export default function SubRolesPage() {
   const queryClient = useQueryClient()
   const confirm = useConfirm()
   const [keyword, setKeyword] = useState('')
+  const [selected, setSelected] = useState<string[]>([])
   const [page, setPage] = useState(1)
   const [formOpen, setFormOpen] = useState(false)
   const [editing, setEditing] = useState<SubRole | null>(null)
   const [form, setForm] = useState(emptyForm)
-  const [userKeyword, setUserKeyword] = useState('')
+  const [addUserOpen, setAddUserOpen] = useState(false)
+  const [addUserTarget, setAddUserTarget] = useState<SubRole | null>(null)
+  const [addUserIds, setAddUserIds] = useState<string[]>([])
   const [importOpen, setImportOpen] = useState(false)
   const [importFile, setImportFile] = useState<File | null>(null)
   const [importCover, setImportCover] = useState(false)
@@ -75,13 +73,19 @@ export default function SubRolesPage() {
       }),
     refetchInterval: 60_000,
   })
+  const seatsQuery = useQuery({
+    queryKey: ['sub-role-seats'],
+    queryFn: () =>
+      api.get<{ list: RoleItem[]; total: number }>('/v1/role/switchRole', { type: 1, page: 1, size: 200 }),
+  })
   const usersQuery = useQuery({
     queryKey: ['sub-role-users'],
     queryFn: () => api.get<{ list: UserListItem[]; total: number }>('/v1/user/info', { page: 1, size: 200 }),
-    enabled: formOpen,
+    enabled: formOpen || addUserOpen,
   })
 
   const roles = query.data?.list ?? []
+  const seats = seatsQuery.data?.list ?? []
   const users = usersQuery.data?.list ?? []
 
   const filtered = useMemo(() => {
@@ -91,14 +95,6 @@ export default function SubRolesPage() {
       [role.name, role.key, role.nameUs, role.nameFr].some((value) => (value || '').toLowerCase().includes(text)),
     )
   }, [roles, keyword])
-
-  const visibleUsers = useMemo(() => {
-    const text = userKeyword.trim().toLowerCase()
-    if (!text) return users
-    return users.filter((user) =>
-      [user.username, user.nickname].some((value) => (value || '').toLowerCase().includes(text)),
-    )
-  }, [users, userKeyword])
 
   const saveMutation = useMutation({
     mutationFn: () => {
@@ -124,19 +120,30 @@ export default function SubRolesPage() {
   })
 
   const deleteMutation = useMutation({
-    mutationFn: (id: string) =>
-      api.del('/v1/sub_role/delete', { subRoleIdList: [id] }),
+    mutationFn: (ids: string[]) => api.del('/v1/sub_role/delete', { subRoleIdList: ids }),
     onSuccess: () => {
       toast.success('子角色已删除')
+      setSelected([])
       queryClient.invalidateQueries({ queryKey: ['sub-roles'] })
     },
     onError: (error) => toast.error('删除失败', errorMessage(error)),
   })
 
+  const addUserMutation = useMutation({
+    mutationFn: () => api.post(`/v1/sub_role/roleAddUser/${addUserTarget?.id}`, { userIdList: addUserIds }),
+    onSuccess: () => {
+      toast.success('用户已关联')
+      setAddUserOpen(false)
+      setAddUserTarget(null)
+      setAddUserIds([])
+      queryClient.invalidateQueries({ queryKey: ['sub-roles'] })
+    },
+    onError: (error) => toast.error('关联失败', errorMessage(error)),
+  })
+
   function openCreate() {
     setEditing(null)
     setForm(emptyForm)
-    setUserKeyword('')
     setFormOpen(true)
   }
 
@@ -150,27 +157,25 @@ export default function SubRolesPage() {
       desc: role.desc || '',
       userIds: (role.userList ?? []).map((user) => user.userId || user.id || '').filter(Boolean),
     })
-    setUserKeyword('')
     setFormOpen(true)
   }
 
-  async function remove(role: SubRole) {
+  async function remove(ids: string[]) {
+    const targets = ids.filter((id) => {
+      const role = roles.find((item) => item.id === id)
+      return role && role.key !== 'global-role'
+    })
+    if (targets.length === 0) {
+      toast.warn('内置子角色不可删除')
+      return
+    }
     const ok = await confirm({
-      title: `删除子角色「${role.name}」？`,
+      title: targets.length > 1 ? `删除 ${targets.length} 个子角色？` : '删除该子角色？',
       description: '删除后绑定该子角色的用户将失去对应权限，需重新分配。',
       danger: true,
-      confirmText: '删除子角色',
+      confirmText: '删除',
     })
-    if (ok) deleteMutation.mutate(role.id)
-  }
-
-  function toggleUser(userId: string) {
-    setForm((current) => ({
-      ...current,
-      userIds: current.userIds.includes(userId)
-        ? current.userIds.filter((id) => id !== userId)
-        : [...current.userIds, userId],
-    }))
+    if (ok) deleteMutation.mutate(targets)
   }
 
   async function downloadFile(path: string, filename: string, init?: RequestInit) {
@@ -242,276 +247,278 @@ export default function SubRolesPage() {
     }
   }
 
+  const seatNamesOf = (role: SubRole) =>
+    seats
+      .filter((seat) => (seat.subRoleList ?? []).some((item) => item.id === role.id || item.name === role.name))
+      .map((seat) => seat.name)
+      .filter(Boolean)
+
   const columns: Array<Column<SubRole>> = [
     {
+      key: 'index',
+      header: '序号',
+      width: 80,
+      align: 'center',
+      fixed: 'left',
+      cell: (_row, index) => <span className="text-[14px] text-ink">{index + 1}</span>,
+    },
+    {
       key: 'name',
-      header: '子角色 / SUB ROLE',
-      sortValue: (row) => row.name,
-      cell: (row) => (
-        <div className="flex items-center gap-2.5">
-          <StatusDot tone="ok" />
-          <div>
-            <div className="text-[14px] font-medium text-ink">{row.name}</div>
-            <div className="mono mt-0.5 text-[12px] tracking-widest text-mute">KEY / {row.key}</div>
-          </div>
-        </div>
-      ),
+      header: '子角色名',
+      width: 120,
+      align: 'center',
+      fixed: 'left',
+      cell: (row) => <span className="text-[14px] text-ink">{row.name}</span>,
     },
     {
-      key: 'i18n',
-      header: '英文 / 法文',
-      cell: (row) => (
-        <div className="space-y-1">
-          <div className="mono text-[12px] text-ink-3">{row.nameUs || '—'}</div>
-          <div className="mono text-[12px] text-mute">{row.nameFr || '—'}</div>
-        </div>
-      ),
+      key: 'key',
+      header: '唯一标识',
+      width: 120,
+      align: 'center',
+      cell: (row) => <span className="text-[14px] text-ink">{row.key}</span>,
     },
     {
-      key: 'members',
-      header: '成员',
+      key: 'users',
+      header: '关联用户',
+      width: 200,
+      align: 'center',
       cell: (row) => {
-        const members = row.userList ?? []
-        if (members.length === 0) return <span className="text-[12px] text-mute">—</span>
+        const names = (row.userList ?? []).map((user) => memberName(user)).filter(Boolean)
+        // 与厂商一致：已关联用户后「添加用户」按钮仍在，可继续追加
         return (
-          <div className="flex flex-wrap items-center gap-1">
-            {members.slice(0, 3).map((user, index) => (
-              <Badge key={`${memberName(user)}-${index}`}>{memberName(user)}</Badge>
-            ))}
-            {members.length > 3 && <span className="mono text-[12px] text-mute">+{members.length - 3}</span>}
+          <div className="flex flex-col items-center gap-1">
+            {names.length > 0 && (
+              <TagList
+                names={names}
+                tagClassName="inline-flex h-5 items-center rounded-[2px] border border-[#2b6ea8] bg-[#12354f] px-1.5 text-[12px] text-[#7cc4ff]"
+                restClassName="inline-flex h-5 items-center rounded-[2px] border border-[#2b6ea8] bg-[#12354f] px-1.5 text-[12px] text-[#7cc4ff]"
+              />
+            )}
+            <button
+              type="button"
+              className="inline-flex h-5 items-center gap-1 rounded-[2px] border border-[#2b6ea8] px-1.5 text-[12px] text-[#7cc4ff] transition-colors hover:border-[#4aa3f0] hover:text-white"
+              onClick={() => {
+                setAddUserTarget(row)
+                setAddUserIds([])
+                setAddUserOpen(true)
+              }}
+            >
+              <Plus size={10} /> 添加用户
+            </button>
           </div>
         )
       },
     },
     {
+      key: 'seats',
+      header: '关联席位',
+      width: 200,
+      align: 'center',
+      cell: (row) => <span className="text-[14px] text-ink">{seatNamesOf(row).join(', ')}</span>,
+    },
+    {
       key: 'desc',
       header: '描述',
-      cell: (row) => <span className="line-clamp-2 block max-w-[280px] text-[12px] leading-relaxed text-ink-3">{row.desc || '—'}</span>,
+      width: 120,
+      align: 'center',
+      cell: (row) => <span className="block truncate text-[14px] text-ink">{row.desc || ''}</span>,
     },
     {
       key: 'updated',
       header: '更新时间',
-      sortValue: (row) => row.updatedAt ?? row.createdAt ?? 0,
-      cell: (row) => <span className="mono text-[12px] text-mute">{formatDate(row.updatedAt ?? row.createdAt, false)}</span>,
+      width: 180,
+      align: 'center',
+      cell: (row) => (
+        <span className="whitespace-nowrap text-[14px] text-ink">{formatDateTime(row.updatedAt ?? row.createdAt)}</span>
+      ),
     },
     {
       key: 'actions',
-      header: '',
-      align: 'right',
+      header: '操作',
+      width: 200,
+      align: 'center',
+      fixed: 'right',
       cell: (row) => (
-        <ActionMenu
-          items={[
-            { label: '编辑子角色', onSelect: () => openEdit(row) },
-            { label: '删除子角色', danger: true, disabled: row.key === 'global-role', onSelect: () => remove(row) },
-          ]}
-        />
+        <div className="flex items-center justify-center gap-3 text-[14px]">
+          <button
+            type="button"
+            className="text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+            onClick={() => openEdit(row)}
+          >
+            编辑
+          </button>
+          {row.key === 'global-role' ? (
+            <span className="text-mute/50">删除</span>
+          ) : (
+            <button
+              type="button"
+              className="text-[#ff7b7b] transition-colors hover:text-[#ff9a9a]"
+              onClick={() => remove([row.id])}
+            >
+              删除
+            </button>
+          )}
+        </div>
       ),
     },
   ]
 
   return (
     <div>
-      <PageHeader
-        index="07 / 03"
-        en="ACCESS · SUB ROLES"
-        title="子角色"
-        description="子角色是可复用的权限集合，可同时分配给多个席位成员。用于在席位内部细粒度划分职责。"
-        meta={
-          <>
-            <span className="flex items-center gap-1.5">
-              <StatusDot tone="ok" />
-              <span className="mono text-[12px] tracking-widest text-ink-3">
-                {roles.length} SUB ROLES · {query.data?.total ?? 0} TOTAL
-              </span>
-            </span>
-            <span className="mono text-[12px] tracking-widest text-mute">ROLE CHAIN / USER → SEAT → SUB ROLE</span>
-          </>
-        }
-        search={{ value: keyword, onChange: setKeyword, placeholder: '搜索名称 / 标识', width: 200 }}
-        actions={
-          <>
-            <Button size="sm" loading={query.isFetching} onClick={() => query.refetch()}>
-              <RefreshCw size={11} /> 刷新
-            </Button>
-            <Button size="sm" variant="signal" onClick={openCreate}>
-              <Plus size={11} /> 新建子角色
-            </Button>
-            <Button size="sm" onClick={() => setImportOpen(true)}>
-              <Upload size={11} /> 导入子角色
-            </Button>
-            <Button size="sm" onClick={exportSubRoles}>
-              <Download size={11} /> 导出子角色
-            </Button>
-            <Button size="sm" onClick={downloadTemplate}>
-              <FileDown size={11} /> 下载模板
-            </Button>
-          </>
-        }
-      />
+      <PageToolbar search={{ value: keyword, onChange: setKeyword, placeholder: '请输入子角色名搜索', width: 349 }}>
+        <Button size="sm" variant="signal" onClick={openCreate}>
+          <Plus size={11} /> 新增子角色
+        </Button>
+        <Button size="sm" variant="signal" onClick={() => setImportOpen(true)}>
+          <Upload size={11} /> 导入子角色
+        </Button>
+        <Button
+          size="sm"
+          variant={selected.length > 0 ? 'signal' : 'default'}
+          onClick={exportSubRoles}
+          disabled={selected.length === 0}
+        >
+          <Download size={11} /> 导出子角色
+        </Button>
+        <Button size="sm" disabled={selected.length === 0} onClick={() => remove(selected)}>
+          删除角色
+        </Button>
+        <Button size="sm" onClick={downloadTemplate}>
+          <FileDown size={11} /> 下载模板
+        </Button>
+      </PageToolbar>
 
-      <div className="mb-4 grid grid-cols-2 gap-4 md:grid-cols-4">
-        {[
-          ['子角色', roles.length, 'SUB ROLES'],
-          ['成员关联', new Set(roles.flatMap((role) => (role.userList ?? []).map(memberName))).size, 'MEMBERS'],
-          ['有成员角色', roles.filter((role) => (role.userList ?? []).length > 0).length, 'ASSIGNED'],
-          ['空置角色', roles.filter((role) => (role.userList ?? []).length === 0).length, 'UNASSIGNED'],
-        ].map(([label, value, hint]) => (
-          <Panel key={label} bodyClassName="px-4 py-3.5">
-            <div className="label">{label}</div>
-            <div className="num mt-1.5 text-[28px] leading-none text-ink">{value}</div>
-            <div className="mono mt-2 text-[12px] tracking-[0.14em] text-mute">{hint}</div>
-          </Panel>
-        ))}
-      </div>
-
-      <Panel kicker="SUB ROLE INVENTORY" title="子角色清单" bodyClassName="p-0">
+      <Panel bodyClassName="p-0">
         <DataTable
           columns={columns}
           rows={filtered}
           rowKey={(row) => row.id || row.key}
           loading={query.isLoading}
-          pageSize={12}
-          emptyTitle="尚未创建子角色"
-          emptyDescription="创建子角色后，可在席位编辑中把子角色分配给用户。"
-          emptyAction={
-            <Button size="sm" variant="signal" onClick={openCreate}>
-              <Plus size={11} /> 新建子角色
-            </Button>
-          }
+          pageSize={10}
+          scrollBodyHeight="auto"
+          selectionWidth={59}
+          selectable
+          selectedKeys={selected}
+          onSelectionChange={setSelected}
+          emptyTitle="暂无数据"
         />
       </Panel>
 
-      <Drawer
+      <Modal
         open={formOpen}
         onOpenChange={(open) => {
           setFormOpen(open)
           if (!open) setEditing(null)
         }}
-        kicker={editing ? 'ACCESS / EDIT SUB ROLE' : 'ACCESS / NEW SUB ROLE'}
-        title={editing ? `编辑子角色 · ${editing.name}` : '新建子角色'}
-        description="唯一标识用于权限校验，创建后不可修改。成员可多选，保存后立即生效。"
-        width={720}
-        footer={
-          <>
-            <Button size="sm" onClick={() => setFormOpen(false)}>
-              取消
-            </Button>
-            <Button
-              size="sm"
-              variant="signal"
-              loading={saveMutation.isPending}
-              disabled={!form.key.trim() || !form.name.trim()}
-              onClick={() => saveMutation.mutate()}
-            >
-              {editing ? '保存修改' : '创建子角色'}
-            </Button>
-          </>
-        }
+        title={editing ? '编辑子角色' : '新增子角色'}
+        titleAlign="center"
+        width={450}
+        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        bodyStyle={{ padding: 20 }}
       >
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <Field label="唯一标识" required hint="创建后不可修改">
+        <div className="space-y-2.5">
+          <FormRow label="唯一标识" required>
             <input
-              className="field font-mono"
+              className="field h-8 font-mono"
               value={form.key}
               disabled={!!editing}
               onChange={(event) => setForm({ ...form, key: event.target.value })}
-              placeholder="field-operator"
             />
-          </Field>
-          <Field label="名称" required>
+          </FormRow>
+          <FormRow label="子角色名" required>
             <input
-              className="field"
+              className="field h-8"
               value={form.name}
               onChange={(event) => setForm({ ...form, name: event.target.value })}
-              placeholder="外业操作员"
             />
-          </Field>
-          <Field label="英文名称">
+          </FormRow>
+          <FormRow label="关联用户">
+            <MultiSelect
+              value={form.userIds}
+              options={users.map((user) => ({ value: user.id, label: memberName(user) }))}
+              placeholder="请选择关联用户"
+              onChange={(value) => setForm({ ...form, userIds: value })}
+            />
+          </FormRow>
+          <FormRow label="英文名称">
             <input
-              className="field"
+              className="field h-8"
               value={form.nameUs}
               onChange={(event) => setForm({ ...form, nameUs: event.target.value })}
-              placeholder="Field Operator"
             />
-          </Field>
-          <Field label="法文名称">
+          </FormRow>
+          <FormRow label="法文名称">
             <input
-              className="field"
+              className="field h-8"
               value={form.nameFr}
               onChange={(event) => setForm({ ...form, nameFr: event.target.value })}
-              placeholder="Opérateur"
             />
-          </Field>
-          <Field label="描述" className="sm:col-span-2">
+          </FormRow>
+          <FormRow label="描述">
             <textarea
-              className="field min-h-[64px] resize-y"
+              className="field"
+              rows={3}
               value={form.desc}
               onChange={(event) => setForm({ ...form, desc: event.target.value })}
-              placeholder="该子角色的职责与权限范围"
             />
-          </Field>
+          </FormRow>
         </div>
+        <div className="mt-4 flex items-center justify-end gap-2">
+          <Button size="sm" onClick={() => setFormOpen(false)}>
+            取消
+          </Button>
+          <Button
+            size="sm"
+            variant="primary"
+            loading={saveMutation.isPending}
+            disabled={!form.key.trim() || !form.name.trim()}
+            onClick={() => saveMutation.mutate()}
+          >
+            确定
+          </Button>
+        </div>
+      </Modal>
 
-        <div className="mt-4 border border-line">
-          <div className="flex items-center justify-between border-b border-line bg-paper-2/40 px-3 py-2">
-            <div className="flex items-center gap-2">
-              <Users2 size={12} className="text-mute" />
-              <span className="label">成员</span>
-              <Badge tone="info">{form.userIds.length} SELECTED</Badge>
-            </div>
-            <div className="flex items-center gap-1.5">
-              <Search size={10} className="text-mute" />
-              <input
-                className="h-6 w-36 bg-transparent font-mono text-[12px] text-ink outline-none placeholder:text-mute"
-                placeholder="搜索用户"
-                value={userKeyword}
-                onChange={(event) => setUserKeyword(event.target.value)}
-              />
-            </div>
-          </div>
-          <div className="grid max-h-[220px] grid-cols-1 overflow-y-auto sm:grid-cols-2">
-            {visibleUsers.map((user) => {
-              const checked = form.userIds.includes(user.id)
-              return (
-                <button
-                  key={user.id}
-                  onClick={() => toggleUser(user.id)}
-                  className={cn(
-                    'flex items-center gap-2 border-b border-line/60 px-3 py-2 text-left transition-colors',
-                    checked ? 'bg-signal text-white' : 'hover:bg-paper-2/60',
-                  )}
-                >
-                  <span
-                    className={cn(
-                      'flex h-3.5 w-3.5 flex-none items-center justify-center border',
-                      checked ? 'border-signal bg-signal' : 'border-line-strong',
-                    )}
-                  >
-                    {checked && <span className="h-1.5 w-1.5 bg-paper" />}
-                  </span>
-                  <UserRound size={11} className={checked ? 'text-white/70' : 'text-mute'} />
-                  <span className="min-w-0 flex-1 truncate text-[12px]">{memberName(user)}</span>
-                  <span className={cn('mono text-[12px]', checked ? 'text-white/70' : 'text-mute')}>{user.username}</span>
-                </button>
-              )
-            })}
-            {visibleUsers.length === 0 && (
-              <div className="col-span-2 px-3 py-6 text-center text-[12px] text-mute">
-                {usersQuery.isLoading ? '正在读取用户…' : '没有匹配的用户'}
-              </div>
-            )}
-          </div>
-          <div className="flex items-center justify-between px-3 py-1.5">
-            <span className="mono text-[12px] tracking-widest text-mute">USER LIST / V1.USER.INFO</span>
-            <button
-              className="mono text-[12px] tracking-widest text-ink-3 hover:text-signal"
-              onClick={() => setForm((current) => ({ ...current, userIds: [] }))}
-            >
-              清空选择
-            </button>
-          </div>
+      <Modal
+        open={addUserOpen}
+        onOpenChange={(open) => {
+          setAddUserOpen(open)
+          if (!open) {
+            setAddUserTarget(null)
+            setAddUserIds([])
+          }
+        }}
+        title="新增关联用户"
+        titleAlign="center"
+        width={544}
+        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        bodyStyle={{ padding: 20 }}
+      >
+        <FormRow label="关联用户">
+          <MultiSelect
+            value={addUserIds}
+            options={users
+              .filter((user) => !(addUserTarget?.userList ?? []).some((item) => (item.userId || item.id) === user.id))
+              .map((user) => ({ value: user.id, label: memberName(user) }))}
+            placeholder="请选择用户"
+            onChange={setAddUserIds}
+          />
+        </FormRow>
+        <div className="mt-4 flex items-center justify-end gap-2">
+          <Button size="sm" onClick={() => setAddUserOpen(false)}>
+            取消
+          </Button>
+          <Button
+            size="sm"
+            variant="primary"
+            disabled={addUserIds.length === 0}
+            loading={addUserMutation.isPending}
+            onClick={() => addUserMutation.mutate()}
+          >
+            确定
+          </Button>
         </div>
-      </Drawer>
+      </Modal>
 
       <Modal
         open={importOpen}
@@ -522,17 +529,17 @@ export default function SubRolesPage() {
             setImportCover(false)
           }
         }}
-        kicker="ACCESS / IMPORT SUB ROLES"
         title="导入子角色"
-        description="上传子角色 Excel 模板。默认跳过同名子角色，开启覆盖后同名子角色将被模板内容更新。"
+        titleAlign="center"
         width={520}
+        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
         footer={
           <>
             <Button size="sm" onClick={() => setImportOpen(false)}>
               取消
             </Button>
             <Button size="sm" variant="signal" loading={importing} disabled={!importFile} onClick={importSubRoles}>
-              开始导入
+              确定
             </Button>
           </>
         }
@@ -553,15 +560,30 @@ export default function SubRolesPage() {
             className="flex w-full flex-col items-center gap-2 rounded-lg border border-dashed border-line-strong px-4 py-8 text-mute hover:border-signal hover:text-signal"
           >
             <Upload size={18} strokeWidth={1.4} />
-            <span className="text-[12px]">{importFile ? importFile.name : '点击选择 Excel 文件'}</span>
-            <span className="mono text-[12px] tracking-widest">XLS / XLSX</span>
+            <span className="text-[12px]">{importFile ? importFile.name : '单击或拖动文件到该区域以上传'}</span>
           </button>
-          <label className="flex items-center gap-2 border border-line px-3 py-2">
-            <input type="checkbox" className="check" checked={importCover} onChange={(event) => setImportCover(event.target.checked)} />
-            <span className="text-[12px] text-ink-3">覆盖同名子角色</span>
-          </label>
-          <div className="mono border border-line bg-paper-2/40 px-3 py-2 text-[12px] leading-relaxed tracking-wider text-mute">
-            模板包含子角色名称、唯一标识、描述等列。请先下载模板填写后再上传。
+          <div className="flex items-center gap-4">
+            <span className="text-[14px] text-ink-3">导入的重复数据是否覆盖</span>
+            <label className="flex cursor-pointer items-center gap-1.5 text-[14px] text-ink-3">
+              <input
+                type="radio"
+                name="subrole-import-cover"
+                className="accent-[var(--color-signal)]"
+                checked={importCover}
+                onChange={() => setImportCover(true)}
+              />
+              是
+            </label>
+            <label className="flex cursor-pointer items-center gap-1.5 text-[14px] text-ink-3">
+              <input
+                type="radio"
+                name="subrole-import-cover"
+                className="accent-[var(--color-signal)]"
+                checked={!importCover}
+                onChange={() => setImportCover(false)}
+              />
+              否
+            </label>
           </div>
         </div>
       </Modal>

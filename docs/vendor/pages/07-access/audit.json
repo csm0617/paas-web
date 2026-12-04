@@ -1,0 +1,240 @@
+{
+  "meta": {
+    "id": "access-audit",
+    "module": "07-access",
+    "route": "/usermanage/log",
+    "title": "行为审计",
+    "entry": "侧边菜单：权限管理 / 行为审计",
+    "status": "documented",
+    "breadcrumb": [
+      "权限管理",
+      "行为审计"
+    ]
+  },
+  "permissions": {
+    "visibleRoles": [
+      "运维管理员"
+    ],
+    "rules": [
+      {
+        "target": "行为列登录类型",
+        "condition": "reason=LOGIN 时文字为绿色 #33b867"
+      },
+      {
+        "target": "行为列详情图标",
+        "condition": "非登录行为且 dictionaryType 存在时展示 Info 图标，悬浮显示说明"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      {
+        "id": "toolbar",
+        "description": "顶部工具栏：左侧导出按钮；右侧行为类型下拉、开始/结束日期、用户名搜索",
+        "position": "top",
+        "height": "56px"
+      },
+      {
+        "id": "table",
+        "description": "行为审计列表：无勾选列、无固定列、底部分页",
+        "position": "center",
+        "height": "auto"
+      }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "表格 7 列等宽（约 122 + 183×6），无横向滚动；查询按行为类型与时间范围走服务端参数，用户名搜索为本地过滤。"
+  },
+  "toolbar": [
+    {
+      "id": "export",
+      "label": "导出",
+      "kind": "button",
+      "icon": "download",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "导出当前筛选结果为 CSV/XLS（厂商行为待复核）"
+    },
+    {
+      "id": "module",
+      "label": "请选择行为类型",
+      "kind": "select",
+      "icon": "",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "选择行为类型，作为 moduleName 参数重新查询"
+    },
+    {
+      "id": "range",
+      "label": "开始日期 / 结束日期",
+      "kind": "segment",
+      "icon": "",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "选择时间范围，将 start/end 毫秒时间戳作为查询参数"
+    },
+    {
+      "id": "search",
+      "label": "请输入用户名搜索",
+      "kind": "search",
+      "icon": "search",
+      "enabledWhen": "始终可用",
+      "visibleWhen": "始终可见",
+      "action": "按用户名/行为/类型/IP/请求路径本地过滤"
+    }
+  ],
+  "tables": [
+    {
+      "id": "main",
+      "selectable": false,
+      "pageSize": 10,
+      "rowHeight": 55,
+      "headerHeight": 30,
+      "emptyText": "暂无数据",
+      "pagination": "当前第 1 / 83 页（实测；总页数随数据变化）",
+      "columns": [
+        {
+          "key": "index",
+          "title": "序号",
+          "width": 122,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "number"
+        },
+        {
+          "key": "username",
+          "title": "用户名",
+          "width": 183,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text"
+        },
+        {
+          "key": "seat",
+          "title": "关联席位",
+          "width": 183,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "空值 --"
+        },
+        {
+          "key": "action",
+          "title": "行为",
+          "width": 183,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "custom",
+          "format": "reasonName；LOGIN 绿色；非登录且 dictionaryType 存在时带 Info 图标"
+        },
+        {
+          "key": "type",
+          "title": "行为类型",
+          "width": 183,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "moduleName 经字典翻译；空值 --"
+        },
+        {
+          "key": "ip",
+          "title": "主机IP",
+          "width": 184,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "text",
+          "format": "空值 --"
+        },
+        {
+          "key": "time",
+          "title": "行为时间",
+          "width": 183,
+          "align": "center",
+          "fixed": "none",
+          "renderer": "dateTime",
+          "format": "YYYY-MM-DD HH:mm:ss"
+        }
+      ]
+    }
+  ],
+  "rowActions": [],
+  "dialogs": [],
+  "states": {
+    "loading": "表格骨架屏",
+    "empty": "「暂无数据」空态",
+    "error": "toast 错误信息",
+    "disabled": "无禁用按钮（导出始终可用）"
+  },
+  "api": [
+    {
+      "id": "audit-dictionary",
+      "method": "GET",
+      "path": "/audit/dictionaryList",
+      "query": "parentId=100",
+      "body": "",
+      "responseKeys": [
+        "data.list[].id",
+        "data.list[].parentId",
+        "data.list[].dictionaryKey",
+        "data.list[].dictionaryName"
+      ],
+      "refreshAfter": "查询接口（页面加载一次）"
+    },
+    {
+      "id": "audit-list",
+      "method": "GET",
+      "path": "/audit",
+      "query": "page=1&size=1000&moduleName=<可选>&start=<毫秒>&end=<毫秒>",
+      "body": "",
+      "responseKeys": [
+        "data.list[].id",
+        "data.list[].username",
+        "data.list[].roleName",
+        "data.list[].reason",
+        "data.list[].reasonName",
+        "data.list[].dictionaryType",
+        "data.list[].moduleName",
+        "data.list[].ip",
+        "data.list[].createdAt",
+        "data.list[].requestPath",
+        "data.total"
+      ],
+      "refreshAfter": "筛选条件变化时重新查询"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/access-audit.png",
+    "metrics": "evidence/metrics/access-audit.json",
+    "capturedAt": "2026-11-22T13:34:15.742Z",
+    "sourceUrl": "http://172.16.209.170/gaop/usermanage/log",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "列宽与行高",
+      "localFile": "src/pages/access/Audit.tsx",
+      "status": "aligned",
+      "detail": "序号 122、用户名/关联席位/行为/行为类型/行为时间各 183、主机IP 184，行高 55px，与厂商 metrics 一致。"
+    },
+    {
+      "item": "导出实现",
+      "localFile": "src/pages/access/Audit.tsx",
+      "status": "unknown",
+      "detail": "本地为前端 CSV 导出，厂商导出按钮行为与文件格式待网络复核"
+    },
+    {
+      "item": "审计导出权限",
+      "localFile": "src/pages/access/Audit.tsx",
+      "status": "aligned",
+      "detail": "厂商实测 admin 与普通运维管理员（qaopadmin）的「导出」按钮均可用，两类管理员无差异；本地不对层级做额外禁用。",
+      "evidence": "evidence/screenshots/access-audit-admin-export.png、evidence/screenshots/roles-opsadmin-audit.png"
+    }
+  ],
+  "notes": [
+    "厂商表格无勾选列、无固定列。",
+    "行为类型下拉的选项来自 dictionaryList?parentId=100。",
+    "metrics 中分页文案为空，实际截图显示「当前第 1 / 83 页」，以截图为准。",
+    "行悬浮背景色 #283a6a（截图第 6 行）。",
+    "行数据：截图 10 行含 3 条 admin 创建记录，pageText 仅 2 条，metrics sampleRows 从第 2 行开始；以截图为准并待复核。",
+    "导出文件格式（CSV/XLS/MIME）与 Info 图标图形/悬浮文案仍未取证。"
+  ]
+}

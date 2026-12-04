@@ -1,0 +1,222 @@
+{
+  "id": "registry-build",
+  "route": "/mirror/build",
+  "env": "local",
+  "requestedUrl": "http://localhost:5173/mirror/build",
+  "capturedAt": "2026-11-25T15:29:37.011Z",
+  "httpStatus": 200,
+  "finalUrl": "http://localhost:5173/mirror/build",
+  "blockingModal": null,
+  "url": "http://localhost:5173/mirror/build",
+  "title": "MSOP · 机动微服务运行框架",
+  "heading": "",
+  "mainRect": {
+    "x": 210,
+    "y": 132,
+    "width": 1230,
+    "height": 768
+  },
+  "headerCount": 9,
+  "headers": [
+    {
+      "text": "序号",
+      "width": 65.2,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "仓库组",
+      "width": 122.2,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "镜像名称",
+      "width": 179.2,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "镜像标签",
+      "width": 179.2,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "状态",
+      "width": 97.7,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "创建时间",
+      "width": 97.7,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "最后执行时间",
+      "width": 97.7,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "描述",
+      "width": 146.6,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "操作",
+      "width": 244.5,
+      "align": "center",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 169,
+      "colCount": 9,
+      "rowCount": 0,
+      "header": [
+        "序号",
+        "仓库组",
+        "镜像名称",
+        "镜像标签",
+        "状态",
+        "创建时间",
+        "最后执行时间",
+        "描述",
+        "操作"
+      ]
+    }
+  ],
+  "tableCount": 1,
+  "tableTop": 169,
+  "rowCount": 0,
+  "empty": true,
+  "toolbarButtons": [
+    {
+      "text": "创建任务",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "刷新",
+      "disabled": false,
+      "rect": {
+        "x": 323,
+        "y": 132,
+        "width": 32,
+        "height": 32
+      }
+    },
+    {
+      "text": "搜索",
+      "disabled": false,
+      "rect": {
+        "x": 1404,
+        "y": 132,
+        "width": 36,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "创建任务",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 105,
+        "height": 32
+      }
+    },
+    {
+      "text": "刷新",
+      "disabled": false,
+      "rect": {
+        "x": 323,
+        "y": 132,
+        "width": 32,
+        "height": 32
+      }
+    },
+    {
+      "text": "搜索",
+      "disabled": false,
+      "rect": {
+        "x": 1404,
+        "y": 132,
+        "width": 36,
+        "height": 32
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "",
+      "placeholder": "请输入镜像名搜索",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "创建任务 序号 仓库组 镜像名称 镜像标签 状态 创建时间 最后执行时间 描述 操作 暂无数据",
+  "textLength": 37,
+  "menuItems": [
+    "镜像构建",
+    "镜像仓库",
+    "library",
+    "gaop",
+    "新增仓库组"
+  ],
+  "dialogTests": [
+    {
+      "n": 1,
+      "buttonText": "创建任务",
+      "opened": true,
+      "dialog": {
+        "kind": "dialog",
+        "title": "创建任务",
+        "labels": [
+          "仓库组 * library",
+          "镜像名称 *",
+          "镜像描述",
+          "dockerfile *"
+        ],
+        "placeholders": [
+          "请输入镜像名称",
+          "请输入Dockerfile文件内容"
+        ],
+        "buttons": [
+          {
+            "text": "library",
+            "disabled": false
+          },
+          {
+            "text": "取消",
+            "disabled": false
+          },
+          {
+            "text": "确定",
+            "disabled": true
+          }
+        ],
+        "text": "创建任务 仓库组 * library 镜像名称 * 镜像描述 dockerfile * 取消 确定"
+      },
+      "closed": true
+    }
+  ],
+  "ok": true
+}

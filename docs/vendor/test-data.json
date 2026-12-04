@@ -1,0 +1,62 @@
+{
+  "purpose": "AI 复刻取证的测试数据档案。用于覆盖空态、单值、多值、禁用、不同角色等分支。数据保留在厂商环境，不自动清理。",
+  "environment": {
+    "baseUrl": "http://172.16.209.170/gaop/",
+    "apiBase": "http://172.16.209.170/api/gaop",
+    "loginPath": "/user/login",
+    "auth": "登录后请求头 token=<uuid>，Cookie gateway-token=<uuid>"
+  },
+  "portalRoles": [
+    { "id": "1", "key": "admin", "name": "运维管理员", "notes": "全部菜单可见" },
+    { "id": "3", "key": "user", "name": "席位操作员", "notes": "仅可见被授权席位相关菜单/页面" }
+  ],
+  "accounts": [
+    { "username": "admin", "password": "123456", "portal": "运维管理员", "roleId": "1", "purpose": "管理员基线取证", "userIds": [] },
+    { "username": "qaopadmin", "password": "123456", "portal": "运维管理员", "roleId": "1", "purpose": "普通运维管理员（非内置 admin）权限差异取证：可管理席位操作员，不可操作任何运维管理员行（含自身）", "userId": "fbd1f417-ca7d-4c51-96b1-48ad43beb887" },
+    { "username": "qaopseat", "password": "123456", "portal": "测试席位（席位操作员）", "roleId": "3", "purpose": "席位操作员登录与越权页取证：登录落应用大厅，管理页 403", "userId": "a4c4230c-d9de-4691-93c6-e0fa610c8b26", "bindings": { "seat": "测试席位", "subRole": "测试子角色" } },
+    { "username": "qa_ai_admin", "password": "123456", "portal": "运维管理员", "roleId": "1", "purpose": "列表/绑定测试数据（用户名含下划线，登录页会拒绝，不能用于登录）", "userId": "fbc62d5a-bcdf-4a35-9cc3-c0d3bff09e77" },
+    { "username": "qa_ai_seat", "password": "123456", "portal": "席位操作员", "roleId": "3", "purpose": "列表/绑定测试数据（用户名含下划线，登录页会拒绝，不能用于登录）", "userId": "dcee5ff4-16ce-471d-b2c3-abda38e88111", "bindings": { "seat": "测试席位", "subRole": "测试子角色" } },
+    { "username": "qa_ai_disabled", "password": "123456", "portal": "席位操作员", "roleId": "3", "purpose": "禁用态列表数据（用户名含下划线，不能用于登录）", "userId": "409aa3d8-51c0-4696-b74a-367a6caa3815" },
+    { "username": "wangwu", "password": "123456", "portal": "席位操作员（门户选择「测试席位」）", "roleId": "3", "purpose": "席位操作员登录实测账号；已绑定测试席位与测试子角色", "userId": "1940ef75-5449-4038-97d0-322a13e737e3" },
+    { "username": "lisi", "password": "未知（既有数据）", "portal": "席位操作员", "roleId": "3", "purpose": "既有：仅门户角色，无席位/子角色", "userId": "79f4d7fc-aebe-48a8-8182-43b3645d99ba" }
+  ],
+  "entities": [
+    { "type": "subRole", "id": "a8801757-09cc-4a3e-bf31-ff47daf0ffb5", "key": "app_user_role", "name": "测试子角色", "bindings": { "users": ["wangwu", "qa_ai_seat"], "seat": "测试席位" } },
+    { "type": "subRole", "id": "b65b196c-a4b0-4c08-bb3b-4605be3a8a78", "key": "app_user_role2", "name": "测试子角色2", "bindings": { "users": [], "seat": null } },
+    { "type": "seat", "id": "01ddea3f-7cae-4254-aa6c-6aff3ef6fa1c", "key": "ceshixiwei", "name": "测试席位", "bindings": { "apps": ["paas", "test2"], "subRoles": ["测试子角色"], "users": ["wangwu", "qa_ai_seat"] } },
+    { "type": "seat", "id": "ff0f85db-4e1d-4f15-9bd8-8282065c5018", "key": "ceshixiwei2", "name": "测试席位2", "bindings": { "apps": [], "subRoles": [], "users": [] } },
+    { "type": "application", "id": "8353d0c9-aa2a-47de-bf1f-c2286c52be04", "key": "paas", "name": "paas", "type": "BS" },
+    { "type": "application", "id": "97b965d0-6911-44e6-b066-334e9c35ee72", "key": "test2", "name": "test2", "type": "BS" }
+  ],
+  "creationOrder": [
+    "1. 创建子角色（可选英文/法文名、描述、初始用户）",
+    "2. 创建席位（绑定应用与子角色）",
+    "3. 创建用户并选择门户角色（运维管理员 / 席位操作员）",
+    "4. 为用户关联席位与子角色（席位操作员才显示添加入口）",
+    "5. 按需将用户 status 置 0 验证禁用态"
+  ],
+  "apiBodies": {
+    "createUser": {
+      "method": "POST",
+      "path": "/v1/user",
+      "body": {
+        "username": "qa_ai_seat",
+        "nickname": "AI席位测试",
+        "password": "123456",
+        "status": 1,
+        "desc": "AI复刻文档测试账号：席位操作员",
+        "userList": "席位操作员",
+        "userListKey": ["user"],
+        "roleListKey": ["ceshixiwei"],
+        "avatar": "",
+        "subRoleListId": ["a8801757-09cc-4a3e-bf31-ff47daf0ffb5"]
+      }
+    }
+  },
+  "notes": [
+    "qa_ai_* 账号用户名含下划线，登录页会提示「不允许包含特殊字符」，均不可登录；仅作为列表/绑定/禁用态数据使用。",
+    "qaopadmin / qaopseat 由 admin token 调用 POST /api/gaop/v1/user 创建，用户名仅字母数字，可正常登录；权限差异结论见 permissions-diff.md。",
+    "既有账号 wangwu 密码为 123456；lisi 密码未记录，不作为登录取证账号。",
+    "测试数据未清理，后续复刻验证可直接复用；如需清理需先确认无其他依赖。"
+  ]
+}

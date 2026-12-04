@@ -1,0 +1,117 @@
+{
+  "meta": {
+    "id": "storage-pv",
+    "module": "05-storage",
+    "route": "/storage/persistent-volume",
+    "title": "持久卷",
+    "entry": "侧边菜单：存储管理 / 持久卷",
+    "status": "blocked",
+    "breadcrumb": ["存储管理", "持久卷"]
+  },
+  "permissions": {
+    "visibleRoles": ["运维管理员"],
+    "rules": [
+      {
+        "target": "页面操作",
+        "condition": "无工具栏、无行操作、无弹窗，仅只读列表（实测 buttons/inputs/modals 均为空）",
+        "evidence": "evidence/metrics/storage-pv.json"
+      },
+      {
+        "target": "页面访问",
+        "condition": "本地仅校验登录态，未做席位级路由权限拦截；厂商角色差异未取证"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      { "id": "table", "description": "持久卷列表：无工具栏、无勾选列、无固定列、6 列等宽铺满", "position": "center", "height": "auto" },
+      { "id": "pager", "description": "右下角分页：首页 / 上一页 / 当前第 N / M 页 / 下一页 / 末页", "position": "bottom", "height": "44px" }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "表头从 y=132 开始，说明页面没有工具栏；6 列宽度合计 1222px，无横向滚动、无固定列；实测列表为空，表体行高 167px 由空态撑开。"
+  },
+  "toolbar": [],
+  "tables": [
+    {
+      "id": "main",
+      "selectable": false,
+      "pageSize": 10,
+      "rowHeight": 167,
+      "headerHeight": 30,
+      "emptyText": "暂无数据",
+      "pagination": "当前第 1 / 1 页（底部右侧，含首页/上一页/下一页/末页）",
+      "columns": [
+        { "key": "index", "title": "序号", "width": 143.8, "align": "center", "fixed": "none", "renderer": "number", "format": "按当前页行号从 1 递增" },
+        { "key": "name", "title": "卷名称", "width": 215.6, "align": "center", "fixed": "none", "renderer": "text", "format": "metadata.name；空值显示 --" },
+        { "key": "claim", "title": "申领卷", "width": 215.6, "align": "center", "fixed": "none", "renderer": "text", "format": "spec.claimRef 或 status.claimRef，显示为 `<namespace>/<name>`；未绑定显示 --" },
+        { "key": "path", "title": "存储路径", "width": 215.6, "align": "center", "fixed": "none", "renderer": "text", "format": "依次取 spec.local.path、spec.hostPath.path、`<nfs.server>:<nfs.path>`、csi.driver；均无则 --" },
+        { "key": "status", "title": "状态", "width": 215.6, "align": "center", "fixed": "none", "renderer": "statusDot", "format": "K8s status.phase（如 Available / Bound / Released）；空值显示 --" },
+        { "key": "created", "title": "创建时间", "width": 215.7, "align": "center", "fixed": "none", "renderer": "dateTime", "format": "YYYY-MM-DD HH:mm:ss" }
+      ]
+    }
+  ],
+  "rowActions": [],
+  "dialogs": [],
+  "states": {
+    "loading": "表格区域显示骨架屏（每列随机宽度占位条）",
+    "empty": "无数据时表格下方显示「暂无数据」空态，行高 167px",
+    "error": "接口失败时 toast 提示错误信息",
+    "disabled": "无按钮可禁用；页面为纯只读列表"
+  },
+  "api": [
+    {
+      "id": "pv-list",
+      "method": "GET",
+      "path": "/k8s/api/v1/persistentvolumes",
+      "query": "pretty=true",
+      "body": "",
+      "responseKeys": ["items[].metadata.name", "items[].metadata.creationTimestamp", "items[].spec.claimRef.name", "items[].spec.claimRef.namespace", "items[].status.claimRef.name", "items[].status.claimRef.namespace", "items[].spec.local.path", "items[].spec.hostPath.path", "items[].spec.nfs.server", "items[].spec.nfs.path", "items[].spec.csi.driver", "items[].status.phase", "items[].spec.capacity.storage", "items[].spec.accessModes[]", "items[].spec.storageClassName", "items[].spec.volumeMode"],
+      "refreshAfter": "查询接口（60 秒轮询）"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/storage-pv.png",
+    "metrics": "evidence/metrics/storage-pv.json",
+    "capturedAt": "2026-11-22T13:40:31.762Z",
+    "sourceUrl": "http://172.16.209.170/gaop/storage/persistent-volume",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "空列表",
+      "localFile": "src/pages/storage/StoragePage.tsx",
+      "status": "unknown",
+      "detail": "厂商实测 0 行（暂无数据），行内容、真实行高与分页行为未取证；meta.status 记为 blocked。"
+    },
+    {
+      "item": "列宽",
+      "localFile": "src/pages/storage/StoragePage.tsx",
+      "status": "aligned",
+      "detail": "厂商实测 143.8 / 215.6 / 215.6 / 215.6 / 215.6 / 215.7；本地已按 143.8 / 215.6×5 设置 6 列并全部居中对齐，未启用 fixed。"
+    },
+    {
+      "item": "数据范围过滤",
+      "localFile": "src/pages/storage/StoragePage.tsx",
+      "status": "unknown",
+      "detail": "本地只展示 claimRef.namespace 为空或等于 gaop-namespace 的 PV；厂商页面为空，无法验证该过滤规则。"
+    },
+    {
+      "item": "列表接口",
+      "localFile": "src/pages/storage/StoragePage.tsx",
+      "status": "unknown",
+      "detail": "本地通过 K8s 代理 GET /k8s/api/v1/persistentvolumes?pretty=true 并 60 秒轮询；厂商实际接口未在 metrics 中体现。"
+    },
+    {
+      "item": "行高",
+      "localFile": "src/pages/storage/StoragePage.tsx",
+      "status": "unknown",
+      "detail": "实测 167px 为空态撑开高度，真实数据行高未知；本地 DataTable 未显式设置行高。"
+    }
+  ],
+  "notes": [
+    "页面标题：持久卷；metrics 表头与表体拆为两个 table，规格已合并。",
+    "实测列表为空（暂无数据），页面无工具栏、无行操作、无弹窗，故 meta.status=blocked。",
+    "本地实现为只读 K8s PV 列表，按 gaop-namespace 或未绑定卷过滤；厂商数据为空，过滤规则未验证。",
+    "列宽、对齐、空态行高严格取自 metrics。"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "id": "ops-sync",
+  "route": "/ops/Backup-sync/sync",
+  "env": "vendor",
+  "requestedUrl": "http://172.16.209.170/gaop/ops/Backup-sync/sync",
+  "capturedAt": "2026-11-25T15:35:08.341Z",
+  "httpStatus": 200,
+  "finalUrl": "http://172.16.209.170/gaop/ops/Backup-sync/sync",
+  "blockingModal": null,
+  "url": "http://172.16.209.170/gaop/ops/Backup-sync/sync",
+  "title": "数据同步",
+  "heading": "",
+  "mainRect": {
+    "x": 200,
+    "y": 132,
+    "width": 1240,
+    "height": 768
+  },
+  "headerCount": 0,
+  "headers": [],
+  "tables": [],
+  "tableCount": 0,
+  "tableTop": 132,
+  "rowCount": 0,
+  "empty": false,
+  "toolbarButtons": [],
+  "allButtons": [
+    {
+      "text": "连接测试",
+      "disabled": true,
+      "rect": {
+        "x": 1075.6,
+        "y": 276,
+        "width": 88,
+        "height": 32
+      }
+    },
+    {
+      "text": "开始同步",
+      "disabled": true,
+      "rect": {
+        "x": 562.3,
+        "y": 524,
+        "width": 88,
+        "height": 32
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [
+    {
+      "tag": "input",
+      "type": "text",
+      "placeholder": "请输入源服务器IP，例如：192.168.2.11",
+      "name": "",
+      "ariaLabel": "",
+      "label": ""
+    }
+  ],
+  "modals": [],
+  "pageText": "源服务器IP 连接测试 提示：源服务器的数据将同步到本服务器 同步数据 增量同步 覆盖同步 同步数据 席位数据 用户数据 子角色数据 应用数据 镜像数据 客户端应用包 服务数据 配置组数据 网络配置 数据库数据 开始同步",
+  "textLength": 93,
+  "menuItems": [
+    "框架服务",
+    "备份还原",
+    "数据同步",
+    "白名单"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

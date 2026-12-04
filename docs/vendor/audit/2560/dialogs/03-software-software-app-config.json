@@ -1,0 +1,169 @@
+[
+  {
+    "id": "software-app-config",
+    "route": "/software/application/config",
+    "dialogs": [
+      {
+        "trigger": "新增应用",
+        "title": "新增应用",
+        "labels": [
+          "容器化应用（B/S）",
+          "上传图片",
+          "上传图片"
+        ],
+        "buttons": [
+          "取消",
+          "确定"
+        ],
+        "inputs": [
+          {
+            "ph": "",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "radio",
+            "label": "容器化应用（B/S）"
+          },
+          {
+            "ph": "",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "file",
+            "label": "上传图片"
+          },
+          {
+            "ph": "",
+            "type": "file",
+            "label": "上传图片"
+          }
+        ],
+        "w": 800,
+        "h": 774,
+        "text": "新增应用* 应用名称：英文名称：法文名称：* 应用类型：容器化应用（B/S）* 应用标识：关联席位：请选择席位应用描述：应用截图：上传图片应用图标：上传图片取消确定"
+      },
+      {
+        "trigger": "导入应用",
+        "title": "导入应用",
+        "labels": [
+          "单击或拖动文件到该区域以上传",
+          "是否执行初始化SQL",
+          "是否执行初始化configmap"
+        ],
+        "buttons": [
+          "取消",
+          "确定"
+        ],
+        "inputs": [
+          {
+            "ph": "",
+            "type": "file",
+            "label": "单击或拖动文件到该区域以上传"
+          },
+          {
+            "ph": "",
+            "type": "checkbox",
+            "label": "是否执行初始化SQL"
+          },
+          {
+            "ph": "",
+            "type": "checkbox",
+            "label": "是否执行初始化configmap"
+          }
+        ],
+        "w": 560,
+        "h": 365,
+        "text": "导入应用单击或拖动文件到该区域以上传是否执行初始化SQL是否执行初始化configmap取消确定"
+      },
+      {
+        "trigger": "导出应用",
+        "title": "选择应用",
+        "labels": [
+          "全部导出",
+          "部分导出"
+        ],
+        "buttons": [
+          "新方式",
+          "取消",
+          "确定"
+        ],
+        "inputs": [
+          {
+            "ph": "",
+            "type": "radio",
+            "label": "全部导出"
+          },
+          {
+            "ph": "",
+            "type": "radio",
+            "label": "部分导出"
+          }
+        ],
+        "w": 560,
+        "h": 195,
+        "text": "选择应用导出方式：新方式导出：全部导出部分导出取消确定"
+      },
+      {
+        "trigger": "运行最小集",
+        "title": "运行最小集",
+        "labels": [],
+        "buttons": [
+          "保存",
+          "执行"
+        ],
+        "inputs": [
+          {
+            "ph": "",
+            "type": "checkbox",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "checkbox",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "checkbox",
+            "label": ""
+          }
+        ],
+        "w": 720,
+        "h": 1296,
+        "text": "运行最小集 保存 执行软件名称test2paas"
+      },
+      {
+        "trigger": "配置",
+        "title": "新增关联席位",
+        "labels": [],
+        "buttons": [
+          "取消",
+          "确定"
+        ],
+        "inputs": [],
+        "w": 600,
+        "h": 205,
+        "text": "新增关联席位关联席位：测试席位测试席位2取消确定"
+      }
+    ]
+  }
+]

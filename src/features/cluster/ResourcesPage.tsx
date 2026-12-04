@@ -104,7 +104,7 @@ export default function ResourcesPage() {
       />
 
       {error && (
-        <div className="mt-3 border border-[#7a3b3b] bg-[#2a1414] px-3 py-2 text-[12px] text-[#e08b8b]">
+        <div className="mt-3 border border-line bg-danger-bg px-3 py-2 text-[12px] text-danger">
           {errorMessage(error)}
         </div>
       )}
@@ -167,7 +167,7 @@ export default function ResourcesPage() {
                     <div className="mt-0.5 text-[11px] text-mute">
                       {node.roles.join(', ') || 'worker'}
                       {node.unschedulable && (
-                        <span className="ml-1.5 text-[#e0a06b]">已封锁</span>
+                        <span className="ml-1.5 text-warn">已封锁</span>
                       )}
                     </div>
                   </td>

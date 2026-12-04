@@ -1,0 +1,362 @@
+[
+ {
+  "id": "storage-local",
+  "module": "05-storage",
+  "title": "本地存储",
+  "route": "/storage/localstorage",
+  "vendor": {
+   "url": "http://172.16.209.170/gaop/storage/localstorage",
+   "text": "微服务公共平台 训练模式 admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 本地存储 持久卷 持久卷申领 刷新 服务 类型 存储节点 宿主机目录 容器挂载目录 创建时间 gaop-be hostPath /var/run /var/run 2026-10-13 23:22:33 gaop-mysql hostPath 172.16.209.25 /data/paas/mysql-data /var/lib/mysql 2026-11-10 03:28:04 test-nginx hostPath 172.16.209.25 /usr/share/zoneinfo /usr/share/zoneinfo 2026-11-10 03:29:38 test2 hostPath 172.16.209.25 /usr/share/zoneinfo /usr/share/zoneinfo 2026-11-21 23:05:54 test3 hostPath 172.16.209.25 /usr/share/zoneinfo /usr/share/zoneinfo 2026-11-21 16:57:11 当前第 1 / 1 页",
+   "buttons": [
+    {
+     "text": "刷新",
+     "x": 210,
+     "y": 132,
+     "w": 82,
+     "h": 32
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      {
+       "text": "服务",
+       "w": 349
+      },
+      {
+       "text": "类型",
+       "w": 349
+      },
+      {
+       "text": "存储节点",
+       "w": 351
+      },
+      {
+       "text": "宿主机目录",
+       "w": 477
+      },
+      {
+       "text": "容器挂载目录",
+       "w": 477
+      },
+      {
+       "text": "创建时间",
+       "w": 349
+      }
+     ],
+     "widths": [
+      349,
+      349,
+      351,
+      477,
+      477,
+      349,
+      8
+     ],
+     "rowH": [],
+     "scrollW": 2358,
+     "clientW": 2350
+    }
+   ],
+   "inputs": [
+    {
+     "ph": "请输入服务名称搜索",
+     "type": "text",
+     "x": 2160,
+     "w": 349
+    }
+   ],
+   "dialogs": 0,
+   "viewport": [
+    2560,
+    1296
+   ]
+  },
+  "vendorNavUrl": "http://172.16.209.170/gaop/storage/localstorage",
+  "local": {
+   "url": "http://localhost:5173/storage/localstorage",
+   "text": "微服务公共平台 训练模式 qa_ai_admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 本地存储 持久卷 持久卷申领 刷新 服务 类型 存储节点 宿主机目录 容器挂载目录 创建时间 gaop-be hostPath -- /var/run /var/run 2026-10-13 23:22:33 gaop-mysql hostPath 172.16.209.25 /data/paas/mysql-data /var/lib/mysql 2026-11-10 03:28:04 test-nginx hostPath 172.16.209.25 /usr/share/zoneinfo /usr/share/zoneinfo 2026-11-10 03:29:38 test2 hostPath 172.16.209.25 /usr/share/zoneinfo /usr/share/zoneinfo 2026-11-21 23:05:54 test3 hostPath 172.16.209.25 /usr/share/zoneinfo /usr/share/zoneinfo 2026-11-21 16:57:11 当前第 1 / 1 页",
+   "buttons": [
+    {
+     "text": "刷新",
+     "x": 210,
+     "y": 132,
+     "w": 77,
+     "h": 32
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      {
+       "text": "服务",
+       "w": 391
+      },
+      {
+       "text": "类型",
+       "w": 391
+      },
+      {
+       "text": "存储节点",
+       "w": 392
+      },
+      {
+       "text": "宿主机目录",
+       "w": 392
+      },
+      {
+       "text": "容器挂载目录",
+       "w": 392
+      },
+      {
+       "text": "创建时间",
+       "w": 391
+      }
+     ],
+     "widths": [
+      391,
+      391,
+      392,
+      392,
+      392,
+      391
+     ],
+     "rowH": [
+      65,
+      65,
+      65
+     ],
+     "scrollW": 2350,
+     "clientW": 2350
+    }
+   ],
+   "inputs": [
+    {
+     "ph": "请输入服务名称搜索",
+     "type": "text",
+     "x": 2175,
+     "w": 349
+    }
+   ],
+   "dialogs": 0,
+   "viewport": [
+    2560,
+    1296
+   ]
+  }
+ },
+ {
+  "id": "storage-pv",
+  "module": "05-storage",
+  "title": "持久卷",
+  "route": "/storage/persistent-volume",
+  "vendor": {
+   "url": "http://172.16.209.170/gaop/storage/persistent-volume",
+   "text": "微服务公共平台 训练模式 admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 本地存储 持久卷 持久卷申领 序号 卷名称 申领卷 存储路径 状态 创建时间 暂无数据",
+   "buttons": [],
+   "tables": [
+    {
+     "headers": [
+      {
+       "text": "序号",
+       "w": 276
+      },
+      {
+       "text": "卷名称",
+       "w": 415
+      },
+      {
+       "text": "申领卷",
+       "w": 415
+      },
+      {
+       "text": "存储路径",
+       "w": 415
+      },
+      {
+       "text": "状态",
+       "w": 415
+      },
+      {
+       "text": "创建时间",
+       "w": 415
+      }
+     ],
+     "widths": [
+      276,
+      415,
+      415,
+      415,
+      415,
+      415,
+      8
+     ],
+     "rowH": [],
+     "scrollW": 2358,
+     "clientW": 2350
+    }
+   ],
+   "inputs": [],
+   "dialogs": 0,
+   "viewport": [
+    2560,
+    1296
+   ]
+  },
+  "vendorNavUrl": "http://172.16.209.170/gaop/storage/persistent-volume",
+  "local": {
+   "url": "http://localhost:5173/storage/persistent-volume",
+   "text": "微服务公共平台 训练模式 qa_ai_admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 本地存储 持久卷 持久卷申领 序号 卷名称 申领卷 存储路径 状态 创建时间 暂无数据",
+   "buttons": [],
+   "tables": [
+    {
+     "headers": [
+      {
+       "text": "序号",
+       "w": 286
+      },
+      {
+       "text": "卷名称",
+       "w": 428
+      },
+      {
+       "text": "申领卷",
+       "w": 428
+      },
+      {
+       "text": "存储路径",
+       "w": 428
+      },
+      {
+       "text": "状态",
+       "w": 428
+      },
+      {
+       "text": "创建时间",
+       "w": 351
+      }
+     ],
+     "widths": [
+      286,
+      428,
+      428,
+      428,
+      428,
+      351
+     ],
+     "rowH": [],
+     "scrollW": 2350,
+     "clientW": 2350
+    }
+   ],
+   "inputs": [],
+   "dialogs": 0,
+   "viewport": [
+    2560,
+    1296
+   ]
+  }
+ },
+ {
+  "id": "storage-pvc",
+  "module": "05-storage",
+  "title": "持久卷申领",
+  "route": "/storage/persistent-volume-claim",
+  "vendor": {
+   "url": "http://172.16.209.170/gaop/storage/persistent-volume-claim",
+   "text": "微服务公共平台 训练模式 admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 本地存储 持久卷 持久卷申领 序号 名称 申领卷 状态 创建时间 暂无数据",
+   "buttons": [],
+   "tables": [
+    {
+     "headers": [
+      {
+       "text": "序号",
+       "w": 336
+      },
+      {
+       "text": "名称",
+       "w": 504
+      },
+      {
+       "text": "申领卷",
+       "w": 504
+      },
+      {
+       "text": "状态",
+       "w": 504
+      },
+      {
+       "text": "创建时间",
+       "w": 504
+      }
+     ],
+     "widths": [
+      336,
+      504,
+      504,
+      504,
+      504,
+      8
+     ],
+     "rowH": [],
+     "scrollW": 2358,
+     "clientW": 2350
+    }
+   ],
+   "inputs": [],
+   "dialogs": 0,
+   "viewport": [
+    2560,
+    1296
+   ]
+  },
+  "vendorNavUrl": "http://172.16.209.170/gaop/storage/persistent-volume-claim",
+  "local": {
+   "url": "http://localhost:5173/storage/persistent-volume-claim",
+   "text": "微服务公共平台 训练模式 qa_ai_admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 本地存储 持久卷 持久卷申领 序号 名称 申领卷 状态 创建时间 暂无数据",
+   "buttons": [],
+   "tables": [
+    {
+     "headers": [
+      {
+       "text": "序号",
+       "w": 361
+      },
+      {
+       "text": "名称",
+       "w": 541
+      },
+      {
+       "text": "申领卷",
+       "w": 541
+      },
+      {
+       "text": "状态",
+       "w": 541
+      },
+      {
+       "text": "创建时间",
+       "w": 366
+      }
+     ],
+     "widths": [
+      361,
+      541,
+      541,
+      541,
+      366
+     ],
+     "rowH": [],
+     "scrollW": 2350,
+     "clientW": 2350
+    }
+   ],
+   "inputs": [],
+   "dialogs": 0,
+   "viewport": [
+    2560,
+    1296
+   ]
+  }
+ }
+]

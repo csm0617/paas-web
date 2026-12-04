@@ -1,23 +1,30 @@
+import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import {
   Activity,
   Box,
+  Check,
   CircleCheck,
+  CirclePlus,
   CircleX,
+  Filter,
   History,
   Info,
   Layers,
+  MoreHorizontal,
   Plus,
   RefreshCw,
+  Search,
   SquareTerminal,
   Trash2,
   Upload,
   X,
 } from 'lucide-react'
+import { dump } from 'js-yaml'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { api, errorMessage } from '@/lib/api'
 import { formatDate, formatNumber } from '@/lib/format'
-import type { ImageProject, NodesResponse, ServiceItem, ServiceList } from '@/types'
+import type { NodesResponse, ServiceItem, ServiceList } from '@/types'
 import { AreaTrend } from '@/components/charts'
 import { DateTimeRangePicker } from '@/components/DateTimeRangePicker'
 import { DataTable, type Column } from '@/components/DataTable'
@@ -30,14 +37,17 @@ import {
   Field,
   KV,
   Modal,
+  MultiSelect,
   PageToolbar,
   Panel,
   Select,
+  TagList,
   Tip,
   useConfirm,
 } from '@/components/ui'
 import { toast } from '@/stores/toast'
 import { cn } from '@/lib/utils'
+import { HistoryLogModal } from '@/components/console/HistoryLogModal'
 
 const ServiceConsole = lazy(() =>
   import('@/components/console/ServiceConsole').then((module) => ({ default: module.ServiceConsole })),
@@ -47,6 +57,23 @@ const ServiceConfigPanel = lazy(() => import('@/pages/software/ServiceConfigPage
 
 function serviceName(service: ServiceItem) {
   return service.nameUs || service.nameFr
+}
+
+function pickName(value: string[] | string | null | undefined) {
+  if (Array.isArray(value)) return value[0] || ''
+  return value || ''
+}
+
+// 厂商后端各服务操作接口（详情/启停/扩缩容/监控/日志等）都以「服务标识」为准，
+// 而不是页面展示的服务名称，这里统一取服务标识。
+function serviceKey(service: ServiceItem) {
+  return (
+    pickName(service.relationServiceKey) ||
+    service.deployment?.metadata?.name ||
+    service.service?.metadata?.labels?.['name'] ||
+    service.service?.metadata?.name ||
+    serviceName(service)
+  )
 }
 
 function imageOf(service: ServiceItem) {
@@ -62,6 +89,26 @@ function statusOf(service: ServiceItem) {
   if (ready > 0) return { label: 'RUNNING', tone: 'ok' as const, ready, desired }
   if (desired > 0) return { label: 'PENDING', tone: 'warn' as const, ready, desired }
   return { label: 'STOPPED', tone: 'default' as const, ready, desired }
+}
+
+// 与厂商筛选下拉一致：未授权 / 已授权 / 已过期 / 授权中 / 授权失败
+const AUTH_FILTER_OPTIONS = [
+  { value: 'none', label: '未授权' },
+  { value: 'authorized', label: '已授权' },
+  { value: 'expired', label: '已过期' },
+  { value: 'pending', label: '授权中' },
+  { value: 'failed', label: '授权失败' },
+] as const
+
+type AuthFilterValue = (typeof AUTH_FILTER_OPTIONS)[number]['value']
+
+function authValueOf(service: ServiceItem): AuthFilterValue {
+  const auth = (service.serviceAuth as { auth?: number } | null | undefined)?.auth
+  if (auth === 1) return 'authorized'
+  if (auth === 2) return 'expired'
+  if (auth === 3) return 'pending'
+  if (auth === 4) return 'failed'
+  return 'none'
 }
 
 const MONITOR_RANGES = [
@@ -183,9 +230,9 @@ const CREATE_INPUT = 'field h-[32px] rounded-none border-[#3a6288] bg-[#182445] 
 const CREATE_SELECT = 'h-[32px] rounded-none border-[#3a6288] bg-[#182445] text-[14px]'
 
 const RESOURCE_PRESETS = [
-  { key: '1X', memory: '128M 内存', cpu: '0.1-0.5CPU', memoryMin: '100', memoryMax: '128', cpuMin: '0.1', cpuMax: '0.5' },
-  { key: '4X', memory: '1GB 内存', cpu: '0.4-1CPU', memoryMin: '800', memoryMax: '1024', cpuMin: '0.4', cpuMax: '1' },
-  { key: '8X', memory: '2GB 内存', cpu: '0.8-1CPU', memoryMin: '1600', memoryMax: '2048', cpuMin: '0.8', cpuMax: '1' },
+  { key: '1X', memory: '128M 内存', cpu: '0.1~0.5CPU', memoryMin: '100', memoryMax: '128', cpuMin: '0.1', cpuMax: '0.5' },
+  { key: '4X', memory: '1GB 内存', cpu: '0.4~1CPU', memoryMin: '800', memoryMax: '1024', cpuMin: '0.4', cpuMax: '1' },
+  { key: '8X', memory: '2GB 内存', cpu: '0.8~1CPU', memoryMin: '1600', memoryMax: '2048', cpuMin: '0.8', cpuMax: '1' },
   { key: '16X', memory: '4GB 内存', cpu: '1CPU', memoryMin: '3200', memoryMax: '4096', cpuMin: '1', cpuMax: '1' },
   { key: '32X', memory: '8GB 内存', cpu: '2CPU', memoryMin: '6400', memoryMax: '8192', cpuMin: '2', cpuMax: '2' },
 ]
@@ -208,6 +255,9 @@ const POD_ENV_PATHS: Record<string, string> = {
   ServiceAccountName: 'spec.serviceAccountName',
 }
 
+// 厂商行为：填写服务标识时自动带上该环境变量，且不可编辑/删除
+const SERVICE_NAME_ENV = '_SERVICE_NAME'
+
 interface CreateFormState {
   serviceName: string
   nameUs: string
@@ -215,23 +265,25 @@ interface CreateFormState {
   serviceKey: string
   serviceType: '后台服务' | '前台服务'
   serverKeys: string[]
-  projectName: string
   imageName: string
   imageTagName: string
   priority: string
   arch: '1' | '2'
-  gpuCount: string
   preset: string
   memoryMin: string
   memoryMax: string
   cpuMin: string
   cpuMax: string
+  gpuMin: string
+  gpuMax: string
   ports: Array<{ port: string; protocol: string }>
-  files: Array<{ mountPath: string; configMap: string; files: string }>
+  /** NodePort 端口（按访问方式行索引保存，未填则自动分配） */
+  nodePortList: Array<{ nodePort: string }>
+  files: Array<{ mountPath: string; configMap: string; files: string[] }>
   entryMode: 'default' | 'custom'
-  entryPoint: string
+  commands: string[]
   commandMode: 'default' | 'custom'
-  command: string
+  args: string[]
   nodePort: '0' | '1'
   scheduleMode: 'default' | 'host'
   hostName: string
@@ -244,34 +296,146 @@ const emptyCreateForm: CreateFormState = {
   serviceKey: '',
   serviceType: '后台服务',
   serverKeys: [],
-  projectName: 'gaop',
   imageName: '',
   imageTagName: '',
   priority: '',
   arch: '1',
-  gpuCount: '1',
   preset: '1X',
+  // 默认值与 1X 预设保持一致（厂商 1X：128M 内存 / 0.1-0.5CPU）
   memoryMin: '100',
-  memoryMax: '100',
-  cpuMin: '0.5',
+  memoryMax: '128',
+  cpuMin: '0.1',
   cpuMax: '0.5',
+  gpuMin: '1',
+  gpuMax: '1',
   ports: [],
+  nodePortList: [],
   files: [],
   entryMode: 'default',
-  entryPoint: '',
+  commands: [],
   commandMode: 'default',
-  command: '',
+  args: [],
   nodePort: '0',
   scheduleMode: 'default',
   hostName: '',
 }
 
+const REGISTRY_PREFIX = '172.16.209.25:1080'
+
+// 与厂商一致：创建服务提交的是 Deployment + Service 的 YAML 模板
+function buildCreateTemplate(form: CreateFormState, env: Array<Record<string, unknown>>) {
+  const key = form.serviceKey.trim()
+  const image = `${REGISTRY_PREFIX}/${form.imageName}:${form.imageTagName}`
+  const ports = form.ports
+    .map((row) => ({ port: Number(row.port), protocol: (row.protocol || 'TCP').toUpperCase() }))
+    .filter((row) => Number.isFinite(row.port) && row.port > 0)
+  const volumeMounts: Array<Record<string, unknown>> = [
+    { name: 'localtime', mountPath: '/etc/localtime' },
+    { name: 'zoneinfo', mountPath: '/usr/share/zoneinfo' },
+  ]
+  const volumes: Array<Record<string, unknown>> = [
+    { name: 'localtime', hostPath: { path: '/etc/localtime', type: '' } },
+    { name: 'zoneinfo', hostPath: { path: '/usr/share/zoneinfo', type: '' } },
+  ]
+  form.files.forEach((row, index) => {
+    const fileNames = row.files.map((file) => file.trim()).filter(Boolean)
+    if (!row.configMap || fileNames.length === 0 || !row.mountPath.trim()) return
+    const name = `${key}-configmap-volume-${index + 1}`
+    volumes.push({
+      name,
+      configMap: {
+        name: row.configMap,
+        items: fileNames.map((file) => ({ key: file, path: file })),
+        defaultMode: 420,
+      },
+    })
+    fileNames.forEach((file) => {
+      volumeMounts.push({ name, mountPath: `${row.mountPath.trim()}/${file}`, subPath: file })
+    })
+  })
+  const deployment = {
+    apiVersion: 'apps/v1',
+    kind: 'Deployment',
+    metadata: { name: key, labels: {}, namespace: 'gaop-namespace' },
+    spec: {
+      replicas: 1,
+      selector: { matchLabels: { name: key } },
+      strategy: { type: 'Recreate' },
+      template: {
+        metadata: {
+          labels: {},
+          annotations: {
+            'gaop/serviceName': key,
+            'gaop/serviceType': form.serviceType,
+            'gaop/serviceLabel': form.serviceName.trim(),
+            'gaop/updateTimestamp': String(Date.now()),
+            'gaop/serviceRole': form.serverKeys.join(','),
+          },
+        },
+        spec: {
+          containers: [
+            {
+              name: key,
+              image,
+              ports: ports.map((row) => ({ containerPort: row.port, protocol: row.protocol })),
+              env,
+              resources: {
+                requests: {
+                  memory: `${form.memoryMin}Mi`,
+                  cpu: `${Math.round(Number(form.cpuMin) * 1000)}m`,
+                  ...(form.arch === '2' ? { 'nvidia.com/gpu': String(Number(form.gpuMin) || 1) } : {}),
+                },
+                limits: {
+                  memory: `${form.memoryMax}Mi`,
+                  cpu: `${Math.round(Number(form.cpuMax) * 1000)}m`,
+                  ...(form.arch === '2' ? { 'nvidia.com/gpu': String(Number(form.gpuMax || form.gpuMin) || 1) } : {}),
+                },
+              },
+              command: form.entryMode === 'custom' ? form.commands.map((item) => item.trim()).filter(Boolean) : [],
+              args: form.commandMode === 'custom' ? form.args.map((item) => item.trim()).filter(Boolean) : [],
+              imagePullPolicy: 'IfNotPresent',
+              volumeMounts,
+            },
+          ],
+          nodeSelector:
+            form.scheduleMode === 'host' && form.hostName ? { 'kubernetes.io/hostname': form.hostName } : {},
+          serviceAccountName: 'gaop-operator',
+          volumes,
+          affinity: {},
+          tolerations: [],
+          priorityClassName: form.priority || '',
+        },
+      },
+    },
+  }
+  const service = {
+    apiVersion: 'v1',
+    kind: 'Service',
+    metadata: { name: key, labels: { name: key }, namespace: 'gaop-namespace' },
+    spec: {
+      ...(form.nodePort === '1' ? { type: 'NodePort' } : {}),
+      ports: ports.map((row, index) => {
+        const nodePort = Number(form.nodePortList[index]?.nodePort)
+        return {
+          name: `${row.protocol.toLowerCase()}-${key}-${index}`,
+          port: row.port,
+          protocol: row.protocol,
+          targetPort: row.port,
+          ...(form.nodePort === '1' && Number.isFinite(nodePort) && nodePort > 0 ? { nodePort } : {}),
+        }
+      }),
+      selector: { name: key },
+    },
+  }
+  return `${dump(deployment)}---\n${dump(service)}`
+}
+
 function CreateField({ label, required, children }: { label: string; required?: boolean; children: ReactNode }) {
   return (
     <div className="flex items-start gap-2.5">
-      <div className="w-[112px] flex-none pt-[7px] text-[14px] leading-4 text-white">
+      <div className="w-[110px] flex-none pt-[7px] text-[14px] leading-4 text-white">
         {required && <span className="mr-1 text-[#ff5c5c]">*</span>}
-        {label}：
+        {label}:
       </div>
       <div className="min-w-0 flex-1">{children}</div>
     </div>
@@ -280,19 +444,18 @@ function CreateField({ label, required, children }: { label: string; required?: 
 
 function RadioDot({ checked, onChange, children }: { checked: boolean; onChange: () => void; children: ReactNode }) {
   return (
-    <button type="button" onClick={onChange} className="inline-flex items-center gap-1.5 text-[14px] text-ink">
-      <span
-        className={cn(
-          'flex h-[14px] w-[14px] flex-none items-center justify-center rounded-full border transition-colors',
-          checked ? 'border-signal' : 'border-[#5b7a99]',
-        )}
-      >
-        {checked && <span className="h-[6px] w-[6px] rounded-full bg-signal" />}
+    <button type="button" onClick={onChange} className="inline-flex items-center gap-2 text-[14px] text-white/85">
+      <span className="radio-dot flex h-4 w-4 flex-none items-center justify-center rounded-full border border-[#1f95ff] transition-colors">
+        {checked && <span className="h-2 w-2 rounded-full bg-[#1f95ff]" />}
       </span>
       {children}
     </button>
   )
 }
+
+/** 厂商创建服务表格行：整体左右各外扩 12px，单元格内左右各留 12px，列宽按百分比 */
+const CREATE_CELL = 'px-3'
+const CREATE_TABLE_ROW = '-mx-3 flex items-center'
 
 function MultiSelectBox({
   value,
@@ -312,15 +475,27 @@ function MultiSelectBox({
   useEffect(() => {
     if (!open) return
     const onDown = (event: MouseEvent) => {
-      if (!ref.current?.contains(event.target as Node)) setOpen(false)
+      if (!ref.current?.contains(event.target as Node)) {
+        setOpen(false)
+        setKeyword('')
+      }
+    }
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      // 捕获阶段拦截，避免关闭下拉时同时关掉外层弹窗
+      event.stopPropagation()
+      setOpen(false)
+      setKeyword('')
     }
     document.addEventListener('mousedown', onDown)
-    return () => document.removeEventListener('mousedown', onDown)
+    window.addEventListener('keydown', onKey, true)
+    return () => {
+      document.removeEventListener('mousedown', onDown)
+      window.removeEventListener('keydown', onKey, true)
+    }
   }, [open])
 
-  const list = options.filter(
-    (option) => !value.includes(option) && option.toLowerCase().includes(keyword.toLowerCase()),
-  )
+  const list = options.filter((option) => option.toLowerCase().includes(keyword.toLowerCase()))
 
   return (
     <div ref={ref} className="relative">
@@ -350,23 +525,42 @@ function MultiSelectBox({
           placeholder={value.length === 0 ? placeholder : ''}
           className="h-5 min-w-[80px] flex-1 bg-transparent text-[14px] text-ink outline-none placeholder:text-[#5d7892]"
         />
+        {value.length > 0 ? (
+          <button
+            type="button"
+            title="清空"
+            onClick={(event) => {
+              event.stopPropagation()
+              onChange([])
+            }}
+            className="flex-none text-[#6f8aa5] transition-colors hover:text-white"
+          >
+            <CircleX size={12} />
+          </button>
+        ) : (
+          <Search size={12} className="flex-none text-[#6f8aa5]" />
+        )}
       </div>
       {open && (
         <div className="absolute left-0 right-0 top-full z-30 mt-0.5 max-h-[180px] overflow-auto border border-[#3a6288] bg-[#16293c] py-1 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
           {list.length > 0 ? (
-            list.map((option) => (
-              <button
-                key={option}
-                type="button"
-                onClick={() => {
-                  onChange([...value, option])
-                  setKeyword('')
-                }}
-                className="block w-full px-2 py-1.5 text-left text-[14px] text-ink-3 transition-colors hover:bg-line/40 hover:text-ink"
-              >
-                {option}
-              </button>
-            ))
+            list.map((option) => {
+              const checked = value.includes(option)
+              return (
+                <button
+                  key={option}
+                  type="button"
+                  onClick={() => {
+                    onChange(checked ? value.filter((entry) => entry !== option) : [...value, option])
+                    setKeyword('')
+                  }}
+                  className="flex w-full items-center justify-between gap-2 px-2 py-1.5 text-left text-[14px] text-ink-3 transition-colors hover:bg-line/40 hover:text-ink"
+                >
+                  <span className="truncate">{option}</span>
+                  {checked && <Check size={12} className="flex-none text-[#177ddc]" />}
+                </button>
+              )
+            })
           ) : (
             <div className="px-2 py-1.5 text-[14px] text-mute">无匹配项</div>
           )}
@@ -381,6 +575,9 @@ export default function ServiceManagePage() {
   const confirm = useConfirm()
   const [keyword, setKeyword] = useState('')
   const [selected, setSelected] = useState<string[]>([])
+  const [authFilter, setAuthFilter] = useState<AuthFilterValue[]>([])
+  const [authDraft, setAuthDraft] = useState<AuthFilterValue[]>([])
+  const [authFilterOpen, setAuthFilterOpen] = useState(false)
   const [importing, setImporting] = useState(false)
   const importRef = useRef<HTMLInputElement | null>(null)
   const [detail, setDetail] = useState<ServiceItem | null>(null)
@@ -405,9 +602,11 @@ export default function ServiceManagePage() {
     service: string
     mode: 'history' | 'logs' | 'terminal'
   } | null>(null)
+  const [historyTarget, setHistoryTarget] = useState<string | null>(null)
   const [createOpen, setCreateOpen] = useState(false)
   const [createForm, setCreateForm] = useState<CreateFormState>(emptyCreateForm)
   const [envRows, setEnvRows] = useState<Array<{ name: string; type: string; value: string }>>([])
+  const [keyExists, setKeyExists] = useState(false)
 
   const query = useQuery({
     queryKey: ['services'],
@@ -418,10 +617,10 @@ export default function ServiceManagePage() {
   const services = query.data?.services ?? []
 
   const restartQuery = useQuery({
-    queryKey: ['restart-info', restartTarget ? serviceName(restartTarget) : ''],
+    queryKey: ['restart-info', restartTarget ? serviceKey(restartTarget) : ''],
     queryFn: () =>
       api.get<Array<{ podName?: string; createTime?: number; restartCount?: number }>>('/v1/service/restartInfo', {
-        serviceName: restartTarget ? serviceName(restartTarget) : '',
+        serviceName: restartTarget ? serviceKey(restartTarget) : '',
       }),
     enabled: !!restartTarget,
   })
@@ -435,7 +634,7 @@ export default function ServiceManagePage() {
   const monitorQuery = useQuery({
     queryKey: [
       'service-monitor',
-      monitorTarget ? serviceName(monitorTarget) : '',
+      monitorTarget ? serviceKey(monitorTarget) : '',
       monitorCustom ? `${monitorStart}~${monitorEnd}` : monitorRange,
     ],
     queryFn: () =>
@@ -444,14 +643,14 @@ export default function ServiceManagePage() {
         monitorCustom
           ? {
               namespace: monitorTarget?.service?.metadata?.namespace || 'gaop-namespace',
-              name: monitorTarget ? serviceName(monitorTarget) : '',
+              name: monitorTarget ? serviceKey(monitorTarget) : '',
               queryTimeType: false,
               start: monitorStart ? new Date(monitorStart).toISOString() : undefined,
               end: monitorEnd ? new Date(monitorEnd).toISOString() : undefined,
             }
           : {
               namespace: monitorTarget?.service?.metadata?.namespace || 'gaop-namespace',
-              name: monitorTarget ? serviceName(monitorTarget) : '',
+              name: monitorTarget ? serviceKey(monitorTarget) : '',
               queryTimeType: true,
               timeType: monitorRange,
             },
@@ -534,7 +733,7 @@ export default function ServiceManagePage() {
       if (!versionImage.trim() || !versionTag.trim()) throw new Error('请选择目标版本')
       if (versionTag === versionCurrentTag) throw new Error('目标版本不能与当前版本相同')
       return api.put('/v1/service/rollingUpdate', {
-        name: serviceName(versionTarget),
+        name: serviceKey(versionTarget),
         version: `${versionImage.trim()}:${versionTag.trim()}`,
         type: Number(versionStrategy),
       })
@@ -565,11 +764,6 @@ export default function ServiceManagePage() {
     setVersionTarget(service)
   }
 
-  const projectsQuery = useQuery({
-    queryKey: ['service-create-projects'],
-    queryFn: () => api.get<{ list: ImageProject[]; total: number }>('/v1/image/projectList', { page: 1, size: 100 }),
-    enabled: createOpen,
-  })
   const imagesQuery = useQuery({
     queryKey: ['service-create-images'],
     queryFn: () =>
@@ -585,21 +779,66 @@ export default function ServiceManagePage() {
     enabled: createOpen,
   })
   const tagsQuery = useQuery({
-    queryKey: ['service-create-tags', createForm.projectName, createForm.imageName],
+    queryKey: ['service-create-tags', createForm.imageName],
     queryFn: () =>
       api.get<{ list: Array<{ name: string }>; total: number }>('/v1/image/tagInfo', {
-        imageName: `${createForm.projectName}/${createForm.imageName}`,
+        imageName: createForm.imageName,
         page: 1,
         size: 100,
       }),
-    enabled: createOpen && !!createForm.projectName && !!createForm.imageName,
+    enabled: createOpen && !!createForm.imageName,
   })
-  const priorityQuery = useQuery({
-    queryKey: ['service-create-priority'],
+  // 厂商行为：选定镜像版本后，按镜像内的环境变量与暴露端口自动填充表单
+  const createImageName = createForm.imageName
+  const imageEnvQuery = useQuery({
+    queryKey: ['service-create-image-env', createImageName, createForm.imageTagName],
     queryFn: () =>
-      api.get<{ items?: Array<{ metadata?: { name?: string } }> }>('/k8s/apis/scheduling.k8s.io/v1/priorityclasses'),
-    enabled: createOpen,
+      api.get<Array<{ name?: string; value?: string }>>('/v1/image/image_env', {
+        tag: createForm.imageTagName,
+        name: createImageName,
+      }),
+    enabled: createOpen && !!createForm.imageName && !!createForm.imageTagName,
   })
+  const imageExposeQuery = useQuery({
+    queryKey: ['service-create-image-expose', createImageName, createForm.imageTagName],
+    queryFn: () =>
+      api.get<{ list?: Array<{ port?: number | string; protocol?: string }> }>('/v1/image/expose', {
+        tag: createForm.imageTagName,
+        name: createImageName,
+      }),
+    enabled: createOpen && !!createForm.imageName && !!createForm.imageTagName,
+  })
+  // 选完镜像自动带入第一个版本（厂商行为）
+  useEffect(() => {
+    const list = tagsQuery.data?.list
+    if (!list?.length) return
+    setCreateForm((prev) => (prev.imageTagName ? prev : { ...prev, imageTagName: list[0].name }))
+  }, [tagsQuery.data])
+  // 按镜像环境变量自动填充，PATH 除外，_SERVICE_NAME 保留在首行
+  useEffect(() => {
+    const list = imageEnvQuery.data
+    if (!Array.isArray(list)) return
+    setEnvRows((prev) => {
+      const keep = prev.length > 0 && prev[0].name === SERVICE_NAME_ENV ? prev[0] : null
+      const rows = list
+        .filter((item) => item.name && item.name !== 'PATH')
+        .map((item) => ({ name: item.name || '', type: '普通变量', value: item.value ?? '' }))
+      return keep ? [keep, ...rows] : rows
+    })
+  }, [imageEnvQuery.data])
+  // 按镜像暴露端口自动填充，无端口时保留一行空行
+  useEffect(() => {
+    const list = imageExposeQuery.data?.list
+    if (!list) return
+    setCreateForm((prev) => ({
+      ...prev,
+      ports: list.length
+        ? list.map((item) => ({ port: String(item.port ?? ''), protocol: (item.protocol || 'TCP').toUpperCase() }))
+        : prev.ports.length
+          ? prev.ports
+          : [{ port: '', protocol: 'TCP' }],
+    }))
+  }, [imageExposeQuery.data])
   const serviceKeysQuery = useQuery({
     queryKey: ['service-create-keys'],
     queryFn: () => api.get<string[]>('/v1/pub/serviceKeyList', { name: '', serviceName: '' }),
@@ -607,60 +846,129 @@ export default function ServiceManagePage() {
   })
   const configMapsQuery = useQuery({
     queryKey: ['service-create-configmaps'],
-    queryFn: () => api.get<{ items?: Array<{ metadata?: { name?: string } }> }>('/v1/config_map'),
+    queryFn: () =>
+      api.get<{ items?: Array<{ metadata?: { name?: string }; data?: Record<string, unknown> | null }> }>(
+        '/v1/config_map',
+      ),
     enabled: createOpen,
   })
 
-  const projectOptions = useMemo(() => {
-    const list = (projectsQuery.data?.list ?? []).map((item) => item.name)
-    return list.length ? list : ['gaop']
-  }, [projectsQuery.data])
-
-  const imageOptions = useMemo(() => {
-    const prefix = `${createForm.projectName}/`
-    return (imagesQuery.data?.list ?? [])
-      .map((item) => item.name)
-      .filter((name) => name.startsWith(prefix))
-      .map((name) => name.slice(prefix.length))
-  }, [imagesQuery.data, createForm.projectName])
+  const imageOptions = useMemo(() => (imagesQuery.data?.list ?? []).map((item) => item.name), [imagesQuery.data])
 
   const tagOptions = useMemo(() => (tagsQuery.data?.list ?? []).map((item) => item.name), [tagsQuery.data])
   const nodeOptions = nodesQuery.data?.nodes?.nodes ?? []
-  const priorityOptions = useMemo(() => {
-    const names = (priorityQuery.data?.items ?? [])
-      .map((item) => item.metadata?.name || '')
-      .filter(Boolean)
-    return [{ value: '', label: '无' }, ...names.map((name) => ({ value: name, label: name }))]
-  }, [priorityQuery.data])
+  // 与厂商一致：资源优先级固定为 无/低/中/高/极高
+  const priorityOptions = [
+    { value: '', label: '无' },
+    { value: 'low-priority', label: '低' },
+    { value: 'mid-priority', label: '中' },
+    { value: 'high-priority', label: '高' },
+    { value: 'top-high-priority', label: '极高' },
+  ]
   const serviceKeyOptions = useMemo(() => serviceKeysQuery.data ?? [], [serviceKeysQuery.data])
+  const configMaps = useMemo(() => configMapsQuery.data?.items ?? [], [configMapsQuery.data])
   const configMapOptions = useMemo(
     () =>
-      (configMapsQuery.data?.items ?? [])
+      configMaps
         .map((item) => item.metadata?.name || '')
         .filter(Boolean)
         .map((name) => ({ value: name, label: name })),
-    [configMapsQuery.data],
+    [configMaps],
   )
-
+  const configMapFileOptions = (name: string) => {
+    const map = configMaps.find((item) => item.metadata?.name === name)
+    return Object.keys(map?.data ?? {}).map((key) => ({ value: key, label: key }))
+  }
+  // 与厂商一致：服务标识实时校验
+  const serviceKeyError =
+    createForm.serviceKey.trim() && !/^[a-z][a-z0-9-]{1,43}[a-z0-9]$/.test(createForm.serviceKey.trim())
+      ? '服务标识只能包含小写字母、数字、中划线，且以小写字母开头，小写字母或数字结尾，字符长度在3~45之间'
+      : keyExists
+        ? '服务标识已存在'
+        : ''
+  // 与厂商一致：X86 预设与自定义资源相互独立，未切到自定义时显示厂商默认区间
+  const customPreset = createForm.preset === 'custom'
+  const activateCustom = () =>
+    setCreateForm((prev) =>
+      prev.preset === 'custom'
+        ? prev
+        : { ...prev, preset: 'custom', memoryMin: '100', memoryMax: '100', cpuMin: '0.5', cpuMax: '0.5' },
+    )
+  // 与厂商一致：服务名称实时校验
+  const serviceNameError = !createForm.serviceName.trim()
+    ? ''
+    : /^\d/.test(createForm.serviceName.trim())
+      ? '服务名称不能以数字开头'
+      : createForm.serviceName.trim().length > 100
+        ? '服务名称不能超过100字符'
+        : ''
+  // 与厂商一致：环境变量名规则（首字符、字符集、长度、重复）
+  const envNameErrorOf = (name: string) => {
+    const value = name.trim()
+    if (!value) return ''
+    if (envRows.filter((row) => row.name.trim() === value).length > 1) return '填写的值重复'
+    if (!/^[a-zA-Z_-]/.test(value)) return '变量名只能以字母、下划线、中划线作为开头'
+    if (!/^[a-zA-Z0-9-_.]+$/.test(value)) return '变量名只能由字母、数组、下划线、中划线、小数点组成'
+    if (value.length < 2 || value.length > 63) return '变量名长度在2~63个字符之间'
+    return ''
+  }
+  // 与厂商一致：端口、NodePort、挂载目录的逐行校验
+  const portErrorOf = (index: number) => {
+    const value = Number(createForm.ports[index]?.port)
+    if (!value) return ''
+    if (value > 65535) return '端口值应在1~65535之间'
+    if (createForm.ports.some((row, i) => i !== index && Number(row.port) === value)) return '已填写过该端口'
+    return ''
+  }
+  const nodePortErrorOf = (index: number) => {
+    const value = Number(createForm.nodePortList[index]?.nodePort)
+    if (!value) return ''
+    if (value < 10000 || value > 65535) return '端口值应在10000~65535之间'
+    if (createForm.nodePortList.some((item, i) => i !== index && Number(item.nodePort) === value)) {
+      return '已填写过该端口'
+    }
+    return ''
+  }
+  const mountPathErrorOf = (index: number) => {
+    const value = createForm.files[index]?.mountPath.trim() || ''
+    if (!value) return ''
+    return /^\/[0-9a-zA-Z\-_/]+$/.test(value) ? '' : '以/开头，由数字、字母、中划线、下划线组成！'
+  }
+  // 与厂商一致：服务标识唯一性查重（300ms 防抖）
   useEffect(() => {
     if (!createOpen) return
-    if (!projectOptions.includes(createForm.projectName)) {
-      setCreateForm((prev) => ({ ...prev, projectName: projectOptions[0] }))
+    const key = createForm.serviceKey.trim()
+    setKeyExists(false)
+    if (!/^[a-z][a-z0-9-]{1,43}[a-z0-9]$/.test(key)) return
+    let cancelled = false
+    const timer = window.setTimeout(async () => {
+      try {
+        const exists = await api.get<unknown>(`/cloud/services/${key}/existence`)
+        if (!cancelled && exists) setKeyExists(true)
+      } catch {
+        /* 查重失败不阻塞提交 */
+      }
+    }, 300)
+    return () => {
+      cancelled = true
+      window.clearTimeout(timer)
     }
-  }, [createOpen, projectOptions, createForm.projectName])
+  }, [createForm.serviceKey, createOpen])
 
   const filtered = useMemo(() => {
     const q = keyword.trim().toLowerCase()
-    if (!q) return services
     return services.filter((service) => {
+      if (authFilter.length > 0 && !authFilter.includes(authValueOf(service))) return false
+      if (!q) return true
       const name = serviceName(service).toLowerCase()
       return (
         name.includes(q) ||
+        serviceKey(service).toLowerCase().includes(q) ||
         imageOf(service).toLowerCase().includes(q) ||
         (service.softwareNameList ?? []).some((item) => item.toLowerCase().includes(q))
       )
     })
-  }, [services, keyword])
+  }, [services, keyword, authFilter])
 
   const actionMutation = useMutation({
     mutationFn: async ({ path, names, body }: { path: string; names: string[]; body?: unknown }) => {
@@ -687,41 +995,74 @@ export default function ServiceManagePage() {
   })
 
   const createMutation = useMutation({
-    mutationFn: () => {
+    mutationFn: async () => {
       if (!createForm.serviceName.trim()) throw new Error('服务名称不能为空')
-      if (!createForm.serviceKey.trim()) throw new Error('服务标识不能为空')
+      if (/^\d/.test(createForm.serviceName.trim())) throw new Error('服务名称不能以数字开头')
+      if (createForm.serviceName.trim().length > 100) throw new Error('服务名称不能超过100字符')
+      if (!createForm.serviceKey.trim()) throw new Error('请输入服务标识')
       if (!/^[a-z][a-z0-9-]{1,43}[a-z0-9]$/.test(createForm.serviceKey.trim())) {
-        throw new Error('服务标识只能包含小写字母、数字、中划线，且以小写字母开头、字母或数字结尾（3~45 位）')
+        throw new Error('服务标识只能包含小写字母、数字、中划线，且以小写字母开头，小写字母或数字结尾，字符长度在3~45之间')
       }
+      if (keyExists) throw new Error('服务标识已存在')
       if (!createForm.imageName || !createForm.imageTagName) throw new Error('请选择镜像与版本')
-      const args = createForm.commandMode === 'custom' && createForm.command.trim() ? [{ arg: createForm.command.trim() }] : undefined
+      if (!createForm.ports.some((row) => Number(row.port) > 0)) throw new Error('请至少填写一个容器端口')
+      const portNumbers = createForm.ports.map((row) => Number(row.port)).filter((value) => value > 0)
+      if (portNumbers.some((value) => value > 65535)) throw new Error('端口值应在1~65535之间')
+      if (new Set(portNumbers).size !== portNumbers.length) throw new Error('已填写过该端口')
+      if (createForm.nodePort === '1') {
+        const filled = createForm.nodePortList.map((item) => Number(item.nodePort)).filter((value) => value > 0)
+        if (filled.some((value) => value < 10000 || value > 65535)) throw new Error('端口值应在10000~65535之间')
+        if (new Set(filled).size !== filled.length) throw new Error('已填写过该端口')
+        // 与厂商一致：校验 NodePort 是否已被其他服务占用
+        try {
+          const used = await api.get<Array<{ port?: number | string; name?: string }> | null>('/v1/pub/nodePortUsed')
+          const list = Array.isArray(used) ? used : []
+          for (const value of filled) {
+            const hit = list.find((item) => Number(item.port) === value)
+            if (hit) throw new Error(`该端口已被${hit.name || ''}占用`)
+          }
+        } catch (error) {
+          if (error instanceof Error && error.message.startsWith('该端口已被')) throw error
+        }
+      }
+      if (createForm.entryMode === 'custom' && createForm.commands.every((item) => !item.trim())) {
+        throw new Error('至少添加一个命令')
+      }
+      if (createForm.commandMode === 'custom' && createForm.args.every((item) => !item.trim())) {
+        throw new Error('至少添加一个命令')
+      }
+      for (const row of envRows) {
+        if (!row.name.trim() && row.value.trim()) throw new Error('请填写变量名')
+        const envError = envNameErrorOf(row.name)
+        if (envError) throw new Error(envError)
+        if (row.name.trim() && !row.value.trim()) throw new Error('环境变量的值不能为空')
+      }
+      for (const row of createForm.files) {
+        if (!row.configMap || row.files.length === 0) continue
+        if (!/^\/[0-9a-zA-Z\-_/]+$/.test(row.mountPath.trim())) {
+          throw new Error('以/开头，由数字、字母、中划线、下划线组成！')
+        }
+      }
       const env = envRows
         .filter((item) => item.name.trim())
         .map((item) =>
           item.type === 'Pod类型'
             ? {
                 name: item.name.trim(),
-                value: null,
                 valueFrom: {
                   fieldRef: { apiVersion: 'v1', fieldPath: POD_ENV_PATHS[item.value] || item.value },
                 },
               }
             : { name: item.name.trim(), value: item.value },
         )
-      return api.post('/v1/pub/createService', {
-        serviceName: createForm.serviceKey.trim(),
-        serviceLabel: createForm.serviceName.trim(),
+      // 与厂商一致：POST /v1/service，body 为 Deployment + Service 的 YAML 模板
+      return api.post('/v1/service', {
+        name: createForm.serviceKey.trim(),
+        key: createForm.serviceKey.trim(),
         nameUs: createForm.nameUs.trim() || undefined,
         nameFr: createForm.nameFr.trim() || undefined,
-        serviceType: createForm.serviceType === '前台服务' ? 'business' : 'normal',
-        projectName: createForm.projectName,
-        imageName: createForm.imageName,
-        imageTagName: createForm.imageTagName,
-        memory: createForm.memoryMax || '100',
-        cpuSize: String(Math.round(Number(createForm.cpuMin || '0.5') * 1000)),
-        bindNodeName: createForm.scheduleMode === 'host' ? createForm.hostName || undefined : undefined,
-        args,
-        env: env.length ? env : undefined,
+        template: buildCreateTemplate(createForm, env),
+        service: { tpye: createForm.nodePort === '1' ? 'NodePort' : 'ClusterIP' },
       })
     },
     onSuccess: () => {
@@ -733,6 +1074,32 @@ export default function ServiceManagePage() {
     },
     onError: (error) => toast.error('创建失败', errorMessage(error)),
   })
+
+  // 服务标识变化时同步 _SERVICE_NAME 环境变量（厂商行为）
+  function applyServiceKey(value: string) {
+    setCreateForm((prev) => ({ ...prev, serviceKey: value }))
+    setEnvRows((rows) => {
+      if (rows.length > 0 && rows[0].name === SERVICE_NAME_ENV) {
+        return rows.map((row, index) => (index === 0 ? { ...row, value } : row))
+      }
+      return [{ name: SERVICE_NAME_ENV, type: '普通变量', value }, ...rows]
+    })
+  }
+
+  // 厂商行为：切换计算类型时重置自定义资源
+  function switchArch(arch: '1' | '2') {
+    setCreateForm((prev) => ({
+      ...prev,
+      arch,
+      preset: arch === '1' ? '1X' : 'custom',
+      memoryMin: '100',
+      memoryMax: arch === '1' ? '128' : '100',
+      cpuMin: arch === '1' ? '0.1' : '0.5',
+      cpuMax: '0.5',
+      gpuMin: '1',
+      gpuMax: '1',
+    }))
+  }
 
   async function importConfig(file: File) {
     setImporting(true)
@@ -767,7 +1134,7 @@ export default function ServiceManagePage() {
     {
       key: 'index',
       header: '序号',
-      width: 56,
+      width: 80,
       align: 'center',
       cell: (_row, index) => <span className="text-[14px] text-ink">{index + 1}</span>,
     },
@@ -791,7 +1158,8 @@ export default function ServiceManagePage() {
       header: '服务标识',
       width: 200,
       align: 'center',
-      cell: (row) => <span className="text-[14px] text-ink">{row.nameUs || row.nameFr || '—'}</span>,
+      tooltip: true,
+      cell: (row) => <span className="text-[14px] text-ink">{serviceKey(row) || '—'}</span>,
     },
     {
       key: 'serviceType',
@@ -810,18 +1178,13 @@ export default function ServiceManagePage() {
     {
       key: 'software',
       header: '所属应用',
-      width: 200,
+      width: 202,
       align: 'center',
+      tooltip: (row) => (row.softwareNameList ?? []).filter(Boolean).join('、') || undefined,
       cell: (row) => {
         const apps = (row.softwareNameList ?? []).filter(Boolean)
         return apps.length > 0 ? (
-          <div className="flex flex-wrap justify-center gap-1">
-            {apps.map((app) => (
-              <Badge key={app} tone="ok">
-                {app}
-              </Badge>
-            ))}
-          </div>
+          <TagList names={apps} tone="ok" />
         ) : (
           <span className="text-[14px] text-ink">—</span>
         )
@@ -864,7 +1227,7 @@ export default function ServiceManagePage() {
                   className="inline-flex flex-none cursor-pointer items-center transition-colors hover:text-signal"
                   onClick={(event) => {
                     event.stopPropagation()
-                    setEventTarget(serviceName(row))
+                    setEventTarget(serviceKey(row))
                   }}
                 >
                   <Info size={12} />
@@ -906,9 +1269,110 @@ export default function ServiceManagePage() {
       align: 'center',
       cell: (row) => (
         <span className="mx-auto block max-w-[200px] truncate text-[14px] text-ink" title={imageOf(row)}>
-          {imageOf(row)}
+          {imageOf(row).replace(/^[^/]+:\d+\//, '')}
         </span>
       ),
+    },
+    {
+      key: 'authStatus',
+      width: 120,
+      align: 'center',
+      header: (
+        <DropdownMenu.Root
+          open={authFilterOpen}
+          onOpenChange={(open) => {
+            setAuthFilterOpen(open)
+            if (open) setAuthDraft(authFilter)
+          }}
+        >
+          <DropdownMenu.Trigger asChild>
+            <button
+              type="button"
+              aria-label="筛选授权状态"
+              className="inline-flex items-center gap-1 outline-none transition-colors hover:text-white"
+            >
+              <span>授权状态</span>
+              <Filter size={10} className="text-[#269dfb]" />
+            </button>
+          </DropdownMenu.Trigger>
+          <DropdownMenu.Portal>
+            <DropdownMenu.Content
+              align="start"
+              sideOffset={8}
+              className="z-50 w-[120px] select-none rounded-[2px] bg-[#1f1f1f] shadow-[0_3px_6px_-4px_rgba(0,0,0,0.48),0_6px_16px_0_rgba(0,0,0,0.32),0_9px_28px_8px_rgba(0,0,0,0.2)]"
+            >
+              <div className="py-1">
+                {AUTH_FILTER_OPTIONS.map((option) => {
+                  const checked = authDraft.includes(option.value)
+                  return (
+                    <DropdownMenu.Item
+                      key={option.value}
+                      onSelect={(event) => {
+                        // 勾选不关闭下拉，与厂商多选筛选一致
+                        event.preventDefault()
+                        setAuthDraft((prev) =>
+                          checked ? prev.filter((item) => item !== option.value) : [...prev, option.value],
+                        )
+                      }}
+                      className="flex h-8 cursor-pointer items-center gap-2 px-3 text-[14px] text-white/85 outline-none data-[highlighted]:bg-white/10"
+                    >
+                      <span
+                        className={cn(
+                          'flex h-4 w-4 flex-none items-center justify-center rounded-[2px] border',
+                          checked && 'bg-[#1f95ff]',
+                        )}
+                        style={{ borderColor: '#1f95ff' }}
+                      >
+                        {checked ? <Check size={12} strokeWidth={3} className="text-white" /> : null}
+                      </span>
+                      <span>{option.label}</span>
+                    </DropdownMenu.Item>
+                  )
+                })}
+              </div>
+              <div
+                className="flex items-center justify-between border-t px-2 py-[7px]"
+                style={{ borderTopColor: '#303030' }}
+              >
+                <button
+                  type="button"
+                  disabled={authDraft.length === 0}
+                  onClick={() => setAuthDraft([])}
+                  className={cn(
+                    'text-[12px] transition-colors',
+                    authDraft.length > 0 ? 'text-[#4aa3f0] hover:text-[#7cc4ff]' : 'cursor-not-allowed text-white/30',
+                  )}
+                >
+                  重置
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAuthFilter(authDraft)
+                    setAuthFilterOpen(false)
+                  }}
+                  className="h-6 rounded-[2px] bg-[#177ddc] px-2 text-[12px] text-white transition-colors hover:bg-[#1f95ff]"
+                >
+                  确定
+                </button>
+              </div>
+            </DropdownMenu.Content>
+          </DropdownMenu.Portal>
+        </DropdownMenu.Root>
+      ),
+      cell: (row) => {
+        const info = row.serviceAuth as { auth?: number } | null | undefined
+        const auth = info?.auth
+        const label =
+          auth === 1 ? '已授权' : auth === 2 ? '已过期' : auth === 3 ? '授权中' : auth === 4 ? '授权失败' : '未授权'
+        const color =
+          auth === 1 ? '#31c48d' : auth === 2 ? '#e6a23c' : auth === 3 ? '#52a8ff' : auth === 4 ? '#ff7b7b' : undefined
+        return (
+          <span className="text-[14px]" style={{ color }}>
+            {label}
+          </span>
+        )
+      },
     },
     {
       key: 'updatedAt',
@@ -927,6 +1391,7 @@ export default function ServiceManagePage() {
       header: '创建时间',
       width: 180,
       align: 'center',
+      tooltip: true,
       sortValue: (row) => row.service?.metadata?.creationTimestamp || '',
       cell: (row) => (
         <span className="whitespace-nowrap text-[14px] text-ink">
@@ -959,7 +1424,7 @@ export default function ServiceManagePage() {
               onClick={() =>
                 actionMutation.mutate({
                   path: running ? '/v1/service/stop' : '/v1/service/start',
-                  names: [serviceName(row)],
+                  names: [serviceKey(row)],
                 })
               }
             >
@@ -967,7 +1432,7 @@ export default function ServiceManagePage() {
             </button>
             <button
               className="text-[#ff7b7b] transition-colors hover:text-[#ff9a9a]"
-              onClick={() => batch('/v1/service', [serviceName(row)], '删除', true)}
+              onClick={() => batch('/v1/service', [serviceKey(row)], '删除', true)}
             >
               删除
             </button>
@@ -977,15 +1442,15 @@ export default function ServiceManagePage() {
                 { label: '版本切换', onSelect: () => openVersion(row) },
                 {
                   label: '历史日志',
-                  onSelect: () => setConsoleState({ service: serviceName(row), mode: 'history' }),
+                  onSelect: () => setHistoryTarget(serviceKey(row)),
                 },
-                { label: '实时日志', onSelect: () => setConsoleState({ service: serviceName(row), mode: 'logs' }) },
-                { label: '终端登录', onSelect: () => setConsoleState({ service: serviceName(row), mode: 'terminal' }) },
+                { label: '实时日志', onSelect: () => setConsoleState({ service: serviceKey(row), mode: 'logs' }) },
+                { label: '终端登录', onSelect: () => setConsoleState({ service: serviceKey(row), mode: 'terminal' }) },
                 { label: '监控', onSelect: () => setMonitorTarget(row) },
                 {
                   label: '重启',
                   danger: true,
-                  onSelect: () => actionMutation.mutate({ path: '/v1/service/reStart', names: [serviceName(row)] }),
+                  onSelect: () => actionMutation.mutate({ path: '/v1/service/reStart', names: [serviceKey(row)] }),
                 },
               ]}
             />
@@ -1002,11 +1467,20 @@ export default function ServiceManagePage() {
           value: keyword,
           onChange: setKeyword,
           placeholder: '请输入服务名/服务标识搜索',
-          width: 240,
+          width: 200,
           onSubmit: () => query.refetch(),
         }}
       >
-        <Button size="sm" variant="signal" onClick={() => setCreateOpen(true)}>
+        <Button
+          size="sm"
+          variant="signal"
+          onClick={() => {
+            // 与厂商一致：每次打开都从空表单开始
+            setCreateForm({ ...emptyCreateForm })
+            setEnvRows([])
+            setCreateOpen(true)
+          }}
+        >
           <Plus size={11} /> 创建服务
         </Button>
         <input
@@ -1020,45 +1494,62 @@ export default function ServiceManagePage() {
             event.target.value = ''
           }}
         />
-        <Button size="sm" loading={importing} onClick={() => importRef.current?.click()}>
+        <Button size="sm" variant="signal" loading={importing} onClick={() => importRef.current?.click()}>
           <Upload size={11} /> 配置导入
         </Button>
-        <Button
-          size="sm"
-          disabled={selected.length === 0}
-          onClick={() => batch('/v1/service', selected, '删除服务', true)}
-        >
-          <Trash2 size={11} /> 删除服务
-        </Button>
-        <div className="flex h-[30px] items-center border border-line-strong">
-          <ActionMenu
-            items={[
-              {
-                label: '批量启动',
-                disabled: selected.length === 0,
-                onSelect: () => batch('/v1/service/start', selected, '批量启动'),
-              },
-              {
-                label: '批量停止',
-                disabled: selected.length === 0,
-                onSelect: () => batch('/v1/service/stop', selected, '批量停止'),
-              },
-              {
-                label: '批量重启',
-                disabled: selected.length === 0,
-                onSelect: () => batch('/v1/service/reStart', selected, '批量重启'),
-              },
-            ]}
-          />
-        </div>
+        <span className="inline-flex items-center">
+          <Button
+            size="sm"
+            className="rounded-r-none"
+            disabled={selected.length === 0}
+            onClick={() => batch('/v1/service', selected, '删除服务', true)}
+          >
+            <Trash2 size={11} /> 删除服务
+          </Button>
+          {/* 与节点重启一致：未勾选时只渲染禁用按钮，避免下拉仍可打开 */}
+          {selected.length > 0 ? (
+            <ActionMenu
+              label="批量操作"
+              trigger={
+                <button
+                  type="button"
+                  aria-label="批量操作"
+                  className="btn -ml-px h-8 w-8 rounded-l-none"
+                  style={{ padding: 0 }}
+                >
+                  <MoreHorizontal size={15} />
+                </button>
+              }
+              items={[
+                { label: '批量启动', onSelect: () => batch('/v1/service/start', selected, '批量启动') },
+                { label: '批量停止', onSelect: () => batch('/v1/service/stop', selected, '批量停止') },
+                { label: '批量重启', onSelect: () => batch('/v1/service/reStart', selected, '批量重启') },
+              ]}
+            />
+          ) : (
+            <button
+              type="button"
+              aria-label="批量操作"
+              disabled
+              className="btn -ml-px h-8 w-8 rounded-l-none"
+              style={{ padding: 0 }}
+            >
+              <MoreHorizontal size={15} />
+            </button>
+          )}
+        </span>
       </PageToolbar>
 
       <Panel bodyClassName="p-0">
         <DataTable
           columns={columns}
           rows={filtered}
-          rowKey={(row) => serviceName(row)}
+          rowKey={(row) => serviceKey(row)}
           loading={query.isLoading}
+          tableWidth={1861}
+          scrollBodyHeight="auto"
+          trailingSpacerWidth={7}
+          selectionWidth={32}
           selectable
           selectedKeys={selected}
           onSelectionChange={setSelected}
@@ -1088,7 +1579,7 @@ export default function ServiceManagePage() {
                 <Button
                   size="sm"
                   onClick={() => {
-                    setConsoleState({ service: serviceName(detail), mode: 'logs' })
+                    setConsoleState({ service: serviceKey(detail), mode: 'logs' })
                     setDetail(null)
                   }}
                 >
@@ -1097,7 +1588,7 @@ export default function ServiceManagePage() {
                 <Button
                   size="sm"
                   onClick={() => {
-                    setConsoleState({ service: serviceName(detail), mode: 'terminal' })
+                    setConsoleState({ service: serviceKey(detail), mode: 'terminal' })
                     setDetail(null)
                   }}
                 >
@@ -1105,7 +1596,7 @@ export default function ServiceManagePage() {
                 </Button>
                 <Button
                   size="sm"
-                  onClick={() => actionMutation.mutate({ path: '/v1/service/reStart', names: [serviceName(detail)] })}
+                  onClick={() => actionMutation.mutate({ path: '/v1/service/reStart', names: [serviceKey(detail)] })}
                 >
                   <RefreshCw size={11} /> 重启服务
                 </Button>
@@ -1212,7 +1703,7 @@ export default function ServiceManagePage() {
               variant="signal"
               loading={scaleMutation.isPending}
               onClick={() => {
-                if (scaleTarget) scaleMutation.mutate({ name: serviceName(scaleTarget), scale: scaleValue })
+                if (scaleTarget) scaleMutation.mutate({ name: serviceKey(scaleTarget), scale: scaleValue })
               }}
             >
               应用变更
@@ -1256,14 +1747,16 @@ export default function ServiceManagePage() {
         width={1000}
         titleAlign="center"
         headerClassName="h-[30px] border-b-0 bg-[#28538f] px-2.5 py-0"
-        bodyClassName="space-y-[10px] px-5 py-5"
+        bodyClassName="create-service space-y-[10px] overflow-y-auto"
+        bodyStyle={{ padding: 20, maxHeight: 'min(650px, calc(100vh - 170px))' }}
       >
         <CreateField label="服务名称" required>
           <input
-            className={CREATE_INPUT}
+            className={cn(CREATE_INPUT, serviceNameError && '!border-[#ff4d4f]')}
             value={createForm.serviceName}
             onChange={(event) => setCreateForm({ ...createForm, serviceName: event.target.value })}
           />
+          {serviceNameError && <div className="mt-1 text-[14px] leading-5 text-[#ff4d4f]">{serviceNameError}</div>}
         </CreateField>
         <CreateField label="英文名称">
           <input
@@ -1281,14 +1774,16 @@ export default function ServiceManagePage() {
         </CreateField>
         <CreateField label="服务标识" required>
           <input
-            className={cn(CREATE_INPUT, 'font-mono')}
+            className={cn(CREATE_INPUT, 'font-mono', serviceKeyError && '!border-[#ff4d4f]')}
             value={createForm.serviceKey}
-            onChange={(event) => setCreateForm({ ...createForm, serviceKey: event.target.value })}
-            placeholder="小写字母、数字、中划线，字母开头"
+            onChange={(event) => applyServiceKey(event.target.value)}
           />
+          {serviceKeyError && (
+            <div className="mt-1 text-[14px] leading-5 text-[#ff4d4f]">{serviceKeyError}</div>
+          )}
         </CreateField>
         <CreateField label="服务类型">
-          <div className="flex h-[32px] items-center gap-5">
+          <div className="flex h-8 items-center gap-2">
             <RadioDot
               checked={createForm.serviceType === '后台服务'}
               onChange={() => setCreateForm({ ...createForm, serviceType: '后台服务' })}
@@ -1314,14 +1809,16 @@ export default function ServiceManagePage() {
           <div className="flex items-center gap-2">
             <Select
               className={cn(CREATE_SELECT, 'min-w-0 flex-1 font-mono')}
-              placeholder={imagesQuery.isLoading ? '读取中…' : '请选择包'}
+              placeholder=""
               value={createForm.imageName}
               options={imageOptions.map((image) => ({ value: image, label: image }))}
               onChange={(value) => setCreateForm({ ...createForm, imageName: value, imageTagName: '' })}
             />
             <Select
               className={cn(CREATE_SELECT, 'w-[160px] flex-none font-mono')}
-              placeholder={tagsQuery.isLoading ? '读取中…' : '请选择镜像版本'}
+              placeholder=""
+              searchable={false}
+              disabled={!createForm.imageName}
               value={createForm.imageTagName}
               options={tagOptions.map((tag) => ({ value: tag, label: tag }))}
               onChange={(value) => setCreateForm({ ...createForm, imageTagName: value })}
@@ -1331,6 +1828,7 @@ export default function ServiceManagePage() {
         <CreateField label="资源优先级">
           <Select
             className={CREATE_SELECT}
+            searchable={false}
             value={createForm.priority}
             options={priorityOptions}
             onChange={(value) => setCreateForm({ ...createForm, priority: value })}
@@ -1338,345 +1836,480 @@ export default function ServiceManagePage() {
         </CreateField>
 
         <CreateField label="环境变量">
-          <div className="flex h-8 items-center px-2 text-[14px] text-[#c6dbef]">
-            <span className="w-[25%]">变量名</span>
-            <span className="w-[25%]">类型</span>
-            <span className="flex-1">变量值</span>
-            <span className="w-[48px]">操作</span>
+          <div className={cn(CREATE_TABLE_ROW, 'h-8 text-[14px] text-[#c6dbef]')}>
+            <span className={cn(CREATE_CELL, 'w-1/4')}>变量名</span>
+            <span className={cn(CREATE_CELL, 'w-1/4')}>类型</span>
+            <span className={cn(CREATE_CELL, 'w-[33.33%]')}>变量值</span>
+            <span className={cn(CREATE_CELL, 'w-[16.67%]')}>操作</span>
           </div>
-          {envRows.map((row, index) => (
-            <div key={index} className="mb-1 flex items-center gap-1.5">
-              <input
-                className={cn(CREATE_INPUT, 'h-[30px] w-[25%] flex-none')}
-                placeholder="变量名"
-                value={row.name}
-                onChange={(event) =>
-                  setEnvRows((rows) => rows.map((item, i) => (i === index ? { ...item, name: event.target.value } : item)))
-                }
-              />
-              <Select
-                className={cn(CREATE_SELECT, 'h-[30px] w-[25%] flex-none')}
-                value={row.type}
-                options={[
-                  { value: '普通变量', label: '普通变量' },
-                  { value: 'Pod类型', label: 'Pod类型' },
-                ]}
-                onChange={(value) =>
-                  setEnvRows((rows) =>
-                    rows.map((item, i) => (i === index ? { ...item, type: value, value: '' } : item)),
-                  )
-                }
-              />
-              {row.type === 'Pod类型' ? (
-                <Select
-                  className={cn(CREATE_SELECT, 'h-[30px] min-w-0 flex-1 text-[14px]')}
-                  placeholder="请选择"
-                  value={row.value}
-                  options={POD_ENV_OPTIONS}
-                  onChange={(value) =>
-                    setEnvRows((rows) => rows.map((item, i) => (i === index ? { ...item, value } : item)))
-                  }
-                />
-              ) : (
-                <input
-                  className={cn(CREATE_INPUT, 'h-[30px] min-w-0 flex-1')}
-                  placeholder="变量值"
-                  value={row.value}
-                  onChange={(event) =>
-                    setEnvRows((rows) =>
-                      rows.map((item, i) => (i === index ? { ...item, value: event.target.value } : item)),
-                    )
-                  }
-                />
-              )}
-              <button
-                type="button"
-                title="删除"
-                onClick={() => setEnvRows((rows) => rows.filter((_, i) => i !== index))}
-                className="flex h-[30px] w-[48px] flex-none items-center justify-center text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
-              >
-                <Trash2 size={12} />
-              </button>
-            </div>
-          ))}
+          {envRows.map((row, index) => {
+            const nameError = envNameErrorOf(row.name) || (row.value.trim() && !row.name.trim() ? '请填写变量名' : '')
+            const valueError = row.name.trim() && !row.value.trim() ? '环境变量的值不能为空' : ''
+            return (
+              <div key={index} className="-mx-3 flex items-start">
+                <div className={cn(CREATE_CELL, 'w-1/4')}>
+                  <input
+                    className={cn(CREATE_INPUT, 'h-8', nameError && '!border-[#ff4d4f]')}
+                    placeholder="变量名"
+                    value={row.name}
+                    onChange={(event) =>
+                      setEnvRows((rows) =>
+                        rows.map((item, i) => (i === index ? { ...item, name: event.target.value } : item)),
+                      )
+                    }
+                  />
+                  {nameError && <div className="mt-1 text-[12px] leading-4 text-[#ff4d4f]">{nameError}</div>}
+                </div>
+                <div className={cn(CREATE_CELL, 'w-1/4')}>
+                  <Select
+                    className={cn(CREATE_SELECT, 'h-8')}
+                    searchable={false}
+                    value={row.type}
+                    options={[
+                      { value: '普通变量', label: '普通变量' },
+                      { value: 'Pod类型', label: 'Pod类型' },
+                    ]}
+                    onChange={(value) =>
+                      setEnvRows((rows) =>
+                        rows.map((item, i) => (i === index ? { ...item, type: value, value: '' } : item)),
+                      )
+                    }
+                  />
+                </div>
+                <div className={cn(CREATE_CELL, 'w-[33.33%]')}>
+                  {row.type === 'Pod类型' ? (
+                    <Select
+                      className={cn(CREATE_SELECT, 'h-8 text-[14px]', valueError && '!border-[#ff4d4f]')}
+                      searchable={false}
+                      placeholder="请选择"
+                      value={row.value}
+                      options={POD_ENV_OPTIONS}
+                      onChange={(value) =>
+                        setEnvRows((rows) => rows.map((item, i) => (i === index ? { ...item, value } : item)))
+                      }
+                    />
+                  ) : (
+                    <input
+                      className={cn(CREATE_INPUT, 'h-8', valueError && '!border-[#ff4d4f]')}
+                      placeholder="变量值"
+                      value={row.value}
+                      onChange={(event) =>
+                        setEnvRows((rows) =>
+                          rows.map((item, i) => (i === index ? { ...item, value: event.target.value } : item)),
+                        )
+                      }
+                    />
+                  )}
+                  {valueError && <div className="mt-1 text-[12px] leading-4 text-[#ff4d4f]">{valueError}</div>}
+                </div>
+                <div className={cn(CREATE_CELL, 'w-[16.67%] pt-2')}>
+                  <button
+                    type="button"
+                    onClick={() => setEnvRows((rows) => rows.filter((_, i) => i !== index))}
+                    className="text-[14px] leading-4 text-[#ff0000] transition-colors hover:text-[#ff6b6b]"
+                  >
+                    删除
+                  </button>
+                </div>
+              </div>
+            )
+          })}
           <button
             type="button"
             onClick={() => setEnvRows((rows) => [...rows, { name: '', type: '普通变量', value: '' }])}
-            className="mt-0.5 text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+            className="mb-3 mt-2 block text-[14px] leading-[22px] text-[#177ddc] transition-colors hover:text-[#3c9ae8]"
           >
             添加环境变量
           </button>
         </CreateField>
 
         <CreateField label="资源分配">
-          <div className="flex h-[30px] items-center gap-5">
-            <RadioDot checked={createForm.arch === '1'} onChange={() => setCreateForm({ ...createForm, arch: '1' })}>
+          <div className="flex h-8 items-center gap-2">
+            <RadioDot checked={createForm.arch === '1'} onChange={() => switchArch('1')}>
               X86计算
             </RadioDot>
-            <RadioDot checked={createForm.arch === '2'} onChange={() => setCreateForm({ ...createForm, arch: '2' })}>
+            <RadioDot checked={createForm.arch === '2'} onChange={() => switchArch('2')}>
               高性能计算GPU
             </RadioDot>
           </div>
-          {createForm.arch === '2' && (
-            <div className="mb-2 flex items-center gap-2 text-[14px] text-[#c6dbef]">
-              <span>GPU数量</span>
-              <input
-                className={cn(CREATE_INPUT, 'h-[26px] w-[70px] px-1 text-center')}
-                value={createForm.gpuCount}
-                onChange={(event) => setCreateForm({ ...createForm, gpuCount: event.target.value })}
-              />
-              <span>颗GPU</span>
-            </div>
-          )}
-          <div className="flex flex-wrap items-stretch gap-2 py-1">
-            {RESOURCE_PRESETS.map((preset) => (
-              <button
-                key={preset.key}
-                type="button"
-                onClick={() =>
-                  setCreateForm({
-                    ...createForm,
-                    preset: preset.key,
-                    memoryMin: preset.memoryMin,
-                    memoryMax: preset.memoryMax,
-                    cpuMin: preset.cpuMin,
-                    cpuMax: preset.cpuMax,
-                  })
-                }
+          <div className="mt-3 flex flex-wrap items-start">
+            {createForm.arch === '1' &&
+              RESOURCE_PRESETS.map((preset) => {
+                const selected = createForm.preset === preset.key
+                return (
+                  <button
+                    key={preset.key}
+                    type="button"
+                    data-selected={selected}
+                    onClick={() =>
+                      setCreateForm({
+                        ...createForm,
+                        preset: preset.key,
+                        memoryMin: preset.memoryMin,
+                        memoryMax: preset.memoryMax,
+                        cpuMin: preset.cpuMin,
+                        cpuMax: preset.cpuMax,
+                      })
+                    }
+                    className={cn(
+                      'preset-card mr-2.5 flex h-[120px] flex-col justify-center rounded-[2px] border px-[7px] text-left transition-colors',
+                      selected ? 'border-[#177ddc]' : 'border-[#434343] hover:border-[#5b8ab8]',
+                    )}
+                  >
+                    {[preset.key, preset.memory, preset.cpu].map((text) => (
+                      <span
+                        key={text}
+                        className={cn(
+                          'h-[30px] whitespace-nowrap text-[14px] leading-[30px]',
+                          selected ? 'text-[#177ddc]' : 'text-white/85',
+                        )}
+                      >
+                        {text}
+                      </span>
+                    ))}
+                  </button>
+                )
+              })}
+            {createForm.arch === '1' ? (
+              <div
+                data-selected={createForm.preset === 'custom'}
                 className={cn(
-                  'flex w-[70px] flex-col items-start gap-0.5 border px-1 py-1 text-left transition-colors',
-                  createForm.preset === preset.key ? 'border-signal' : 'border-[#3a6288] hover:border-[#5b8ab8]',
+                  'preset-card flex h-[120px] w-[300px] flex-col justify-center rounded-[2px] border px-[7px]',
+                  createForm.preset === 'custom' ? 'border-[#177ddc]' : 'border-[#434343]',
                 )}
               >
-                <span className="text-[14px] font-semibold leading-4 text-white">{preset.key}</span>
-                <span className="whitespace-nowrap text-[12px] leading-4 text-[#4aa3f0]">{preset.memory}</span>
-                <span className="whitespace-nowrap text-[12px] leading-4 text-[#9fb8ce]">{preset.cpu}</span>
-              </button>
-            ))}
-            <div
-              className={cn(
-                'flex w-[156px] flex-col gap-1 border px-2 py-1.5',
-                createForm.preset === 'custom' ? 'border-signal' : 'border-[#3a6288]',
-              )}
-            >
-              <span className="text-[14px] leading-4 text-white">自定义</span>
-              <div className="flex items-center gap-1">
-                <input
-                  className={cn(CREATE_INPUT, 'h-[22px] w-[38px] px-1 text-center text-[12px]')}
-                  value={createForm.memoryMin}
-                  onFocus={() => setCreateForm({ ...createForm, preset: 'custom' })}
-                  onChange={(event) => setCreateForm({ ...createForm, preset: 'custom', memoryMin: event.target.value })}
-                />
-                <span className="text-[12px] text-[#9fb8ce]">~</span>
-                <input
-                  className={cn(CREATE_INPUT, 'h-[22px] w-[38px] px-1 text-center text-[12px]')}
-                  value={createForm.memoryMax}
-                  onFocus={() => setCreateForm({ ...createForm, preset: 'custom' })}
-                  onChange={(event) => setCreateForm({ ...createForm, preset: 'custom', memoryMax: event.target.value })}
-                />
-                <span className="text-[12px] text-[#c6dbef]">MB内存</span>
+                <span
+                  className={cn(
+                    'h-[30px] text-[14px] leading-[30px]',
+                    createForm.preset === 'custom' ? 'text-[#177ddc]' : 'text-white/85',
+                  )}
+                >
+                  自定义
+                </span>
+                <div className="flex items-center">
+                  <input
+                    className={cn(CREATE_INPUT, 'h-[30px] w-[78px] px-2 text-center text-white')}
+                    value={customPreset ? createForm.memoryMin : '100'}
+                    onFocus={activateCustom}
+                    onChange={(event) =>
+                      setCreateForm((prev) => ({ ...prev, preset: 'custom', memoryMin: event.target.value }))
+                    }
+                  />
+                  <span className="px-1 text-[14px] leading-[30px] text-white/85">~</span>
+                  <input
+                    className={cn(CREATE_INPUT, 'h-[30px] w-[78px] px-2 text-center text-white')}
+                    value={customPreset ? createForm.memoryMax : '100'}
+                    onFocus={activateCustom}
+                    onChange={(event) =>
+                      setCreateForm((prev) => ({ ...prev, preset: 'custom', memoryMax: event.target.value }))
+                    }
+                  />
+                  <span className="ml-1 text-[14px] leading-[30px] text-white/85">MB内存</span>
+                </div>
+                <div className="mt-[5px] flex items-center">
+                  <input
+                    className={cn(CREATE_INPUT, 'h-[30px] w-[78px] px-2 text-center text-white')}
+                    value={customPreset ? createForm.cpuMin : '0.5'}
+                    onFocus={activateCustom}
+                    onChange={(event) => setCreateForm((prev) => ({ ...prev, preset: 'custom', cpuMin: event.target.value }))}
+                  />
+                  <span className="px-1 text-[14px] leading-[30px] text-white/85">~</span>
+                  <input
+                    className={cn(CREATE_INPUT, 'h-[30px] w-[78px] px-2 text-center text-white')}
+                    value={customPreset ? createForm.cpuMax : '0.5'}
+                    onFocus={activateCustom}
+                    onChange={(event) => setCreateForm((prev) => ({ ...prev, preset: 'custom', cpuMax: event.target.value }))}
+                  />
+                  <span className="ml-1 text-[14px] leading-[30px] text-white/85">核CPU</span>
+                </div>
               </div>
-              <div className="flex items-center gap-1">
-                <input
-                  className={cn(CREATE_INPUT, 'h-[22px] w-[38px] px-1 text-center text-[12px]')}
-                  value={createForm.cpuMin}
-                  onFocus={() => setCreateForm({ ...createForm, preset: 'custom' })}
-                  onChange={(event) => setCreateForm({ ...createForm, preset: 'custom', cpuMin: event.target.value })}
-                />
-                <span className="text-[12px] text-[#9fb8ce]">~</span>
-                <input
-                  className={cn(CREATE_INPUT, 'h-[22px] w-[38px] px-1 text-center text-[12px]')}
-                  value={createForm.cpuMax}
-                  onFocus={() => setCreateForm({ ...createForm, preset: 'custom' })}
-                  onChange={(event) => setCreateForm({ ...createForm, preset: 'custom', cpuMax: event.target.value })}
-                />
-                <span className="text-[12px] text-[#c6dbef]">核CPU</span>
+            ) : (
+              <div className="preset-card flex h-[170px] w-[300px] flex-col justify-center rounded-[2px] border border-[#434343] px-[7px]">
+                <span className="h-[30px] text-[14px] leading-[30px] text-white/85">自定义</span>
+                <div className="flex items-center">
+                  <input
+                    className={cn(CREATE_INPUT, 'h-[30px] w-[78px] px-2 text-center text-white')}
+                    value={createForm.memoryMin}
+                    onChange={(event) => setCreateForm({ ...createForm, memoryMin: event.target.value })}
+                  />
+                  <span className="px-1 text-[14px] leading-[30px] text-white/85">~</span>
+                  <input
+                    className={cn(CREATE_INPUT, 'h-[30px] w-[78px] px-2 text-center text-white')}
+                    value={createForm.memoryMax}
+                    onChange={(event) => setCreateForm({ ...createForm, memoryMax: event.target.value })}
+                  />
+                  <span className="ml-1 text-[14px] leading-[30px] text-white/85">MB内存</span>
+                </div>
+                <div className="mt-[5px] flex items-center">
+                  <input
+                    className={cn(CREATE_INPUT, 'h-[30px] w-[78px] px-2 text-center text-white')}
+                    value={createForm.cpuMin}
+                    onChange={(event) => setCreateForm({ ...createForm, cpuMin: event.target.value })}
+                  />
+                  <span className="px-1 text-[14px] leading-[30px] text-white/85">~</span>
+                  <input
+                    className={cn(CREATE_INPUT, 'h-[30px] w-[78px] px-2 text-center text-white')}
+                    value={createForm.cpuMax}
+                    onChange={(event) => setCreateForm({ ...createForm, cpuMax: event.target.value })}
+                  />
+                  <span className="ml-1 text-[14px] leading-[30px] text-white/85">核CPU</span>
+                </div>
+                <div className="mt-[5px] flex items-center">
+                  <input
+                    className={cn(CREATE_INPUT, 'h-[30px] w-[78px] px-2 text-center text-white')}
+                    value={createForm.gpuMin}
+                    onChange={(event) => setCreateForm({ ...createForm, gpuMin: event.target.value })}
+                  />
+                  <input
+                    className={cn(CREATE_INPUT, 'ml-[14px] h-[30px] w-[78px] px-2 text-center text-white')}
+                    value={createForm.gpuMax}
+                    onChange={(event) => setCreateForm({ ...createForm, gpuMax: event.target.value })}
+                  />
+                  <span className="text-[14px] leading-[30px] text-white/85">颗GPU</span>
+                </div>
               </div>
-            </div>
+            )}
           </div>
         </CreateField>
 
         <CreateField label="访问方式">
-          <div className="flex h-8 items-center px-2 text-[14px] text-[#c6dbef]">
-            <span className="flex-1">容器端口</span>
-            <span className="flex-1">协议</span>
-            <span className="w-[48px]">操作</span>
+          <div className={cn(CREATE_TABLE_ROW, 'h-8 text-[14px] text-[#c6dbef]')}>
+            <span className={cn(CREATE_CELL, 'w-1/3')}>容器端口</span>
+            <span className={cn(CREATE_CELL, 'w-1/3')}>协议</span>
+            <span className={cn(CREATE_CELL, 'w-1/3')}>操作</span>
           </div>
-          {createForm.ports.map((row, index) => (
-            <div key={index} className="mb-1 flex items-center gap-1.5">
-              <input
-                className={cn(CREATE_INPUT, 'h-[30px] min-w-0 flex-1')}
-                placeholder="请输入端口号"
-                value={row.port}
-                onChange={(event) =>
-                  setCreateForm((prev) => ({
-                    ...prev,
-                    ports: prev.ports.map((item, i) => (i === index ? { ...item, port: event.target.value } : item)),
-                  }))
-                }
-              />
-              <Select
-                className={cn(CREATE_SELECT, 'h-[30px] min-w-0 flex-1')}
-                value={row.protocol}
-                options={[
-                  { value: 'TCP', label: 'TCP' },
-                  { value: 'UDP', label: 'UDP' },
-                ]}
-                onChange={(value) =>
-                  setCreateForm((prev) => ({
-                    ...prev,
-                    ports: prev.ports.map((item, i) => (i === index ? { ...item, protocol: value } : item)),
-                  }))
-                }
-              />
-              <button
-                type="button"
-                title="删除"
-                onClick={() => setCreateForm((prev) => ({ ...prev, ports: prev.ports.filter((_, i) => i !== index) }))}
-                className="flex h-[30px] w-[48px] flex-none items-center justify-center text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
-              >
-                <Trash2 size={12} />
-              </button>
-            </div>
-          ))}
+          {createForm.ports.map((row, index) => {
+            const portError = portErrorOf(index)
+            return (
+              <div key={index} className="-mx-3 flex items-start">
+                <div className={cn(CREATE_CELL, 'w-1/3')}>
+                  <input
+                    className={cn(CREATE_INPUT, 'h-8', portError && '!border-[#ff4d4f]')}
+                    placeholder="请输入端口号"
+                    value={row.port}
+                    onChange={(event) =>
+                      setCreateForm((prev) => ({
+                        ...prev,
+                        ports: prev.ports.map((item, i) =>
+                          i === index ? { ...item, port: event.target.value.replace(/\D/g, '') } : item,
+                        ),
+                      }))
+                    }
+                  />
+                  {portError && <div className="mt-1 text-[12px] leading-4 text-[#ff4d4f]">{portError}</div>}
+                </div>
+                <div className={cn(CREATE_CELL, 'w-1/3')}>
+                  <Select
+                    className={cn(CREATE_SELECT, 'h-8')}
+                    searchable={false}
+                    value={row.protocol}
+                    options={[
+                      { value: 'TCP', label: 'TCP' },
+                      { value: 'UDP', label: 'UDP' },
+                    ]}
+                    onChange={(value) =>
+                      setCreateForm((prev) => ({
+                        ...prev,
+                        ports: prev.ports.map((item, i) => (i === index ? { ...item, protocol: value } : item)),
+                      }))
+                    }
+                  />
+                </div>
+                <div className={cn(CREATE_CELL, 'w-1/3 pt-2')}>
+                  <button
+                    type="button"
+                    onClick={() => setCreateForm((prev) => ({ ...prev, ports: prev.ports.filter((_, i) => i !== index) }))}
+                    className="text-[14px] leading-4 text-[#ff0000] transition-colors hover:text-[#ff6b6b]"
+                  >
+                    删除
+                  </button>
+                </div>
+              </div>
+            )
+          })}
           <button
             type="button"
             onClick={() =>
               setCreateForm((prev) => ({ ...prev, ports: [...prev.ports, { port: '', protocol: 'TCP' }] }))
             }
-            className="mt-0.5 text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+            className="mb-3 mt-2 block text-[14px] leading-[22px] text-[#177ddc] transition-colors hover:text-[#3c9ae8]"
           >
             添加映射端口
           </button>
         </CreateField>
 
         <CreateField label="进入点">
-          <div className="flex h-[32px] items-center gap-5">
+          <div className="flex h-8 items-center gap-2">
             <RadioDot
               checked={createForm.entryMode === 'default'}
-              onChange={() => setCreateForm({ ...createForm, entryMode: 'default' })}
+              onChange={() => setCreateForm({ ...createForm, entryMode: 'default', commands: [] })}
             >
               镜像默认
             </RadioDot>
             <RadioDot
               checked={createForm.entryMode === 'custom'}
-              onChange={() => setCreateForm({ ...createForm, entryMode: 'custom' })}
+              onChange={() => setCreateForm({ ...createForm, entryMode: 'custom', commands: [] })}
             >
               自定义
             </RadioDot>
           </div>
-          <Select
-            className={cn(CREATE_SELECT, 'mt-2 w-[260px]')}
-            value="镜像默认"
-            options={[{ value: '镜像默认', label: '镜像默认' }]}
-            onChange={() => undefined}
-          />
+          {createForm.entryMode === 'default' ? (
+            <input className={cn(CREATE_INPUT, 'mt-1.5 w-[317px] disabled:text-[#7f8ea3]')} disabled value="镜像默认" />
+          ) : (
+            <div className="pt-3">
+              {createForm.commands.map((value, index) => (
+                <input
+                  key={index}
+                  className={cn(CREATE_INPUT, 'mb-1.5 block h-8 w-[70%] font-mono')}
+                  value={value}
+                  onChange={(event) =>
+                    setCreateForm((prev) => ({
+                      ...prev,
+                      commands: prev.commands.map((item, i) => (i === index ? event.target.value : item)),
+                    }))
+                  }
+                />
+              ))}
+              <button
+                type="button"
+                onClick={() => setCreateForm((prev) => ({ ...prev, commands: [...prev.commands, ''] }))}
+                className="mb-[18px] mt-1 inline-flex items-center gap-1 text-[14px] leading-[22px] text-[#177ddc] transition-colors hover:text-[#3c9ae8]"
+              >
+                <CirclePlus size={14} /> 添加一个命令
+              </button>
+            </div>
+          )}
         </CreateField>
 
         <CreateField label="启动命令">
-          <div className="flex h-[32px] items-center gap-5">
+          <div className="flex h-8 items-center gap-2">
             <RadioDot
               checked={createForm.commandMode === 'default'}
-              onChange={() => setCreateForm({ ...createForm, commandMode: 'default' })}
+              onChange={() => setCreateForm({ ...createForm, commandMode: 'default', args: [] })}
             >
               镜像默认
             </RadioDot>
             <RadioDot
               checked={createForm.commandMode === 'custom'}
-              onChange={() => setCreateForm({ ...createForm, commandMode: 'custom' })}
+              onChange={() => setCreateForm({ ...createForm, commandMode: 'custom', args: [] })}
             >
               自定义
             </RadioDot>
           </div>
-          {createForm.commandMode === 'custom' ? (
-            <input
-              className={cn(CREATE_INPUT, 'mt-2 w-[360px] font-mono')}
-              placeholder="请输入启动命令"
-              value={createForm.command}
-              onChange={(event) => setCreateForm({ ...createForm, command: event.target.value })}
-            />
+          {createForm.commandMode === 'default' ? (
+            <input className={cn(CREATE_INPUT, 'mt-1.5 w-[317px] disabled:text-[#7f8ea3]')} disabled value="镜像默认" />
           ) : (
-            <Select
-              className={cn(CREATE_SELECT, 'mt-2 w-[260px]')}
-              value="镜像默认"
-              options={[{ value: '镜像默认', label: '镜像默认' }]}
-              onChange={() => undefined}
-            />
+            <div className="pt-3">
+              {createForm.args.map((value, index) => (
+                <input
+                  key={index}
+                  className={cn(CREATE_INPUT, 'mb-1.5 block h-8 w-[70%] font-mono')}
+                  value={value}
+                  onChange={(event) =>
+                    setCreateForm((prev) => ({
+                      ...prev,
+                      args: prev.args.map((item, i) => (i === index ? event.target.value : item)),
+                    }))
+                  }
+                />
+              ))}
+              <button
+                type="button"
+                onClick={() => setCreateForm((prev) => ({ ...prev, args: [...prev.args, ''] }))}
+                className="mb-[18px] mt-1 inline-flex items-center gap-1 text-[14px] leading-[22px] text-[#177ddc] transition-colors hover:text-[#3c9ae8]"
+              >
+                <CirclePlus size={14} /> 添加一个命令
+              </button>
+            </div>
           )}
         </CreateField>
 
         <CreateField label="文件映射">
-          <div className="flex h-8 items-center px-2 text-[14px] text-[#c6dbef]">
-            <span className="flex-1">挂载目录</span>
-            <span className="w-[25%]">配置组</span>
-            <span className="w-[25%]">配置文件</span>
-            <span className="w-[48px]">操作</span>
+          <div className={cn(CREATE_TABLE_ROW, 'h-8 text-[14px] text-[#c6dbef]')}>
+            <span className={cn(CREATE_CELL, 'w-1/4')}>挂载目录</span>
+            <span className={cn(CREATE_CELL, 'w-1/4')}>配置组</span>
+            <span className={cn(CREATE_CELL, 'w-[33.33%]')}>配置文件</span>
+            <span className={cn(CREATE_CELL, 'w-[16.67%]')}>操作</span>
           </div>
-          {createForm.files.map((row, index) => (
-            <div key={index} className="mb-1 flex items-center gap-1.5">
-              <input
-                className={cn(CREATE_INPUT, 'h-[30px] min-w-0 flex-1')}
-                placeholder="挂载目录"
-                value={row.mountPath}
-                onChange={(event) =>
-                  setCreateForm((prev) => ({
-                    ...prev,
-                    files: prev.files.map((item, i) =>
-                      i === index ? { ...item, mountPath: event.target.value } : item,
-                    ),
-                  }))
-                }
-              />
-              <Select
-                className={cn(CREATE_SELECT, 'h-[30px] w-[25%] flex-none')}
-                value={row.configMap}
-                options={configMapOptions}
-                placeholder="请选择配置组"
-                searchable
-                onChange={(value) =>
-                  setCreateForm((prev) => ({
-                    ...prev,
-                    files: prev.files.map((item, i) => (i === index ? { ...item, configMap: value } : item)),
-                  }))
-                }
-              />
-              <input
-                className={cn(CREATE_INPUT, 'h-[30px] w-[25%] flex-none')}
-                placeholder="配置文件"
-                value={row.files}
-                onChange={(event) =>
-                  setCreateForm((prev) => ({
-                    ...prev,
-                    files: prev.files.map((item, i) => (i === index ? { ...item, files: event.target.value } : item)),
-                  }))
-                }
-              />
-              <button
-                type="button"
-                title="删除"
-                onClick={() => setCreateForm((prev) => ({ ...prev, files: prev.files.filter((_, i) => i !== index) }))}
-                className="flex h-[30px] w-[48px] flex-none items-center justify-center text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
-              >
-                <Trash2 size={12} />
-              </button>
+          {createForm.files.map((row, index) => {
+            const mountError = mountPathErrorOf(index)
+            return (
+              <div key={index} className="-mx-3 flex items-start">
+                <div className={cn(CREATE_CELL, 'w-1/4')}>
+                  <input
+                    className={cn(CREATE_INPUT, 'h-8', mountError && '!border-[#ff4d4f]')}
+                    placeholder="挂载目录"
+                    value={row.mountPath}
+                    onChange={(event) =>
+                      setCreateForm((prev) => ({
+                        ...prev,
+                        files: prev.files.map((item, i) =>
+                          i === index ? { ...item, mountPath: event.target.value } : item,
+                        ),
+                      }))
+                    }
+                  />
+                  {mountError && <div className="mt-1 text-[12px] leading-4 text-[#ff4d4f]">{mountError}</div>}
+                </div>
+                <div className={cn(CREATE_CELL, 'w-1/4')}>
+                <Select
+                  className={cn(CREATE_SELECT, 'h-8')}
+                  value={row.configMap}
+                  options={configMapOptions}
+                  placeholder="请选择配置组"
+                  searchable={false}
+                  onChange={(value) =>
+                    setCreateForm((prev) => ({
+                      ...prev,
+                      files: prev.files.map((item, i) =>
+                        i === index ? { ...item, configMap: value, files: [] } : item,
+                      ),
+                    }))
+                  }
+                />
+              </div>
+              <div className={cn(CREATE_CELL, 'w-[33.33%]')}>
+                <MultiSelect
+                  value={row.files}
+                  options={configMapFileOptions(row.configMap)}
+                  placeholder="请选择配置文件"
+                  clearable
+                  onChange={(files) =>
+                    setCreateForm((prev) => ({
+                      ...prev,
+                      files: prev.files.map((item, i) => (i === index ? { ...item, files } : item)),
+                    }))
+                  }
+                />
+              </div>
+              <div className={cn(CREATE_CELL, 'w-[16.67%] pt-2')}>
+                <button
+                  type="button"
+                  onClick={() => setCreateForm((prev) => ({ ...prev, files: prev.files.filter((_, i) => i !== index) }))}
+                  className="text-[14px] leading-4 text-[#ff0000] transition-colors hover:text-[#ff6b6b]"
+                >
+                  删除
+                </button>
+              </div>
             </div>
-          ))}
+            )
+          })}
           <button
             type="button"
             onClick={() =>
               setCreateForm((prev) => ({
                 ...prev,
-                files: [...prev.files, { mountPath: '', configMap: '', files: '' }],
+                files: [...prev.files, { mountPath: '', configMap: '', files: [] }],
               }))
             }
-            className="mt-0.5 text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+            className="mb-3 mt-2 block text-[14px] leading-[22px] text-[#177ddc] transition-colors hover:text-[#3c9ae8]"
           >
             添加配置目录
           </button>
         </CreateField>
 
         <CreateField label="NodePort">
-          <div className="flex h-[32px] items-center gap-5">
+          <div className="flex h-8 items-center gap-2">
             <RadioDot checked={createForm.nodePort === '0'} onChange={() => setCreateForm({ ...createForm, nodePort: '0' })}>
               禁用
             </RadioDot>
@@ -1684,10 +2317,45 @@ export default function ServiceManagePage() {
               启用
             </RadioDot>
           </div>
+          {createForm.nodePort === '1' && (
+            <>
+              <div className={cn(CREATE_TABLE_ROW, 'mt-3 h-8 text-[14px] text-[#c6dbef]')}>
+                <span className={cn(CREATE_CELL, 'w-1/3')}>端口</span>
+                <span className={cn(CREATE_CELL, 'w-1/3')}>容器端口</span>
+                <span className={cn(CREATE_CELL, 'w-1/3')}>协议</span>
+              </div>
+              {createForm.ports.map((row, index) => {
+                const nodePortError = nodePortErrorOf(index)
+                return (
+                  <div key={index} className="-mx-3 flex items-start">
+                    <div className={cn(CREATE_CELL, 'w-1/3')}>
+                      <input
+                        className={cn(CREATE_INPUT, 'h-8', nodePortError && '!border-[#ff4d4f]')}
+                        placeholder="不填则自动分配端口号"
+                        value={createForm.nodePortList[index]?.nodePort ?? ''}
+                        onChange={(event) =>
+                          setCreateForm((prev) => {
+                            const nodePortList = [...prev.nodePortList]
+                            nodePortList[index] = { nodePort: event.target.value.replace(/\D/g, '') }
+                            return { ...prev, nodePortList }
+                          })
+                        }
+                      />
+                      {nodePortError && (
+                        <div className="mt-1 text-[12px] leading-4 text-[#ff4d4f]">{nodePortError}</div>
+                      )}
+                    </div>
+                    <div className={cn(CREATE_CELL, 'w-1/3 text-[14px] leading-8 text-white/85')}>{row.port || ''}</div>
+                    <div className={cn(CREATE_CELL, 'w-1/3 text-[14px] leading-8 text-white/85')}>{row.protocol}</div>
+                  </div>
+                )
+              })}
+            </>
+          )}
         </CreateField>
 
         <CreateField label="节点调度">
-          <div className="flex h-[32px] items-center gap-5">
+          <div className="flex h-8 items-center gap-2">
             <RadioDot
               checked={createForm.scheduleMode === 'default'}
               onChange={() => setCreateForm({ ...createForm, scheduleMode: 'default' })}
@@ -1703,7 +2371,8 @@ export default function ServiceManagePage() {
           </div>
           {createForm.scheduleMode === 'host' && (
             <Select
-              className={cn(CREATE_SELECT, 'mt-2 w-[320px]')}
+              className={cn(CREATE_SELECT, 'mt-1.5 w-[317px]')}
+              searchable={false}
               placeholder="请选择主机"
               value={createForm.hostName}
               options={nodeOptions.map((node) => ({ value: node.objectMeta.name, label: node.objectMeta.name }))}
@@ -1716,9 +2385,9 @@ export default function ServiceManagePage() {
           type="button"
           onClick={() => createMutation.mutate()}
           disabled={createMutation.isPending}
-          className="mt-4 h-[30px] w-full bg-[#1670c2] text-[14px] text-ink transition-colors hover:bg-[#1a82dd] disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-1.5 h-8 w-full rounded-[2px] bg-[#177ddc] text-[14px] text-white transition-colors hover:bg-[#1a8ce8] disabled:cursor-not-allowed disabled:opacity-60"
         >
-          {createMutation.isPending ? '提交中…' : '提交'}
+          {createMutation.isPending ? '提交中…' : '提 交'}
         </button>
       </Modal>
 
@@ -1775,7 +2444,7 @@ export default function ServiceManagePage() {
         <div className="space-y-4 px-2 text-[14px]">
           <div className="flex items-center">
             <span className="w-[110px] flex-none text-right text-ink-3">服务标识：</span>
-            <span className="text-ink">{versionTarget ? serviceName(versionTarget) : ''}</span>
+            <span className="text-ink">{versionTarget ? serviceKey(versionTarget) : ''}</span>
           </div>
           <div className="flex items-center">
             <span className="w-[110px] flex-none text-right text-ink-3">镜像版本：</span>
@@ -1872,7 +2541,11 @@ export default function ServiceManagePage() {
       >
         <div className="mb-4 flex flex-wrap items-center">
           <button
-            onClick={() => setMonitorCustom(true)}
+            onClick={() => {
+              setMonitorCustom(true)
+              setMonitorStart('')
+              setMonitorEnd('')
+            }}
             className={cn(
               'inline-flex h-7 items-center border px-3 text-[14px] transition-colors',
               monitorCustom ? 'border-signal bg-[#1670c2] text-white' : 'border-[#2f6fa8] text-ink-3 hover:text-ink',
@@ -1980,11 +2653,17 @@ export default function ServiceManagePage() {
 
       {configTarget && (
         <Suspense fallback={null}>
-          <ServiceConfigPanel service={serviceName(configTarget)} onClose={() => setConfigTarget(null)} />
+          <ServiceConfigPanel service={serviceKey(configTarget)} onClose={() => setConfigTarget(null)} />
         </Suspense>
       )}
 
-      <Suspense fallback={null}>
+            <HistoryLogModal
+        open={!!historyTarget}
+        serviceName={historyTarget || ''}
+        onClose={() => setHistoryTarget(null)}
+      />
+
+<Suspense fallback={null}>
         <ServiceConsole
           open={!!consoleState}
           serviceName={consoleState?.service || ''}

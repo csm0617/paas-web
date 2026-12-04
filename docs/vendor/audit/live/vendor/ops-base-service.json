@@ -1,0 +1,351 @@
+{
+  "id": "ops-base-service",
+  "route": "/ops/base-service",
+  "env": "vendor",
+  "requestedUrl": "http://172.16.209.170/gaop/ops/base-service",
+  "capturedAt": "2026-11-25T15:34:54.145Z",
+  "httpStatus": 200,
+  "finalUrl": "http://172.16.209.170/gaop/ops/base-service",
+  "blockingModal": null,
+  "url": "http://172.16.209.170/gaop/ops/base-service",
+  "title": "框架服务",
+  "heading": "",
+  "mainRect": {
+    "x": 200,
+    "y": 132,
+    "width": 1240,
+    "height": 768
+  },
+  "headerCount": 9,
+  "headers": [
+    {
+      "text": "序号",
+      "width": 80,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "服务名称",
+      "width": 120,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "服务标识",
+      "width": 164.1,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "状态",
+      "width": 160,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "镜像",
+      "width": 350,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "创建时间",
+      "width": 180,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "版本更新时间",
+      "width": 120,
+      "align": "center",
+      "fixed": false
+    },
+    {
+      "text": "操作",
+      "width": 180,
+      "align": "center",
+      "fixed": true
+    },
+    {
+      "text": "",
+      "width": 7,
+      "align": "center",
+      "fixed": true
+    }
+  ],
+  "tables": [
+    {
+      "index": 0,
+      "top": 174,
+      "colCount": 9,
+      "rowCount": 0,
+      "header": [
+        "序号",
+        "服务名称",
+        "服务标识",
+        "状态",
+        "镜像",
+        "创建时间",
+        "版本更新时间",
+        "操作",
+        ""
+      ]
+    },
+    {
+      "index": 1,
+      "top": 204,
+      "colCount": 8,
+      "rowCount": 7,
+      "header": []
+    }
+  ],
+  "tableCount": 2,
+  "tableTop": 174,
+  "rowCount": 7,
+  "empty": false,
+  "toolbarButtons": [
+    {
+      "text": "系统镜像组",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 124,
+        "height": 32
+      }
+    }
+  ],
+  "allButtons": [
+    {
+      "text": "系统镜像组",
+      "disabled": false,
+      "rect": {
+        "x": 210,
+        "y": 132,
+        "width": 124,
+        "height": 32
+      }
+    },
+    {
+      "text": "配置",
+      "disabled": false,
+      "rect": {
+        "x": 1297.5,
+        "y": 236.4,
+        "width": 35,
+        "height": 32
+      }
+    },
+    {
+      "text": "停止",
+      "disabled": true,
+      "rect": {
+        "x": 1332.5,
+        "y": 236.4,
+        "width": 35,
+        "height": 32
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1367.5,
+        "y": 236.4,
+        "width": 35,
+        "height": 32
+      }
+    },
+    {
+      "text": "配置",
+      "disabled": false,
+      "rect": {
+        "x": 1297.5,
+        "y": 332.3,
+        "width": 35,
+        "height": 32
+      }
+    },
+    {
+      "text": "停止",
+      "disabled": true,
+      "rect": {
+        "x": 1332.5,
+        "y": 332.3,
+        "width": 35,
+        "height": 32
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1367.5,
+        "y": 332.3,
+        "width": 35,
+        "height": 32
+      }
+    },
+    {
+      "text": "配置",
+      "disabled": false,
+      "rect": {
+        "x": 1297.5,
+        "y": 428.1,
+        "width": 35,
+        "height": 32
+      }
+    },
+    {
+      "text": "停止",
+      "disabled": true,
+      "rect": {
+        "x": 1332.5,
+        "y": 428.1,
+        "width": 35,
+        "height": 32
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1367.5,
+        "y": 428.1,
+        "width": 35,
+        "height": 32
+      }
+    },
+    {
+      "text": "配置",
+      "disabled": false,
+      "rect": {
+        "x": 1297.5,
+        "y": 524,
+        "width": 35,
+        "height": 32
+      }
+    },
+    {
+      "text": "停止",
+      "disabled": true,
+      "rect": {
+        "x": 1332.5,
+        "y": 524,
+        "width": 35,
+        "height": 32
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1367.5,
+        "y": 524,
+        "width": 35,
+        "height": 32
+      }
+    },
+    {
+      "text": "配置",
+      "disabled": false,
+      "rect": {
+        "x": 1297.5,
+        "y": 619.8,
+        "width": 35,
+        "height": 32
+      }
+    },
+    {
+      "text": "停止",
+      "disabled": true,
+      "rect": {
+        "x": 1332.5,
+        "y": 619.8,
+        "width": 35,
+        "height": 32
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1367.5,
+        "y": 619.8,
+        "width": 35,
+        "height": 32
+      }
+    },
+    {
+      "text": "配置",
+      "disabled": false,
+      "rect": {
+        "x": 1297.5,
+        "y": 715.6,
+        "width": 35,
+        "height": 32
+      }
+    },
+    {
+      "text": "停止",
+      "disabled": true,
+      "rect": {
+        "x": 1332.5,
+        "y": 715.6,
+        "width": 35,
+        "height": 32
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1367.5,
+        "y": 715.6,
+        "width": 35,
+        "height": 32
+      }
+    },
+    {
+      "text": "配置",
+      "disabled": false,
+      "rect": {
+        "x": 1297.5,
+        "y": 811.5,
+        "width": 35,
+        "height": 32
+      }
+    },
+    {
+      "text": "停止",
+      "disabled": true,
+      "rect": {
+        "x": 1332.5,
+        "y": 811.5,
+        "width": 35,
+        "height": 32
+      }
+    },
+    {
+      "text": "更多",
+      "disabled": false,
+      "rect": {
+        "x": 1367.5,
+        "y": 811.5,
+        "width": 35,
+        "height": 32
+      }
+    }
+  ],
+  "tabs": [],
+  "inputs": [],
+  "modals": [],
+  "pageText": "系统镜像组 序号 服务名称 服务标识 状态 镜像 创建时间 版本更新时间 操作 1 框架授权 gaop-auth 运行中 1/1全部运行 已重启 1 次 gaop-auth:0.0.3-arm64/-- 2026-10-13 23:22:33 -- 配置停止更多 2 框架后端 gaop-be 运行中 1/1全部运行 已重启 78 次 gaop-be:V1.3.5-20260803-1522-arm64/-- 2026-10-13 23:22:33 -- 配置停止更多 3 网关 gaop-gateway-auth 运行中 1/1全部运行 已重启 1 次 gaop-gateway-auth:v1.0.11-arm64/-- 2026-10-13 23:22:33 -- 配置停止更多 4 框架数据库 gaop-mysql 运行中 1/1全部运行 已重启 0 次 library/mysql:8.4.4 2026-11-10 03:28:04 -- 配置停止更多 5 框架 Redis gaop-redis 运行中 1/1全部运行 已重启 0 次 -- 2026-10-13 23:19:08 -- 配置停止更多 6 框架分批启动控制 gaop-startup 运行中 1/1全部运行 已重启 1 次 gaop-startup:0.0.7-arm64/-- 2026-10-13 23:22:33 -- 配置停止更多 7 框架前端 gaop-web 运行中 1/1全部运行 已重启 5 次 gaop-web:V1.3.5-20260805-1146-arm64/-- 2026-10-13 22:11:37 -- 配置停止更多 当前第 1 / 1 页",
+  "textLength": 621,
+  "menuItems": [
+    "框架服务",
+    "白名单"
+  ],
+  "dialogTests": [],
+  "ok": true
+}

@@ -1,0 +1,202 @@
+{
+  "meta": {
+    "id": "access-roles",
+    "module": "07-access",
+    "route": "/usermanage/role",
+    "title": "席位管理",
+    "entry": "侧边菜单：权限管理 / 席位管理",
+    "status": "documented",
+    "breadcrumb": ["权限管理", "席位管理"]
+  },
+  "permissions": {
+    "visibleRoles": ["运维管理员"],
+    "rules": [
+      { "target": "内置席位（admin=true）", "condition": "删除按钮置灰不可点击" },
+      { "target": "行内「添加应用 / 添加子角色」", "condition": "始终显示，已有关联标签时仍保留并可继续追加" }
+    ]
+  },
+  "layout": {
+    "regions": [
+      { "id": "toolbar", "description": "顶部工具栏：左侧操作按钮组，右侧搜索框", "position": "top", "height": "56px" },
+      { "id": "table", "description": "席位列表：可选行、左右固定列、横向滚动、底部分页", "position": "center", "height": "auto" },
+      { "id": "config-drawer", "description": "点击「配置」打开的 1500px 右侧抽屉：席位信息 / 用户关联 / 应用关联 三个 Tab", "position": "right", "height": "100vh" }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "表格总宽 1658px、可视 1222px；左固定勾选/序号/席位名称，右固定操作列；配置抽屉宽 1500px。"
+  },
+  "toolbar": [
+    { "id": "search", "label": "请输入席位名搜索", "kind": "search", "icon": "search", "enabledWhen": "始终可用", "visibleWhen": "始终可见", "action": "按席位名称/标识/描述本地过滤" },
+    { "id": "create", "label": "新增席位", "kind": "button", "icon": "plus", "enabledWhen": "始终可用", "visibleWhen": "始终可见", "action": "打开「新增席位」弹窗", "dialog": "seat-form" },
+    { "id": "import", "label": "导入席位", "kind": "button", "icon": "upload", "enabledWhen": "始终可用", "visibleWhen": "始终可见", "action": "打开「导入席位」弹窗", "dialog": "import-seats" },
+    { "id": "export", "label": "导出席位", "kind": "button", "icon": "download", "enabledWhen": "列表非空", "visibleWhen": "始终可见", "action": "POST /v1/role/backup（席位 id 数组），下载 roles.xls" },
+    { "id": "template", "label": "下载模板", "kind": "button", "icon": "file-down", "enabledWhen": "始终可用", "visibleWhen": "始终可见", "action": "GET /v1/role/import/template" },
+    { "id": "delete", "label": "删除席位", "kind": "button", "icon": "", "enabledWhen": "已选中至少 1 行且非内置席位", "visibleWhen": "始终可见", "action": "确认后 DELETE /v1/role?roleId=<id>" }
+  ],
+  "tables": [
+    {
+      "id": "main",
+      "selectable": true,
+      "pageSize": 10,
+      "rowHeight": 99,
+      "headerHeight": 30,
+      "emptyText": "暂无数据",
+      "pagination": "当前第 1 / 1 页",
+      "columns": [
+        { "key": "index", "title": "序号", "width": 80, "align": "center", "fixed": "left", "renderer": "number" },
+        { "key": "name", "title": "席位名称", "width": 200, "align": "center", "fixed": "left", "renderer": "text" },
+        { "key": "key", "title": "唯一标识", "width": 107, "align": "center", "fixed": "none", "renderer": "code" },
+        { "key": "apps", "title": "关联应用", "width": 202, "align": "center", "fixed": "none", "renderer": "tagList", "persistentAction": "添加应用", "format": "标签在上、+ 添加应用按钮在下，均居中" },
+        { "key": "subRoles", "title": "关联子角色", "width": 202, "align": "center", "fixed": "none", "renderer": "tagList", "persistentAction": "添加子角色", "format": "标签在上、+ 添加子角色按钮在下，均居中" },
+        { "key": "updated", "title": "更新时间", "width": 180, "align": "center", "fixed": "none", "renderer": "dateTime", "format": "YYYY-MM-DD HH:mm:ss" },
+        { "key": "online", "title": "已登录用户", "width": 120, "align": "center", "fixed": "none", "renderer": "number", "format": "onlineUserList 长度" },
+        { "key": "desc", "title": "席位描述", "width": 160, "align": "center", "fixed": "none", "renderer": "text", "format": "单行截断，空值 --" },
+        { "key": "actions", "title": "操作", "width": 200, "align": "center", "fixed": "right", "renderer": "buttonGroup", "format": "配置（蓝）+ 删除（红，内置席位置灰）" }
+      ]
+    }
+  ],
+  "rowActions": [
+    { "id": "config", "label": "配置", "visibleWhen": "始终可见", "enabledWhen": "始终可用", "action": "打开 1500px 配置抽屉：席位信息（改名/英文名/法文名/标识/描述，更新按钮）/ 用户关联（新增关联用户、解除关联）/ 应用关联（新增关联应用、解除关联）", "dialog": "seat-form" },
+    { "id": "delete", "label": "删除", "visibleWhen": "始终可见", "enabledWhen": "非内置席位", "action": "确认后 DELETE /v1/role?roleId=<id>", "confirm": "删除后绑定该席位的用户将失去对应权限，需重新分配席位。" }
+  ],
+  "dialogs": [
+    {
+      "id": "seat-form",
+      "title": "新增席位 / 编辑席位（抽屉-席位信息）",
+      "width": 560,
+      "titleAlign": "center",
+      "headerStyle": "background:#28538f; border-bottom-color:#28538f",
+      "fields": [
+        { "key": "name", "label": "席位名称", "type": "input", "required": true, "default": "", "placeholder": "请输入席位名称", "optionsSource": "", "validation": "非空", "disabledWhen": "" },
+        { "key": "nameUs", "label": "英文名称", "type": "input", "required": false, "default": "", "placeholder": "", "optionsSource": "", "validation": "", "disabledWhen": "" },
+        { "key": "nameFr", "label": "法文名称", "type": "input", "required": false, "default": "", "placeholder": "", "optionsSource": "", "validation": "", "disabledWhen": "" },
+        { "key": "key", "label": "唯一标识", "type": "input", "required": true, "default": "", "placeholder": "请输入唯一标识", "optionsSource": "", "validation": "小写字母/数字/中划线", "disabledWhen": "" },
+        { "key": "subRoleIds", "label": "关联子角色", "type": "multiSelect", "required": false, "default": "[]", "placeholder": "请选择关联子角色", "optionsSource": "GET /v1/sub_role/switchRole", "validation": "", "disabledWhen": "" },
+        { "key": "softwareNames", "label": "关联应用", "type": "multiSelect", "required": false, "default": "[]", "placeholder": "请选择关联应用", "optionsSource": "GET /v1/software", "validation": "", "disabledWhen": "" },
+        { "key": "desc", "label": "席位描述", "type": "textarea", "required": false, "default": "", "placeholder": "", "optionsSource": "", "validation": "", "disabledWhen": "" }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "新增：/v1/role；编辑：PUT /v1/role/{id}",
+        "body": "{\"key\":\"<key>\",\"name\":\"<name>\",\"nameUs\":\"<nameUs>\",\"nameFr\":\"<nameFr>\",\"desc\":\"<desc>\",\"type\":1,\"softwareList\":[\"<appName>\"],\"userList\":[],\"subRoleIdList\":[\"<subRoleId>\"]}",
+        "successToast": "席位已创建 / 席位信息已更新",
+        "refreshAfter": "invalidate ['roles']"
+      },
+      "evidence": ""
+    },
+    {
+      "id": "add-user",
+      "title": "新增关联用户",
+      "width": 450,
+      "titleAlign": "center",
+      "headerStyle": "background:#28538f; border-bottom-color:#28538f",
+      "fields": [
+        { "key": "userIds", "label": "关联用户", "type": "multiSelect", "required": true, "default": "[]", "placeholder": "请选择用户", "optionsSource": "GET /v1/user/info，仅席位操作员且过滤已关联", "validation": "至少选择 1 个", "disabledWhen": "" }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "/v1/role/{id}/users",
+        "body": "[\"<userId>\", ...]",
+        "successToast": "用户已关联",
+        "refreshAfter": "invalidate ['roles']"
+      },
+      "evidence": ""
+    },
+    {
+      "id": "add-app",
+      "title": "新增应用关联",
+      "width": 450,
+      "titleAlign": "center",
+      "headerStyle": "background:#28538f; border-bottom-color:#28538f",
+      "fields": [
+        { "key": "appIds", "label": "关联应用", "type": "multiSelect", "required": true, "default": "[]", "placeholder": "请选择应用", "optionsSource": "GET /v1/software，过滤已关联", "validation": "至少选择 1 个", "disabledWhen": "" }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "/v1/role/{id}/software",
+        "body": "[\"<appId>\", ...]",
+        "successToast": "应用已关联",
+        "refreshAfter": "invalidate ['roles']"
+      },
+      "evidence": ""
+    },
+    {
+      "id": "add-subrole",
+      "title": "新增关联子角色",
+      "width": 450,
+      "titleAlign": "center",
+      "headerStyle": "background:#28538f; border-bottom-color:#28538f",
+      "fields": [
+        { "key": "subRoleIds", "label": "关联子角色", "type": "multiSelect", "required": true, "default": "[]", "placeholder": "请选择子角色", "optionsSource": "GET /v1/sub_role/switchRole，过滤已关联", "validation": "至少选择 1 个", "disabledWhen": "" }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "/v1/role/{id}/suRoles",
+        "body": "[\"<subRoleId>\", ...]",
+        "successToast": "子角色已关联",
+        "refreshAfter": "invalidate ['roles']"
+      },
+      "evidence": ""
+    },
+    {
+      "id": "import-seats",
+      "title": "导入席位",
+      "width": 520,
+      "titleAlign": "center",
+      "headerStyle": "background:#28538f; border-bottom-color:#28538f",
+      "fields": [
+        { "key": "file", "label": "Excel 文件", "type": "file", "required": true, "default": "", "placeholder": "点击选择 Excel 文件", "optionsSource": ".xls / .xlsx", "validation": "必选文件", "disabledWhen": "" },
+        { "key": "isCover", "label": "覆盖同名席位", "type": "checkbox", "required": false, "default": "false", "placeholder": "", "optionsSource": "", "validation": "", "disabledWhen": "" }
+      ],
+      "submit": {
+        "method": "POST",
+        "path": "/v1/role/import?isCover=<true|false>",
+        "body": "multipart/form-data：file",
+        "successToast": "席位导入成功",
+        "refreshAfter": "invalidate ['roles']"
+      },
+      "evidence": ""
+    }
+  ],
+  "states": {
+    "loading": "表格骨架屏",
+    "empty": "「暂无数据」空态；导出按钮在空列表时提示「暂无席位可导出」",
+    "error": "toast 错误信息",
+    "disabled": "内置席位删除置灰；批量删除未选中置灰；导出席位空列表点击提示不可导出"
+  },
+  "api": [
+    { "id": "seat-list", "method": "GET", "path": "/v1/role/switchRole", "query": "type=1&page=1&size=100", "body": "", "responseKeys": ["data.list[].id", "data.list[].key", "data.list[].name", "data.list[].desc", "data.list[].updatedAt", "data.list[].admin", "data.list[].onLineUserList[]", "data.list[].userList[]", "data.list[].softwareList[].appName", "data.list[].softwareList[].software.key", "data.list[].subRoleList[].id", "data.list[].subRoleList[].name"], "refreshAfter": "查询接口" },
+    { "id": "seat-create", "method": "POST", "path": "/v1/role", "query": "", "body": "见 seat-form.submit.body", "responseKeys": ["code", "msg", "data"], "refreshAfter": "invalidate ['roles']" },
+    { "id": "seat-update", "method": "PUT", "path": "/v1/role/{id}", "query": "", "body": "{\"name\":\"<name>\",\"nameUs\":\"<nameUs>\",\"nameFr\":\"<nameFr>\",\"key\":\"<key>\",\"desc\":\"<desc>|null\"}", "responseKeys": ["code", "msg"], "refreshAfter": "invalidate ['roles']" },
+    { "id": "seat-delete", "method": "DELETE", "path": "/v1/role", "query": "roleId=<id>", "body": "", "responseKeys": ["code", "msg"], "refreshAfter": "invalidate ['roles']" },
+    { "id": "seat-bind-users", "method": "POST", "path": "/v1/role/{id}/users", "query": "", "body": "[\"<userId>\", ...]", "responseKeys": ["code", "msg"], "refreshAfter": "invalidate ['roles']" },
+    { "id": "seat-unbind-user", "method": "DELETE", "path": "/v1/role/{roleId}/{userId}", "query": "", "body": "", "responseKeys": ["code", "msg"], "refreshAfter": "invalidate ['roles']" },
+    { "id": "seat-bind-apps", "method": "POST", "path": "/v1/role/{id}/software", "query": "", "body": "[\"<appId>\", ...]", "responseKeys": ["code", "msg"], "refreshAfter": "invalidate ['roles']" },
+    { "id": "seat-unbind-app", "method": "DELETE", "path": "/v1/role/{roleId}/app/{appId}", "query": "", "body": "", "responseKeys": ["code", "msg"], "refreshAfter": "invalidate ['roles']" },
+    { "id": "seat-bind-subroles", "method": "POST", "path": "/v1/role/{id}/suRoles", "query": "", "body": "[\"<subRoleId>\", ...]", "responseKeys": ["code", "msg"], "refreshAfter": "invalidate ['roles']" },
+    { "id": "role-software-options", "method": "GET", "path": "/v1/software", "query": "page=1&size=200", "body": "", "responseKeys": ["data.softwareList[].id", "data.softwareList[].name", "data.softwareList[].key", "data.softwareList[].type", "data.total"], "refreshAfter": "查询接口" },
+    { "id": "role-subrole-options", "method": "GET", "path": "/v1/sub_role/switchRole", "query": "page=1&size=300", "body": "", "responseKeys": ["data.list[].id", "data.list[].name"], "refreshAfter": "查询接口" },
+    { "id": "role-users-options", "method": "GET", "path": "/v1/user/info", "query": "page=1&size=200", "body": "", "responseKeys": ["data.list[].id", "data.list[].username", "data.list[].nickname", "data.list[].belongUsers[]"], "refreshAfter": "查询接口" },
+    { "id": "seat-backup", "method": "POST", "path": "/v1/role/backup", "query": "", "body": "[\"<roleId>\", ...]", "responseKeys": ["二进制 xls 流"], "refreshAfter": "无" },
+    { "id": "seat-import", "method": "POST", "path": "/v1/role/import", "query": "isCover=<true|false>", "body": "multipart/form-data：file", "responseKeys": ["code", "msg"], "refreshAfter": "invalidate ['roles']" },
+    { "id": "seat-import-template", "method": "GET", "path": "/v1/role/import/template", "query": "", "body": "", "responseKeys": ["二进制 xls 流"], "refreshAfter": "无" }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/access-roles.png",
+    "metrics": "evidence/metrics/access-roles.json",
+    "capturedAt": "2026-11-22T13:34:15.742Z",
+    "sourceUrl": "http://172.16.209.170/gaop/usermanage/role",
+    "additional": []
+  },
+  "knownDeltas": [
+    { "item": "列顺序与列宽", "localFile": "src/pages/access/Roles.tsx", "status": "aligned", "detail": "80/200/107/202/202/180/120/160/200；左固定 3 列、右固定操作列" },
+    { "item": "关联应用/子角色的添加按钮常驻", "localFile": "src/pages/access/Roles.tsx", "status": "aligned", "detail": "已有关联时仍显示，并直接打开小弹窗而非配置抽屉" },
+    { "item": "配置抽屉三 Tab", "localFile": "src/pages/access/Roles.tsx", "status": "aligned", "detail": "席位信息 / 用户关联 / 应用关联，宽 1500px" },
+    { "item": "内置席位保护（row.admin）", "localFile": "src/pages/access/Roles.tsx", "status": "unknown", "detail": "厂商环境无内置席位（/v1/role/switchRole?type=1 仅返回自建席位），本地 row.admin 删除保护在厂商不可观察；保留本地保护代码，不删除。" }
+  ],
+  "notes": [
+    "metrics 中表格拆为表头/表体两个 table，规格已合并。",
+    "已登录用户列展示 onLineUserList 长度。",
+    "配置抽屉内的用户关联表列为：用户名 / 更新时间 / 描述 / 操作（解除关联）。",
+    "配置抽屉内的应用关联表列为：应用名 / 应用标识 / 类型 / 更新时间 / 操作（解除关联）。"
+  ]
+}

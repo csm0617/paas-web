@@ -1,0 +1,617 @@
+[
+ {
+  "id": "registry-build",
+  "module": "02-registry",
+  "title": "镜像构建",
+  "route": "/mirror/build",
+  "vendor": {
+   "url": "http://172.16.209.170/gaop/mirror/build",
+   "text": "微服务公共平台 训练模式 admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 镜像构建 镜像仓库 创建任务 序号 仓库组 镜像名称 镜像标签 状态 创建时间 最后执行时间 描述 操作 暂无数据",
+   "buttons": [
+    {
+     "text": "创建任务",
+     "x": 210,
+     "y": 132,
+     "w": 110,
+     "h": 32
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      {
+       "text": "序号",
+       "w": 125
+      },
+      {
+       "text": "仓库组",
+       "w": 233
+      },
+      {
+       "text": "镜像名称",
+       "w": 342
+      },
+      {
+       "text": "镜像标签",
+       "w": 342
+      },
+      {
+       "text": "状态",
+       "w": 187
+      },
+      {
+       "text": "创建时间",
+       "w": 187
+      },
+      {
+       "text": "最后执行时间",
+       "w": 187
+      },
+      {
+       "text": "描述",
+       "w": 280
+      },
+      {
+       "text": "操作",
+       "w": 467
+      }
+     ],
+     "widths": [
+      125,
+      233,
+      342,
+      342,
+      187,
+      187,
+      187,
+      280,
+      467,
+      8
+     ],
+     "rowH": [],
+     "scrollW": 2358,
+     "clientW": 2350
+    }
+   ],
+   "inputs": [
+    {
+     "ph": "请输入镜像名搜索",
+     "type": "text",
+     "x": 2160,
+     "w": 349
+    }
+   ],
+   "dialogs": 0,
+   "viewport": [
+    2560,
+    1296
+   ]
+  },
+  "vendorNavUrl": "http://172.16.209.170/gaop/mirror/build",
+  "local": {
+   "url": "http://localhost:5173/mirror/build",
+   "text": "微服务公共平台 训练模式 admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 镜像构建 镜像仓库 library gaop 新增仓库组 创建任务 序号 仓库组 镜像名称 镜像标签 状态 创建时间 最后执行时间 描述 操作 暂无数据",
+   "buttons": [
+    {
+     "text": "创建任务",
+     "x": 210,
+     "y": 132,
+     "w": 105,
+     "h": 32
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      {
+       "text": "序号",
+       "w": 125
+      },
+      {
+       "text": "仓库组",
+       "w": 233
+      },
+      {
+       "text": "镜像名称",
+       "w": 342
+      },
+      {
+       "text": "镜像标签",
+       "w": 342
+      },
+      {
+       "text": "状态",
+       "w": 187
+      },
+      {
+       "text": "创建时间",
+       "w": 187
+      },
+      {
+       "text": "最后执行时间",
+       "w": 187
+      },
+      {
+       "text": "描述",
+       "w": 280
+      },
+      {
+       "text": "操作",
+       "w": 467
+      }
+     ],
+     "widths": [
+      125,
+      233,
+      342,
+      342,
+      187,
+      187,
+      187,
+      280,
+      467
+     ],
+     "rowH": [],
+     "scrollW": 2350,
+     "clientW": 2350
+    }
+   ],
+   "inputs": [
+    {
+     "ph": "请输入镜像名搜索",
+     "type": "text",
+     "x": 2175,
+     "w": 349
+    }
+   ],
+   "dialogs": 0,
+   "viewport": [
+    2560,
+    1296
+   ]
+  }
+ },
+ {
+  "id": "registry-group",
+  "module": "02-registry",
+  "title": "镜像仓库",
+  "route": "/mirror/group",
+  "vendor": {
+   "url": "http://172.16.209.170/gaop/mirror/group",
+   "text": "微服务公共平台 训练模式 admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 镜像构建 镜像仓库",
+   "buttons": [],
+   "tables": [],
+   "inputs": [],
+   "dialogs": 0,
+   "viewport": [
+    2560,
+    1296
+   ]
+  },
+  "vendorNavUrl": "http://172.16.209.170/gaop/mirror/group",
+  "local": {
+   "url": "http://localhost:5173/mirror/group/library",
+   "text": "微服务公共平台 训练模式 admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 镜像构建 镜像仓库 library gaop 新增仓库组 上传镜像包 删除镜像包 上传记录 存储容量（41 G / 96 G） 42.71% 镜像数量：1 序号 镜像名称 所属服务 版本数量 最新版本 上传用户 更新时间 描述 操作 1 eclipse-temurin 暂无服务使用 1 8u432-b06-jdk-mysqlclient-noble-arm64 -- 2026-04-27 10:30:15 删除 当前第 1 / 1 页",
+   "buttons": [
+    {
+     "text": "上传镜像包",
+     "x": 210,
+     "y": 132,
+     "w": 107,
+     "h": 26
+    },
+    {
+     "text": "删除镜像包",
+     "x": 325,
+     "y": 132,
+     "w": 107,
+     "h": 26
+    },
+    {
+     "text": "上传记录",
+     "x": 440,
+     "y": 132,
+     "w": 76,
+     "h": 26
+    },
+    {
+     "text": "eclipse-temurin",
+     "x": 412,
+     "y": 262,
+     "w": 101,
+     "h": 22
+    },
+    {
+     "text": "删除",
+     "x": 2486,
+     "y": 262,
+     "w": 28,
+     "h": 22
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      {
+       "text": "序号",
+       "w": 70
+      },
+      {
+       "text": "镜像名称",
+       "w": 294
+      },
+      {
+       "text": "所属服务",
+       "w": 251
+      },
+      {
+       "text": "版本数量",
+       "w": 181
+      },
+      {
+       "text": "最新版本",
+       "w": 719
+      },
+      {
+       "text": "上传用户",
+       "w": 181
+      },
+      {
+       "text": "更新时间",
+       "w": 390
+      },
+      {
+       "text": "描述",
+       "w": 110
+      },
+      {
+       "text": "操作",
+       "w": 120
+      }
+     ],
+     "widths": [
+      36,
+      70,
+      294,
+      251,
+      181,
+      719,
+      181,
+      390,
+      110,
+      120
+     ],
+     "rowH": [
+      65
+     ],
+     "scrollW": 2350,
+     "clientW": 2350
+    }
+   ],
+   "inputs": [
+    {
+     "ph": "请输入镜像名搜索",
+     "type": "text",
+     "x": 2244,
+     "w": 280
+    },
+    {
+     "ph": "",
+     "type": "checkbox",
+     "x": 227,
+     "w": 15
+    },
+    {
+     "ph": "",
+     "type": "checkbox",
+     "x": 227,
+     "w": 15
+    }
+   ],
+   "dialogs": 0,
+   "viewport": [
+    2560,
+    1296
+   ]
+  }
+ },
+ {
+  "id": "registry-record",
+  "module": "02-registry",
+  "title": "上传记录",
+  "route": "/mirror/record",
+  "vendor": {
+   "url": "http://172.16.209.170/gaop/mirror/record",
+   "text": "微服务公共平台 训练模式 admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 镜像构建 镜像仓库 返回 序号 文件名 镜像名称 版本 上传用户 状态 操作 1 eclipse-temurin_8u432-b06-jdk-mysqlclient-noble_arm64.tar.gz eclipse-temurin 8u432-b06-jdk-mysqlclient-noble-arm64 admin 成功 查看日志 2 nginx_alpine_arm64.tar.gz nginx alpine-arm64 admin 成功 查看日志 3 real2.tar vip-daemon arm64-local admin 成功 查看日志 4 real2.tar vip-daemon arm64-local admin 成功 查看日志 5 real2.tar vip-daemon arm64-local admin 成功 查看日志 6 real2.tar vip-daemon arm64-local admin 成功 查看日志 7 real2.tar vip-daemon arm64-local admin 成功 查看日志 8 real2.tar vip-daemon arm64-local admin 成功 查看日志 9 real-image.tar.gz admin 失败 查看日志 10 real-image.tar admin 失败 查看日志 当前第 1 / 2 页",
+   "buttons": [
+    {
+     "text": "返回",
+     "x": 210,
+     "y": 132,
+     "w": 82,
+     "h": 32
+    },
+    {
+     "text": "查看日志",
+     "x": 2347,
+     "y": 241,
+     "w": 73,
+     "h": 32
+    },
+    {
+     "text": "查看日志",
+     "x": 2347,
+     "y": 312,
+     "w": 73,
+     "h": 32
+    },
+    {
+     "text": "查看日志",
+     "x": 2347,
+     "y": 377,
+     "w": 73,
+     "h": 32
+    },
+    {
+     "text": "查看日志",
+     "x": 2347,
+     "y": 442,
+     "w": 73,
+     "h": 32
+    },
+    {
+     "text": "查看日志",
+     "x": 2347,
+     "y": 507,
+     "w": 73,
+     "h": 32
+    },
+    {
+     "text": "查看日志",
+     "x": 2347,
+     "y": 572,
+     "w": 73,
+     "h": 32
+    },
+    {
+     "text": "查看日志",
+     "x": 2347,
+     "y": 637,
+     "w": 73,
+     "h": 32
+    },
+    {
+     "text": "查看日志",
+     "x": 2347,
+     "y": 702,
+     "w": 73,
+     "h": 32
+    },
+    {
+     "text": "查看日志",
+     "x": 2347,
+     "y": 767,
+     "w": 73,
+     "h": 32
+    },
+    {
+     "text": "查看日志",
+     "x": 2347,
+     "y": 832,
+     "w": 73,
+     "h": 32
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      {
+       "text": "序号",
+       "w": 235
+      },
+      {
+       "text": "文件名",
+       "w": 353
+      },
+      {
+       "text": "镜像名称",
+       "w": 353
+      },
+      {
+       "text": "版本",
+       "w": 353
+      },
+      {
+       "text": "上传用户",
+       "w": 353
+      },
+      {
+       "text": "状态",
+       "w": 353
+      },
+      {
+       "text": "操作",
+       "w": 353
+      }
+     ],
+     "widths": [
+      235,
+      353,
+      353,
+      353,
+      353,
+      353,
+      353
+     ],
+     "rowH": [
+      77,
+      65,
+      65
+     ],
+     "scrollW": 2350,
+     "clientW": 2350
+    }
+   ],
+   "inputs": [
+    {
+     "ph": "请输入文件名搜索",
+     "type": "text",
+     "x": 2160,
+     "w": 349
+    }
+   ],
+   "dialogs": 0,
+   "viewport": [
+    2560,
+    1296
+   ]
+  },
+  "vendorNavUrl": "http://172.16.209.170/gaop/mirror/record",
+  "local": {
+   "url": "http://localhost:5173/mirror/record",
+   "text": "微服务公共平台 训练模式 admin 全局概览 镜像管理 应用管理 网络管理 存储管理 授权管理 权限管理 运维管理 数据库管理 镜像构建 镜像仓库 library gaop 新增仓库组 返回 序号 文件名 镜像名称 版本 上传用户 状态 操作 1 eclipse-temurin_8u432-b06-jdk-mysqlclient-noble_arm64.tar.gz eclipse-temurin 8u432-b06-jdk-mysqlclient-noble-arm64 admin 成功 查看日志 2 nginx_alpine_arm64.tar.gz nginx alpine-arm64 admin 成功 查看日志 3 real2.tar vip-daemon arm64-local admin 成功 查看日志 4 real2.tar vip-daemon arm64-local admin 成功 查看日志 5 real2.tar vip-daemon arm64-local admin 成功 查看日志 6 real2.tar vip-daemon arm64-local admin 成功 查看日志 7 real2.tar vip-daemon arm64-local admin 成功 查看日志 8 real2.tar vip-daemon arm64-local admin 成功 查看日志 9 real-image.tar.gz -- -- admin 失败 查看日志 10 real-image.tar -- -- admin 失败 查看日志 当前第 1 / 2 页",
+   "buttons": [
+    {
+     "text": "返回",
+     "x": 210,
+     "y": 132,
+     "w": 77,
+     "h": 32
+    },
+    {
+     "text": "查看日志",
+     "x": 2356,
+     "y": 226,
+     "w": 56,
+     "h": 22
+    },
+    {
+     "text": "查看日志",
+     "x": 2356,
+     "y": 297,
+     "w": 56,
+     "h": 22
+    },
+    {
+     "text": "查看日志",
+     "x": 2356,
+     "y": 362,
+     "w": 56,
+     "h": 22
+    },
+    {
+     "text": "查看日志",
+     "x": 2356,
+     "y": 427,
+     "w": 56,
+     "h": 22
+    },
+    {
+     "text": "查看日志",
+     "x": 2356,
+     "y": 492,
+     "w": 56,
+     "h": 22
+    },
+    {
+     "text": "查看日志",
+     "x": 2356,
+     "y": 557,
+     "w": 56,
+     "h": 22
+    },
+    {
+     "text": "查看日志",
+     "x": 2356,
+     "y": 622,
+     "w": 56,
+     "h": 22
+    },
+    {
+     "text": "查看日志",
+     "x": 2356,
+     "y": 687,
+     "w": 56,
+     "h": 22
+    },
+    {
+     "text": "查看日志",
+     "x": 2356,
+     "y": 752,
+     "w": 56,
+     "h": 22
+    },
+    {
+     "text": "查看日志",
+     "x": 2356,
+     "y": 818,
+     "w": 56,
+     "h": 22
+    }
+   ],
+   "tables": [
+    {
+     "headers": [
+      {
+       "text": "序号",
+       "w": 235
+      },
+      {
+       "text": "文件名",
+       "w": 353
+      },
+      {
+       "text": "镜像名称",
+       "w": 353
+      },
+      {
+       "text": "版本",
+       "w": 353
+      },
+      {
+       "text": "上传用户",
+       "w": 353
+      },
+      {
+       "text": "状态",
+       "w": 353
+      },
+      {
+       "text": "操作",
+       "w": 353
+      }
+     ],
+     "widths": [
+      235,
+      353,
+      353,
+      353,
+      353,
+      353,
+      353
+     ],
+     "rowH": [
+      77,
+      65,
+      65
+     ],
+     "scrollW": 2350,
+     "clientW": 2350
+    }
+   ],
+   "inputs": [
+    {
+     "ph": "请输入文件名搜索",
+     "type": "text",
+     "x": 2175,
+     "w": 349
+    }
+   ],
+   "dialogs": 0,
+   "viewport": [
+    2560,
+    1296
+   ]
+  }
+ }
+]

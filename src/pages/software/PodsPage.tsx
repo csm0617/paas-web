@@ -1,13 +1,14 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { dump } from 'js-yaml'
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react'
+import { Pause, Play } from 'lucide-react'
 import SockJS from 'sockjs-client'
 import { api, API_BASE, errorMessage } from '@/lib/api'
 import { formatDate } from '@/lib/format'
 import { DataTable, type Column } from '@/components/DataTable'
 import { AreaTrend } from '@/components/charts'
 import { DateTimeRangePicker } from '@/components/DateTimeRangePicker'
-import { ActionMenu, Button, Modal, PageToolbar, Panel, useConfirm } from '@/components/ui'
+import { ActionMenu, Button, Drawer, PageToolbar, Panel, Select, useConfirm } from '@/components/ui'
 import { toast } from '@/stores/toast'
 import { cn } from '@/lib/utils'
 
@@ -79,6 +80,18 @@ interface MonitorData {
 function monitorTrend(list: MonitorSeries[] | undefined, factor = 1) {
   // 接口对同一 Pod 会返回多条重复序列（名称相同），仅保留第一条，避免图例出现重复曲线
   const seen = new Set<string>()
+  // 按该 list 的时间戳计算跨度，用于按范围切换横轴标签格式，与列表入口保持一致
+  let min = Infinity
+  let max = -Infinity
+  ;(list ?? []).forEach((series) => {
+    ;(series.metrics ?? []).forEach((point) => {
+      const time = point.timestamp ? new Date(point.timestamp).getTime() : Number.NaN
+      if (!Number.isFinite(time)) return
+      if (time < min) min = time
+      if (time > max) max = time
+    })
+  })
+  const span = Number.isFinite(min) && Number.isFinite(max) ? max - min : 0
   return (list ?? [])
     .filter((series) => {
       const name = series.podName || ''
@@ -99,8 +112,10 @@ function monitorTrend(list: MonitorSeries[] | undefined, factor = 1) {
           const date = point.timestamp ? new Date(point.timestamp) : null
           if (!date || Number.isNaN(date.getTime())) return { label: '', value, tip: '' }
           const pad = (n: number) => String(n).padStart(2, '0')
-          const label = `${pad(date.getHours())}:${pad(date.getMinutes())}`
-          const tip = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`
+          const mmdd = `${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
+          const hhmm = `${pad(date.getHours())}:${pad(date.getMinutes())}`
+          const label = span >= 7 * 86_400_000 ? mmdd : span >= 86_400_000 ? `${mmdd} ${hhmm}` : hhmm
+          const tip = `${date.getFullYear()}-${mmdd} ${hhmm}:${pad(date.getSeconds())}`
           return { label, value, tip }
         }),
     }))
@@ -109,7 +124,7 @@ function monitorTrend(list: MonitorSeries[] | undefined, factor = 1) {
 function YamlView({ text }: { text: string }) {
   const lines = text.split('\n')
   return (
-    <div className="h-[540px] overflow-auto border border-line bg-[#0e2233]">
+    <div className="h-full overflow-auto border border-line bg-[#0e2233]">
       <div className="flex min-w-max">
         <div className="select-none bg-[#19476f] py-2 text-right font-mono text-[12px] leading-[18px] text-[#d7e6f5]">
           {lines.map((_, index) => (
@@ -188,6 +203,10 @@ export default function PodsPage() {
   const [rangeEnd, setRangeEnd] = useState('')
   const [logText, setLogText] = useState('')
   const [logState, setLogState] = useState<'idle' | 'connecting' | 'open' | 'closed' | 'error'>('idle')
+  const [logContainer, setLogContainer] = useState('')
+  const [logPaused, setLogPaused] = useState(false)
+  const logPausedRef = useRef(false)
+  const logBufferRef = useRef('')
   const logBoxRef = useRef<HTMLDivElement | null>(null)
   const [consoleState, setConsoleState] = useState<{ service: string; mode: 'logs' | 'terminal' } | null>(null)
 
@@ -220,6 +239,11 @@ export default function PodsPage() {
   })
 
   const podName = detail?.metadata?.name || ''
+  const podContainers = useMemo(
+    () => (detail?.spec?.containers ?? []).map((container) => container.name || '').filter(Boolean),
+    [detail],
+  )
+  const activeContainer = logContainer && podContainers.includes(logContainer) ? logContainer : podContainers[0] || ''
 
   const detailQuery = useQuery({
     queryKey: ['pod-detail', podName],
@@ -232,10 +256,13 @@ export default function PodsPage() {
   useEffect(() => {
     if (!detail || detailTab !== 'log') return
     const pod = detail.metadata?.name || ''
-    const container = detail.spec?.containers?.[0]?.name || ''
+    const container = activeContainer
     if (!pod) return
     setLogText('')
     setLogState('connecting')
+    setLogPaused(false)
+    logPausedRef.current = false
+    logBufferRef.current = ''
     let socket: SockJsClient | null = null
     let disposed = false
     const timer = window.setTimeout(() => {
@@ -255,6 +282,12 @@ export default function PodsPage() {
         if (disposed) return
         const chunk = typeof event.data === 'string' ? stripAnsi(event.data) : ''
         if (!chunk) return
+        // 暂停时先缓存，继续时一次性补上
+        if (logPausedRef.current) {
+          const buffered = logBufferRef.current + chunk
+          logBufferRef.current = buffered.length > 900_000 ? buffered.slice(buffered.length - 700_000) : buffered
+          return
+        }
         setLogText((prev) => {
           const next = prev + chunk
           return next.length > 900_000 ? next.slice(next.length - 700_000) : next
@@ -276,13 +309,31 @@ export default function PodsPage() {
         /* ignore */
       }
     }
-  }, [detail, detailTab])
+  }, [detail, detailTab, activeContainer])
 
   useEffect(() => {
-    if (detailTab === 'log' && logBoxRef.current) {
+    if (detailTab === 'log' && !logPaused && logBoxRef.current) {
       logBoxRef.current.scrollTop = logBoxRef.current.scrollHeight
     }
-  }, [logText, detailTab])
+  }, [logText, detailTab, logPaused])
+
+  function toggleLogPause() {
+    if (logPausedRef.current) {
+      const buffered = logBufferRef.current
+      logBufferRef.current = ''
+      logPausedRef.current = false
+      setLogPaused(false)
+      if (buffered) {
+        setLogText((prev) => {
+          const next = prev + buffered
+          return next.length > 900_000 ? next.slice(next.length - 700_000) : next
+        })
+      }
+      return
+    }
+    logPausedRef.current = true
+    setLogPaused(true)
+  }
 
   const podEventsQuery = useQuery({
     queryKey: ['pod-events', podName],
@@ -371,7 +422,7 @@ export default function PodsPage() {
     {
       key: 'name',
       header: '容器名称',
-      width: 180,
+      width: 329,
       align: 'center',
       cell: (row) => (
         <button
@@ -385,7 +436,7 @@ export default function PodsPage() {
     {
       key: 'status',
       header: '状态',
-      width: 160,
+      width: 140,
       align: 'center',
       cell: (row) => {
         const phase = phaseText(row.metadata?.deletionTimestamp ? 'Terminating' : row.status?.phase)
@@ -407,14 +458,14 @@ export default function PodsPage() {
     {
       key: 'service',
       header: '所属服务',
-      width: 160,
+      width: 177,
       align: 'center',
       cell: (row) => <span className="text-[14px] text-ink">{serviceOf(row) || '--'}</span>,
     },
     {
       key: 'image',
       header: '镜像',
-      width: 200,
+      width: 328,
       align: 'center',
       cell: (row) => (
         <span className="mx-auto block max-w-[190px] truncate text-[14px] text-ink" title={imageOf(row)}>
@@ -425,7 +476,7 @@ export default function PodsPage() {
     {
       key: 'ip',
       header: '访问地址',
-      width: 180,
+      width: 140,
       align: 'center',
       cell: (row) => <span className="text-[14px] text-ink">{row.status?.podIP || '—'}</span>,
     },
@@ -487,7 +538,7 @@ export default function PodsPage() {
           disabled={selected.length === 0}
           onClick={() => batch(false)}
         >
-          重启容器
+          重新分配
         </Button>
         <Button
           size="sm"
@@ -500,7 +551,7 @@ export default function PodsPage() {
           loading={deleteMutation.isPending}
           onClick={() => batch(true)}
         >
-          删除容器
+          强制删除
         </Button>
       </PageToolbar>
 
@@ -510,17 +561,19 @@ export default function PodsPage() {
           rows={filtered}
           rowKey={(row) => row.metadata?.name || ''}
           loading={query.isLoading}
+          tableWidth={1615}
+          selectionWidth={47}
           selectable
           selectedKeys={selected}
           onSelectionChange={setSelected}
           pageSize={10}
-          scrollBodyHeight="calc(100vh - 250px)"
+          scrollBodyHeight="auto"
           emptyTitle="暂无容器"
           emptyDescription="命名空间内没有正在运行的容器实例。"
         />
       </Panel>
 
-      <Modal
+      <Drawer
         open={!!detail}
         onOpenChange={(open) => {
           if (!open) {
@@ -529,10 +582,9 @@ export default function PodsPage() {
           }
         }}
         title={`Pod详情：${podName}`}
-        width={1000}
-        footer={null}
+        width={920}
       >
-        <div className="flex h-[560px]">
+        <div className="flex h-full">
           <div className="flex w-[68px] flex-none flex-col gap-1 border-r border-line pt-1">
             {(
               [
@@ -564,10 +616,14 @@ export default function PodsPage() {
                 <YamlView text={yamlText} />
               ))}
             {detailTab === 'monitor' && (
-              <div className="h-[540px] overflow-auto">
+              <div className="h-full overflow-auto">
                 <div className="mb-4 flex flex-wrap items-center">
                   <button
-                    onClick={() => setCustomRange(true)}
+                    onClick={() => {
+                      setCustomRange(true)
+                      setRangeStart('')
+                      setRangeEnd('')
+                    }}
                     className={cn(
                       'inline-flex h-7 items-center border px-3 text-[14px] transition-colors',
                       customRange
@@ -608,25 +664,35 @@ export default function PodsPage() {
                     />
                   </div>
                 )}
-                <div className="mb-3 text-[14px] text-ink-3">时间间隔：1minute</div>
-                {podMonitorQuery.isLoading ? (
-                  <div className="py-16 text-center text-[14px] text-mute">正在采集指标…</div>
+                <div className="mb-3 text-[14px] text-ink-3">时间间隔：1 分钟</div>
+                {customRange && (!rangeStart || !rangeEnd) ? (
+                  <div className="py-10 text-center text-[12px] text-mute">请选择起止时间</div>
+                ) : podMonitorQuery.isLoading ? (
+                  <div className="py-10 text-center text-[12px] text-mute">正在采集容器指标…</div>
+                ) : podMonitorQuery.data &&
+                  !podMonitorQuery.data.cpu?.length &&
+                  !podMonitorQuery.data.memory?.length &&
+                  !podMonitorQuery.data.inboundNetwork?.length &&
+                  !podMonitorQuery.data.outboundNetwork?.length &&
+                  !podMonitorQuery.data.diskReadIo?.length &&
+                  !podMonitorQuery.data.diskWriteIo?.length ? (
+                  <div className="py-10 text-center text-[12px] text-mute">该时间范围内暂无监控数据</div>
                 ) : (
-                  <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+                  <div className="space-y-5">
                     <div>
-                      <div className="mb-2 text-[14px] text-ink-3">CPU 使用量（m）</div>
-                      <AreaTrend series={monitorTrend(podMonitorQuery.data?.cpu, 1000)} height={200} unit=" m" />
+                      <div className="label mb-2">CPU 使用量（m）</div>
+                      <AreaTrend series={monitorTrend(podMonitorQuery.data?.cpu, 1000)} height={170} unit=" m" />
                     </div>
                     <div>
-                      <div className="mb-2 text-[14px] text-ink-3">内存使用量（MB）</div>
+                      <div className="label mb-2">内存使用量（MB）</div>
                       <AreaTrend
                         series={monitorTrend(podMonitorQuery.data?.memory, 1 / 1024 / 1024)}
-                        height={200}
+                        height={170}
                         unit=" MB"
                       />
                     </div>
                     <div>
-                      <div className="mb-2 text-[14px] text-ink-3">网络吞吐（KB/s）</div>
+                      <div className="label mb-2">网络吞吐（KB/s）</div>
                       <AreaTrend
                         series={[
                           ...monitorTrend(podMonitorQuery.data?.inboundNetwork, 1 / 1024).map((series) => ({
@@ -638,12 +704,12 @@ export default function PodsPage() {
                             name: `${series.name}-出站`,
                           })),
                         ]}
-                        height={200}
+                        height={170}
                         unit=" KB/s"
                       />
                     </div>
                     <div>
-                      <div className="mb-2 text-[14px] text-ink-3">磁盘 IO（KB/s）</div>
+                      <div className="label mb-2">磁盘 IO（KB/s）</div>
                       <AreaTrend
                         series={[
                           ...monitorTrend(podMonitorQuery.data?.diskReadIo, 1 / 1024).map((series) => ({
@@ -655,7 +721,7 @@ export default function PodsPage() {
                             name: `${series.name}-写`,
                           })),
                         ]}
-                        height={200}
+                        height={170}
                         unit=" KB/s"
                       />
                     </div>
@@ -664,21 +730,44 @@ export default function PodsPage() {
               </div>
             )}
             {detailTab === 'log' && (
-              <div
-                ref={logBoxRef}
-                className="h-[540px] overflow-auto border border-line bg-[#0e2233] px-3 py-2 font-mono text-[12px] leading-[18px] text-[#cfe3f5]"
-              >
-                {logState === 'connecting' && !logText ? (
-                  <div className="py-16 text-center font-sans text-[14px] text-mute">正在连接日志…</div>
-                ) : logState === 'error' ? (
-                  <div className="py-16 text-center font-sans text-[14px] text-danger">日志连接失败，请确认 Pod 处于运行状态</div>
-                ) : (
-                  <pre className="whitespace-pre-wrap break-all">{logText || '暂无日志'}</pre>
-                )}
+              <div className="flex h-full min-h-0 flex-col">
+                <div className="mb-2 flex flex-none items-center gap-2">
+                  <span className="flex-none text-[14px] text-ink-3">容器：</span>
+                  <Select
+                    className="min-w-0 flex-1"
+                    value={activeContainer}
+                    placeholder="暂无容器"
+                    options={podContainers.map((name) => ({ value: name, label: name }))}
+                    onChange={setLogContainer}
+                  />
+                </div>
+                <div className="relative min-h-0 flex-1">
+                  <div
+                    ref={logBoxRef}
+                    className="h-full overflow-auto border border-line bg-[#0e2233] px-3 py-2 font-mono text-[12px] leading-[18px] text-[#cfe3f5]"
+                  >
+                    {logState === 'connecting' && !logText ? (
+                      <div className="py-16 text-center font-sans text-[14px] text-mute">正在连接日志…</div>
+                    ) : logState === 'error' ? (
+                      <div className="py-16 text-center font-sans text-[14px] text-danger">日志连接失败，请确认 Pod 处于运行状态</div>
+                    ) : (
+                      <pre className="whitespace-pre-wrap break-all">{logText || '暂无日志'}</pre>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    aria-label={logPaused ? '继续' : '暂停'}
+                    title={logPaused ? '继续' : '暂停'}
+                    onClick={toggleLogPause}
+                    className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#1670c2] text-white shadow-[0_4px_12px_rgba(0,0,0,0.45)] transition-colors hover:bg-[#1a82dd]"
+                  >
+                    {logPaused ? <Play size={14} /> : <Pause size={14} />}
+                  </button>
+                </div>
               </div>
             )}
             {detailTab === 'events' && (
-              <div className="h-[540px] space-y-2 overflow-auto">
+              <div className="h-full space-y-2 overflow-y-auto">
                 {(podEventsQuery.data?.items ?? []).map((event, index) => (
                   <div key={index} className="border border-line px-3 py-2">
                     <div className="flex items-center gap-3 text-[14px]">
@@ -705,7 +794,7 @@ export default function PodsPage() {
             )}
           </div>
         </div>
-      </Modal>
+      </Drawer>
 
       <Suspense fallback={null}>
         <ServiceConsole

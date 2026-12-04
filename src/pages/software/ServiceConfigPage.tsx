@@ -1,8 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Check, ChevronDown, Download, Search, X } from 'lucide-react'
+import { Check, ChevronDown, CircleAlert, Copy, Download, Search, X } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
-import { api, errorMessage } from '@/lib/api'
+import { api, errorMessage, request } from '@/lib/api'
 import type { ProbeConfig, ServiceItem, ServiceList } from '@/types'
 import { Button, useConfirm } from '@/components/ui'
 import { toast } from '@/stores/toast'
@@ -81,6 +81,22 @@ interface NodeAffinityRow {
   value: string
 }
 
+interface CloudNode {
+  objectMeta?: { name?: string; labels?: Record<string, string> }
+  name?: string
+  address?: string
+  ip?: string
+  cpu?: string | number
+  cpu_total?: string | number
+  memory?: string | number
+  memory_total_kb?: string | number
+}
+
+interface PodCountItem {
+  name?: string
+  count?: number
+}
+
 interface ServiceAffinityRow {
   mode: string
   service: string
@@ -127,9 +143,11 @@ function probeToForm(probe?: ProbeConfig | null): ProbeForm {
 }
 
 function formToProbe(form: ProbeForm) {
+  // 厂商：未启用时只传 type；HTTP 才带 path
+  if (form.type === 0) return { type: 0 }
   return {
     type: form.type,
-    path: form.path,
+    ...(form.type === 1 ? { path: form.path } : {}),
     port: form.port ? Number(form.port) : undefined,
     initialDelaySeconds: Number(form.initialDelaySeconds) || 0,
     timeoutSeconds: Number(form.timeoutSeconds) || 1,
@@ -141,6 +159,14 @@ function formToProbe(form: ProbeForm) {
 
 function serviceNameOf(service: ServiceItem) {
   return service.nameUs || service.nameFr
+}
+
+// 服务配置相关接口都以「服务标识」为准
+function serviceKeyOf(service: ServiceItem) {
+  const key = Array.isArray(service.relationServiceKey)
+    ? service.relationServiceKey[0]
+    : service.relationServiceKey
+  return key || service.deployment?.metadata?.name || service.service?.metadata?.name || serviceNameOf(service)
 }
 
 function affinityRowsFrom(affinity: Record<string, unknown> | null | undefined) {
@@ -205,9 +231,9 @@ function memValue(value?: string | null) {
 }
 
 const inputCls =
-  'h-[30px] w-full border border-[#2f4f6d] bg-[#16293c] px-2 text-[14px] text-[#c6dbef] outline-none transition-colors disabled:cursor-default disabled:opacity-95 focus:border-[#1890ff]'
+  'field h-[32px] w-full rounded-none border border-[#3a6288] bg-[#252c44] px-[11px] text-[14px] text-[#c6dbef] outline-none transition-colors disabled:cursor-default disabled:text-[#aaaaaa] focus:border-[#177ddc]'
 
-const linkCls = 'text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]'
+const linkCls = 'text-[14px] text-[#177ddc] transition-colors hover:text-[#3c9ae8]'
 
 interface SelectOption {
   value: string
@@ -220,7 +246,7 @@ function SelectBox({
   onChange,
   disabled,
   placeholder = '请选择',
-  searchable,
+  searchable = true,
   className,
 }: {
   value: string
@@ -232,6 +258,7 @@ function SelectBox({
   className?: string
 }) {
   const [open, setOpen] = useState(false)
+  const [dropUp, setDropUp] = useState(false)
   const [keyword, setKeyword] = useState('')
   const rootRef = useRef<HTMLDivElement | null>(null)
   const current = options.find((option) => option.value === value)
@@ -239,7 +266,10 @@ function SelectBox({
   useEffect(() => {
     if (!open) return
     const onDown = (event: MouseEvent) => {
-      if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false)
+      if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
+        setOpen(false)
+        setKeyword('')
+      }
     }
     document.addEventListener('mousedown', onDown)
     return () => document.removeEventListener('mousedown', onDown)
@@ -249,36 +279,72 @@ function SelectBox({
     ? options.filter((option) => option.label.toLowerCase().includes(keyword.toLowerCase()))
     : options
 
+  // 与厂商一致：下方空间不足时向上展开
+  const toggleMenu = () => {
+    if (open) {
+      setOpen(false)
+      setKeyword('')
+      return
+    }
+    const rect = rootRef.current?.getBoundingClientRect()
+    if (rect) {
+      const need = Math.min(220, options.length * 30 + 2)
+      const below = window.innerHeight - rect.bottom
+      setDropUp(below < need && rect.top > need)
+    }
+    setOpen(true)
+  }
+
   return (
     <div ref={rootRef} className={cn('relative', className)}>
-      <button
-        type="button"
-        disabled={disabled}
-        onClick={() => setOpen((prev) => !prev)}
-        className={cn(inputCls, 'flex items-center justify-between gap-1 text-left', open && 'border-[#1890ff]')}
+      <div
+        role="button"
+        tabIndex={disabled ? -1 : 0}
+        onClick={() => {
+          if (!disabled) toggleMenu()
+        }}
+        className={cn(
+          inputCls,
+          'flex items-center justify-between gap-1 text-left',
+          disabled && 'cursor-default',
+          open && 'border-[#177ddc]',
+        )}
       >
-        <span className={cn('truncate', current ? 'text-[#c6dbef]' : 'text-[#6f8aa5]')}>
-          {current?.label || placeholder}
-        </span>
+        {open && !disabled && searchable ? (
+          <input
+            autoFocus
+            className="h-full min-w-0 flex-1 bg-transparent text-[14px] text-[#c6dbef] outline-none placeholder:text-[#6f8aa5]"
+            placeholder={current?.label || placeholder}
+            value={keyword}
+            onChange={(event) => setKeyword(event.target.value)}
+            onClick={(event) => event.stopPropagation()}
+          />
+        ) : (
+          <span
+            className={cn(
+              'truncate',
+              disabled ? 'text-[#aaaaaa]' : current ? 'text-[#c6dbef]' : 'text-[#6f8aa5]',
+            )}
+          >
+            {current?.label || placeholder}
+          </span>
+        )}
         {searchable ? (
           <Search size={11} className="flex-none text-[#6f8aa5]" />
         ) : (
-          <ChevronDown size={12} className="flex-none text-[#6f8aa5]" />
+          <ChevronDown
+            size={12}
+            className={cn('flex-none text-[#6f8aa5] transition-transform', open && 'rotate-180')}
+          />
         )}
-      </button>
+      </div>
       {open && (
-        <div className="absolute left-0 top-full z-40 mt-0.5 max-h-[220px] w-full overflow-auto border border-[#2f4f6d] bg-[#1a2733] py-1 shadow-[0_8px_20px_rgba(0,0,0,0.45)]">
-          {searchable && (
-            <div className="px-2 pb-1">
-              <input
-                autoFocus
-                className="h-[26px] w-full border border-[#2f4f6d] bg-[#16293c] px-2 text-[14px] text-[#c6dbef] outline-none placeholder:text-[#6f8aa5] focus:border-[#1890ff]"
-                placeholder="搜索"
-                value={keyword}
-                onChange={(event) => setKeyword(event.target.value)}
-              />
-            </div>
+        <div
+          className={cn(
+            'select-popup absolute left-0 z-40 max-h-[220px] w-full overflow-auto border border-[#3a6288] bg-[#1f1f1f] shadow-[0_8px_20px_rgba(0,0,0,0.45)]',
+            dropUp ? 'bottom-full mb-1' : 'top-full mt-0.5',
           )}
+        >
           {list.map((option) => (
             <button
               key={option.value}
@@ -290,16 +356,95 @@ function SelectBox({
                 setKeyword('')
               }}
               className={cn(
+                'flex h-[30px] w-full items-center px-3 text-left text-[14px] transition-colors',
+                option.value === value ? 'bg-[#1e375c] text-white' : 'text-[#aaaaaa] hover:bg-[#1e375c]',
+              )}
+            >
+              <span className="truncate">{option.label}</span>
+            </button>
+          ))}
+          {list.length === 0 && <div className="px-3 py-1.5 text-[14px] text-[#6f8aa5]">无匹配项</div>}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function ServerKeysSelect({
+  value,
+  options,
+  editing,
+  onChange,
+}: {
+  value: string[]
+  options: string[]
+  editing: boolean
+  onChange: (next: string[]) => void
+}) {
+  const [open, setOpen] = useState(false)
+  const [keyword, setKeyword] = useState('')
+  const rootRef = useRef<HTMLDivElement | null>(null)
+
+  useEffect(() => {
+    if (!open) return
+    const onDown = (event: MouseEvent) => {
+      if (rootRef.current && !rootRef.current.contains(event.target as Node)) setOpen(false)
+    }
+    document.addEventListener('mousedown', onDown)
+    return () => document.removeEventListener('mousedown', onDown)
+  }, [open])
+
+  const list = keyword ? options.filter((item) => item.toLowerCase().includes(keyword.toLowerCase())) : options
+  const toggle = (key: string) => {
+    onChange(value.includes(key) ? value.filter((item) => item !== key) : [...value, key])
+    setKeyword('')
+  }
+
+  return (
+    <div ref={rootRef} className="relative w-[250px]">
+      <div className="field flex min-h-[32px] flex-wrap items-center gap-1 border border-[#3a6288] bg-[#252c44] px-[7px] py-[3px]">
+        {value.map((key) => (
+          <span
+            key={key}
+            className="flex h-[22px] items-center gap-1 bg-[#2b3752] px-1.5 text-[12px] text-white/85"
+          >
+            {key}
+            {editing && (
+              <button type="button" className="text-white/45 hover:text-white" onClick={() => toggle(key)}>
+                ×
+              </button>
+            )}
+          </span>
+        ))}
+        {editing && (
+          <input
+            className="h-[22px] min-w-[40px] flex-1 bg-transparent text-[14px] text-[#c6dbef] outline-none placeholder:text-[#6f8aa5]"
+            placeholder={value.length ? '' : '请选择'}
+            value={keyword}
+            onFocus={() => setOpen(true)}
+            onChange={(event) => {
+              setKeyword(event.target.value)
+              setOpen(true)
+            }}
+          />
+        )}
+      </div>
+      {editing && open && (
+        <div className="absolute left-0 top-full z-40 mt-0.5 max-h-[220px] w-full overflow-auto border border-[#2f4f6d] bg-[#1a2733] py-1 shadow-[0_8px_20px_rgba(0,0,0,0.45)]">
+          {list.map((key) => (
+            <button
+              key={key}
+              type="button"
+              onClick={() => toggle(key)}
+              className={cn(
                 'flex w-full items-center gap-1.5 px-2 py-1.5 text-left text-[14px] transition-colors',
-                option.value === value
-                  ? 'bg-[#1670c2] text-white'
-                  : 'text-[#c6dbef] hover:bg-[#15395c]',
+                value.includes(key) ? 'text-[#2db7f5]' : 'text-[#c6dbef] hover:bg-[#15395c]',
               )}
             >
               <span className="flex w-3 flex-none justify-center">
-                {option.value === value && <Check size={11} />}
+                {value.includes(key) && <Check size={11} />}
               </span>
-              <span className="truncate">{option.label}</span>
+              <span className="truncate">{key}</span>
             </button>
           ))}
           {list.length === 0 && <div className="px-2 py-1.5 text-[14px] text-[#6f8aa5]">无匹配项</div>}
@@ -321,10 +466,10 @@ function FieldRow({
   wide?: boolean
 }) {
   return (
-    <div className="flex min-h-[36px] items-center gap-3">
-      <span className="w-[110px] flex-none text-[14px] text-[#9db4ca]">{label}</span>
-      <div className={wide ? 'w-[420px] flex-none' : 'w-[240px] flex-none'}>{children}</div>
-      <div className="flex w-[92px] flex-none items-center gap-3 text-[14px]">{action}</div>
+    <div className="mb-[10px] flex items-start">
+      <span className="flex h-8 w-[151px] flex-none items-center text-[14px] text-white">{label}</span>
+      <div className={wide ? 'w-[758px] flex-none' : 'w-[250px] flex-none'}>{children}</div>
+      <div className="ml-4 flex h-8 flex-none items-center gap-3 text-[14px]">{action}</div>
     </div>
   )
 }
@@ -345,17 +490,17 @@ function Radio({
       type="button"
       disabled={disabled}
       onClick={onClick}
-      className="flex items-center gap-1.5 text-[14px] disabled:cursor-default"
+      className="flex items-center text-[14px] disabled:cursor-default"
     >
       <span
         className={cn(
-          'flex h-[14px] w-[14px] items-center justify-center rounded-full border',
-          checked ? 'border-[#1890ff]' : 'border-[#5b7a99]',
+          'flex h-4 w-4 flex-none items-center justify-center rounded-full border',
+          checked ? 'radio-dot border-[#1f95ff]' : 'radio-dot-off border-[#434343]',
         )}
       >
-        {checked && <span className="h-[6px] w-[6px] rounded-full bg-[#1890ff]" />}
+        {checked && <span className="h-2 w-2 rounded-full bg-[#1f95ff]" />}
       </span>
-      <span className={checked ? 'text-white' : 'text-[#c6dbef]'}>{label}</span>
+      <span className="pl-2.5 pr-1 text-white">{label}</span>
     </button>
   )
 }
@@ -380,12 +525,12 @@ function Section({
   extra?: React.ReactNode
 }) {
   return (
-    <section id={id} className="mb-7 scroll-mt-2">
-      <div className="mb-2.5 flex h-8 items-center border-b border-[#1b3550]">
-        <h3 className="flex h-8 items-center border-l-[5px] border-[#2db7f5] pl-2.5 text-[16px] leading-8 text-white">
+    <section id={id} className="scroll-mt-2 rounded-[2px] bg-[#182445]">
+      <div className="section-head flex h-12 items-center border-b border-[#303030]">
+        <h3 className="section-title flex h-8 items-center border-l-[5px] border-[#2db7f5] pl-2.5 text-[16px] font-medium leading-8 text-white">
           {title}
         </h3>
-        <div className="ml-4 flex items-center gap-3 text-[14px]">
+        <div className="ml-2.5 flex items-center gap-[22px] text-[14px]">
           {onEdit ? (
             editing ? (
               <>
@@ -444,6 +589,7 @@ export default function ServiceConfigPage({
 
   const [envEditing, setEnvEditing] = useState(false)
   const [envRows, setEnvRows] = useState<EnvRow[]>([{ name: '', type: 'text', value: '' }])
+  const [envErrors, setEnvErrors] = useState<Record<number, { name?: string; value?: string }>>({})
 
   const [resourceEditing, setResourceEditing] = useState(false)
   const [resourceMode, setResourceMode] = useState<'1' | '2'>('1')
@@ -456,34 +602,46 @@ export default function ServiceConfigPage({
 
   const [accessEditing, setAccessEditing] = useState(false)
   const [portRows, setPortRows] = useState<PortRow[]>([{ port: '', protocol: 'TCP', nodePort: '' }])
+  const [portErrors, setPortErrors] = useState<Record<number, string>>({})
 
   const [discoveryEditing, setDiscoveryEditing] = useState(false)
   const [nodePortEnabled, setNodePortEnabled] = useState(false)
   const [nodeRows, setNodeRows] = useState<PortRow[]>([])
+  const [nodePortErrors, setNodePortErrors] = useState<Record<number, string>>({})
 
   const [assistEditing, setAssistEditing] = useState(false)
   const [entryMode, setEntryMode] = useState<'1' | '2'>('1')
+  const [commandMode, setCommandMode] = useState<'1' | '2'>('1')
   const [commands, setCommands] = useState<string[]>([])
   const [args, setArgs] = useState<string[]>([])
+  const [imageEnvLoading, setImageEnvLoading] = useState(false)
 
   const [configEditing, setConfigEditing] = useState(false)
   const [volumeRows, setVolumeRows] = useState<VolumeRow[]>([{ hostPath: '', podPath: '', readOnly: false }])
   const [configRows, setConfigRows] = useState<ConfigMapRow[]>([])
   const [fileSearch, setFileSearch] = useState<{ row: number; value: string } | null>(null)
+  const [configErrors, setConfigErrors] = useState<{
+    dir: Record<number, string>
+    group: Record<number, string>
+    files: Record<number, string>
+    host: Record<number, string>
+    pod: Record<number, string>
+  }>({ dir: {}, group: {}, files: {}, host: {}, pod: {} })
 
   const [healthEditing, setHealthEditing] = useState(false)
   const [readiness, setReadiness] = useState<ProbeForm>(emptyProbe)
   const [liveness, setLiveness] = useState<ProbeForm>(emptyProbe)
+  const [healthErrors, setHealthErrors] = useState<{
+    readiness: Record<string, string>
+    liveness: Record<string, string>
+  }>({ readiness: {}, liveness: {} })
+  const [replicasError, setReplicasError] = useState('')
 
   const [nodeEditing, setNodeEditing] = useState(false)
   const [nodeMode, setNodeMode] = useState<'1' | '2' | '3'>('1')
   const [advNode, setAdvNode] = useState('')
-  const [nodeAffinityRows, setNodeAffinityRows] = useState<NodeAffinityRow[]>([
-    { mode: '1', host: 'kubernetes.io/hostname', operator: 'In', value: '' },
-  ])
-  const [serviceAffinityRows, setServiceAffinityRows] = useState<ServiceAffinityRow[]>([
-    { mode: '1', service: '', operator: 'In', value: '' },
-  ])
+  const [nodeAffinityRows, setNodeAffinityRows] = useState<NodeAffinityRow[]>([])
+  const [serviceAffinityRows, setServiceAffinityRows] = useState<ServiceAffinityRow[]>([])
 
   const servicesQuery = useQuery({
     queryKey: ['config-services'],
@@ -528,13 +686,47 @@ export default function ServiceConfigPage({
     queryKey: ['config-nodes'],
     queryFn: () =>
       api.get<{
-        nodes?: {
-          nodes?: Array<{ name?: string; ip?: string; cpu?: string | number; memory?: string | number }>
-        }
+        nodes?: { nodes?: CloudNode[] }
+        pod_count?: PodCountItem[]
       }>('/cloud/nodes'),
     enabled: !!selected,
   })
   const nodeList = nodesQuery.data?.nodes?.nodes ?? []
+  const podCounts = nodesQuery.data?.pod_count ?? []
+  // 与厂商一致：节点选项展示「名称 | IP（容器: 数量）」
+  const nodeOptions = nodeList.map((node) => {
+    const name = node.objectMeta?.name || node.name || ''
+    const address = node.address || node.ip || ''
+    const count = podCounts.find((item) => item.name === name)?.count ?? 0
+    return { value: name, label: `${name} | ${address}（容器: ${count}）` }
+  })
+
+  const nodePortUsedQuery = useQuery({
+    queryKey: ['config-nodeport-used'],
+    queryFn: () => api.get<Array<{ name?: string; port?: number }>>('/v1/pub/nodePortUsed'),
+    enabled: !!selected,
+  })
+  const nodePortUsed = nodePortUsedQuery.data ?? []
+
+  // 厂商取值逻辑：主机下拉 = 节点标签 key 集合；主机标签值 = 对应 key 在节点上的值集合
+  const nodeLabelKeys = useMemo(() => {
+    const keys: string[] = []
+    nodeList.forEach((node) => {
+      Object.keys(node.objectMeta?.labels ?? {}).forEach((key) => {
+        if (!keys.includes(key)) keys.push(key)
+      })
+    })
+    return keys
+  }, [nodeList])
+
+  const nodeLabelValues = (key: string) => {
+    const values: string[] = []
+    nodeList.forEach((node) => {
+      const value = node.objectMeta?.labels?.[key]
+      if (value && !values.includes(value)) values.push(value)
+    })
+    return values
+  }
 
   const priorityClassesQuery = useQuery({
     queryKey: ['priority-classes'],
@@ -601,6 +793,7 @@ export default function ServiceConfigPage({
     const cmd = container?.command ?? []
     const cmdArgs = container?.args ?? []
     setEntryMode(cmd.length ? '2' : '1')
+    setCommandMode(cmdArgs.length ? '2' : '1')
     setCommands(cmd.length ? cmd : [])
     setArgs(cmdArgs.length ? cmdArgs : [])
     setReadiness(probeToForm(container?.readinessProbe))
@@ -636,12 +829,8 @@ export default function ServiceConfigPage({
     setNodeMode(selectedNode ? '2' : affinity && Object.keys(affinity).length ? '3' : '1')
     setAdvNode(selectedNode || '')
     const parsed = affinityRowsFrom(affinity)
-    setNodeAffinityRows(
-      parsed.nodeRows.length ? parsed.nodeRows : [{ mode: '1', host: 'kubernetes.io/hostname', operator: 'In', value: '' }],
-    )
-    setServiceAffinityRows(
-      parsed.serviceRows.length ? parsed.serviceRows : [{ mode: '1', service: '', operator: 'In', value: '' }],
-    )
+    setNodeAffinityRows(parsed.nodeRows)
+    setServiceAffinityRows(parsed.serviceRows)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [detail, detailQuery.dataUpdatedAt, configMaps.length])
 
@@ -702,6 +891,7 @@ export default function ServiceConfigPage({
     mutationFn: () => api.put('/v1/service/scale', undefined, { serviceName: selected, scale: Number(basic.replicas) || 0 }),
     onSuccess: () => {
       toast.success('修改成功')
+      setReplicasError('')
       setEditingField(null)
       invalidate()
     },
@@ -733,23 +923,26 @@ export default function ServiceConfigPage({
   })
 
   const envMutation = useMutation({
-    mutationFn: () =>
-      api.put('/v1/pub/serviceEnv', {
-        serviceName: selected,
-        env: envRows
-          .filter((row) => row.name.trim())
-          .map((row) =>
-            row.type === 'podType'
-              ? {
-                  name: row.name.trim(),
-                  value: null,
-                  valueFrom: {
-                    fieldRef: { apiVersion: 'v1', fieldPath: POD_FIELD_PATHS[row.value] || row.value },
-                  },
-                }
-              : { name: row.name.trim(), value: row.value },
-          ),
-      }),
+    mutationFn: () => {
+      const originalNames = new Set((container?.env ?? []).map((item) => item.name))
+      return api.put(`/cloud/services/${encodeURIComponent(selected)}/env`, [
+        {
+          container: container?.name || selected,
+          env: envRows
+            .filter((row) => row.name.trim())
+            .map((row) => ({
+              name: row.name.trim(),
+              value: row.type === 'podType' ? null : row.value,
+              valueFrom:
+                row.type === 'podType'
+                  ? { fieldRef: { apiVersion: 'v1', fieldPath: POD_FIELD_PATHS[row.value] || row.value } }
+                  : null,
+              type: row.type,
+              isOldEnv: originalNames.has(row.name.trim()),
+            })),
+        },
+      ])
+    },
     onSuccess: () => {
       toast.success('保存成功')
       setEnvEditing(false)
@@ -780,6 +973,39 @@ export default function ServiceConfigPage({
     onError: (error) => toast.error('修改失败', errorMessage(error)),
   })
 
+  const accessMutation = useMutation({
+    mutationFn: async () => {
+      const rows = portRows.filter((row) => row.port)
+      const ports = rows.map((row) => ({ containerPort: Number(row.port), protocol: row.protocol }))
+      // 厂商：先改 Deployment 端口，再改 Service 端口，最后同步 software 端口
+      await api.put('/v1/service/patchService', {
+        type: 'Deployment',
+        serviceName: selected,
+        portList: ports,
+      })
+      await api.put('/v1/service/patchService', {
+        type: 'Service',
+        serviceName: selected,
+        portList: rows.map((row, index) => ({
+          name: `${row.protocol.toLowerCase()}-${selected}-${index}`,
+          port: Number(row.port),
+          protocol: row.protocol,
+          targetPort: Number(row.port),
+        })),
+      })
+      return api.post(
+        '/v1/software/servicePort',
+        ports.map((port) => ({ containerPort: port.containerPort, serviceName: selected })),
+      )
+    },
+    onSuccess: () => {
+      toast.success('修改成功')
+      setAccessEditing(false)
+      invalidate()
+    },
+    onError: (error) => toast.error('修改失败', errorMessage(error)),
+  })
+
   const portMutation = useMutation({
     mutationFn: (payload: { type: string; rows: PortRow[] }) =>
       api.post(`/v1/service/${encodeURIComponent(selected)}/nodePort`, {
@@ -794,7 +1020,6 @@ export default function ServiceConfigPage({
       }),
     onSuccess: () => {
       toast.success('修改成功')
-      setAccessEditing(false)
       setDiscoveryEditing(false)
       invalidate()
     },
@@ -827,7 +1052,7 @@ export default function ServiceConfigPage({
     mutationFn: () =>
       api.put(`/v1/service/patchCommand/${encodeURIComponent(selected)}`, {
         command: entryMode === '2' ? commands.map((item) => item.trim()).filter(Boolean) : [],
-        args: entryMode === '2' ? args.map((item) => item.trim()).filter(Boolean) : [],
+        args: commandMode === '2' ? args.map((item) => item.trim()).filter(Boolean) : [],
       }),
     onSuccess: () => {
       toast.success('保存成功')
@@ -925,9 +1150,16 @@ export default function ServiceConfigPage({
         }
       }
       const nodeSelector = nodeMode === '2' && advNode ? { 'kubernetes.io/hostname': advNode } : null
-      await api.put('/v1/service/patchService', {
-        svcName: selected,
-        requestBody: { spec: { template: { spec: { affinity: nodeMode === '3' ? affinity : {}, nodeSelector } } } },
+      // 厂商：节点调度走 /cloud/services/{svc}/affinity 的 PATCH
+      await request(`/cloud/services/${encodeURIComponent(selected)}/affinity`, {
+        method: 'PATCH',
+        body: {
+          spec: {
+            template: {
+              spec: { affinity: nodeMode === '3' ? affinity : null, nodeSelector },
+            },
+          },
+        },
       })
       return api.post('/v1/service/tolerance', undefined, { serviceName: selected, type: 0 })
     },
@@ -991,7 +1223,120 @@ export default function ServiceConfigPage({
     toast.success('配置已导出')
   }
 
+  const PATH_PATTERN = /^\/[0-9a-zA-Z\-_/]*$/
+
+  function validateEnvRows() {
+    const errors: Record<number, { name?: string; value?: string }> = {}
+    const names = new Set<string>()
+    envRows.forEach((row, index) => {
+      const name = row.name.trim()
+      const item: { name?: string; value?: string } = {}
+      if (!name) item.name = '请填写变量名'
+      else if (!/^[a-zA-Z-_].*$/.test(name)) item.name = '变量名只能以字母、下划线、中划线作为开头'
+      else if (!/^[a-zA-Z0-9-_.]+$/.test(name)) item.name = '变量名只能由字母、数组、下划线、中划线、小数点组成'
+      else if (name.length < 2 || name.length > 63) item.name = '变量名长度在2~63个字符之间'
+      else if (names.has(name)) item.name = '填写的值重复'
+      if (name) names.add(name)
+      if (!row.value) item.value = '环境变量的值不能为空'
+      if (item.name || item.value) errors[index] = item
+    })
+    setEnvErrors(errors)
+    return Object.keys(errors).length === 0
+  }
+
+  function validatePortRows() {
+    const errors: Record<number, string> = {}
+    const seen = new Set<string>()
+    portRows.forEach((row, index) => {
+      const port = row.port.trim()
+      if (!port) errors[index] = '请填写端口号'
+      else if (!/^\d+$/.test(port) || Number(port) < 1 || Number(port) > 65535) {
+        errors[index] = '端口数值大小在1~65535之间'
+      } else if (seen.has(port)) errors[index] = '填写的值重复'
+      if (port) seen.add(port)
+    })
+    setPortErrors(errors)
+    return Object.keys(errors).length === 0
+  }
+
+  function validateNodePortRows() {
+    if (!nodePortEnabled) return true
+    if (nodeRows.length === 0) {
+      toast.error('至少添加一个NodePort')
+      return false
+    }
+    const errors: Record<number, string> = {}
+    const seen = new Set<string>()
+    // 已属于当前服务的 NodePort 不算被占用
+    const ownPorts = new Set(
+      (detail?.service?.spec?.ports ?? []).map((port) => (port.nodePort ? String(port.nodePort) : '')).filter(Boolean),
+    )
+    nodeRows.forEach((row, index) => {
+      const port = row.nodePort.trim()
+      if (!port) return
+      if (!/^\d+$/.test(port) || Number(port) < 10000 || Number(port) > 65535) {
+        errors[index] = '端口数值大小在10000~65535之间'
+      } else if (seen.has(port)) {
+        errors[index] = '已填写过该端口'
+      } else {
+        const occupied = nodePortUsed.find((item) => String(item.port) === port && !ownPorts.has(String(item.port)))
+        if (occupied) errors[index] = `该端口已被${occupied.name || ''}占用`
+      }
+      if (port) seen.add(port)
+    })
+    setNodePortErrors(errors)
+    return Object.keys(errors).length === 0
+  }
+
+  function validateConfigRows() {
+    const next = { dir: {} as Record<number, string>, group: {} as Record<number, string>, files: {} as Record<number, string>, host: {} as Record<number, string>, pod: {} as Record<number, string> }
+    configRows.forEach((row, index) => {
+      if (!row.dir.trim()) next.dir[index] = '文件路径不能为空'
+      else if (!PATH_PATTERN.test(row.dir.trim())) next.dir[index] = '以/开头，由数字、字母、中划线、下划线组成！'
+      if (!row.configmap) next.group[index] = '请选择配置组'
+      if (!row.keys.length) next.files[index] = '请选择至少一个配置文件'
+    })
+    volumeRows.forEach((row, index) => {
+      if (!row.hostPath.trim()) next.host[index] = '文件路径不能为空'
+      else if (!PATH_PATTERN.test(row.hostPath.trim())) next.host[index] = '以/开头，由数字、字母、中划线、下划线组成！'
+      if (!row.podPath.trim()) next.pod[index] = '文件路径不能为空'
+      else if (!PATH_PATTERN.test(row.podPath.trim())) next.pod[index] = '以/开头，由数字、字母、中划线、下划线组成！'
+    })
+    setConfigErrors(next)
+    return !Object.values(next).some((group) => Object.keys(group).length > 0)
+  }
+
+  function validateProbeForm(form: ProbeForm) {    const errors: Record<string, string> = {}
+    if (form.type === 0) return errors
+    const port = form.port.trim()
+    if (!port) errors.port = '端口不能为空'
+    else if (!/^\d+$/.test(port) || Number(port) < 1 || Number(port) > 65535) {
+      errors.port = '端口数值大小在1~65535之间'
+    }
+    ;(
+      ['initialDelaySeconds', 'timeoutSeconds', 'periodSeconds', 'successThreshold', 'failureThreshold'] as const
+    ).forEach((key) => {
+      if (!form[key].trim()) errors[key] = '数值不能为空'
+    })
+    if (form.type === 1 && form.path && !PATH_PATTERN.test(form.path)) {
+      errors.path = '以/开头，由数字、字母、中划线、下划线组成！'
+    }
+    return errors
+  }
+
+  function validateHealth() {
+    const next = { readiness: validateProbeForm(readiness), liveness: validateProbeForm(liveness) }
+    setHealthErrors(next)
+    return Object.keys(next.readiness).length === 0 && Object.keys(next.liveness).length === 0
+  }
+
+  const clearConfigError = (kind: 'dir' | 'group' | 'files' | 'host' | 'pod', index: number) =>
+    setConfigErrors((prev) => ({ ...prev, [kind]: { ...prev[kind], [index]: '' } }))
+  const clearEnvError = (index: number, kind: 'name' | 'value') =>
+    setEnvErrors((prev) => ({ ...prev, [index]: { ...prev[index], [kind]: '' } }))
+
   async function saveVolumes() {
+    if (!validateConfigRows()) return
     const ok = await confirm({
       title: '保存服务配置？',
       description: '保存后将以当前文件映射与主机路径覆盖服务存储配置。',
@@ -1000,20 +1345,52 @@ export default function ServiceConfigPage({
     if (ok) volumeMutation.mutate()
   }
 
-  function toggleServerKey(key: string) {
-    setBasic((prev) => ({
-      ...prev,
-      serverKeys: prev.serverKeys.includes(key)
-        ? prev.serverKeys.filter((item) => item !== key)
-        : [...prev.serverKeys, key],
-    }))
+  // 厂商行为：按当前镜像重新拉取镜像内置环境变量（PATH 除外，_SERVICE_NAME 保留首行）
+  async function loadImageEnv() {
+    if (!detail) return
+    const info = detail.imageInfo
+    const imageName =
+      (info && typeof info === 'object' && info.imageName) ||
+      (typeof info === 'string' ? info : '') ||
+      container?.image ||
+      ''
+    const version = info && typeof info === 'object' ? info.version || '' : ''
+    const lastColon = imageName.lastIndexOf(':')
+    const name = lastColon > imageName.lastIndexOf('/') ? imageName.slice(0, lastColon) : imageName
+    const tag = version || (lastColon > imageName.lastIndexOf('/') ? imageName.slice(lastColon + 1) : 'latest')
+    if (!name) {
+      toast.error('加载失败', '未获取到镜像信息')
+      return
+    }
+    setImageEnvLoading(true)
+    try {
+      const list = await api.get<Array<{ name?: string; value?: string }>>('/v1/image/image_env', { name, tag })
+      setEnvRows((rows) => {
+        const keep = rows.length > 0 && rows[0].name === '_SERVICE_NAME' ? rows[0] : null
+        const next = (Array.isArray(list) ? list : [])
+          .filter((item) => item.name && item.name !== 'PATH')
+          .map((item) => ({ name: item.name || '', type: 'text' as const, value: item.value ?? '' }))
+        return keep ? [keep, ...next] : next
+      })
+      setEnvEditing(true)
+    } catch (error) {
+      toast.error('加载失败', errorMessage(error))
+    } finally {
+      setImageEnvLoading(false)
+    }
   }
 
-  const basicEditLink = (field: string, save: () => void) => {
+  const basicEditLink = (field: string, save: () => void, validate?: () => boolean) => {
     if (editingField === field) {
       return (
         <>
-          <button type="button" className={linkCls} onClick={save}>
+          <button
+            type="button"
+            className={linkCls}
+            onClick={() => {
+              if (!validate || validate()) save()
+            }}
+          >
             保存
           </button>
           <button
@@ -1021,6 +1398,7 @@ export default function ServiceConfigPage({
             className={linkCls}
             onClick={() => {
               setEditingField(null)
+              setReplicasError('')
               const podTemplate = detail?.deployment?.spec?.template
               setBasic((prev) => ({
                 ...prev,
@@ -1042,7 +1420,14 @@ export default function ServiceConfigPage({
       )
     }
     return (
-      <button type="button" className={linkCls} onClick={() => setEditingField(field)}>
+      <button
+        type="button"
+        className={linkCls}
+        onClick={() => {
+          setReplicasError('')
+          setEditingField(field)
+        }}
+      >
         修改
       </button>
     )
@@ -1058,13 +1443,13 @@ export default function ServiceConfigPage({
     const ports = detail?.service?.spec?.ports ?? []
     if (ports.length > 0) {
       return ports
-        .map((port) => `容器端口：${port.targetPort || port.port}  集群内：${selected}:${port.port}`)
+        .map((port) => `容器端口：${port.targetPort || port.port} 集群内：${selected}:${port.port}`)
         .join('；')
     }
     const containerPorts = container?.ports ?? []
     if (containerPorts.length > 0) {
       return containerPorts
-        .map((port) => `容器端口：${port.containerPort}  集群内：${selected}:${port.containerPort}`)
+        .map((port) => `容器端口：${port.containerPort} 集群内：${selected}:${port.containerPort}`)
         .join('；')
     }
     return '—'
@@ -1098,13 +1483,13 @@ export default function ServiceConfigPage({
                 const name = serviceNameOf(service)
                 return (
                   <tr
-                    key={name}
+                    key={serviceKeyOf(service)}
                     className="cursor-pointer border-t border-line text-[14px] hover:bg-paper-2/40"
-                    onClick={() => setSearchParams({ service: name }, { replace: true })}
+                    onClick={() => setSearchParams({ service: serviceKeyOf(service) }, { replace: true })}
                   >
                     <td className="h-10 text-center text-ink-3">{index + 1}</td>
                     <td>{name}</td>
-                    <td className="text-ink-3">{service.nameUs || service.nameFr || '—'}</td>
+                    <td className="text-ink-3">{serviceKeyOf(service) || '—'}</td>
                     <td className="text-right text-[#4aa3f0]">配置</td>
                   </tr>
                 )
@@ -1129,11 +1514,13 @@ export default function ServiceConfigPage({
     form: ProbeForm,
     setForm: (next: ProbeForm) => void,
     label: string,
+    errors: Record<string, string>,
+    clearError: (key: string) => void,
   ) => (
-    <div className="mb-5">
-      <div className="mb-2 flex items-center gap-3">
-        <span className="text-[14px] text-ink">{label}</span>
-        <div className="flex items-center gap-5">
+    <div>
+      <div className="flex h-8 items-center">
+        <span className="w-[98px] flex-none whitespace-nowrap text-[14px] text-white">{label}：</span>
+        <div className="flex items-center gap-2">
           {[
             { value: 0, label: '无' },
             { value: 1, label: 'HTTP' },
@@ -1151,70 +1538,126 @@ export default function ServiceConfigPage({
       </div>
       {form.type !== 0 && (
         <>
-          <div className="mb-1 text-[12px] text-[#ff6b6b]">
+          <div className="-mx-3 flex h-8 items-center px-3 text-[13px] leading-[32px] text-[#ff0000]">
             {form.type === 1
               ? '通过 HTTP GET 请求进行健康检查。如果响应状态码小于 400，则认为容器健康'
               : '检测端口是否为打开状态，若端口为关闭或进程停止关闭状态，则健康检查不通过'}
           </div>
-          <div className="grid grid-cols-4 gap-2 text-[12px] text-ink-3">
-            <span>端口</span>
-            <span>首次检测延时（秒）</span>
-            <span>检测超时（秒）</span>
-            <span>检测间隔（秒）</span>
+          <div className="-mx-3 mt-3 grid grid-cols-4 text-[14px] leading-[32px] text-white/85">
+            <span className="px-3">端口</span>
+            <span className="px-3">首次检测延时（秒）</span>
+            <span className="px-3">检测超时（秒）</span>
+            <span className="px-3">检测间隔（秒）</span>
           </div>
-          <div className="mb-2 grid grid-cols-4 gap-2">
-            <input
-              className={inputCls}
-              disabled={!healthEditing}
-              value={form.port}
-              onChange={(event) => setForm({ ...form, port: event.target.value })}
-            />
-            <input
-              className={inputCls}
-              disabled={!healthEditing}
-              value={form.initialDelaySeconds}
-              onChange={(event) => setForm({ ...form, initialDelaySeconds: event.target.value })}
-            />
-            <input
-              className={inputCls}
-              disabled={!healthEditing}
-              value={form.timeoutSeconds}
-              onChange={(event) => setForm({ ...form, timeoutSeconds: event.target.value })}
-            />
-            <input
-              className={inputCls}
-              disabled={!healthEditing}
-              value={form.periodSeconds}
-              onChange={(event) => setForm({ ...form, periodSeconds: event.target.value })}
-            />
-          </div>
-          <div className={cn('grid gap-2 text-[12px] text-ink-3', form.type === 1 ? 'grid-cols-3' : 'grid-cols-4')}>
-            {form.type === 1 && <span>路径</span>}
-            <span>健康阈值（成功次数）</span>
-            <span>异常阈值（失败次数）</span>
-            {form.type === 1 ? <span /> : null}
-          </div>
-          <div className={cn('grid gap-2', form.type === 1 ? 'grid-cols-3' : 'grid-cols-4')}>
-            {form.type === 1 && (
+          <div className="-mx-3 grid grid-cols-4">
+            <div className="px-3">
               <input
-                className={inputCls}
+                className={cn(inputCls, errors.port && 'field-error')}
                 disabled={!healthEditing}
-                value={form.path}
-                onChange={(event) => setForm({ ...form, path: event.target.value })}
+                value={form.port}
+                onChange={(event) => {
+                  setForm({ ...form, port: event.target.value })
+                  clearError('port')
+                }}
               />
+              {errors.port && <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{errors.port}</div>}
+            </div>
+            <div className="px-3">
+              <input
+                className={cn(inputCls, errors.initialDelaySeconds && 'field-error')}
+                disabled={!healthEditing}
+                value={form.initialDelaySeconds}
+                onChange={(event) => {
+                  setForm({ ...form, initialDelaySeconds: event.target.value })
+                  clearError('initialDelaySeconds')
+                }}
+              />
+              {errors.initialDelaySeconds && (
+                <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{errors.initialDelaySeconds}</div>
+              )}
+            </div>
+            <div className="px-3">
+              <input
+                className={cn(inputCls, errors.timeoutSeconds && 'field-error')}
+                disabled={!healthEditing}
+                value={form.timeoutSeconds}
+                onChange={(event) => {
+                  setForm({ ...form, timeoutSeconds: event.target.value })
+                  clearError('timeoutSeconds')
+                }}
+              />
+              {errors.timeoutSeconds && (
+                <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{errors.timeoutSeconds}</div>
+              )}
+            </div>
+            <div className="px-3">
+              <input
+                className={cn(inputCls, errors.periodSeconds && 'field-error')}
+                disabled={!healthEditing}
+                value={form.periodSeconds}
+                onChange={(event) => {
+                  setForm({ ...form, periodSeconds: event.target.value })
+                  clearError('periodSeconds')
+                }}
+              />
+              {errors.periodSeconds && (
+                <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{errors.periodSeconds}</div>
+              )}
+            </div>
+          </div>
+          <div
+            className={cn(
+              '-mx-3 mt-[11px] grid text-[14px] leading-[32px] text-white/85',
+              form.type === 1 ? 'grid-cols-4' : 'grid-cols-2',
             )}
-            <input
-              className={inputCls}
-              disabled={!healthEditing}
-              value={form.successThreshold}
-              onChange={(event) => setForm({ ...form, successThreshold: event.target.value })}
-            />
-            <input
-              className={inputCls}
-              disabled={!healthEditing}
-              value={form.failureThreshold}
-              onChange={(event) => setForm({ ...form, failureThreshold: event.target.value })}
-            />
+          >
+            {form.type === 1 && <span className="col-span-2 px-3">路径</span>}
+            <span className="px-3">健康阈值（成功次数）</span>
+            <span className="px-3">异常阈值（失败次数）</span>
+          </div>
+          <div className={cn('-mx-3 grid', form.type === 1 ? 'grid-cols-4' : 'grid-cols-2')}>
+            {form.type === 1 && (
+              <div className="col-span-2 px-3">
+                <input
+                  className={cn(inputCls, errors.path && 'field-error')}
+                  disabled={!healthEditing}
+                  value={form.path}
+                  onChange={(event) => {
+                    setForm({ ...form, path: event.target.value })
+                    clearError('path')
+                  }}
+                />
+                {errors.path && <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{errors.path}</div>}
+              </div>
+            )}
+            <div className="px-3">
+              <input
+                className={cn(inputCls, errors.successThreshold && 'field-error')}
+                disabled={!healthEditing}
+                value={form.successThreshold}
+                onChange={(event) => {
+                  setForm({ ...form, successThreshold: event.target.value })
+                  clearError('successThreshold')
+                }}
+              />
+              {errors.successThreshold && (
+                <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{errors.successThreshold}</div>
+              )}
+            </div>
+            <div className="px-3">
+              <input
+                className={cn(inputCls, errors.failureThreshold && 'field-error')}
+                disabled={!healthEditing}
+                value={form.failureThreshold}
+                onChange={(event) => {
+                  setForm({ ...form, failureThreshold: event.target.value })
+                  clearError('failureThreshold')
+                }}
+              />
+              {errors.failureThreshold && (
+                <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{errors.failureThreshold}</div>
+              )}
+            </div>
           </div>
         </>
       )}
@@ -1223,26 +1666,30 @@ export default function ServiceConfigPage({
 
   return (
     <div className="fixed inset-0 z-[80] flex justify-end bg-[#04090f]/50" onClick={closePanel}>
-      <div className="flex h-full w-full max-w-[1100px] flex-col bg-[#0b1a2a]" onClick={(event) => event.stopPropagation()}>
-      <header className="flex h-[46px] flex-none items-center gap-3 bg-[#1f4a75] px-4">
+      <div className="service-config flex h-full w-full max-w-[1100px] flex-col bg-[#111930]" onClick={(event) => event.stopPropagation()}>
+      <header className="flex h-[53px] flex-none items-center gap-3 bg-[#28538f] px-[10px]">
         <button
           type="button"
           onClick={closePanel}
-          className="flex h-7 w-7 items-center justify-center text-white/85 transition-colors hover:text-white"
+          className="flex h-[19px] w-7 items-center justify-center text-white transition-colors hover:text-white/80"
           title="关闭"
         >
-          <X size={17} />
+          <X size={16} />
         </button>
-        <span className="text-[14px] text-white">服务配置: {serviceLabel || selected}</span>
+        <span className="text-[16px] font-medium text-white/85">服务配置: {serviceLabel || selected}</span>
         <div className="ml-auto">
-          <Button size="sm" variant="signal" onClick={exportConfig}>
-            <Download size={11} /> 配置导出
-          </Button>
+          <button
+            type="button"
+            onClick={exportConfig}
+            className="export-btn inline-flex h-8 items-center gap-[6px] rounded-[2px] border border-[#177ddc] bg-[#177ddc] px-[15px] text-[14px] text-white transition-colors hover:border-[#1a8ce8] hover:bg-[#1a8ce8]"
+          >
+            <Download size={13} /> 配置导出
+          </button>
         </div>
       </header>
 
       <div className="flex min-h-0 flex-1">
-        <nav className="relative w-[130px] flex-none border-r border-[#1b3550] bg-[#0e2233] py-2">
+        <nav className="relative w-[130px] flex-none">
           {NAV.map((item) => (
             <button
               key={item.id}
@@ -1252,20 +1699,22 @@ export default function ServiceConfigPage({
                 setActiveNav(item.id)
               }}
               className={cn(
-                'flex h-[46px] w-full items-center px-4 text-left text-[14px] transition-colors',
-                activeNav === item.id ? 'text-[#2db7f5]' : 'text-ink-3 hover:text-white',
+                'flex h-[46px] w-full items-center px-6 text-left text-[14px] transition-colors',
+                activeNav === item.id ? 'text-[#2db7f5]' : 'text-white/85 hover:text-white',
               )}
             >
               {item.label}
             </button>
           ))}
-          <span
-            className="pointer-events-none absolute right-0 h-[46px] w-[2px] bg-[#2db7f5] transition-[top] duration-300"
-            style={{ top: 8 + NAV.findIndex((item) => item.id === activeNav) * 46 }}
-          />
+          {NAV.findIndex((item) => item.id === activeNav) >= 0 && (
+            <span
+              className="pointer-events-none absolute right-0 w-[2px] bg-[#2db7f5]"
+              style={{ top: NAV.findIndex((item) => item.id === activeNav) * 46, height: 46 }}
+            />
+          )}
         </nav>
 
-        <div ref={scrollRef} className="min-w-0 flex-1 overflow-auto px-2 py-4">
+        <div ref={scrollRef} className="min-w-0 flex-1 overflow-auto pb-4 pl-[13px]">
           {detailQuery.isLoading ? (
             <div className="py-20 text-center text-[14px] text-mute">正在读取服务配置…</div>
           ) : (
@@ -1296,19 +1745,30 @@ export default function ServiceConfigPage({
                     onChange={(event) => setBasic({ ...basic, nameFr: event.target.value })}
                   />
                 </FieldRow>
-                <FieldRow label="服务上次状态">
-                  <input className={inputCls} disabled value={detail?.terminated ? 'Terminated' : '暂无记录'} />
+                <FieldRow label="服务上次状态" wide>
+                  <div className="flex h-8 items-center text-[14px] text-white/85">
+                    {detail?.terminated ? 'Terminated' : '暂无记录'}
+                  </div>
                 </FieldRow>
-                <FieldRow label="所属节点">
-                  <input
-                    className={inputCls}
-                    disabled
-                    value={detail?.belongNodeList?.join(', ') || detail?.hostIP || '—'}
-                  />
+                <FieldRow label="所属节点" wide>
+                  <div className="flex h-8 items-center text-[14px] text-white/85">
+                    {detail?.belongNodeList?.join(', ') || detail?.hostIP || '—'}
+                  </div>
                 </FieldRow>
                 <FieldRow label="服务地址" wide>
-                  <div className="min-h-[30px] w-[420px] border border-[#2f4f6d] bg-[#16293c] px-2 py-1.5 text-[12px] leading-[18px] text-[#c6dbef]">
-                    {addressText}
+                  <div className="flex h-8 items-center gap-2 text-[14px] text-white/85">
+                    <span>{addressText}</span>
+                    <button
+                      type="button"
+                      title="复制"
+                      onClick={() => {
+                        navigator.clipboard?.writeText(addressText)
+                        toast.success('已复制服务地址')
+                      }}
+                      className="text-white/85 transition-colors hover:text-white"
+                    >
+                      <Copy size={13} />
+                    </button>
                   </div>
                 </FieldRow>
                 <FieldRow label="资源优先级" action={basicEditLink('priority', () => priorityMutation.mutate())}>
@@ -1318,24 +1778,44 @@ export default function ServiceConfigPage({
                     placeholder="无"
                     options={[
                       { value: '', label: '无' },
-                      ...priorityClasses
-                        .map((item) => item.metadata?.name || '')
-                        .filter(Boolean)
-                        .map((name) => ({ value: name, label: name })),
+                      { value: 'low-priority', label: '低' },
+                      { value: 'mid-priority', label: '中' },
+                      { value: 'high-priority', label: '高' },
+                      { value: 'top-high-priority', label: '极高' },
                     ]}
                     onChange={(value) => setBasic({ ...basic, priority: value })}
                   />
                 </FieldRow>
-                <FieldRow label="实例数量" action={basicEditLink('replicas', () => scaleMutation.mutate())}>
+                <FieldRow
+                  label="实例数量"
+                  action={basicEditLink(
+                    'replicas',
+                    () => scaleMutation.mutate(),
+                    () => {
+                      if (!basic.replicas.trim()) {
+                        setReplicasError('实例数量不能为空')
+                        return false
+                      }
+                      setReplicasError('')
+                      return true
+                    },
+                  )}
+                >
                   <input
-                    className={inputCls}
+                    className={cn(inputCls, replicasError && 'field-error')}
                     type="number"
                     min={0}
                     max={5}
                     disabled={editingField !== 'replicas'}
                     value={basic.replicas}
-                    onChange={(event) => setBasic({ ...basic, replicas: event.target.value })}
+                    onChange={(event) => {
+                      setBasic({ ...basic, replicas: event.target.value })
+                      setReplicasError('')
+                    }}
                   />
+                  {replicasError && (
+                    <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{replicasError}</div>
+                  )}
                 </FieldRow>
                 <FieldRow label="hostName" action={basicEditLink('hostName', () => hostNameMutation.mutate())}>
                   <input
@@ -1346,28 +1826,12 @@ export default function ServiceConfigPage({
                   />
                 </FieldRow>
                 <FieldRow label="所属可操作服务" action={basicEditLink('serverKeys', () => roleMutation.mutate())}>
-                  {editingField === 'serverKeys' ? (
-                    <div className="flex max-h-[90px] flex-wrap gap-1.5 overflow-auto border border-[#2f4f6d] bg-[#16293c] p-1.5">
-                      {serviceKeyOptions.map((key) => (
-                        <button
-                          key={key}
-                          type="button"
-                          onClick={() => toggleServerKey(key)}
-                          className={cn(
-                            'border px-2 py-0.5 text-[12px]',
-                            basic.serverKeys.includes(key)
-                              ? 'border-signal bg-signal text-white'
-                              : 'border-[#3d5f80] text-ink-3',
-                          )}
-                        >
-                          {key}
-                        </button>
-                      ))}
-                      {serviceKeyOptions.length === 0 && <span className="text-[12px] text-mute">暂无可选服务</span>}
-                    </div>
-                  ) : (
-                    <input className={inputCls} disabled value={basic.serverKeys.join(', ')} />
-                  )}
+                  <ServerKeysSelect
+                    value={basic.serverKeys}
+                    options={serviceKeyOptions}
+                    editing={editingField === 'serverKeys'}
+                    onChange={(next) => setBasic({ ...basic, serverKeys: next })}
+                  />
                 </FieldRow>
               </Section>
 
@@ -1376,10 +1840,16 @@ export default function ServiceConfigPage({
                 id="EnvValue"
                 title="环境变量"
                 editing={envEditing}
-                onEdit={() => setEnvEditing(true)}
-                onSave={() => envMutation.mutate()}
+                onEdit={() => {
+                  setEnvErrors({})
+                  setEnvEditing(true)
+                }}
+                onSave={() => {
+                  if (validateEnvRows()) envMutation.mutate()
+                }}
                 onCancel={() => {
                   setEnvEditing(false)
+                  setEnvErrors({})
                   setEnvRows(
                     (container?.env ?? []).map((item) => {
                       const fieldPath = item.valueFrom?.fieldRef?.fieldPath
@@ -1390,74 +1860,84 @@ export default function ServiceConfigPage({
                   )
                 }}
               >
-                <div className="mb-1 flex items-center gap-3 text-[14px] text-ink-3">
-                  <span className="w-[30%]">变量名</span>
-                  <span className="w-[14%]">类型</span>
-                  <span className="w-[40%]">变量值</span>
-                  <span className="w-[16%]">操作</span>
+                <div className="-mx-3 flex text-[14px] leading-[22px] text-white/85">
+                  <span className="w-1/4 px-3">变量名</span>
+                  <span className="w-[16.6667%] px-3">类型</span>
+                  <span className="w-[41.6667%] px-3">变量值</span>
+                  <span className="w-[16.6667%] px-3">操作</span>
                 </div>
-                <div className="space-y-2">
+                <div className="space-y-[10px]">
                   {envRows.map((row, index) => (
-                    <div key={index} className="flex items-center gap-3">
-                      <input
-                        className={cn(inputCls, 'w-[30%]')}
-                        disabled={!envEditing}
-                        value={row.name}
-                        onChange={(event) =>
-                          setEnvRows((rows) =>
-                            rows.map((item, i) => (i === index ? { ...item, name: event.target.value } : item)),
-                          )
-                        }
-                      />
-                      {envEditing ? (
-                        <SelectBox
-                          className="w-[14%]"
-                          value={row.type}
-                          options={[
-                            { value: 'text', label: '普通变量' },
-                            { value: 'podType', label: 'Pod类型' },
-                          ]}
-                          onChange={(value) =>
-                            setEnvRows((rows) =>
-                              rows.map((item, i) =>
-                                i === index ? { ...item, type: value as EnvRow['type'], value: '' } : item,
-                              ),
-                            )
-                          }
-                        />
-                      ) : (
-                        <div className="flex h-[30px] w-[14%] items-center border border-[#2f4f6d] bg-[#16293c] px-2 text-[14px] text-[#c6dbef]">
-                          {row.type === 'podType' ? 'Pod类型' : '普通变量'}
-                        </div>
-                      )}
-                      {envEditing && row.type === 'podType' ? (
-                        <SelectBox
-                          className="w-[40%]"
-                          value={row.value}
-                          placeholder="请选择"
-                          options={POD_FIELD_OPTIONS}
-                          onChange={(value) =>
-                            setEnvRows((rows) =>
-                              rows.map((item, i) => (i === index ? { ...item, value } : item)),
-                            )
-                          }
-                        />
-                      ) : (
+                    <div key={index} className="-mx-3 flex items-start">
+                      <div className="w-1/4 px-3">
                         <input
-                          className={cn(inputCls, 'w-[40%]')}
+                          className={cn(inputCls, envErrors[index]?.name && 'field-error')}
                           disabled={!envEditing}
-                          value={row.value}
-                          onChange={(event) =>
+                          value={row.name}
+                          onChange={(event) => {
                             setEnvRows((rows) =>
-                              rows.map((item, i) => (i === index ? { ...item, value: event.target.value } : item)),
+                              rows.map((item, i) => (i === index ? { ...item, name: event.target.value } : item)),
                             )
-                          }
+                            clearEnvError(index, 'name')
+                          }}
                         />
-                      )}
-                      <span className="w-[16%]">
+                        {envErrors[index]?.name && (
+                          <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{envErrors[index].name}</div>
+                        )}
+                      </div>
+                      <div className="w-[16.6667%] px-3">
+                        {envEditing ? (
+                          <SelectBox
+                            value={row.type}
+                            options={[
+                              { value: 'text', label: '普通变量' },
+                              { value: 'podType', label: 'Pod类型' },
+                            ]}
+                            onChange={(value) =>
+                              setEnvRows((rows) =>
+                                rows.map((item, i) =>
+                                  i === index ? { ...item, type: value as EnvRow['type'], value: '' } : item,
+                                ),
+                              )
+                            }
+                          />
+                        ) : (
+                          <span className="flex h-8 items-center text-[14px] text-white/85">
+                            {row.type === 'podType' ? 'Pod类型' : '普通变量'}
+                          </span>
+                        )}
+                      </div>
+                      <div className="w-[41.6667%] px-3">
+                        {envEditing && row.type === 'podType' ? (
+                          <SelectBox
+                            value={row.value}
+                            placeholder="请选择"
+                            options={POD_FIELD_OPTIONS}
+                            onChange={(value) =>
+                              setEnvRows((rows) => rows.map((item, i) => (i === index ? { ...item, value } : item)))
+                            }
+                          />
+                        ) : (
+                          <input
+                            className={cn(inputCls, envErrors[index]?.value && 'field-error')}
+                            disabled={!envEditing}
+                            value={row.value}
+                            onChange={(event) => {
+                              setEnvRows((rows) =>
+                                rows.map((item, i) => (i === index ? { ...item, value: event.target.value } : item)),
+                              )
+                              clearEnvError(index, 'value')
+                            }}
+                          />
+                        )}
+                        {envErrors[index]?.value && (
+                          <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{envErrors[index].value}</div>
+                        )}
+                      </div>
+                      <div className="w-[16.6667%] px-3">
                         <button
                           type="button"
-                          className="text-[14px] text-[#ff6b6b] hover:text-[#ff9a9a]"
+                          className="text-[14px] text-[#ff0000] hover:text-[#ff4d4d]"
                           onClick={() => {
                             setEnvEditing(true)
                             setEnvRows((rows) => rows.filter((_, i) => i !== index))
@@ -1465,10 +1945,12 @@ export default function ServiceConfigPage({
                         >
                           删除
                         </button>
-                      </span>
+                      </div>
                     </div>
                   ))}
-                  {envRows.length === 0 && <div className="py-2 text-[14px] text-mute">暂无环境变量</div>}
+                  {envRows.length === 0 && <div className="py-1 text-[14px] text-mute">暂无环境变量</div>}
+                </div>
+                <div className="mt-[18px] flex items-center gap-5">
                   <button
                     type="button"
                     className={linkCls}
@@ -1478,6 +1960,9 @@ export default function ServiceConfigPage({
                     }}
                   >
                     添加环境变量
+                  </button>
+                  <button type="button" className={linkCls} disabled={imageEnvLoading} onClick={loadImageEnv}>
+                    {imageEnvLoading ? '加载中…' : '加载镜像环境变量'}
                   </button>
                 </div>
               </Section>
@@ -1499,9 +1984,9 @@ export default function ServiceConfigPage({
                   setGpuMax(res?.limits?.gpu?.replace(/[^\d.]/g, '') || '')
                 }}
               >
-                <div className="mb-4 flex items-center gap-4">
-                  <span className="w-[90px] flex-none text-[14px] text-[#c6dbef]">选择配置：</span>
-                  <div className="flex items-center gap-5">
+                <div className="flex items-center">
+                  <span className="w-[70px] flex-none whitespace-nowrap text-[14px] text-white">选择配置：</span>
+                  <div className="flex items-center gap-2">
                     <Radio
                       checked={resourceMode === '1'}
                       label="X86计算"
@@ -1515,20 +2000,30 @@ export default function ServiceConfigPage({
                       onClick={() => setResourceMode('2')}
                     />
                   </div>
-                  <div className="group relative">
-                    <span className="cursor-default text-[14px] text-[#ff6b6b]">ⓘ 剩余资源</span>
-                    <div className="pointer-events-none absolute left-0 top-6 z-20 hidden min-w-[260px] border border-[#33506e] bg-[#0e2233] px-3 py-2 text-[12px] leading-[20px] text-[#c6dbef] shadow-lg group-hover:block">
+                  <div className="group relative ml-3 flex items-center gap-1">
+                    <CircleAlert size={14} className="text-[#ff0000]" />
+                    <span className="cursor-default text-[14px] text-[#ff0000]">剩余资源</span>
+                    <div className="pointer-events-none absolute bottom-full left-0 z-20 mb-1 hidden min-w-[260px] whitespace-nowrap border border-[#33506e] bg-[#0e2233] px-3 py-2 text-[12px] leading-[20px] text-[#c6dbef] shadow-lg group-hover:block">
                       {nodeList.length === 0 && <div>暂无节点资源信息</div>}
-                      {nodeList.map((node) => (
-                        <div key={node.name}>
-                          节点：{node.name} cpu: {node.cpu !== undefined ? `${node.cpu} m` : '—'} 内存:{' '}
-                          {node.memory !== undefined ? `${node.memory} GB` : '—'}
-                        </div>
-                      ))}
+                      {nodeList.map((node) => {
+                        const name = node.objectMeta?.name || node.name || ''
+                        const cpu = node.cpu_total ?? node.cpu
+                        const memory =
+                          node.memory ??
+                          (node.memory_total_kb !== undefined
+                            ? Math.round((Number(node.memory_total_kb) / 1024 / 1024) * 10) / 10
+                            : undefined)
+                        return (
+                          <div key={name}>
+                            节点：{name} cpu: {cpu !== undefined ? `${cpu} m` : '—'} 内存:{' '}
+                            {memory !== undefined ? `${memory} GB` : '—'}
+                          </div>
+                        )
+                      })}
                     </div>
                   </div>
                 </div>
-                <div className="flex flex-wrap items-stretch gap-3">
+                <div className="mt-[10px] flex items-center gap-[10px]">
                   {resourceMode === '1' &&
                     [
                       { key: '0', title: '1X', ram: '128M 内存', cpu: '0.1~0.5CPU', min: '0.1', max: '0.5', ramMin: '100', ramMax: '128' },
@@ -1549,22 +2044,27 @@ export default function ServiceConfigPage({
                           setRamMax(preset.ramMax)
                         }}
                         className={cn(
-                          'h-[92px] w-[88px] flex-none border px-2 py-[10px] text-left text-[14px] leading-[22px] transition-colors',
-                          resourcePreset === preset.key
-                            ? 'border-[#1890ff] text-[#c6dbef]'
-                            : 'border-[#33506e] text-[#c6dbef]',
+                          'preset-box h-[120px] flex-none whitespace-nowrap border border-[#434343] px-[7px] pt-[18px] text-left text-[14px] leading-[30px] transition-colors',
+                          resourcePreset === preset.key ? 'bg-white/20' : 'bg-white/[0.08]',
+                          resourceEditing ? 'text-white' : 'text-white/30',
                         )}
                       >
-                        <div className="text-[14px] text-white">{preset.title}</div>
+                        <div className="h-[25px] leading-[25px]">{preset.title}</div>
                         <div>{preset.ram}</div>
                         <div>{preset.cpu}</div>
                       </button>
                     ))}
-                  <div className="w-[270px] flex-none border border-[#33506e] px-3 py-2">
-                    <div className="mb-1 text-[14px] text-white">自定义</div>
-                    <div className="flex items-center gap-1.5">
+                  <div
+                    className={cn(
+                      'preset-box min-h-[120px] w-[300px] flex-none border border-[#434343] px-[7px] pt-[14px] text-[14px] leading-[30px] transition-colors',
+                      resourcePreset === '5' ? 'bg-white/20' : 'bg-white/[0.08]',
+                      resourceEditing ? 'text-white' : 'text-white/30',
+                    )}
+                  >
+                    <div className="flex h-[25px] items-center leading-[25px]">自定义</div>
+                    <div className="flex items-center gap-[3px]">
                       <input
-                        className="h-[28px] w-[64px] border border-[#2f4f6d] bg-[#16293c] px-1.5 text-[14px] text-[#c6dbef] outline-none focus:border-[#1890ff]"
+                        className="field h-[30px] w-[78px] border border-[#3a6288] bg-[#182445] px-[11px] text-center text-[14px] text-white outline-none disabled:cursor-default disabled:text-[#aaaaaa] focus:border-[#177ddc]"
                         disabled={!resourceEditing}
                         value={ramMin}
                         onChange={(event) => {
@@ -1572,9 +2072,9 @@ export default function ServiceConfigPage({
                           setResourcePreset('5')
                         }}
                       />
-                      <span className="text-[#c6dbef]">~</span>
+                      <span className="text-white/85">~</span>
                       <input
-                        className="h-[28px] w-[64px] border border-[#2f4f6d] bg-[#16293c] px-1.5 text-[14px] text-[#c6dbef] outline-none focus:border-[#1890ff]"
+                        className="field h-[30px] w-[78px] border border-[#3a6288] bg-[#182445] px-[11px] text-center text-[14px] text-white outline-none disabled:cursor-default disabled:text-[#aaaaaa] focus:border-[#177ddc]"
                         disabled={!resourceEditing}
                         value={ramMax}
                         onChange={(event) => {
@@ -1582,11 +2082,11 @@ export default function ServiceConfigPage({
                           setResourcePreset('5')
                         }}
                       />
-                      <span className="text-[14px] text-[#c6dbef]">MB内存</span>
+                      <span>MB内存</span>
                     </div>
-                    <div className="mt-1.5 flex items-center gap-1.5">
+                    <div className="mt-[5px] flex items-center gap-[3px]">
                       <input
-                        className="h-[28px] w-[64px] border border-[#2f4f6d] bg-[#16293c] px-1.5 text-[14px] text-[#c6dbef] outline-none focus:border-[#1890ff]"
+                        className="field h-[30px] w-[78px] border border-[#3a6288] bg-[#182445] px-[11px] text-center text-[14px] text-white outline-none disabled:cursor-default disabled:text-[#aaaaaa] focus:border-[#177ddc]"
                         disabled={!resourceEditing}
                         value={cpuMin}
                         onChange={(event) => {
@@ -1594,9 +2094,9 @@ export default function ServiceConfigPage({
                           setResourcePreset('5')
                         }}
                       />
-                      <span className="text-[#c6dbef]">~</span>
+                      <span className="text-white/85">~</span>
                       <input
-                        className="h-[28px] w-[64px] border border-[#2f4f6d] bg-[#16293c] px-1.5 text-[14px] text-[#c6dbef] outline-none focus:border-[#1890ff]"
+                        className="field h-[30px] w-[78px] border border-[#3a6288] bg-[#182445] px-[11px] text-center text-[14px] text-white outline-none disabled:cursor-default disabled:text-[#aaaaaa] focus:border-[#177ddc]"
                         disabled={!resourceEditing}
                         value={cpuMax}
                         onChange={(event) => {
@@ -1604,17 +2104,17 @@ export default function ServiceConfigPage({
                           setResourcePreset('5')
                         }}
                       />
-                      <span className="text-[14px] text-[#c6dbef]">核CPU</span>
+                      <span>核CPU</span>
                     </div>
                     {resourceMode === '2' && (
-                      <div className="mt-1.5 flex items-center gap-1.5">
+                      <div className="mt-[5px] flex items-center gap-[3px]">
                         <input
-                          className="h-[28px] w-[64px] border border-[#2f4f6d] bg-[#16293c] px-1.5 text-[14px] text-[#c6dbef] outline-none focus:border-[#1890ff]"
+                          className="field h-[30px] w-[78px] border border-[#3a6288] bg-[#182445] px-[11px] text-center text-[14px] text-white outline-none disabled:cursor-default disabled:text-[#aaaaaa] focus:border-[#177ddc]"
                           disabled={!resourceEditing}
                           value={gpuMax}
                           onChange={(event) => setGpuMax(event.target.value)}
                         />
-                        <span className="text-[14px] text-[#c6dbef]">颗GPU</span>
+                        <span>颗GPU</span>
                       </div>
                     )}
                   </div>
@@ -1626,12 +2126,16 @@ export default function ServiceConfigPage({
                 id="AccessMethod"
                 title="访问方式"
                 editing={accessEditing}
-                onEdit={() => setAccessEditing(true)}
-                onSave={() =>
-                  portMutation.mutate({ type: detail?.service?.spec?.type || 'ClusterIP', rows: portRows })
-                }
+                onEdit={() => {
+                  setPortErrors({})
+                  setAccessEditing(true)
+                }}
+                onSave={() => {
+                  if (validatePortRows()) accessMutation.mutate()
+                }}
                 onCancel={() => {
                   setAccessEditing(false)
+                  setPortErrors({})
                   const ports = (detail?.service?.spec?.ports ?? []).map((port) => ({
                     port: String(port.port ?? ''),
                     protocol: port.protocol || 'TCP',
@@ -1648,52 +2152,68 @@ export default function ServiceConfigPage({
                   )
                 }}
               >
-                <div className="mb-1 flex items-center gap-3 text-[14px] text-ink-3">
-                  <span className="w-[40%]">映射端口</span>
-                  <span className="w-[40%]">协议</span>
-                  <span className="w-[20%]">操作</span>
+                <div className="-mx-3 flex text-[14px] leading-[22px] text-white/85">
+                  <span className="w-1/3 px-3">映射端口</span>
+                  <span className="w-1/3 px-3">协议</span>
+                  <span className="w-1/3 px-3">操作</span>
                 </div>
-                <div className="space-y-2">
+                <div className="space-y-[10px]">
                   {portRows.map((row, index) => (
-                    <div key={index} className="flex items-center gap-3">
-                      <input
-                        className={cn(inputCls, 'w-[40%]')}
-                        disabled={!accessEditing}
-                        value={row.port}
-                        onChange={(event) =>
-                          setPortRows((rows) =>
-                            rows.map((item, i) => (i === index ? { ...item, port: event.target.value } : item)),
-                          )
-                        }
-                      />
-                      <SelectBox
-                        className="w-[40%]"
-                        disabled={!accessEditing}
-                        value={row.protocol}
-                        options={[
-                          { value: 'TCP', label: 'TCP' },
-                          { value: 'UDP', label: 'UDP' },
-                        ]}
-                        onChange={(value) =>
-                          setPortRows((rows) =>
-                            rows.map((item, i) => (i === index ? { ...item, protocol: value } : item)),
-                          )
-                        }
-                      />
-                      <span className="w-[20%]">
+                    <div key={index} className="-mx-3 flex items-start">
+                      <div className="w-1/3 px-3">
+                        <input
+                          className={cn(inputCls, portErrors[index] && 'field-error')}
+                          disabled={!accessEditing}
+                          value={row.port}
+                          onChange={(event) => {
+                            setPortRows((rows) =>
+                              rows.map((item, i) => (i === index ? { ...item, port: event.target.value } : item)),
+                            )
+                            setPortErrors((prev) => ({ ...prev, [index]: '' }))
+                          }}
+                        />
+                        {portErrors[index] && (
+                          <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{portErrors[index]}</div>
+                        )}
+                      </div>
+                      <div className="w-1/3 px-3">
+                        {accessEditing ? (
+                          <SelectBox
+                            value={row.protocol}
+                            options={[
+                              { value: 'TCP', label: 'TCP' },
+                              { value: 'UDP', label: 'UDP' },
+                            ]}
+                            onChange={(value) =>
+                              setPortRows((rows) =>
+                                rows.map((item, i) => (i === index ? { ...item, protocol: value } : item)),
+                              )
+                            }
+                          />
+                        ) : (
+                          <input className={inputCls} disabled value={row.protocol} />
+                        )}
+                      </div>
+                      <div className="w-1/3 px-3">
                         <button
                           type="button"
-                          className="text-[14px] text-[#ff6b6b]"
+                          className="text-[14px] text-[#ff0000] hover:text-[#ff4d4d]"
                           onClick={() => {
+                            if (portRows.length <= 1) {
+                              toast.warn('映射端口至少保留一个')
+                              return
+                            }
                             setAccessEditing(true)
                             setPortRows((rows) => rows.filter((_, i) => i !== index))
                           }}
                         >
                           删除
                         </button>
-                      </span>
+                      </div>
                     </div>
                   ))}
+                </div>
+                <div className="mt-[18px]">
                   <button
                     type="button"
                     className={linkCls}
@@ -1712,15 +2232,21 @@ export default function ServiceConfigPage({
                 id="ServiceSearchSetting"
                 title="服务发现"
                 editing={discoveryEditing}
-                onEdit={() => setDiscoveryEditing(true)}
-                onSave={() =>
-                  portMutation.mutate({
-                    type: nodePortEnabled ? 'NodePort' : 'ClusterIP',
-                    rows: nodePortEnabled ? nodeRows : portRows,
-                  })
-                }
+                onEdit={() => {
+                  setNodePortErrors({})
+                  setDiscoveryEditing(true)
+                }}
+                onSave={() => {
+                  if (validateNodePortRows()) {
+                    portMutation.mutate({
+                      type: nodePortEnabled ? 'NodePort' : 'ClusterIP',
+                      rows: nodePortEnabled ? nodeRows : portRows,
+                    })
+                  }
+                }}
                 onCancel={() => {
                   setDiscoveryEditing(false)
+                  setNodePortErrors({})
                   setNodePortEnabled((detail?.service?.spec?.type || 'ClusterIP') === 'NodePort')
                   setNodeRows(
                     (detail?.service?.spec?.ports ?? [])
@@ -1733,54 +2259,82 @@ export default function ServiceConfigPage({
                   )
                 }}
               >
-                <div className="mb-3 flex items-center gap-3">
-                  <span className="w-[110px] flex-none text-[14px] text-ink-3">NodePort</span>
-                  <div className="flex items-center gap-5">
-                    <Radio
-                      checked={nodePortEnabled}
-                      label="启用"
-                      disabled={!discoveryEditing}
-                      onClick={() => setNodePortEnabled(true)}
-                    />
+                <div className="flex items-center">
+                  <span className="w-[73px] flex-none whitespace-nowrap text-[14px] text-white">NodePort:</span>
+                  <div className="flex items-center gap-2">
                     <Radio
                       checked={!nodePortEnabled}
                       label="禁用"
                       disabled={!discoveryEditing}
                       onClick={() => setNodePortEnabled(false)}
                     />
+                    <Radio
+                      checked={nodePortEnabled}
+                      label="启用"
+                      disabled={!discoveryEditing}
+                      onClick={() => {
+                        setNodePortEnabled(true)
+                        // 厂商行为：启用时按访问方式的容器端口自动带出 NodePort 行
+                        setNodeRows((rows) =>
+                          rows.length
+                            ? rows
+                            : portRows
+                                .filter((row) => row.port.trim())
+                                .map((row) => ({ port: row.port, protocol: row.protocol, nodePort: '' })),
+                        )
+                      }}
+                    />
                   </div>
                 </div>
                 {nodePortEnabled && (
                   <>
-                    <div className="mb-1 flex items-center gap-3 text-[14px] text-ink-3">
-                      <span className="w-[40%]">端口</span>
-                      <span className="w-[40%]">协议</span>
-                      <span className="w-[20%]">操作</span>
+                    <div className="ml-[61px] -mr-3 mt-[12px] flex text-[14px] leading-[22px] text-white/85">
+                      <span className="w-1/4 px-3">端口</span>
+                      <span className="w-1/4 px-3">容器端口</span>
+                      <span className="w-1/4 px-3">协议</span>
+                      <span className="w-1/4 px-3">操作</span>
                     </div>
-                    <div className="space-y-2">
+                    <div className="ml-[61px] -mr-3 space-y-[10px]">
                       {nodeRows.map((row, index) => (
-                        <div key={index} className="flex items-center gap-3">
-                          <div className="flex w-[40%] items-center gap-2">
-                            <input className={inputCls} disabled value={row.port} placeholder="端口" />
+                        <div key={index} className="flex items-start">
+                          <div className="w-1/4 px-3">
                             <input
-                              className={inputCls}
+                              className={cn(inputCls, nodePortErrors[index] && 'field-error')}
                               disabled={!discoveryEditing}
                               value={row.nodePort}
                               placeholder="不填则自动分配端口号"
-                              onChange={(event) =>
+                              onChange={(event) => {
                                 setNodeRows((rows) =>
                                   rows.map((item, i) =>
                                     i === index ? { ...item, nodePort: event.target.value } : item,
                                   ),
                                 )
+                                setNodePortErrors((prev) => ({ ...prev, [index]: '' }))
+                              }}
+                            />
+                            {nodePortErrors[index] && (
+                              <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{nodePortErrors[index]}</div>
+                            )}
+                          </div>
+                          <div className="w-1/4 px-3">
+                            <input
+                              className={inputCls}
+                              disabled={!discoveryEditing}
+                              value={row.port}
+                              onChange={(event) =>
+                                setNodeRows((rows) =>
+                                  rows.map((item, i) => (i === index ? { ...item, port: event.target.value } : item)),
+                                )
                               }
                             />
                           </div>
-                          <input className={cn(inputCls, 'w-[40%]')} disabled value={row.protocol} />
-                          <span className="w-[20%]">
+                          <div className="w-1/4 px-3">
+                            <input className={inputCls} disabled value={row.protocol} />
+                          </div>
+                          <div className="w-1/4 px-3">
                             <button
                               type="button"
-                              className="text-[14px] text-[#ff6b6b]"
+                              className="text-[14px] text-[#ff0000] hover:text-[#ff4d4d]"
                               onClick={() => {
                                 setDiscoveryEditing(true)
                                 setNodeRows((rows) => rows.filter((_, i) => i !== index))
@@ -1788,9 +2342,11 @@ export default function ServiceConfigPage({
                             >
                               删除
                             </button>
-                          </span>
+                          </div>
                         </div>
                       ))}
+                    </div>
+                    <div className="ml-[61px] mt-[18px] pl-3">
                       <button
                         type="button"
                         className={linkCls}
@@ -1812,97 +2368,146 @@ export default function ServiceConfigPage({
                 title="辅助设置"
                 editing={assistEditing}
                 onEdit={() => setAssistEditing(true)}
-                onSave={() => commandMutation.mutate()}
+                onSave={() => {
+                  if (entryMode === '2' && !commands.some((item) => item.trim())) {
+                    toast.error('至少添加一个命令')
+                    return
+                  }
+                  if (commandMode === '2' && !args.some((item) => item.trim())) {
+                    toast.error('至少添加一个命令')
+                    return
+                  }
+                  commandMutation.mutate()
+                }}
                 onCancel={() => {
                   setAssistEditing(false)
                   const cmd = container?.command ?? []
                   const cmdArgs = container?.args ?? []
                   setEntryMode(cmd.length ? '2' : '1')
+                  setCommandMode(cmdArgs.length ? '2' : '1')
                   setCommands(cmd)
                   setArgs(cmdArgs)
                 }}
               >
-                <div className="mb-3 flex items-center gap-3">
-                  <span className="w-[110px] flex-none text-[14px] text-ink-3">进入点</span>
-                  <div className="flex items-center gap-5">
-                    <Radio
-                      checked={entryMode === '1'}
-                      label="镜像默认"
-                      disabled={!assistEditing}
-                      onClick={() => setEntryMode('1')}
-                    />
-                    <Radio
-                      checked={entryMode === '2'}
-                      label="自定义"
-                      disabled={!assistEditing}
-                      onClick={() => {
-                        setEntryMode('2')
-                        setCommands((rows) => (rows.length ? rows : ['']))
-                        setArgs((rows) => (rows.length ? rows : ['']))
-                      }}
-                    />
+                <div>
+                  <div className="flex h-[22px] items-center">
+                    <span className="w-[151px] flex-none text-right text-[14px] text-white">进入点：</span>
+                    <div className="flex items-center gap-2">
+                      <Radio
+                        checked={entryMode === '1'}
+                        label="镜像默认"
+                        disabled={!assistEditing}
+                        onClick={() => setEntryMode('1')}
+                      />
+                      <Radio
+                        checked={entryMode === '2'}
+                        label="自定义"
+                        disabled={!assistEditing}
+                        onClick={() => {
+                          setEntryMode('2')
+                          setCommands((rows) => (rows.length ? rows : ['']))
+                        }}
+                      />
+                    </div>
+                  </div>
+                  <div className="ml-[151px] mt-3 w-[354px]">
+                    {entryMode === '2' ? (
+                      <div className="space-y-[10px]">
+                        {commands.map((value, index) => (
+                          <div key={index} className="flex items-center gap-2">
+                            <input
+                              className={inputCls}
+                              disabled={!assistEditing}
+                              value={value}
+                              onChange={(event) =>
+                                setCommands((rows) =>
+                                  rows.map((item, i) => (i === index ? event.target.value : item)),
+                                )
+                              }
+                            />
+                            {assistEditing && commands.length > 1 && (
+                              <button
+                                type="button"
+                                className="text-[14px] text-[#ff0000] hover:text-[#ff4d4d]"
+                                onClick={() => setCommands((rows) => rows.filter((_, i) => i !== index))}
+                              >
+                                删除
+                              </button>
+                            )}
+                          </div>
+                        ))}
+                        {assistEditing && (
+                          <button
+                            type="button"
+                            className={linkCls}
+                            onClick={() => setCommands((rows) => [...rows, ''])}
+                          >
+                            添加一个命令
+                          </button>
+                        )}
+                      </div>
+                    ) : (
+                      <input className={inputCls} disabled placeholder="镜像默认" value="" readOnly />
+                    )}
                   </div>
                 </div>
-                <div className="space-y-2">
-                  <div className="text-[14px] text-ink-3">启动命令</div>
-                  {commands.map((value, index) => (
-                    <div key={index} className="flex items-center gap-2">
-                      <input
-                        className={inputCls}
-                        disabled={!assistEditing || entryMode === '1'}
-                        placeholder={entryMode === '1' ? '镜像默认' : ''}
-                        value={value}
-                        onChange={(event) =>
-                          setCommands((rows) => rows.map((item, i) => (i === index ? event.target.value : item)))
-                        }
+                <div className="mt-3">
+                  <div className="flex h-[22px] items-center">
+                    <span className="w-[151px] flex-none text-right text-[14px] text-white">启动命令：</span>
+                    <div className="flex items-center gap-2">
+                      <Radio
+                        checked={commandMode === '1'}
+                        label="镜像默认"
+                        disabled={!assistEditing}
+                        onClick={() => setCommandMode('1')}
                       />
-                      {assistEditing && commands.length > 1 && (
-                        <button
-                          type="button"
-                          className="text-[14px] text-[#ff6b6b]"
-                          onClick={() => setCommands((rows) => rows.filter((_, i) => i !== index))}
-                        >
-                          删除
-                        </button>
-                      )}
-                    </div>
-                  ))}
-                  {commands.length === 0 && (
-                    <input className={inputCls} disabled placeholder="镜像默认" value="" readOnly />
-                  )}
-                  {assistEditing && entryMode === '2' && (
-                    <button type="button" className={linkCls} onClick={() => setCommands((rows) => [...rows, ''])}>
-                      添加一个命令
-                    </button>
-                  )}
-                  <div className="pt-2 text-[14px] text-ink-3">启动参数</div>
-                  {args.map((value, index) => (
-                    <div key={index} className="flex items-center gap-2">
-                      <input
-                        className={inputCls}
-                        disabled={!assistEditing || entryMode === '1'}
-                        value={value}
-                        onChange={(event) =>
-                          setArgs((rows) => rows.map((item, i) => (i === index ? event.target.value : item)))
-                        }
+                      <Radio
+                        checked={commandMode === '2'}
+                        label="自定义"
+                        disabled={!assistEditing}
+                        onClick={() => {
+                          setCommandMode('2')
+                          setArgs((rows) => (rows.length ? rows : ['']))
+                        }}
                       />
-                      {assistEditing && args.length > 1 && (
-                        <button
-                          type="button"
-                          className="text-[14px] text-[#ff6b6b]"
-                          onClick={() => setArgs((rows) => rows.filter((_, i) => i !== index))}
-                        >
-                          删除
-                        </button>
-                      )}
                     </div>
-                  ))}
-                  {args.length === 0 && <input className={inputCls} disabled placeholder="镜像默认" value="" readOnly />}
-                  {assistEditing && entryMode === '2' && (
-                    <button type="button" className={linkCls} onClick={() => setArgs((rows) => [...rows, ''])}>
-                      添加一个参数
-                    </button>
-                  )}
+                  </div>
+                  <div className="ml-[151px] mt-3 w-[354px]">
+                    {commandMode === '2' ? (
+                      <div className="space-y-[10px]">
+                        {args.map((value, index) => (
+                          <div key={index} className="flex items-center gap-2">
+                            <input
+                              className={inputCls}
+                              disabled={!assistEditing}
+                              value={value}
+                              onChange={(event) =>
+                                setArgs((rows) =>
+                                  rows.map((item, i) => (i === index ? event.target.value : item)),
+                                )
+                              }
+                            />
+                            {assistEditing && args.length > 1 && (
+                              <button
+                                type="button"
+                                className="text-[14px] text-[#ff0000] hover:text-[#ff4d4d]"
+                                onClick={() => setArgs((rows) => rows.filter((_, i) => i !== index))}
+                              >
+                                删除
+                              </button>
+                            )}
+                          </div>
+                        ))}
+                        {assistEditing && (
+                          <button type="button" className={linkCls} onClick={() => setArgs((rows) => [...rows, ''])}>
+                            添加一个参数
+                          </button>
+                        )}
+                      </div>
+                    ) : (
+                      <input className={inputCls} disabled placeholder="镜像默认" value="" readOnly />
+                    )}
+                  </div>
                 </div>
               </Section>
 
@@ -1911,10 +2516,14 @@ export default function ServiceConfigPage({
                 id="SerConfigSetting"
                 title="配置管理"
                 editing={configEditing}
-                onEdit={() => setConfigEditing(true)}
+                onEdit={() => {
+                  setConfigErrors({ dir: {}, group: {}, files: {}, host: {}, pod: {} })
+                  setConfigEditing(true)
+                }}
                 onSave={saveVolumes}
                 onCancel={() => {
                   setConfigEditing(false)
+                  setConfigErrors({ dir: {}, group: {}, files: {}, host: {}, pod: {} })
                   const mounts = container?.volumeMounts ?? []
                   const volumes = podSpec?.volumes ?? []
                   setVolumeRows(
@@ -1928,15 +2537,19 @@ export default function ServiceConfigPage({
                   )
                 }}
               >
-                <div className="mb-1.5 flex items-center gap-3 text-[14px] text-[#c6dbef]">
-                  <span className="w-[26%]">文件映射：挂载目录</span>
-                  <span className="w-[26%]">配置组</span>
-                  <span className="w-[36%]">配置文件</span>
-                  <span className="w-[12%]">操作</span>
+                <div className="flex h-8 items-center">
+                  <span className="w-[70px] flex-none whitespace-nowrap text-[14px] text-white">文件映射：</span>
+                  <div className="-mx-3 grid flex-1 grid-cols-[25%_25%_33.3333%_16.6667%] text-[14px] leading-[32px] text-white/85">
+                    <span className="px-3">挂载目录</span>
+                    <span className="px-3">配置组</span>
+                    <span className="px-3">配置文件</span>
+                    <span className="px-3">操作</span>
+                  </div>
                 </div>
-                <div className="mb-4 space-y-2">
+                <div className="space-y-[10px]">
                   {configRows.map((row, index) => {
                     const group = configMaps.find((item) => item.metadata?.name === row.configmap)
+                    const shownKeys = row.keys.length > 1 ? row.keys.slice(0, 1) : row.keys
                     const availableKeys = Object.keys(group?.data ?? {})
                       .filter((key) => !row.keys.includes(key))
                       .filter((key) =>
@@ -1945,20 +2558,28 @@ export default function ServiceConfigPage({
                           : true,
                       )
                     return (
-                      <div key={index} className="flex items-center gap-3">
+                      <div key={index} className="flex items-start">
+                        <div className="w-[70px] flex-none" />
+                        <div className="-mx-3 grid flex-1 grid-cols-[25%_25%_33.3333%_16.6667%] items-start">
+                        <div className="px-3">
                         <input
-                          className={cn(inputCls, 'w-[26%]')}
+                          className={cn(inputCls, configErrors.dir[index] && 'field-error')}
                           disabled={!configEditing}
                           placeholder="挂载目录"
                           value={row.dir}
-                          onChange={(event) =>
+                          onChange={(event) => {
                             setConfigRows((rows) =>
                               rows.map((item, i) => (i === index ? { ...item, dir: event.target.value } : item)),
                             )
-                          }
+                            clearConfigError('dir', index)
+                          }}
                         />
+                        {configErrors.dir[index] && (
+                          <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{configErrors.dir[index]}</div>
+                        )}
+                        </div>
+                        <div className="px-3">
                         <SelectBox
-                          className="w-[26%]"
                           searchable
                           placeholder="请选择配置组"
                           disabled={!configEditing}
@@ -1967,25 +2588,32 @@ export default function ServiceConfigPage({
                             .map((item) => item.metadata?.name || '')
                             .filter(Boolean)
                             .map((name) => ({ value: name, label: name }))}
-                          onChange={(value) =>
+                          onChange={(value) => {
                             setConfigRows((rows) =>
                               rows.map((item, i) => (i === index ? { ...item, configmap: value, keys: [] } : item)),
                             )
-                          }
+                            clearConfigError('group', index)
+                            clearConfigError('files', index)
+                          }}
                         />
-                        <div className="relative w-[36%]">
-                          <div className="flex min-h-[30px] flex-wrap items-center gap-1 border border-[#2f4f6d] bg-[#16293c] px-1.5 py-0.5">
-                            {row.keys.map((key) => (
+                        {configErrors.group[index] && (
+                          <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{configErrors.group[index]}</div>
+                        )}
+                        </div>
+                        <div className="px-3">
+                        <div className="relative">
+                          <div className="field flex min-h-[32px] flex-wrap items-center gap-1 border border-[#3a6288] bg-[#252c44] px-[7px] py-[3px]">
+                            {shownKeys.map((key) => (
                               <span
                                 key={key}
-                                className="flex items-center gap-1 bg-[#23405c] px-1.5 py-[1px] text-[12px] text-[#c6dbef]"
+                                className="flex h-[22px] items-center gap-1 bg-[#2b3752] px-1.5 text-[12px] text-white/85"
                               >
                                 {key}
                                 {configEditing && (
                                   <button
                                     type="button"
                                     className="text-[#9db4ca] hover:text-white"
-                                    onClick={() =>
+                                    onClick={() => {
                                       setConfigRows((rows) =>
                                         rows.map((item, i) =>
                                           i === index
@@ -1993,13 +2621,18 @@ export default function ServiceConfigPage({
                                             : item,
                                         ),
                                       )
-                                    }
-                                  >
+                                      clearConfigError('files', index)
+                                    }}>
                                     ×
                                   </button>
                                 )}
                               </span>
                             ))}
+                            {row.keys.length > 1 && (
+                              <span className="flex h-[22px] items-center bg-[#2b3752] px-1.5 text-[12px] text-white/85">
+                                + {row.keys.length - 1} ...
+                              </span>
+                            )}
                             {configEditing && (
                               <input
                                 className="min-w-[60px] flex-1 bg-transparent px-1 text-[14px] text-[#c6dbef] outline-none placeholder:text-[#6f8aa5]"
@@ -2031,6 +2664,7 @@ export default function ServiceConfigPage({
                                       ),
                                     )
                                     setFileSearch({ row: index, value: '' })
+                                    clearConfigError('files', index)
                                   }}
                                 >
                                   {key}
@@ -2039,10 +2673,14 @@ export default function ServiceConfigPage({
                             </div>
                           )}
                         </div>
-                        <span className="w-[12%]">
+                        {configErrors.files[index] && (
+                          <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{configErrors.files[index]}</div>
+                        )}
+                        </div>
+                        <div className="px-3">
                           <button
                             type="button"
-                            className="text-[14px] text-[#ff6b6b]"
+                            className="text-[14px] text-[#ff0000] hover:text-[#ff4d4d]"
                             onClick={() => {
                               setConfigEditing(true)
                               setConfigRows((rows) => rows.filter((_, i) => i !== index))
@@ -2050,88 +2688,117 @@ export default function ServiceConfigPage({
                           >
                             删除
                           </button>
-                        </span>
+                        </div>
+                        </div>
                       </div>
                     )
                   })}
-                  {configRows.length === 0 && <div className="py-1 text-[14px] text-mute">暂无配置组挂载</div>}
-                  {configMaps.length > 0 && (
-                    <button
-                      type="button"
-                      className={linkCls}
-                      onClick={() => {
-                        setConfigEditing(true)
-                        setConfigRows((rows) => [
-                          ...rows,
-                          {
-                            dir: '',
-                            configmap: '',
-                            keys: [],
-                          },
-                        ])
-                      }}
-                    >
-                      添加配置目录
-                    </button>
-                  )}
                 </div>
-                <div className="mb-1.5 flex items-center gap-3 text-[14px] text-[#c6dbef]">
-                  <span className="w-[26%]">主机路径：宿主目录</span>
-                  <span className="w-[26%]">容器目录</span>
-                  <span className="w-[36%]">读写权限</span>
-                  <span className="w-[12%]">操作</span>
+                <div className="mt-2 pl-[70px]">
+                  <button
+                    type="button"
+                    className={linkCls}
+                    onClick={() => {
+                      setConfigEditing(true)
+                      setConfigRows((rows) => [
+                        ...rows,
+                        {
+                          dir: '',
+                          configmap: '',
+                          keys: [],
+                        },
+                      ])
+                    }}
+                  >
+                    添加配置目录
+                  </button>
                 </div>
-                <div className="space-y-2">
+                <div className="mt-[28px] flex h-8 items-center">
+                  <span className="w-[70px] flex-none whitespace-nowrap text-[14px] text-white">主机路径：</span>
+                  <div className="-mx-3 grid flex-1 grid-cols-[25%_25%_33.3333%_16.6667%] text-[14px] leading-[32px] text-white/85">
+                    <span className="px-3">宿主目录</span>
+                    <span className="px-3">容器目录</span>
+                    <span className="px-3">读写权限</span>
+                    <span className="px-3">操作</span>
+                  </div>
+                </div>
+                <div className="space-y-[10px]">
                   {volumeRows.map((row, index) => (
-                    <div key={index} className="flex items-center gap-3">
-                      <input
-                        className={cn(inputCls, 'w-[26%]')}
-                        disabled={!configEditing}
-                        value={row.hostPath}
-                        onChange={(event) =>
-                          setVolumeRows((rows) =>
-                            rows.map((item, i) => (i === index ? { ...item, hostPath: event.target.value } : item)),
-                          )
-                        }
-                      />
-                      <input
-                        className={cn(inputCls, 'w-[26%]')}
-                        disabled={!configEditing}
-                        value={row.podPath}
-                        onChange={(event) =>
-                          setVolumeRows((rows) =>
-                            rows.map((item, i) => (i === index ? { ...item, podPath: event.target.value } : item)),
-                          )
-                        }
-                      />
-                      <SelectBox
-                        className="w-[36%]"
-                        disabled={!configEditing}
-                        value={row.readOnly ? '2' : '1'}
-                        options={[
-                          { value: '1', label: '可读可写' },
-                          { value: '2', label: '只读' },
-                        ]}
-                        onChange={(value) =>
-                          setVolumeRows((rows) =>
-                            rows.map((item, i) => (i === index ? { ...item, readOnly: value === '2' } : item)),
-                          )
-                        }
-                      />
-                      <span className="w-[12%]">
-                        <button
-                          type="button"
-                          className="text-[14px] text-[#ff6b6b]"
-                          onClick={() => {
-                            setConfigEditing(true)
-                            setVolumeRows((rows) => rows.filter((_, i) => i !== index))
-                          }}
-                        >
-                          删除
-                        </button>
-                      </span>
+                    <div key={index} className="flex items-start">
+                      <div className="w-[70px] flex-none" />
+                      <div className="-mx-3 grid flex-1 grid-cols-[25%_25%_33.3333%_16.6667%] items-start">
+                        <div className="px-3">
+                          <input
+                            className={cn(inputCls, configErrors.host[index] && 'field-error')}
+                            disabled={!configEditing}
+                            value={row.hostPath}
+                            onChange={(event) => {
+                              setVolumeRows((rows) =>
+                                rows.map((item, i) =>
+                                  i === index ? { ...item, hostPath: event.target.value } : item,
+                                ),
+                              )
+                              clearConfigError('host', index)
+                            }}
+                          />
+                          {configErrors.host[index] && (
+                            <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{configErrors.host[index]}</div>
+                          )}
+                        </div>
+                        <div className="px-3">
+                          <input
+                            className={cn(inputCls, configErrors.pod[index] && 'field-error')}
+                            disabled={!configEditing}
+                            value={row.podPath}
+                            onChange={(event) => {
+                              setVolumeRows((rows) =>
+                                rows.map((item, i) => (i === index ? { ...item, podPath: event.target.value } : item)),
+                              )
+                              clearConfigError('pod', index)
+                            }}
+                          />
+                          {configErrors.pod[index] && (
+                            <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{configErrors.pod[index]}</div>
+                          )}
+                        </div>
+                        <div className="px-3">
+                          {configEditing ? (
+                            <SelectBox
+                              disabled={!configEditing}
+                              value={row.readOnly ? '2' : '1'}
+                              options={[
+                                { value: '1', label: '可读可写' },
+                                { value: '2', label: '只读' },
+                              ]}
+                              onChange={(value) =>
+                                setVolumeRows((rows) =>
+                                  rows.map((item, i) => (i === index ? { ...item, readOnly: value === '2' } : item)),
+                                )
+                              }
+                            />
+                          ) : (
+                            <span className="flex h-8 items-center text-[14px] text-white/85">
+                              {row.readOnly ? '只读' : '可读可写'}
+                            </span>
+                          )}
+                        </div>
+                        <div className="px-3">
+                          <button
+                            type="button"
+                            className="text-[14px] text-[#ff0000] hover:text-[#ff4d4d]"
+                            onClick={() => {
+                              setConfigEditing(true)
+                              setVolumeRows((rows) => rows.filter((_, i) => i !== index))
+                            }}
+                          >
+                            删除
+                          </button>
+                        </div>
+                      </div>
                     </div>
                   ))}
+                </div>
+                <div className="mt-[18px] pl-[70px]">
                   <button
                     type="button"
                     className={linkCls}
@@ -2150,16 +2817,28 @@ export default function ServiceConfigPage({
                 id="HealthCheck"
                 title="健康检查"
                 editing={healthEditing}
-                onEdit={() => setHealthEditing(true)}
-                onSave={() => healthMutation.mutate()}
+                onEdit={() => {
+                  setHealthErrors({ readiness: {}, liveness: {} })
+                  setHealthEditing(true)
+                }}
+                onSave={() => {
+                  if (validateHealth()) healthMutation.mutate()
+                }}
                 onCancel={() => {
                   setHealthEditing(false)
+                  setHealthErrors({ readiness: {}, liveness: {} })
                   setReadiness(probeToForm(container?.readinessProbe))
                   setLiveness(probeToForm(container?.livenessProbe))
                 }}
               >
-                {probeEditor(readiness, setReadiness, '就绪状态检测')}
-                {probeEditor(liveness, setLiveness, '存活状态检测')}
+                <div className="mb-[11px]">
+                  {probeEditor(readiness, setReadiness, '就绪状态检测', healthErrors.readiness, (key) =>
+                    setHealthErrors((prev) => ({ ...prev, readiness: { ...prev.readiness, [key]: '' } })),
+                  )}
+                </div>
+                {probeEditor(liveness, setLiveness, '存活状态检测', healthErrors.liveness, (key) =>
+                  setHealthErrors((prev) => ({ ...prev, liveness: { ...prev.liveness, [key]: '' } })),
+                )}
               </Section>
 
               {/* 节点调度 */}
@@ -2177,56 +2856,72 @@ export default function ServiceConfigPage({
                   setNodeMode(selectedNode ? '2' : affinity && Object.keys(affinity).length ? '3' : '1')
                   setAdvNode(selectedNode || '')
                   const parsed = affinityRowsFrom(affinity)
-                  setNodeAffinityRows(
-                    parsed.nodeRows.length
-                      ? parsed.nodeRows
-                      : [{ mode: '1', host: 'kubernetes.io/hostname', operator: 'In', value: '' }],
-                  )
-                  setServiceAffinityRows(
-                    parsed.serviceRows.length
-                      ? parsed.serviceRows
-                      : [{ mode: '1', service: '', operator: 'In', value: '' }],
-                  )
+                  setNodeAffinityRows(parsed.nodeRows)
+                  setServiceAffinityRows(parsed.serviceRows)
                 }}
               >
-                <div className="mb-3 flex flex-wrap items-center gap-6">
-                  <Radio
-                    checked={nodeMode === '1'}
-                    label="系统默认调度"
-                    disabled={!nodeEditing}
-                    onClick={() => setNodeMode('1')}
-                  />
-                  <Radio
-                    checked={nodeMode === '2'}
-                    label="指定主机名及IP上运行"
-                    disabled={!nodeEditing}
-                    onClick={() => setNodeMode('2')}
-                  />
-                  <Radio
-                    checked={nodeMode === '3'}
-                    label="定义服务与节点亲和性 & 服务与服务的亲和性"
-                    disabled={!nodeEditing}
-                    onClick={() => setNodeMode('3')}
-                  />
-                </div>
-                {nodeMode === '2' && (
-                  <FieldRow label="指定节点" wide>
+                {!nodeEditing && (
+                  <div className="-mx-3 flex">
+                    <div className="w-1/2 px-3">
+                      <div className="h-[22px] text-[14px] leading-[22px] text-white/85">绑定方式</div>
+                      <div className="h-[19px] text-[14px] text-[#999999]">
+                        {nodeMode === '1'
+                          ? '系统默认调度'
+                          : nodeMode === '2'
+                            ? '指定主机名及IP上运行'
+                            : '定义服务与节点亲和性 & 服务与服务的亲和性'}
+                      </div>
+                    </div>
+                    <div className="w-1/2 px-3">
+                      <div className="h-[22px] text-[14px] leading-[22px] text-white/85">绑定对象</div>
+                      <div className="h-[19px] truncate text-[14px] text-[#999999]">
+                        {nodeMode === '2'
+                          ? advNode || '--'
+                          : nodeMode === '3'
+                            ? [...nodeAffinityRows.map((row) => row.value || row.host), ...serviceAffinityRows.map((row) => row.value || row.service)]
+                                .filter(Boolean)
+                                .join('、') || '--'
+                            : '--'}
+                      </div>
+                    </div>
+                  </div>
+                )}
+                {nodeEditing && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Radio
+                      checked={nodeMode === '1'}
+                      label="系统默认调度"
+                      onClick={() => setNodeMode('1')}
+                    />
+                    <Radio
+                      checked={nodeMode === '2'}
+                      label="指定主机名及IP上运行"
+                      onClick={() => setNodeMode('2')}
+                    />
+                    <Radio
+                      checked={nodeMode === '3'}
+                      label="定义服务与节点亲和性 & 服务与服务的亲和性"
+                      onClick={() => setNodeMode('3')}
+                    />
+                  </div>
+                )}
+                {nodeEditing && nodeMode === '2' && (
+                  <div className="mt-[18px] w-[455px]">
                     <SelectBox
-                      disabled={!nodeEditing}
-                      placeholder="请选择节点"
+                      searchable={false}
+                      placeholder=""
                       value={advNode}
-                      options={nodeList.map((node) => ({
-                        value: node.name || '',
-                        label: `${node.name || ''}${node.ip ? ` | ${node.ip}` : ''}`,
-                      }))}
+                      options={nodeOptions}
                       onChange={(value) => setAdvNode(value)}
                     />
-                  </FieldRow>
+                  </div>
                 )}
-                {nodeMode === '3' && (
+                {nodeEditing && nodeMode === '3' && (
                   <>
-                    <div className="mb-1 text-[14px] text-[#c6dbef]">服务与节点亲和性</div>
-                    <div className="mb-1 grid grid-cols-[110px_1fr_160px_1fr_80px] gap-3 text-[12px] text-ink-3">
+                    <div className="mt-[17px] text-[14px] leading-[22px] text-white/85">服务与节点亲和性</div>
+                    {nodeAffinityRows.length > 0 && (
+                      <>
+                    <div className="mb-1 grid grid-cols-[110px_1fr_160px_1fr_80px] gap-3 text-[14px] leading-[32px] text-white/85">
                       <span>方式</span>
                       <span>主机</span>
                       <span>操作符</span>
@@ -2237,6 +2932,7 @@ export default function ServiceConfigPage({
                       {nodeAffinityRows.map((row, index) => (
                         <div key={index} className="grid grid-cols-[110px_1fr_160px_1fr_80px] items-center gap-3">
                           <SelectBox
+                            searchable={false}
                             disabled={!nodeEditing}
                             value={row.mode}
                             options={[
@@ -2252,49 +2948,51 @@ export default function ServiceConfigPage({
                             }
                           />
                           <SelectBox
+                            searchable={false}
                             disabled={!nodeEditing}
                             placeholder="请选择"
                             value={row.host}
-                            options={[
-                              { value: 'kubernetes.io/hostname', label: '主机名及IP' },
-                              { value: 'kubernetes.io/os', label: '系统默认选择器' },
-                            ]}
+                            options={nodeLabelKeys.map((key) => ({ value: key, label: key }))}
                             onChange={(value) =>
                               setNodeAffinityRows((rows) =>
-                                rows.map((item, i) => (i === index ? { ...item, host: value } : item)),
+                                rows.map((item, i) => (i === index ? { ...item, host: value, value: '' } : item)),
                               )
                             }
                           />
                           <SelectBox
+                            searchable={false}
                             disabled={!nodeEditing}
                             value={row.operator}
                             options={[
                               { value: 'In', label: 'In' },
                               { value: 'NotIn', label: 'NotIn' },
+                              { value: '>', label: '>' },
+                              { value: '<', label: '<' },
                               { value: 'Exists', label: 'Exists' },
                               { value: 'DoesNotExist', label: 'DoesNotExist' },
                             ]}
                             onChange={(value) =>
                               setNodeAffinityRows((rows) =>
-                                rows.map((item, i) => (i === index ? { ...item, operator: value } : item)),
+                                rows.map((item, i) => (i === index ? { ...item, operator: value, value: '' } : item)),
                               )
                             }
                           />
-                          <input
-                            className={inputCls}
+                          <SelectBox
+                            searchable={false}
                             disabled={!nodeEditing}
-                            placeholder="主机标签值"
+                            placeholder=""
                             value={row.value}
-                            onChange={(event) =>
+                            options={nodeLabelValues(row.host).map((value) => ({ value, label: value }))}
+                            onChange={(value) =>
                               setNodeAffinityRows((rows) =>
-                                rows.map((item, i) => (i === index ? { ...item, value: event.target.value } : item)),
+                                rows.map((item, i) => (i === index ? { ...item, value } : item)),
                               )
                             }
                           />
                           <span className="text-right">
                             <button
                               type="button"
-                              className="text-[14px] text-[#ff6b6b]"
+                              className="text-[14px] text-[#ff0000] hover:text-[#ff4d4d]"
                               onClick={() => {
                                 setNodeEditing(true)
                                 setNodeAffinityRows((rows) => rows.filter((_, i) => i !== index))
@@ -2306,9 +3004,11 @@ export default function ServiceConfigPage({
                         </div>
                       ))}
                     </div>
+                      </>
+                    )}
                     <button
                       type="button"
-                      className="mt-2 h-[30px] bg-[#1670c2] px-4 text-[14px] text-white"
+                      className="h-8 rounded-[2px] border border-[#177ddc] bg-[#177ddc] px-[15px] text-[14px] text-white transition-colors hover:border-[#1a8ce8] hover:bg-[#1a8ce8]"
                       onClick={() => {
                         setNodeEditing(true)
                         setNodeAffinityRows((rows) => [
@@ -2317,11 +3017,13 @@ export default function ServiceConfigPage({
                         ])
                       }}
                     >
-                      添加
+                      添 加
                     </button>
 
-                    <div className="mb-1 mt-6 text-[14px] text-[#c6dbef]">服务与服务亲和性</div>
-                    <div className="mb-1 grid grid-cols-[110px_1fr_160px_1fr_80px] gap-3 text-[12px] text-ink-3">
+                    <div className="mt-[10px] text-[14px] leading-[22px] text-white/85">服务与服务亲和性</div>
+                    {serviceAffinityRows.length > 0 && (
+                      <>
+                    <div className="mb-1 grid grid-cols-[110px_1fr_160px_1fr_80px] gap-3 text-[14px] leading-[32px] text-white/85">
                       <span>方式</span>
                       <span>服务</span>
                       <span>操作符</span>
@@ -2332,6 +3034,7 @@ export default function ServiceConfigPage({
                       {serviceAffinityRows.map((row, index) => (
                         <div key={index} className="grid grid-cols-[110px_1fr_160px_1fr_80px] items-center gap-3">
                           <SelectBox
+                            searchable={false}
                             disabled={!nodeEditing}
                             value={row.mode}
                             options={[
@@ -2346,21 +3049,19 @@ export default function ServiceConfigPage({
                               )
                             }
                           />
-                          <SelectBox
+                          <input
+                            className={inputCls}
                             disabled={!nodeEditing}
-                            placeholder="请选择"
+                            placeholder="服务名称"
                             value={row.service}
-                            options={services
-                              .map((service) => serviceNameOf(service))
-                              .filter(Boolean)
-                              .map((name) => ({ value: name, label: name }))}
-                            onChange={(value) =>
+                            onChange={(event) =>
                               setServiceAffinityRows((rows) =>
-                                rows.map((item, i) => (i === index ? { ...item, service: value } : item)),
+                                rows.map((item, i) => (i === index ? { ...item, service: event.target.value } : item)),
                               )
                             }
                           />
                           <SelectBox
+                            searchable={false}
                             disabled={!nodeEditing}
                             value={row.operator}
                             options={[
@@ -2371,7 +3072,7 @@ export default function ServiceConfigPage({
                             ]}
                             onChange={(value) =>
                               setServiceAffinityRows((rows) =>
-                                rows.map((item, i) => (i === index ? { ...item, operator: value } : item)),
+                                rows.map((item, i) => (i === index ? { ...item, operator: value, value: '' } : item)),
                               )
                             }
                           />
@@ -2389,7 +3090,7 @@ export default function ServiceConfigPage({
                           <span className="text-right">
                             <button
                               type="button"
-                              className="text-[14px] text-[#ff6b6b]"
+                              className="text-[14px] text-[#ff0000] hover:text-[#ff4d4d]"
                               onClick={() => {
                                 setNodeEditing(true)
                                 setServiceAffinityRows((rows) => rows.filter((_, i) => i !== index))
@@ -2401,9 +3102,11 @@ export default function ServiceConfigPage({
                         </div>
                       ))}
                     </div>
+                      </>
+                    )}
                     <button
                       type="button"
-                      className="mt-2 h-[30px] bg-[#1670c2] px-4 text-[14px] text-white"
+                      className="h-8 rounded-[2px] border border-[#177ddc] bg-[#177ddc] px-[15px] text-[14px] text-white transition-colors hover:border-[#1a8ce8] hover:bg-[#1a8ce8]"
                       onClick={() => {
                         setNodeEditing(true)
                         setServiceAffinityRows((rows) => [
@@ -2412,7 +3115,7 @@ export default function ServiceConfigPage({
                         ])
                       }}
                     >
-                      添加
+                      添 加
                     </button>
                   </>
                 )}

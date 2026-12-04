@@ -1,0 +1,486 @@
+[
+  {
+    "id": "software-overview",
+    "route": "/software/overview",
+    "dialogs": []
+  },
+  {
+    "id": "software-app-config",
+    "route": "/software/application/config",
+    "dialogs": [
+      {
+        "trigger": "新增应用",
+        "title": "新增应用",
+        "labels": [
+          "容器化应用（B/S）",
+          "上传图片",
+          "上传图片"
+        ],
+        "buttons": [
+          "取消",
+          "确定"
+        ],
+        "inputs": [
+          {
+            "ph": "",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "radio",
+            "label": "容器化应用（B/S）"
+          },
+          {
+            "ph": "",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "file",
+            "label": "上传图片"
+          },
+          {
+            "ph": "",
+            "type": "file",
+            "label": "上传图片"
+          }
+        ],
+        "w": 800,
+        "h": 774,
+        "text": "新增应用* 应用名称：英文名称：法文名称：* 应用类型：容器化应用（B/S）* 应用标识：关联席位：请选择席位应用描述：应用截图：上传图片应用图标：上传图片取消确定"
+      },
+      {
+        "trigger": "导入应用",
+        "title": "导入应用",
+        "labels": [
+          "单击或拖动文件到该区域以上传",
+          "是否执行初始化 SQL",
+          "是否覆盖配置文件"
+        ],
+        "buttons": [
+          "取消",
+          "确定"
+        ],
+        "inputs": [
+          {
+            "ph": "",
+            "type": "file",
+            "label": "单击或拖动文件到该区域以上传"
+          },
+          {
+            "ph": "",
+            "type": "checkbox",
+            "label": "是否执行初始化 SQL"
+          },
+          {
+            "ph": "",
+            "type": "checkbox",
+            "label": "是否覆盖配置文件"
+          }
+        ],
+        "w": 560,
+        "h": 394,
+        "text": "导入应用应用备份文件单击或拖动文件到该区域以上传是否执行初始化 SQL是否覆盖配置文件取消确定"
+      },
+      {
+        "trigger": "导出应用",
+        "title": "选择应用",
+        "labels": [
+          "全部导出",
+          "部分导出"
+        ],
+        "buttons": [
+          "新方式",
+          "取消",
+          "确定"
+        ],
+        "inputs": [
+          {
+            "ph": "",
+            "type": "radio",
+            "label": "全部导出"
+          },
+          {
+            "ph": "",
+            "type": "radio",
+            "label": "部分导出"
+          }
+        ],
+        "w": 560,
+        "h": 195,
+        "text": "选择应用导出方式：新方式导出范围：全部导出部分导出取消确定"
+      },
+      {
+        "trigger": "运行最小集",
+        "title": "运行最小集",
+        "labels": [],
+        "buttons": [
+          "保存",
+          "执行"
+        ],
+        "inputs": [
+          {
+            "ph": "",
+            "type": "checkbox",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "checkbox",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "checkbox",
+            "label": ""
+          }
+        ],
+        "w": 720,
+        "h": 1296,
+        "text": "运行最小集 保存 执行应用清单软件名称test2paas"
+      },
+      {
+        "trigger": "配置",
+        "title": "新增关联席位",
+        "labels": [],
+        "buttons": [
+          "取消",
+          "确定"
+        ],
+        "inputs": [],
+        "w": 600,
+        "h": 205,
+        "text": "新增关联席位关联席位：测试席位测试席位2取消确定"
+      }
+    ]
+  },
+  {
+    "id": "software-app-service",
+    "route": "/software/application/service",
+    "dialogs": [
+      {
+        "trigger": "创建服务",
+        "title": "创建服务",
+        "labels": [],
+        "buttons": [
+          "后台服务",
+          "前台服务",
+          "请选择包",
+          "请选择镜像版本",
+          "无",
+          "添加环境变量",
+          "X86计算",
+          "高性能计算GPU",
+          "1X128M 内存0.1-0.5CPU",
+          "4X1GB 内存0.4-1CPU",
+          "8X2GB 内存0.8-1CPU",
+          "16X4GB 内存1CPU",
+          "32X8GB 内存2CPU",
+          "添加映射端口",
+          "镜像默认",
+          "自定义",
+          "镜像默认",
+          "镜像默认",
+          "自定义",
+          "镜像默认",
+          "添加配置目录",
+          "禁用",
+          "启用",
+          "系统默认调度",
+          "指定主机名及IP上运行",
+          "提交"
+        ],
+        "inputs": [
+          {
+            "ph": "",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "小写字母、数字、中划线，字母开头",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "text",
+            "label": ""
+          }
+        ],
+        "w": 1000,
+        "h": 1027,
+        "text": "创建服务*服务名称：英文名称：法文名称：*服务标识：服务类型：后台服务前台服务所属可操作服务：*镜像选择：请选择包请选择镜像版本资源优先级：无环境变量：变量名类型变量值操作添加环境变量资源分配：X86计算高性能计算GPU1X128M 内存0.1-0.5CPU4X1GB 内存0.4-1CPU8X2GB 内存0.8-1CPU16X4GB 内存1CPU32X8GB 内存2CPU自定义~MB内存~核CPU访问方式：容器端口协议操作添加映射端口进入点：镜像默认自定义镜像默认启动命令：镜像默认自定义镜像默认文件映射：挂载目录配置组配置文件操作添加配置目录NodePort：禁用启用节点调度：系统默认调度指定主机名及IP上运行提交"
+      }
+    ]
+  },
+  {
+    "id": "software-app-base-service",
+    "route": "/software/application/base-service",
+    "dialogs": [
+      {
+        "trigger": "停止",
+        "title": "停止 redis？",
+        "labels": [],
+        "buttons": [
+          "取消",
+          "停止"
+        ],
+        "inputs": [],
+        "w": 420,
+        "h": 161,
+        "text": "停止 redis？框架服务为平台运行的基础组件，操作后可能短暂影响对应功能。取消停止"
+      }
+    ]
+  },
+  {
+    "id": "software-app-pod",
+    "route": "/software/application/service-pod",
+    "dialogs": [
+      {
+        "trigger": "apichk",
+        "title": "Pod详情：apichk",
+        "labels": [],
+        "buttons": [
+          "yaml",
+          "监控",
+          "日志",
+          "事件"
+        ],
+        "inputs": [],
+        "w": 920,
+        "h": 1296,
+        "text": "Pod详情：apichkyaml监控日志事件123456789101112131415161718192021222324252627282930313233343536373839404142434445464748495051525354555657585960616263646566676869707172737475767778798081828384858687888990919293949596979899100101102103104105106107108109110111112113114115116117118119120121122123124125126kind: PodapiVersion: v1metadata: name: apichk namespace: gaop-namespace uid: 46e0b712-7d57-4d0d-9f14-8712cf722445 resourceVersion: '7737564' creationTimestamp: '2026-10-13T17:19:08Z' labels: run: apichk annotations: cni.projectcalico.org/containerID: 47d0f676ac3b51e5b46d332683b3c98060352d85d348a94b31b92203101b9286 cni.projectcalico.org/podIP: '' cni.projectcalico.org/podIPs: ''spec: volumes: - name: kube-api-access-v8sg7 projected: sources: - serviceAccountToken: expirationSeconds: 3607 path: token - configMap: name: kube-root-ca.crt items: - key: ca.crt path: ca.crt - downwardAPI: items: - path: namespace fieldRef: apiVersion: v1 fieldPath: metadata.namespace defaultMode: 420 containers: - name: apichk image: docker.1ms.run/curlimages/curl:latest command: - curl - -s - -m - '15' - http://gaop-be:8080/v1/service?page=1&size=10 resources: {} volumeMounts: - name: kube-api-access-v8sg7 readOnly: true mountPath: /var/run/secrets/kubernetes.io/serviceaccount terminationMessagePath: /dev/termination-log terminationMessagePolicy: File imagePullPolicy: IfNotPresent stdin: true stdinOnce: true restartPolicy: Never terminationGracePeriodSeconds: 30 dnsPolicy: ClusterFirst serviceAccountName: default serviceAccount: default nodeName: k8s-master securityContext: {} schedulerName: default-scheduler tolerations: - key: node.kubernetes.io/not-ready operator: Exists effect: NoExecute tolerationSeconds: 300 - key: node.kubernetes.io/unreachable operator: Exists effect: NoExecute tolerationSeconds: 300 priority: 0 enableServiceLinks: true preemptionPolicy: PreemptLowerPrioritystatus: phase: Succeeded conditions: - type: PodReadyToStartContainers status: 'False' lastProbeTime: null lastTransitionT"
+      }
+    ]
+  },
+  {
+    "id": "software-app-service-config",
+    "route": "/software/application/service-config",
+    "dialogs": [
+      {
+        "trigger": "创建配置组",
+        "title": "创建配置组",
+        "labels": [
+          "配置组名称*小写字母、数字与短横线"
+        ],
+        "buttons": [
+          "取消",
+          "确定"
+        ],
+        "inputs": [
+          {
+            "ph": "service-config",
+            "type": "text",
+            "label": "配置组名称*小写字母、数字与短横线"
+          }
+        ],
+        "w": 430,
+        "h": 210,
+        "text": "创建配置组配置组名称*小写字母、数字与短横线取消确定"
+      },
+      {
+        "trigger": "创建配置文件",
+        "title": "创建配置文件",
+        "labels": [],
+        "buttons": [
+          "UTF-8",
+          "读取文件内容",
+          "取消",
+          "确定"
+        ],
+        "inputs": [
+          {
+            "ph": "init.sql",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "file",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "text",
+            "label": ""
+          }
+        ],
+        "w": 1000,
+        "h": 698,
+        "text": "创建配置文件* 名称：内容：导入或直接输入配置文件编码：UTF-8 读取文件内容请上传文件或直接输入内容1取消确定"
+      }
+    ]
+  },
+  {
+    "id": "software-app-startup",
+    "route": "/software/application/service-startup",
+    "dialogs": []
+  },
+  {
+    "id": "software-app-autoscale",
+    "route": "/software/application/autoscale",
+    "dialogs": [
+      {
+        "trigger": "创建策略",
+        "title": "创建自动伸缩策略",
+        "labels": [],
+        "buttons": [
+          "输入服务标识或关键字搜索",
+          "CPU阈值",
+          "删除",
+          "添加阈值",
+          "取消",
+          "确定"
+        ],
+        "inputs": [
+          {
+            "ph": "",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "number",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "number",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "number",
+            "label": ""
+          }
+        ],
+        "w": 560,
+        "h": 350,
+        "text": "创建自动伸缩策略*策略名称：*服务标识：输入服务标识或关键字搜索*最小实例数：*最大实例数：阈值：CPU阈值%删除添加阈值取消确定"
+      },
+      {
+        "trigger": "伸缩事件",
+        "title": "nginx 伸缩事件",
+        "labels": [],
+        "buttons": [
+          "关闭"
+        ],
+        "inputs": [],
+        "w": 1000,
+        "h": 158,
+        "text": "nginx 伸缩事件事件列表关闭"
+      },
+      {
+        "trigger": "编辑",
+        "title": "修改自动伸缩策略",
+        "labels": [],
+        "buttons": [
+          "test-nginx",
+          "CPU阈值",
+          "删除",
+          "内存阈值",
+          "删除",
+          "添加阈值",
+          "取消",
+          "确定"
+        ],
+        "inputs": [
+          {
+            "ph": "",
+            "type": "text",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "number",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "number",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "number",
+            "label": ""
+          },
+          {
+            "ph": "",
+            "type": "number",
+            "label": ""
+          }
+        ],
+        "w": 560,
+        "h": 392,
+        "text": "修改自动伸缩策略*策略名称：*服务标识：test-nginx*最小实例数：*最大实例数：阈值：CPU阈值%删除内存阈值%删除添加阈值取消确定"
+      }
+    ]
+  },
+  {
+    "id": "software-workloads",
+    "route": "/software/workloads",
+    "dialogs": [
+      {
+        "trigger": "创建部署文件",
+        "title": "创建部署文件",
+        "labels": [],
+        "buttons": [
+          "取消",
+          "保存"
+        ],
+        "inputs": [],
+        "w": 1080,
+        "h": 733,
+        "text": "创建部署文件编辑器加载中…错误信息栏metadata.name 不能为空取消保存"
+      }
+    ]
+  }
+]

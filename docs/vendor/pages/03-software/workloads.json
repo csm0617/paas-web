@@ -1,0 +1,165 @@
+{
+  "meta": {
+    "id": "software-workloads",
+    "module": "03-software",
+    "route": "/software/workloads",
+    "title": "工作负载 / 部署文件",
+    "entry": "侧边菜单：应用管理 / 工作负载 / 部署文件",
+    "status": "blocked",
+    "breadcrumb": [
+      "应用管理",
+      "工作负载 / 部署文件"
+    ]
+  },
+  "permissions": {
+    "visibleRoles": [
+      "运维管理员"
+    ],
+    "rules": [
+      {
+        "target": "整页内容",
+        "condition": "厂商实测仅渲染侧边菜单与面包屑，主内容区空白：tables / buttons / inputs / modals 均为空，无可用权限条件可判断"
+      },
+      {
+        "target": "（本地实现）删除工作负载",
+        "condition": "框架系统服务（labels['system/appType'] 以 gaop 开头，或命中内置名单）禁止删除，按钮置灰并提示「框架系统服务是禁止删除的」"
+      },
+      {
+        "target": "（本地实现）查看/编辑 YAML",
+        "condition": "始终可见；YAML 非法或未修改时保存按钮禁用"
+      }
+    ]
+  },
+  "layout": {
+    "regions": [
+      {
+        "id": "toolbar",
+        "description": "厂商实测未渲染工具栏；本地预期为「创建部署文件」按钮 + 部署文件名搜索框",
+        "position": "top",
+        "height": "56px"
+      },
+      {
+        "id": "content",
+        "description": "厂商实测主内容区空白；本地预期为「部署文件」表格（序号/服务标识/状态/镜像/创建时间/操作）",
+        "position": "center",
+        "height": "auto"
+      }
+    ],
+    "pagePadding": "16px 24px",
+    "notes": "视口 1440×800。metrics.pageText 仅包含「微服务公共平台 … 容器概览 应用配置 工作负载」，说明厂商页面路由已进入但内容未渲染；tables、buttons、inputs、modals、canvases 全部为空，无分页。本地 src/pages/software/Workloads.tsx 已实现完整部署文件页，结构与厂商文案一致，可供复刻参考。"
+  },
+  "toolbar": [],
+  "tables": [],
+  "rowActions": [],
+  "dialogs": [],
+  "states": {
+    "loading": "厂商实测无内容可观察；本地表格显示加载骨架，YAML 弹窗显示「正在读取 Deployment…」或「编辑器加载中…」",
+    "empty": "厂商实测无内容；本地空态为「暂无部署文件」，描述「命名空间内没有可展示的 Deployment。」",
+    "error": "厂商实测无内容；本地保存失败/创建失败/删除失败分别 toast 提示，YAML 解析失败在错误信息栏展示（最多 6 条）",
+    "disabled": "厂商实测无按钮；本地删除按钮对框架系统服务置灰，YAML 保存按钮在未修改、加载中或存在校验错误时禁用"
+  },
+  "api": [
+    {
+      "id": "workload-service-list",
+      "method": "GET",
+      "path": "/v1/service",
+      "query": "page=1&size=100",
+      "body": "",
+      "responseKeys": [
+        "data.services[].nameUs",
+        "data.services[].nameFr",
+        "data.services[].deployment.metadata",
+        "data.services[].deployment.spec",
+        "data.services[].deployment.status",
+        "data.services[].service.metadata",
+        "data.total"
+      ],
+      "refreshAfter": "每 30 秒轮询；创建/保存/删除后 invalidate ['services']"
+    },
+    {
+      "id": "deployment-detail",
+      "method": "GET",
+      "path": "/k8s/apis/apps/v1/namespaces/{namespace}/deployments/{name}",
+      "query": "",
+      "body": "",
+      "responseKeys": ["data.metadata", "data.spec", "data.status"],
+      "refreshAfter": "打开 YAML 编辑弹窗时查询（失败则回退本地缓存并提示）"
+    },
+    {
+      "id": "deployment-update",
+      "method": "PUT",
+      "path": "/k8s/apis/apps/v1/namespaces/{namespace}/deployments/{name}",
+      "query": "",
+      "body": "<YAML 解析后的 Deployment JSON>",
+      "responseKeys": ["code", "msg"],
+      "refreshAfter": "invalidate ['services']"
+    },
+    {
+      "id": "deployment-create",
+      "method": "POST",
+      "path": "/k8s/apis/apps/v1/namespaces/{namespace}/deployments",
+      "query": "",
+      "body": "<YAML 解析后的 Deployment JSON>",
+      "responseKeys": ["code", "msg"],
+      "refreshAfter": "invalidate ['services']"
+    },
+    {
+      "id": "workload-delete",
+      "method": "DELETE",
+      "path": "/v1/service",
+      "query": "",
+      "body": "[\"<服务标识>\", ...]",
+      "responseKeys": ["code", "msg"],
+      "refreshAfter": "invalidate ['services']"
+    }
+  ],
+  "evidence": {
+    "screenshot": "evidence/screenshots/software-workloads.png",
+    "metrics": "evidence/metrics/software-workloads.json",
+    "capturedAt": "2026-11-22T13:39:59.754Z",
+    "sourceUrl": "http://172.16.209.170/gaop/software/workloads",
+    "additional": []
+  },
+  "knownDeltas": [
+    {
+      "item": "整页内容空白",
+      "localFile": "src/pages/software/Workloads.tsx",
+      "status": "unknown",
+      "detail": "厂商页面仅渲染菜单与标题，无表格/按钮/输入；本地已实现完整部署文件列表，厂商空白原因（懒加载失败、权限、接口异常或未发布）无法确认"
+    },
+    {
+      "item": "预期表格结构与列宽",
+      "localFile": "src/pages/software/Workloads.tsx",
+      "status": "unknown",
+      "detail": "本地列：序号 80 / 服务标识（自适应）/ 状态 140 / 镜像 200 / 创建时间 200 / 操作 200，行高 77，pageSize 默认；厂商无实测值"
+    },
+    {
+      "item": "部署文件工具栏",
+      "localFile": "src/pages/software/Workloads.tsx",
+      "status": "unknown",
+      "detail": "本地工具栏为「创建部署文件」按钮 + 「请输入部署文件名搜索」搜索框；厂商未渲染"
+    },
+    {
+      "item": "YAML 查看/编辑与创建弹窗",
+      "localFile": "src/pages/software/Workloads.tsx",
+      "status": "unknown",
+      "detail": "本地弹窗宽 1080、YAML 编辑区 560px 高、底部错误信息栏；创建时预置 Deployment 模板并校验 kind/metadata.name"
+    },
+    {
+      "item": "框架系统服务删除保护",
+      "localFile": "src/pages/software/Workloads.tsx",
+      "status": "unknown",
+      "detail": "本地维护 FRAMEWORK_SERVICES 名单（zk/redis/mysql/kafka/gaop-* 等），命中时删除按钮禁用；厂商实现无法确认"
+    }
+  ],
+  "notes": [
+    "厂商 /software/workloads 实测为空白页：metrics 中 tables=[]、buttons=[]、inputs=[]、modals=[]、canvases=[]、pagination 为空，pageText 只有导航与标题。",
+    "按 task 约定，本页 status=blocked，不虚构厂商表格与列宽；以下内容均来自本地源码，供后续复刻参考。",
+    "本地预期列（未实测）：序号（number，80，居中）、服务标识（text，居中）、状态（statusDot，140）、镜像（text，200）、创建时间（dateTime，200）、操作（buttonGroup，200，含「查看/编辑Yaml」「删除」）。",
+    "本地预期工具栏：搜索「请输入部署文件名搜索」+ 「创建部署文件」按钮。",
+    "本地行操作：查看/编辑 YAML（Modal 1080×560，带校验错误栏）、删除（框架服务禁用，需二次确认）。",
+    "本地接口依赖：GET /v1/service 列表、GET/PUT k8s Deployment、POST 创建 Deployment、DELETE /v1/service 删除。",
+    "本地 YAML 校验规则：kind 必须为 Deployment，metadata.name 非空且符合小写字母/数字/中划线规则。",
+    "本地工作负载创建模板含 apiVersion/kind/metadata(name/namespace/labels)/spec(replicas/selector/template)。"
+  ]
+}
