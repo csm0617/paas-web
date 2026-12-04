@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>LYRA · 页面布局库</title>
+<style>
+:root{
+  --primary:#1677FF; --primary-h:#4096FF; --primary-a:#E6F4FF;
+  --success:#52C41A; --success-a:#F6FFED; --warning:#FAAD14; --warning-a:#FFFBE6;
+  --error:#FF4D4F; --error-a:#FFF2F0; --purple:#722ED1; --cyan:#13C2C2;
+  --text:rgba(0,0,0,.88); --text-2:rgba(0,0,0,.65); --text-3:rgba(0,0,0,.45); --text-4:rgba(0,0,0,.25);
+  --border:#F0F0F0; --border-2:#D9D9D9; --bg:#F4F6F9; --card:#FFF;
+  --shadow:0 1px 2px rgba(0,0,0,.03),0 2px 8px -2px rgba(0,0,0,.06);
+  --shadow-lg:0 12px 32px -16px rgba(0,0,0,.24);
+  --ease:cubic-bezier(.4,0,.2,1);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:13px;color:var(--text);background:#E9EDF2;-webkit-font-smoothing:antialiased}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+a{text-decoration:none;color:inherit}
+
+/* ===== 页面头部 ===== */
+body>.intro{padding:26px 30px 6px;max-width:1300px;margin:0 auto}
+body>.intro h1{font-size:20px;font-weight:600;letter-spacing:-.01em}
+body>.intro p{font-size:13px;color:#5A6472;line-height:1.8;margin-top:6px;max-width:780px}
+body>.intro .jump{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+body>.intro .jump a{font-size:12px;padding:4px 9px;border-radius:5px;background:#fff;border:1px solid #DDE3EA;color:#4A5563}
+body>.intro .jump a:hover{border-color:var(--primary);color:var(--primary)}
+
+/* ===== 布局容器 ===== */
+.layout{max-width:1300px;margin:0 auto 34px;padding:0 30px}
+.lay-head{display:flex;align-items:baseline;gap:10px;margin-bottom:9px}
+.lay-head b{font-family:var(--mono);font-size:11px;color:#fff;background:#2C3542;border-radius:3px;padding:2px 6px}
+.lay-head h2{font-size:15px;font-weight:600}
+.lay-head span{font-size:12px;color:#66717F}
+.lay-head .tagx{margin-left:auto;font-size:11px;color:#8A94A2;font-family:var(--mono)}
+
+.frame{width:1240px;height:790px;background:#fff;border-radius:10px;overflow:hidden;display:flex;
+  box-shadow:0 18px 44px -22px rgba(20,30,45,.34),0 0 0 1px rgba(20,30,45,.06);position:relative}
+
+/* ===== 侧栏 ===== */
+.sidenav{width:196px;flex:none;background:#fff;border-right:1px solid var(--border);padding:13px 9px;display:flex;flex-direction:column}
+.sidenav .lg{display:flex;align-items:center;gap:8px;padding:2px 8px 15px;font-weight:600;font-size:13.5px}
+.sidenav .lg i{width:19px;height:19px;border-radius:5px;background:linear-gradient(135deg,#1677FF,#7CC0FF);flex:none}
+.sidenav .grp{font-size:10.5px;color:var(--text-4);padding:9px 8px 4px;letter-spacing:.04em}
+.sidenav a{display:flex;align-items:center;gap:8px;height:30px;padding:0 8px;border-radius:5px;font-size:12.5px;
+  color:var(--text-2);margin-bottom:1px;position:relative}
+.sidenav a.on{background:var(--primary-a);color:var(--primary);font-weight:500}
+.sidenav a.on::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:2px;border-radius:1px;background:var(--primary)}
+.sidenav a svg{flex:none;opacity:.75}
+.sidenav a.on svg{opacity:1}
+.sidenav .foot{margin-top:auto;padding:8px;font-size:11px;color:var(--text-4);border-top:1px solid var(--border)}
+
+/* ===== 主体 ===== */
+.body{flex:1;min-width:0;display:flex;flex-direction:column;background:var(--bg)}
+.topbar{height:50px;flex:none;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;
+  gap:11px;padding:0 18px}
+.topbar .crumb{font-size:12.5px;color:var(--text-3);display:flex;align-items:center;gap:6px}
+.topbar .crumb b{font-weight:500;color:var(--text)}
+.topbar .env{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:4px;
+  background:var(--warning-a);color:#D46B08;font-size:11px}
+.topbar .right{margin-left:auto;display:flex;align-items:center;gap:7px}
+.ibtn{width:28px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--text-3);cursor:pointer}
+.ibtn:hover{background:#F2F5F9;color:var(--text)}
+.av{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#1677FF,#722ED1);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:600}
+.content{flex:1;overflow:hidden;padding:16px 18px}
+
+/* ===== 通用件 ===== */
+.card{background:#fff;border:1px solid var(--border);border-radius:7px;box-shadow:var(--shadow)}
+.pad{padding:14px 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:28px;padding:0 11px;border-radius:5px;
+  font-size:12.5px;border:1px solid var(--border-2);background:#fff;color:var(--text);cursor:pointer;white-space:nowrap}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.sm{height:24px;padding:0 8px;font-size:11.5px}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--text-2)}
+.input{height:28px;border:1px solid var(--border-2);border-radius:5px;padding:0 9px;font-size:12.5px;outline:none;
+  background:#fff;font-family:inherit;color:var(--text)}
+.input::placeholder{color:var(--text-4)}
+.select{height:28px;border:1px solid var(--border-2);border-radius:5px;padding:0 8px;font-size:12.5px;
+  display:inline-flex;align-items:center;gap:7px;background:#fff;color:var(--text-2);cursor:pointer}
+.caret{width:0;height:0;border-left:3.5px solid transparent;border-right:3.5px solid transparent;border-top:4.5px solid var(--text-4)}
+.seg{display:inline-flex;background:#EDF0F4;border-radius:5px;padding:2px;gap:1px}
+.seg b{font-weight:400;font-size:11.5px;padding:3px 9px;border-radius:4px;color:var(--text-2);cursor:pointer}
+.seg b.on{background:#fff;color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--success);position:relative;flex:none}
+.dot.w{background:var(--warning)}.dot.e{background:var(--error)}.dot.m{background:var(--border-2)}
+.tag{display:inline-flex;align-items:center;gap:4px;height:20px;padding:0 6px;border-radius:3px;font-size:11px;border:1px solid}
+.tag.ok{color:#389E0D;background:var(--success-a);border-color:#B7EB8F}
+.tag.warn{color:#D46B08;background:#FFF7E6;border-color:#FFD591}
+.tag.err{color:#CF1322;background:var(--error-a);border-color:#FFA39E}
+.tag.mute{color:var(--text-2);background:#FAFAFA;border-color:var(--border-2)}
+.tag.info{color:#0958D9;background:var(--primary-a);border-color:#91CAFF}
+
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:11.5px;font-weight:500;color:var(--text-2);background:#FAFAFA;padding:8px 12px;
+  border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:8px 12px;border-bottom:1px solid var(--border);font-size:12.5px;color:var(--text-2);white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#F8FAFD}
+td.nm{color:var(--text);font-weight:500}
+td.r,th.r{text-align:right}
+.mini{display:inline-block;width:48px;height:4px;border-radius:2px;background:#F0F2F5;vertical-align:middle;overflow:hidden}
+.mini i{display:block;height:4px;border-radius:2px;background:var(--primary)}
+.ck{width:14px;height:14px;border-radius:3px;border:1px solid var(--border-2);display:inline-flex;
+  align-items:center;justify-content:center;background:#fff;vertical-align:middle}
+.ck.on{background:var(--primary);border-color:var(--primary)}
+.ck.on::after{content:"";width:6px;height:3px;border-left:1.6px solid #fff;border-bottom:1.6px solid #fff;transform:rotate(-45deg) translateY(-1px)}
+.ck.ind{background:var(--primary);border-color:var(--primary);position:relative}
+.ck.ind::after{content:"";width:6px;height:1.4px;background:#fff}
+
+/* 页头 */
+.phead{display:flex;align-items:flex-end;gap:12px;margin-bottom:13px}
+.phead .t{font-size:18px;font-weight:600;letter-spacing:-.01em}
+.phead .s{font-size:12px;color:var(--text-3);margin-top:2px}
+.phead .acts{margin-left:auto;display:flex;gap:7px;align-items:center}
+
+/* 指标条 */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:10px}
+.kpi{padding:11px 13px;position:relative}
+.kpi .l{font-size:11.5px;color:var(--text-3);display:flex;align-items:center;gap:5px}
+.kpi .v{font-size:22px;font-weight:600;line-height:1.3;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpi .v u{text-decoration:none;font-size:11px;font-weight:400;color:var(--text-3);margin-left:2px}
+.kpi .d{font-size:11px;color:var(--text-3);margin-top:1px}
+
+.grid{display:grid;gap:10px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:2fr 1fr}
+
+.sec-t{display:flex;align-items:baseline;gap:7px;padding:11px 14px 0}
+.sec-t b{font-size:13px;font-weight:600}
+.sec-t span{font-size:11.5px;color:var(--text-3)}
+.sec-t .m{margin-left:auto;font-size:11.5px;color:var(--primary);cursor:pointer}
+
+/* 事件 */
+.evs{padding:4px 0 6px}
+.ev{display:flex;gap:8px;padding:6px 14px;align-items:flex-start}
+.ev .tm{font-family:var(--mono);font-size:10.5px;color:var(--text-4);width:34px;flex:none;padding-top:1px}
+.ev .tx{font-size:12px;color:var(--text-2);line-height:1.5}
+.ev .tx b{color:var(--text);font-weight:500}
+
+/* 空态 */
+.empty-c{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;text-align:center}
+.empty-c h3{font-size:16px;font-weight:600;margin:12px 0 5px}
+.empty-c p{font-size:12.5px;color:var(--text-3);line-height:1.7;max-width:360px;margin-bottom:14px}
+
+/* 深色 */
+.dark{background:#0B1017;color:#D6DEE9}
+.dark .sidenav{background:#111824;border-right-color:#1D2634}
+.dark .topbar{background:#0E1520;border-bottom-color:#1D2634}
+.dark .content{background:#0B1017}
+.dark .card{background:#121A26;border-color:#1E2836;box-shadow:none}
+.dark .sidenav a{color:#8A94A6}
+.dark .sidenav a.on{background:rgba(22,119,255,.14);color:#69B1FF}
+.dark .sidenav a.on::before{background:#1677FF}
+.dark .sidenav .lg{color:#E6EDF6}
+.dark .topbar .crumb{color:#6B7688}
+.dark .topbar .crumb b{color:#D6DEE9}
+.dark th{background:#161F2C;color:#8A94A6;border-color:#1E2836}
+.dark td{color:#A9B4C4;border-color:#1A2330}
+.dark .sec-t b{color:#E6EDF6}
+.dark .kpi .v{color:#F0F5FA}
+.dark .kpi .l{color:#6B7688}
+/* 详情页 */
+.tabs2{display:flex;gap:22px;border-bottom:1px solid var(--border);margin-bottom:13px}
+.tabs2 span{padding:8px 0;font-size:12.5px;color:var(--text-2);position:relative;cursor:pointer}
+.tabs2 span.on{color:var(--primary);font-weight:500}
+.tabs2 span.on::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--primary)}
+.kv{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px dashed #F0F2F5;font-size:12.5px}
+.kv:last-child{border-bottom:none}
+.kv .k{color:var(--text-3);flex:none}
+.kv .v{text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kv.left{justify-content:flex-start;gap:12px}
+.kv.left .v{text-align:left;flex:1}
+
+/* 三栏 */
+.treepane{border-right:1px solid var(--border);background:#fff;padding:10px 6px;overflow:hidden}
+.tnode{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:4px;font-size:12.5px;color:var(--text-2);cursor:pointer}
+.tnode:hover{background:#F5F8FC}
+.tnode.on{background:var(--primary-a);color:var(--primary)}
+.tnode .ar{font-size:9px;color:var(--text-4);width:10px;text-align:center;flex:none}
+.tnode .ct{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--text-4)}
+.detailpane{border-left:1px solid var(--border);background:#fff;padding:13px}
+
+/* 画布 */
+.canvas{position:relative;flex:1;background:#fff;background-image:radial-gradient(#E4E9F0 1px,transparent 1px);background-size:16px 16px;overflow:hidden}
+.canvas-tools{position:absolute;left:12px;top:12px;display:flex;gap:4px;background:#fff;border:1px solid var(--border);border-radius:6px;padding:3px;box-shadow:var(--shadow);z-index:5}
+.canvas-tools i{width:26px;height:26px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;color:var(--text-2);cursor:pointer}
+.canvas-tools i:hover{background:#F2F5F9;color:var(--primary)}
+.topo-node{position:absolute;width:110px;box-sizing:border-box;background:#fff;border:1px solid #D6E1F0;border-radius:7px;padding:7px 10px;font-size:11.5px;
+  box-shadow:0 2px 8px -4px rgba(0,0,0,.16);min-width:96px}
+.topo-node b{display:block;font-size:11.5px;font-weight:500}
+.topo-node span{font-size:10px;color:var(--text-3);font-family:var(--mono)}
+.topo-node.hl{border-color:var(--primary);box-shadow:0 0 0 3px rgba(22,119,255,.12)}
+
+/* 编辑器 */
+.filetree{width:180px;flex:none;background:#fff;border-right:1px solid var(--border);padding:9px 5px;overflow:hidden}
+.fitem{display:flex;align-items:center;gap:6px;padding:4px 7px;border-radius:4px;font-size:12px;color:var(--text-2);cursor:pointer}
+.fitem:hover{background:#F5F8FC}
+.fitem.on{background:var(--primary-a);color:var(--primary)}
+.code-ed{flex:1;background:#FBFCFD;overflow:hidden;font-family:var(--mono);font-size:11.5px;line-height:1.95;
+  display:flex;flex-direction:column}
+.code-bar{height:32px;background:#fff;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;padding:0 12px;
+  font-size:11.5px;color:var(--text-3);font-family:-apple-system,sans-serif}
+.code-body{padding:8px 0;overflow:hidden;counter-reset:ln}
+.cln{display:flex;padding-right:10px;white-space:pre}
+.cln::before{counter-increment:ln;content:counter(ln);width:28px;flex:none;text-align:right;margin-right:12px;color:#C3C8D0}
+.cln.hi{background:#FFFBE6}
+.tk-k{color:#0E5FD8}.tk-v{color:#389E0D}.tk-n{color:#D46B08}.tk-c{color:#A8AEB8}.tk-p{color:rgba(0,0,0,.35)}
+
+/* 大屏 */
+.screen{flex:1;display:flex;flex-direction:column;overflow:hidden}
+.screen .shead{height:46px;display:flex;align-items:center;gap:12px;padding:0 18px;border-bottom:1px solid #1D2634}
+.screen .shead b{font-size:14.5px;color:#EAF1FA;font-weight:600}
+.screen .sgrid{flex:1;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr);gap:10px;padding:12px}
+.screen .card{display:flex;flex-direction:column;justify-content:center}
+.screen .card .fill{flex:1;min-height:0}
+
+/* 空态 */
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:720px;margin:0 auto}
+.step3{padding:14px;border:1px solid var(--border);border-radius:7px;background:#fff;text-align:left}
+.step3 .n{width:20px;height:20px;border-radius:50%;background:var(--primary-a);color:var(--primary);font-size:11px;
+  display:flex;align-items:center;justify-content:center;font-weight:600;margin-bottom:8px}
+.step3 b{font-size:12.5px;font-weight:500;display:block;margin-bottom:3px}
+.step3 p{font-size:11.5px;color:var(--text-3);line-height:1.6}
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <h1>页面布局库</h1>
+  <p>8 套完整页面骨架，都用真实业务数据填满。重点看<b>信息层级</b>、<b>留白节奏</b>和<b>表格密度</b>，而不是配色。每套宽 1240，按 1440 屏设计。</p>
+  <div class="jump">
+    <a href="#l1">L1 总览仪表盘</a><a href="#l2">L2 标准列表</a><a href="#l3">L3 详情页</a>
+    <a href="#l4">L4 三栏主从</a><a href="#l5">L5 拓扑画布</a><a href="#l6">L6 配置编辑器</a>
+    <a href="#l7">L7 监控大屏</a><a href="#l8">L8 空态引导</a>
+  </div>
+</div>
+
+<!-- ================= L1 总览 ================= -->
+<section class="layout" id="l1">
+  <div class="lay-head"><b>L1</b><h2>总览仪表盘</h2><span>指标条压成一行，主图占 2/3，事件流常驻右侧</span><span class="tagx">dashboard</span></div>
+  <div class="frame">
+    <aside class="sidenav" data-active="总览"></aside>
+    <div class="body">
+      <header class="topbar" data-crumb="集群|gaop-prod"></header>
+      <main class="content">
+        <div class="phead">
+          <div><div class="t">集群总览</div><div class="s">12 个节点 · 46 个 Pod · 30 秒自动刷新</div></div>
+          <div class="acts">
+            <div class="seg"><b class="on">1 小时</b><b>6 小时</b><b>24 小时</b></div>
+            <button class="btn">刷新</button>
+            <button class="btn primary">新建组件</button>
+          </div>
+        </div>
+
+        <div class="kpis">
+          <div class="card kpi"><div class="l"><span class="dot"></span>节点就绪</div><div class="v">12<u>台</u></div><div class="d">全部 Ready</div></div>
+          <div class="card kpi"><div class="l">运行中 Pod</div><div class="v">46<u>个</u></div><div class="d">3 个 Pending</div></div>
+          <div class="card kpi"><div class="l">CPU 使用率</div><div class="v">34.2<u>%</u></div><div class="d" style="color:#389E0D">↓ 2.1% 较上小时</div></div>
+          <div class="card kpi" style="box-shadow:inset 0 2.5px 0 #FF4D4F"><div class="l">待处理告警</div><div class="v" style="color:#CF1322">7<u>条</u></div><div class="d">2 条紧急</div></div>
+        </div>
+
+        <div class="grid g3" style="margin-bottom:10px">
+          <div class="card">
+            <div class="sec-t"><b>请求量与延迟</b><span>近 1 小时</span><span class="m">详情</span></div>
+            <div style="padding:8px 10px 10px">
+              <svg width="100%" height="auto" viewBox="0 0 520 150">
+                <defs><linearGradient id="l1g" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1677FF" stop-opacity=".18"/><stop offset="100%" stop-color="#1677FF" stop-opacity="0"/></linearGradient></defs>
+                <g stroke="#F4F5F7"><line x1="24" y1="24" x2="512" y2="24"/><line x1="24" y1="62" x2="512" y2="62"/><line x1="24" y1="100" x2="512" y2="100"/></g>
+                <line x1="24" y1="130" x2="512" y2="130" stroke="#E8EAED"/>
+                <path d="M24,104 C66,96 92,100 134,86 C176,72 202,78 244,64 C286,50 312,56 354,44 C396,32 424,38 512,26 L512,130 L24,130 Z" fill="url(#l1g)"/>
+                <path d="M24,104 C66,96 92,100 134,86 C176,72 202,78 244,64 C286,50 312,56 354,44 C396,32 424,38 512,26" fill="none" stroke="#1677FF" stroke-width="2"/>
+                <path d="M24,64 C66,58 92,62 134,52 C176,42 202,46 244,36 C286,28 312,32 354,24 C396,16 424,20 512,14" fill="none" stroke="#FF4D4F" stroke-width="1.6" opacity=".8"/>
+                <g font-size="8" fill="rgba(0,0,0,.3)" font-family="ui-monospace,Menlo,monospace">
+                  <text x="0" y="133">0</text><text x="0" y="27">1.8k</text><text x="486" y="27" fill="#CF1322">120</text></g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="sec-t"><b>实时事件</b><span>在线</span><span class="m">全部</span></div>
+            <div class="evs">
+              <div class="ev"><span class="tm">18:44</span><span class="dot" style="margin-top:4px"></span><span class="tx"><b>api-server</b> 完成滚动更新，4/4 就绪</span></div>
+              <div class="ev"><span class="tm">18:42</span><span class="dot w" style="margin-top:4px"></span><span class="tx"><b>node-03</b> 内存 87%，开始驱逐</span></div>
+              <div class="ev"><span class="tm">18:39</span><span class="dot e" style="margin-top:4px"></span><span class="tx"><b>kafka-0</b> CrashLoop，重启 37 次</span></div>
+              <div class="ev"><span class="tm">18:31</span><span class="dot" style="margin-top:4px"></span><span class="tx"><b>job-worker</b> 副本 2 → 3</span></div>
+              <div class="ev"><span class="tm">18:20</span><span class="dot m" style="margin-top:4px"></span><span class="tx"><b>redis-0</b> 完成主从切换</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid g2">
+          <div class="card">
+            <div class="sec-t"><b>资源水位</b><span>gaop-namespace</span></div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:10px 12px 14px;text-align:center">
+              <div>
+                <svg width="100%" height="58" viewBox="0 0 62 36">
+                  <path d="M6 32 A 25 25 0 0 1 56 32" fill="none" stroke="#F0F2F5" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M6 32 A 25 25 0 0 1 56 32" fill="none" stroke="#1677FF" stroke-width="6" stroke-linecap="round" stroke-dasharray="78.5" stroke-dashoffset="23.6"/>
+                  <text x="31" y="28" text-anchor="middle" font-size="10" font-weight="600" fill="rgba(0,0,0,.88)">70%</text>
+                </svg>
+                <div style="font-size:11px;color:var(--text-3)">CPU</div>
+                <div class="mono" style="font-size:11px">8.4 / 12 核</div>
+              </div>
+              <div>
+                <svg width="100%" height="58" viewBox="0 0 62 36">
+                  <path d="M6 32 A 25 25 0 0 1 56 32" fill="none" stroke="#F0F2F5" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M6 32 A 25 25 0 0 1 56 32" fill="none" stroke="#FAAD14" stroke-width="6" stroke-linecap="round" stroke-dasharray="78.5" stroke-dashoffset="34.5"/>
+                  <text x="31" y="28" text-anchor="middle" font-size="10" font-weight="600" fill="#D46B08">56%</text>
+                </svg>
+                <div style="font-size:11px;color:var(--text-3)">内存</div>
+                <div class="mono" style="font-size:11px">11.2 / 20G</div>
+              </div>
+              <div>
+                <svg width="100%" height="58" viewBox="0 0 62 36">
+                  <path d="M6 32 A 25 25 0 0 1 56 32" fill="none" stroke="#F0F2F5" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M6 32 A 25 25 0 0 1 56 32" fill="none" stroke="#52C41A" stroke-width="6" stroke-linecap="round" stroke-dasharray="78.5" stroke-dashoffset="58.1"/>
+                  <text x="31" y="28" text-anchor="middle" font-size="10" font-weight="600" fill="#389E0D">26%</text>
+                </svg>
+                <div style="font-size:11px;color:var(--text-3)">Pod</div>
+                <div class="mono" style="font-size:11px">13 / 50</div>
+              </div>
+              <div>
+                <svg width="100%" height="58" viewBox="0 0 62 36">
+                  <path d="M6 32 A 25 25 0 0 1 56 32" fill="none" stroke="#F0F2F5" stroke-width="6" stroke-linecap="round"/>
+                  <path d="M6 32 A 25 25 0 0 1 56 32" fill="none" stroke="#FF4D4F" stroke-width="6" stroke-linecap="round" stroke-dasharray="78.5" stroke-dashoffset="6.3"/>
+                  <text x="31" y="28" text-anchor="middle" font-size="10" font-weight="600" fill="#CF1322">92%</text>
+                </svg>
+                <div style="font-size:11px;color:var(--text-3)">存储</div>
+                <div class="mono" style="font-size:11px;color:#CF1322">46 / 50G</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="overflow:hidden">
+            <div class="sec-t" style="padding-bottom:8px"><b>异常 Pod</b><span>5 条</span><span class="m">全部</span></div>
+            <table>
+              <thead><tr><th>名称</th><th>状态</th><th class="r">重启</th><th>节点</th></tr></thead>
+              <tbody>
+                <tr><td class="nm mono" style="font-size:11.5px">kafka-0</td><td><span class="tag err">CrashLoop</span></td><td class="r mono">37</td><td class="mono">node-03</td></tr>
+                <tr><td class="nm mono" style="font-size:11.5px">job-worker-5d9</td><td><span class="tag warn">Pending</span></td><td class="r mono">0</td><td class="mono">—</td></tr>
+                <tr><td class="nm mono" style="font-size:11.5px">api-server-p9q</td><td><span class="tag warn">未就绪</span></td><td class="r mono">2</td><td class="mono">node-02</td></tr>
+                <tr><td class="nm mono" style="font-size:11.5px">loki-0</td><td><span class="tag warn">重启中</span></td><td class="r mono">4</td><td class="mono">node-05</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</section>
+
+<!-- ================= L2 列表页 ================= -->
+<section class="layout" id="l2">
+  <div class="lay-head"><b>L2</b><h2>标准列表页</h2><span>页头 + 筛选条 + 表格 + 分页；勾选后浮出批量条</span><span class="tagx">list</span></div>
+  <div class="frame">
+    <aside class="sidenav" data-active="工作负载"></aside>
+    <div class="body">
+      <header class="topbar" data-crumb="集群|工作负载|容器实例"></header>
+      <main class="content">
+        <div class="phead">
+          <div><div class="t">容器实例</div><div class="s">gaop-namespace · 46 个运行中，3 个待调度</div></div>
+          <div class="acts">
+            <button class="btn">导出</button>
+            <button class="btn">查看 YAML</button>
+            <button class="btn primary">新建 Pod</button>
+          </div>
+        </div>
+
+        <div class="card" style="overflow:hidden">
+          <div style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--border)">
+            <input class="input" placeholder="搜索名称或标签" style="width:210px">
+            <div class="select"><span>全部状态</span><span class="caret"></span></div>
+            <div class="select"><span>全部命名空间</span><span class="caret"></span></div>
+            <div class="select"><span>全部节点</span><span class="caret"></span></div>
+            <button class="btn ghost sm">重置</button>
+            <div class="seg" style="margin-left:auto"><b class="on">表格</b><b>卡片</b></div>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:10px;padding:7px 12px;background:var(--primary-a);
+            border-bottom:1px solid #BAE0FF;font-size:12px;color:#0958D9">
+            <span>已选 <b class="mono">2</b> 项</span>
+            <span style="width:1px;height:12px;background:#91CAFF"></span>
+            <span style="cursor:pointer">批量重启</span>
+            <span style="cursor:pointer">批量删除</span>
+            <span style="cursor:pointer">迁移节点</span>
+            <span style="margin-left:auto;cursor:pointer">取消选择</span>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th style="width:34px"><span class="ck ind"></span></th>
+                <th>名称</th><th>所属工作负载</th><th>状态</th><th class="r">CPU</th><th class="r">内存</th>
+                <th>节点</th><th>运行时长</th><th style="text-align:right">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><span class="ck on"></span></td><td class="nm mono" style="font-size:11.5px">api-server-7f8c9-x2k</td><td class="mono">api-server</td>
+                <td><span class="tag ok"><span class="dot"></span>Running</span></td><td class="r mono">0.42</td><td class="r mono">512 Mi</td>
+                <td class="mono">node-01</td><td>3d 4h</td><td style="text-align:right"><span style="color:var(--primary);cursor:pointer">日志</span></td></tr>
+              <tr><td><span class="ck on"></span></td><td class="nm mono" style="font-size:11.5px">api-server-7f8c9-p9q</td><td class="mono">api-server</td>
+                <td><span class="tag ok"><span class="dot"></span>Running</span></td><td class="r mono">0.36</td><td class="r mono">498 Mi</td>
+                <td class="mono">node-02</td><td>3d 4h</td><td style="text-align:right"><span style="color:var(--primary);cursor:pointer">日志</span></td></tr>
+              <tr><td><span class="ck"></span></td><td class="nm mono" style="font-size:11.5px">job-worker-5d9c7-kk2</td><td class="mono">job-worker</td>
+                <td><span class="tag warn"><span class="dot w"></span>Pending</span></td><td class="r mono">—</td><td class="r mono">—</td>
+                <td class="mono">—</td><td>3m</td><td style="text-align:right"><span style="color:var(--primary);cursor:pointer">日志</span></td></tr>
+              <tr><td><span class="ck"></span></td><td class="nm mono" style="font-size:11.5px">redis-0</td><td class="mono">redis</td>
+                <td><span class="tag ok"><span class="dot"></span>Running</span></td><td class="r mono">0.18</td><td class="r mono">1.2 Gi</td>
+                <td class="mono">node-04</td><td>12d</td><td style="text-align:right"><span style="color:var(--primary);cursor:pointer">日志</span></td></tr>
+              <tr><td><span class="ck"></span></td><td class="nm mono" style="font-size:11.5px">kafka-0</td><td class="mono">kafka</td>
+                <td><span class="tag err"><span class="dot e"></span>CrashLoop</span></td><td class="r mono">—</td><td class="r mono">—</td>
+                <td class="mono">node-03</td><td style="color:#CF1322">37 次重启</td><td style="text-align:right"><span style="color:var(--primary);cursor:pointer">日志</span></td></tr>
+              <tr><td><span class="ck"></span></td><td class="nm mono" style="font-size:11.5px">loki-0</td><td class="mono">loki</td>
+                <td><span class="tag ok"><span class="dot"></span>Running</span></td><td class="r mono">0.27</td><td class="r mono">768 Mi</td>
+                <td class="mono">node-05</td><td>8d 2h</td><td style="text-align:right"><span style="color:var(--primary);cursor:pointer">日志</span></td></tr>
+              <tr><td><span class="ck"></span></td><td class="nm mono" style="font-size:11.5px">grafana-0</td><td class="mono">grafana</td>
+                <td><span class="tag ok"><span class="dot"></span>Running</span></td><td class="r mono">0.09</td><td class="r mono">256 Mi</td>
+                <td class="mono">node-01</td><td>8d 2h</td><td style="text-align:right"><span style="color:var(--primary);cursor:pointer">日志</span></td></tr>
+              <tr><td><span class="ck"></span></td><td class="nm mono" style="font-size:11.5px">backup-job-2xk</td><td class="mono">backup-job</td>
+                <td><span class="tag mute">Completed</span></td><td class="r mono">0</td><td class="r mono">128 Mi</td>
+                <td class="mono">node-02</td><td>2h</td><td style="text-align:right"><span style="color:var(--primary);cursor:pointer">日志</span></td></tr>
+            </tbody>
+          </table>
+
+          <div style="display:flex;align-items:center;gap:9px;padding:9px 12px;border-top:1px solid var(--border);font-size:12px;color:var(--text-3)">
+            <span>共 46 条</span>
+            <div style="margin-left:auto;display:flex;gap:4px;align-items:center">
+              <span style="cursor:pointer;opacity:.4">‹</span>
+              <b style="width:24px;height:24px;border-radius:4px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:400;font-size:11.5px">1</b>
+              <span style="width:24px;height:24px;border-radius:4px;border:1px solid var(--border-2);display:flex;align-items:center;justify-content:center;font-size:11.5px">2</span>
+              <span style="width:24px;height:24px;border-radius:4px;border:1px solid var(--border-2);display:flex;align-items:center;justify-content:center;font-size:11.5px">3</span>
+              <span style="width:24px;height:24px;border-radius:4px;border:1px solid var(--border-2);display:flex;align-items:center;justify-content:center;font-size:11.5px">›</span>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</section>
+
+<!-- ================= L3 详情页 ================= -->
+<section class="layout" id="l3">
+  <div class="lay-head"><b>L3</b><h2>资源详情页</h2><span>标题区 + 标签页 + 键值网格，副信息收在右侧</span><span class="tagx">detail</span></div>
+  <div class="frame">
+    <aside class="sidenav" data-active="工作负载"></aside>
+    <div class="body">
+      <header class="topbar" data-crumb="工作负载|api-server"></header>
+      <main class="content">
+        <div class="phead">
+          <div>
+            <div style="display:flex;align-items:center;gap:9px">
+              <span class="t">api-server</span>
+              <span class="tag ok"><span class="dot"></span>运行中</span>
+              <span class="tag info">Deployment</span>
+            </div>
+            <div class="s">gaop-namespace · 创建于 2026-11-02 14:20 · 4 个副本</div>
+          </div>
+          <div class="acts">
+            <button class="btn">查看日志</button>
+            <button class="btn">扩缩容</button>
+            <button class="btn">滚动重启</button>
+            <button class="btn primary">编辑 YAML</button>
+          </div>
+        </div>
+
+        <div class="tabs2">
+          <span class="on">概览</span><span>日志</span><span>终端</span><span>YAML</span><span>事件（12）</span><span>变更历史</span>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1.7fr 1fr;gap:10px;margin-bottom:10px">
+          <div class="card pad">
+            <div style="font-size:12.5px;font-weight:600;margin-bottom:6px">基本信息</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 26px">
+              <div class="kv left"><span class="k">镜像</span><span class="v mono">rdg/api:1.4.2</span></div>
+              <div class="kv left"><span class="k">更新策略</span><span class="v">RollingUpdate</span></div>
+              <div class="kv left"><span class="k">副本</span><span class="v">4 / 4 就绪</span></div>
+              <div class="kv left"><span class="k">最大激增</span><span class="v mono">25%</span></div>
+              <div class="kv left"><span class="k">选择器</span><span class="v mono">app=api-server</span></div>
+              <div class="kv left"><span class="k">最大不可用</span><span class="v mono">25%</span></div>
+              <div class="kv left"><span class="k">服务账号</span><span class="v mono">api-sa</span></div>
+              <div class="kv left"><span class="k">优先级</span><span class="v mono">2000</span></div>
+            </div>
+            <div style="margin-top:9px;padding-top:9px;border-top:1px solid var(--border);display:flex;gap:6px;flex-wrap:wrap">
+              <span class="tag mute">app=api-server</span><span class="tag mute">tier=backend</span>
+              <span class="tag mute">version=1.4.2</span><span class="tag mute">env=prod</span>
+            </div>
+          </div>
+
+          <div class="card pad">
+            <div style="font-size:12.5px;font-weight:600;margin-bottom:8px">运行状态</div>
+            <div style="display:flex;gap:14px;align-items:center;margin-bottom:10px">
+              <svg width="72" height="72" viewBox="0 0 80 80" style="flex:none">
+                <circle cx="40" cy="40" r="30" fill="none" stroke="#F0F2F5" stroke-width="7"/>
+                <circle cx="40" cy="40" r="30" fill="none" stroke="#52C41A" stroke-width="7"
+                  stroke-dasharray="188.5" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 40 40)"/>
+                <text x="40" y="44" text-anchor="middle" font-size="14" font-weight="600" fill="rgba(0,0,0,.88)">100%</text>
+              </svg>
+              <div style="font-size:12px;line-height:2;color:var(--text-2)">
+                <div>就绪 <b class="mono">4 / 4</b></div>
+                <div>可用 <b class="mono">4</b></div>
+                <div>更新 <b class="mono">0</b></div>
+              </div>
+            </div>
+            <div class="kv"><span class="k">CPU 请求</span><span class="v mono">800m / 1200m</span></div>
+            <div class="kv"><span class="k">内存请求</span><span class="v mono">1.5Gi / 2Gi</span></div>
+            <div class="kv"><span class="k">最近变更</span><span class="v">18:44 滚动重启</span></div>
+          </div>
+        </div>
+
+        <div class="card" style="overflow:hidden">
+          <div class="sec-t" style="padding-bottom:8px"><b>Pod 实例</b><span>4 个</span><span class="m">全部操作</span></div>
+          <table>
+            <thead><tr><th>名称</th><th>状态</th><th>就绪</th><th class="r">CPU</th><th class="r">内存</th><th>节点</th><th>重启</th></tr></thead>
+            <tbody>
+              <tr><td class="nm mono" style="font-size:11.5px">api-server-7f8c9-x2k</td><td><span class="tag ok"><span class="dot"></span>Running</span></td><td>1/1</td><td class="r mono">0.42</td><td class="r mono">512 Mi</td><td class="mono">node-01</td><td>0</td></tr>
+              <tr><td class="nm mono" style="font-size:11.5px">api-server-7f8c9-p9q</td><td><span class="tag ok"><span class="dot"></span>Running</span></td><td>1/1</td><td class="r mono">0.36</td><td class="r mono">498 Mi</td><td class="mono">node-02</td><td>1</td></tr>
+              <tr><td class="nm mono" style="font-size:11.5px">api-server-7f8c9-m4t</td><td><span class="tag ok"><span class="dot"></span>Running</span></td><td>1/1</td><td class="r mono">0.31</td><td class="r mono">503 Mi</td><td class="mono">node-04</td><td>0</td></tr>
+              <tr><td class="nm mono" style="font-size:11.5px">api-server-7f8c9-z8w</td><td><span class="tag ok"><span class="dot"></span>Running</span></td><td>1/1</td><td class="r mono">0.28</td><td class="r mono">487 Mi</td><td class="mono">node-05</td><td>0</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </main>
+    </div>
+  </div>
+</section>
+
+<!-- ================= L4 三栏主从 ================= -->
+<section class="layout" id="l4">
+  <div class="lay-head"><b>L4</b><h2>三栏主从</h2><span>左树 + 中间表格 + 右侧详情，一屏完成定位与操作</span><span class="tagx">master-detail</span></div>
+  <div class="frame" style="flex-direction:column">
+    <header class="topbar" data-crumb="集群|资源浏览"></header>
+    <div style="flex:1;display:flex;min-height:0">
+      <aside class="treepane" style="width:216px">
+        <div style="font-size:11px;color:var(--text-3);padding:2px 8px 7px">命名空间</div>
+        <div class="tnode"><span class="ar">▾</span>gaop-namespace<span class="ct">31</span></div>
+        <div style="padding-left:14px">
+          <div class="tnode on"><span class="ar">▾</span>工作负载<span class="ct">12</span></div>
+          <div style="padding-left:14px">
+            <div class="tnode"><span class="ar">·</span>Deployment<span class="ct">4</span></div>
+            <div class="tnode"><span class="ar">·</span>StatefulSet<span class="ct">2</span></div>
+            <div class="tnode"><span class="ar">·</span>DaemonSet<span class="ct">2</span></div>
+            <div class="tnode"><span class="ar">·</span>Job<span class="ct">4</span></div>
+          </div>
+          <div class="tnode"><span class="ar">▸</span>配置<span class="ct">8</span></div>
+          <div class="tnode"><span class="ar">▸</span>网络<span class="ct">6</span></div>
+        </div>
+        <div class="tnode" style="margin-top:4px"><span class="ar">▸</span>loki<span class="ct">6</span></div>
+        <div class="tnode"><span class="ar">▸</span>monitor<span class="ct">9</span></div>
+        <div class="tnode"><span class="ar">▸</span>db<span class="ct">4</span></div>
+      </aside>
+
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;background:var(--bg)">
+        <div style="display:flex;align-items:center;gap:7px;padding:10px 12px;border-bottom:1px solid var(--border);background:#fff">
+          <input class="input" placeholder="搜索 Deployment" style="width:170px">
+          <div class="select"><span>全部状态</span><span class="caret"></span></div>
+          <button class="btn ghost sm">筛选</button>
+          <button class="btn primary sm" style="margin-left:auto">新建</button>
+        </div>
+        <div style="flex:1;overflow:hidden;background:#fff">
+          <table>
+            <thead><tr><th>名称</th><th class="r">副本</th><th>状态</th><th class="r">CPU</th><th>更新于</th></tr></thead>
+            <tbody>
+              <tr style="background:#F5F9FF"><td class="nm mono" style="font-size:11.5px">api-server</td><td class="r">4/4</td><td><span class="tag ok">就绪</span></td><td class="r mono">1.37</td><td>18:44</td></tr>
+              <tr><td class="nm mono" style="font-size:11.5px">job-worker</td><td class="r">3/3</td><td><span class="tag ok">就绪</span></td><td class="r mono">0.88</td><td>17:10</td></tr>
+              <tr><td class="nm mono" style="font-size:11.5px">web-frontend</td><td class="r">2/2</td><td><span class="tag ok">就绪</span></td><td class="r mono">0.34</td><td>16:02</td></tr>
+              <tr><td class="nm mono" style="font-size:11.5px">notify-svc</td><td class="r">1/2</td><td><span class="tag warn">部分就绪</span></td><td class="r mono">0.21</td><td>15:41</td></tr>
+              <tr><td class="nm mono" style="font-size:11.5px">report-gen</td><td class="r">0/1</td><td><span class="tag err">异常</span></td><td class="r mono">—</td><td>14:20</td></tr>
+              <tr><td class="nm mono" style="font-size:11.5px">cron-clean</td><td class="r">1/1</td><td><span class="tag ok">就绪</span></td><td class="r mono">0.05</td><td>12:00</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <aside class="detailpane" style="width:286px">
+        <div style="display:flex;align-items:center;gap:7px;margin-bottom:4px">
+          <b style="font-size:13px">api-server</b><span class="tag ok"><span class="dot"></span>就绪</span>
+        </div>
+        <div style="font-size:11.5px;color:var(--text-3);margin-bottom:10px">Deployment · 4 个副本</div>
+        <div class="kv"><span class="k">镜像</span><span class="v mono">api:1.4.2</span></div>
+        <div class="kv"><span class="k">创建</span><span class="v">11-02 14:20</span></div>
+        <div class="kv"><span class="k">策略</span><span class="v">RollingUpdate</span></div>
+        <div class="kv"><span class="k">CPU</span><span class="v mono">1.37 核</span></div>
+        <div class="kv"><span class="k">内存</span><span class="v mono">2.0 GiB</span></div>
+        <div style="margin-top:10px;font-size:11.5px;color:var(--text-3);margin-bottom:5px">近 1 小时请求</div>
+        <svg width="100%" height="44" viewBox="0 0 240 44" preserveAspectRatio="none">
+          <polyline points="0,34 20,30 40,33 60,24 80,27 100,19 120,23 140,15 160,18 180,11 200,14 220,8 240,10" fill="none" stroke="#1677FF" stroke-width="1.5"/>
+        </svg>
+        <div style="display:flex;gap:6px;margin-top:12px">
+          <button class="btn sm" style="flex:1">日志</button>
+          <button class="btn sm" style="flex:1">编辑</button>
+        </div>
+        <div style="display:flex;gap:6px;margin-top:6px">
+          <button class="btn sm" style="flex:1">扩缩容</button>
+          <button class="btn sm primary" style="flex:1">重启</button>
+        </div>
+        <div style="margin-top:12px;font-size:11.5px;color:var(--text-3);margin-bottom:4px">最近事件</div>
+        <div style="font-size:11px;line-height:1.9;color:var(--text-2)">
+          <div><span class="mono" style="color:var(--text-4)">18:44</span> 滚动更新完成</div>
+          <div><span class="mono" style="color:var(--text-4)">17:10</span> 镜像更新 1.4.1→1.4.2</div>
+          <div><span class="mono" style="color:var(--text-4)">15:02</span> 扩容 2→4</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= L5 拓扑 ================= -->
+<section class="layout" id="l5">
+  <div class="lay-head"><b>L5</b><h2>拓扑画布</h2><span>画布占满，工具条浮动，属性面板固定在右</span><span class="tagx">topology</span></div>
+  <div class="frame" style="flex-direction:column">
+    <header class="topbar" data-crumb="集群|服务拓扑"></header>
+    <div style="flex:1;display:flex;min-height:0">
+      <div class="canvas">
+        <div class="canvas-tools">
+          <i>＋</i><i>－</i><i>⤢</i><span style="width:1px;background:var(--border);margin:4px 2px"></span>
+          <i>⌖</i><i>⟲</i>
+        </div>
+
+        <svg style="position:absolute;inset:0;width:100%;height:100%">
+          <line x1="190" y1="352" x2="302" y2="358" stroke="#CBD8E8" stroke-width="1.4"/>
+          <line x1="412" y1="358" x2="562" y2="358" stroke="#CBD8E8" stroke-width="1.4"/>
+          <line x1="672" y1="358" x2="762" y2="358" stroke="#4ADE80" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <line x1="357" y1="336" x2="373" y2="250" stroke="#CBD8E8" stroke-width="1.4"/>
+          <line x1="357" y1="380" x2="361" y2="472" stroke="#CBD8E8" stroke-width="1.4"/>
+          <circle cx="357" cy="358" r="2.6" fill="#1677FF"/>
+        </svg>
+
+        <div class="topo-node" style="left:80px;top:332px"><b>gateway</b><span>2.4k req/s</span></div>
+        <div class="topo-node hl" style="left:302px;top:336px"><b>api-server</b><span>4 副本 · 就绪</span></div>
+        <div class="topo-node" style="left:562px;top:336px"><b>postgres</b><span>主 · 1 副本</span></div>
+        <div class="topo-node" style="left:318px;top:206px"><b>redis</b><span>缓存 · 命中 94%</span></div>
+        <div class="topo-node" style="left:306px;top:472px"><b>job-worker</b><span>3 副本 · 消费中</span></div>
+        <div class="topo-node" style="left:762px;top:336px"><b>对象存储</b><span>MinIO</span></div>
+
+        <div style="position:absolute;left:14px;bottom:14px;background:#fff;border:1px solid var(--border);
+          border-radius:6px;padding:7px 10px;font-size:10.5px;color:var(--text-3);display:flex;gap:12px;box-shadow:var(--shadow)">
+          <span><i style="display:inline-block;width:14px;height:1.5px;background:#D6E1F0;vertical-align:3px;margin-right:4px"></i>调用</span>
+          <span><i style="display:inline-block;width:14px;height:1.5px;background:#52C41A;vertical-align:3px;margin-right:4px"></i>外部依赖</span>
+          <span>拖拽可平移 · 滚轮缩放</span>
+        </div>
+      </div>
+
+      <aside class="detailpane" style="width:290px">
+        <div style="display:flex;align-items:center;gap:7px;margin-bottom:3px">
+          <b style="font-size:13px">api-server</b><span class="tag ok"><span class="dot"></span>运行中</span>
+        </div>
+        <div style="font-size:11.5px;color:var(--text-3);margin-bottom:11px">Deployment · 4 Pod</div>
+        <div class="kv"><span class="k">入站流量</span><span class="v mono">2.4k req/s</span></div>
+        <div class="kv"><span class="k">P99 延迟</span><span class="v mono">38 ms</span></div>
+        <div class="kv"><span class="k">错误率</span><span class="v mono">0.42%</span></div>
+        <div class="kv"><span class="k">CPU</span><span class="v mono">1.37 / 2</span></div>
+        <div class="kv"><span class="k">内存</span><span class="v mono">2.0 / 2.5 GiB</span></div>
+        <div style="margin-top:11px;font-size:11.5px;color:var(--text-3);margin-bottom:5px">上游依赖</div>
+        <div style="font-size:11.5px;line-height:2">
+          <div style="display:flex;align-items:center;gap:6px"><span class="dot"></span>postgres<span style="margin-left:auto;color:var(--text-3)" class="mono">0.4k/s</span></div>
+          <div style="display:flex;align-items:center;gap:6px"><span class="dot"></span>redis<span style="margin-left:auto;color:var(--text-3)" class="mono">1.8k/s</span></div>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:6px">
+          <button class="btn sm" style="flex:1">查看日志</button><button class="btn sm primary" style="flex:1">进入终端</button>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= L6 编辑器 ================= -->
+<section class="layout" id="l6">
+  <div class="lay-head"><b>L6</b><h2>配置编辑页</h2><span>文件树 + 代码主体 + 变更摘要，右侧只放差异</span><span class="tagx">editor</span></div>
+  <div class="frame">
+    <aside class="sidenav" data-active="配置"></aside>
+    <div class="body">
+      <header class="topbar" data-crumb="配置|api-server-config"></header>
+      <div style="flex:1;display:flex;min-height:0">
+        <aside class="filetree">
+          <div style="font-size:10.5px;color:var(--text-3);padding:2px 7px 6px">api-server-config</div>
+          <div class="fitem on"><span style="color:var(--text-4)">▤</span>deployment.yaml</div>
+          <div class="fitem"><span style="color:var(--text-4)">▤</span>service.yaml</div>
+          <div class="fitem"><span style="color:var(--text-4)">▤</span>configmap.yaml</div>
+          <div class="fitem"><span style="color:var(--text-4)">▤</span>hpa.yaml</div>
+          <div class="fitem"><span style="color:var(--text-4)">▤</span>ingress.yaml</div>
+          <div style="height:1px;background:var(--border);margin:7px 4px"></div>
+          <div style="font-size:10.5px;color:var(--text-3);padding:2px 7px 6px">引用</div>
+          <div class="fitem"><span style="color:var(--text-4)">◫</span>secret:db-pass</div>
+          <div class="fitem"><span style="color:var(--text-4)">◫</span>pvc:data</div>
+        </aside>
+
+        <div class="code-ed">
+          <div class="code-bar">
+            <span class="mono" style="color:var(--text-2)">deployment.yaml</span>
+            <span>已修改</span>
+            <span style="margin-left:auto">YAML · UTF-8</span>
+            <span style="color:var(--primary);cursor:pointer">格式化</span>
+          </div>
+          <div class="code-body">
+            <div class="cln"><span class="tk-k">apiVersion</span><span class="tk-p">:</span> apps/v1</div>
+            <div class="cln"><span class="tk-k">kind</span><span class="tk-p">:</span> Deployment</div>
+            <div class="cln"><span class="tk-k">metadata</span><span class="tk-p">:</span></div>
+            <div class="cln">  <span class="tk-k">name</span><span class="tk-p">:</span> <span class="tk-v">api-server</span></div>
+            <div class="cln">  <span class="tk-k">namespace</span><span class="tk-p">:</span> <span class="tk-v">gaop-namespace</span></div>
+            <div class="cln">  <span class="tk-k">labels</span><span class="tk-p">:</span></div>
+            <div class="cln">    <span class="tk-k">app</span><span class="tk-p">:</span> <span class="tk-v">api-server</span></div>
+            <div class="cln">    <span class="tk-k">tier</span><span class="tk-p">:</span> <span class="tk-v">backend</span></div>
+            <div class="cln"><span class="tk-k">spec</span><span class="tk-p">:</span></div>
+            <div class="cln hi">  <span class="tk-k">replicas</span><span class="tk-p">:</span> <span class="tk-n">4</span></div>
+            <div class="cln">  <span class="tk-k">selector</span><span class="tk-p">:</span></div>
+            <div class="cln">    <span class="tk-k">matchLabels</span><span class="tk-p">:</span></div>
+            <div class="cln">      <span class="tk-k">app</span><span class="tk-p">:</span> <span class="tk-v">api-server</span></div>
+            <div class="cln">  <span class="tk-k">template</span><span class="tk-p">:</span></div>
+            <div class="cln">    <span class="tk-k">spec</span><span class="tk-p">:</span></div>
+            <div class="cln">      <span class="tk-k">containers</span><span class="tk-p">:</span></div>
+            <div class="cln">      - <span class="tk-k">name</span><span class="tk-p">:</span> <span class="tk-v">api</span></div>
+            <div class="cln hi">        <span class="tk-k">image</span><span class="tk-p">:</span> <span class="tk-v">rdg/api:1.4.2</span></div>
+            <div class="cln">        <span class="tk-k">ports</span><span class="tk-p">:</span></div>
+            <div class="cln">        - <span class="tk-k">containerPort</span><span class="tk-p">:</span> <span class="tk-n">8080</span></div>
+            <div class="cln">        <span class="tk-c"># 资源与探针由平台默认注入</span></div>
+          </div>
+        </div>
+
+        <aside class="detailpane" style="width:268px">
+          <div style="font-size:12px;font-weight:600;margin-bottom:8px">变更摘要</div>
+          <div style="display:flex;gap:6px;margin-bottom:10px">
+            <span class="tag ok">+1</span><span class="tag err">-1</span>
+          </div>
+          <div style="font-size:11.5px;line-height:1.95">
+            <div style="display:flex;gap:7px;padding:4px 6px;background:#FFF1F0;border-radius:4px;margin-bottom:3px">
+              <span style="color:#CF1322;width:8px">-</span><span class="mono">replicas: 2</span></div>
+            <div style="display:flex;gap:7px;padding:4px 6px;background:#F6FFED;border-radius:4px;margin-bottom:3px">
+              <span style="color:#389E0D;width:8px">+</span><span class="mono">replicas: 4</span></div>
+            <div style="display:flex;gap:7px;padding:4px 6px;background:#FFF1F0;border-radius:4px;margin-bottom:3px">
+              <span style="color:#CF1322;width:8px">-</span><span class="mono">image: api:1.4.1</span></div>
+            <div style="display:flex;gap:7px;padding:4px 6px;background:#F6FFED;border-radius:4px">
+              <span style="color:#389E0D;width:8px">+</span><span class="mono">image: api:1.4.2</span></div>
+          </div>
+          <div style="margin-top:12px;font-size:11.5px;color:var(--text-3);line-height:1.7">
+            应用后会触发滚动更新，预计影响 4 个副本。
+          </div>
+          <div style="margin-top:12px;display:flex;gap:6px">
+            <button class="btn sm" style="flex:1">取消</button>
+            <button class="btn sm primary" style="flex:1">应用变更</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= L7 大屏 ================= -->
+<section class="layout" id="l7">
+  <div class="lay-head"><b>L7</b><h2>监控大屏</h2><span>深色、六宫格、无侧栏；数字放大，图表只留趋势</span><span class="tagx">wallboard</span></div>
+  <div class="frame dark" style="flex-direction:column">
+    <div class="screen">
+      <div class="shead">
+        <b>生产集群 · 实时监控</b>
+        <span style="font-size:11px;color:#6B7688">gaop-prod · 12 节点 · 46 Pod</span>
+        <div style="margin-left:auto;display:flex;gap:14px;font-size:11px;color:#8A94A6">
+          <span><span class="dot"></span> 全部在线</span>
+          <span class="mono">21:23:04</span>
+        </div>
+      </div>
+      <div class="sgrid">
+        <div class="card pad">
+          <div style="display:flex;justify-content:space-between;align-items:baseline">
+            <span style="font-size:11.5px;color:#6B7688">请求量</span>
+            <span class="mono" style="font-size:10.5px;color:#4ADE80">+18.4%</span>
+          </div>
+          <div class="mono" style="font-size:30px;font-weight:600;color:#EAF1FA;line-height:1.2">1.24<span style="font-size:11px;color:#6B7688">k/s</span></div>
+          <svg class="fill" width="100%" height="100%" viewBox="0 0 270 240" preserveAspectRatio="none" style="margin-top:6px">
+            <defs><linearGradient id="d1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1677FF" stop-opacity=".38"/><stop offset="100%" stop-color="#1677FF" stop-opacity="0"/></linearGradient></defs>
+            <path d="M0,196 L19,180 L38,190 L57,152 L76,164 L95,126 L114,140 L133,102 L152,114 L171,74 L190,88 L209,52 L228,64 L270,30 L270,240 L0,240 Z" fill="url(#d1)"/>
+            <polyline points="0,196 19,180 38,190 57,152 76,164 95,126 114,140 133,102 152,114 171,74 190,88 209,52 228,64 270,30" fill="none" stroke="#4096FF" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="card pad">
+          <div style="font-size:11.5px;color:#6B7688">CPU / 内存</div>
+          <div style="display:flex;align-items:center;gap:14px;margin-top:4px">
+            <svg width="72" height="72" viewBox="0 0 80 80">
+              <circle cx="40" cy="40" r="30" fill="none" stroke="#1E2836" stroke-width="7"/>
+              <circle cx="40" cy="40" r="30" fill="none" stroke="#1677FF" stroke-width="7" stroke-linecap="round"
+                stroke-dasharray="188.5" stroke-dashoffset="124.4" transform="rotate(-90 40 40)"/>
+              <text x="40" y="44" text-anchor="middle" font-size="13" font-weight="600" fill="#EAF1FA">34%</text>
+            </svg>
+            <div style="font-size:11.5px;line-height:2;color:#8A94A6">
+              <div>CPU <b class="mono" style="color:#EAF1FA">34.2%</b></div>
+              <div>内存 <b class="mono" style="color:#EAF1FA">61.8%</b></div>
+              <div>磁盘 <b class="mono" style="color:#FBBF24">71.0%</b></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card pad">
+          <div style="font-size:11.5px;color:#6B7688;margin-bottom:6px">Pod 状态</div>
+          <div style="display:flex;gap:18px;margin-bottom:8px">
+            <div><div class="mono" style="font-size:22px;font-weight:600;color:#4ADE80">46</div><div style="font-size:10.5px;color:#6B7688">运行中</div></div>
+            <div><div class="mono" style="font-size:22px;font-weight:600;color:#FBBF24">3</div><div style="font-size:10.5px;color:#6B7688">待调度</div></div>
+            <div><div class="mono" style="font-size:22px;font-weight:600;color:#FF4D4F">2</div><div style="font-size:10.5px;color:#6B7688">异常</div></div>
+          </div>
+          <div style="height:6px;border-radius:3px;background:#1E2836;overflow:hidden;display:flex">
+            <i style="width:88%;background:#4ADE80"></i><i style="width:6%;background:#FBBF24"></i><i style="width:6%;background:#FF4D4F"></i>
+          </div>
+        </div>
+
+        <div class="card pad">
+          <div style="font-size:11.5px;color:#6B7688;margin-bottom:8px">命名空间 CPU 占用</div>
+          <div style="font-size:11px;line-height:2.2">
+            <div style="display:flex;align-items:center;gap:8px"><span class="mono" style="width:76px;color:#8A94A6">gaop</span>
+              <span style="flex:1;height:6px;border-radius:3px;background:#1E2836;overflow:hidden"><i style="display:block;height:6px;width:100%;background:#1677FF"></i></span>
+              <span class="mono" style="width:34px;text-align:right;color:#8A94A6">1.42</span></div>
+            <div style="display:flex;align-items:center;gap:8px"><span class="mono" style="width:76px;color:#8A94A6">monitor</span>
+              <span style="flex:1;height:6px;border-radius:3px;background:#1E2836;overflow:hidden"><i style="display:block;height:6px;width:74%;background:#1677FF"></i></span>
+              <span class="mono" style="width:34px;text-align:right;color:#8A94A6">1.05</span></div>
+            <div style="display:flex;align-items:center;gap:8px"><span class="mono" style="width:76px;color:#8A94A6">kube-system</span>
+              <span style="flex:1;height:6px;border-radius:3px;background:#1E2836;overflow:hidden"><i style="display:block;height:6px;width:52%;background:#4096FF"></i></span>
+              <span class="mono" style="width:34px;text-align:right;color:#8A94A6">0.74</span></div>
+            <div style="display:flex;align-items:center;gap:8px"><span class="mono" style="width:76px;color:#8A94A6">loki</span>
+              <span style="flex:1;height:6px;border-radius:3px;background:#1E2836;overflow:hidden"><i style="display:block;height:6px;width:33%;background:#4096FF"></i></span>
+              <span class="mono" style="width:34px;text-align:right;color:#8A94A6">0.47</span></div>
+          </div>
+        </div>
+
+        <div class="card pad">
+          <div style="font-size:11.5px;color:#6B7688;margin-bottom:6px">网络吞吐 · MB/s</div>
+          <svg class="fill" width="100%" height="100%" viewBox="0 0 270 200" preserveAspectRatio="none" style="margin-top:6px">
+            <g stroke="#1B2431"><line x1="0" y1="50" x2="270" y2="50"/><line x1="0" y1="100" x2="270" y2="100"/><line x1="0" y1="150" x2="270" y2="150"/></g>
+            <polyline points="0,158 22,146 44,154 66,128 88,138 110,110 132,122 154,94 176,106 198,76 220,88 242,58 270,66" fill="none" stroke="#13C2C2" stroke-width="1.7" stroke-linejoin="round"/>
+            <polyline points="0,180 22,174 44,180 66,166 88,172 110,156 132,162 154,148 176,154 198,138 220,144 242,128 270,132" fill="none" stroke="#FAAD14" stroke-width="1.5" opacity=".8" stroke-linejoin="round"/>
+          </svg>
+        </div>
+
+        <div class="card pad">
+          <div style="font-size:11.5px;color:#6B7688;margin-bottom:6px">最近告警</div>
+          <div style="font-size:11px;line-height:1.9">
+            <div style="display:flex;gap:7px;padding:4px 0;border-bottom:1px solid #1A2330">
+              <span class="dot e" style="margin-top:5px"></span><span style="color:#C9D3E0">kafka-0 CrashLoop</span>
+              <span class="mono" style="margin-left:auto;color:#6B7688">18:39</span></div>
+            <div style="display:flex;gap:7px;padding:4px 0;border-bottom:1px solid #1A2330">
+              <span class="dot w" style="margin-top:5px"></span><span style="color:#C9D3E0">node-03 内存 87%</span>
+              <span class="mono" style="margin-left:auto;color:#6B7688">18:42</span></div>
+            <div style="display:flex;gap:7px;padding:4px 0">
+              <span class="dot w" style="margin-top:5px"></span><span style="color:#C9D3E0">存储配额 92%</span>
+              <span class="mono" style="margin-left:auto;color:#6B7688">17:10</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= L8 空态 ================= -->
+<section class="layout" id="l8">
+  <div class="lay-head"><b>L8</b><h2>空态与引导</h2><span>首次进入时别只放一句“暂无数据”，给路径</span><span class="tagx">empty</span></div>
+  <div class="frame">
+    <aside class="sidenav" data-active="应用"></aside>
+    <div class="body">
+      <header class="topbar" data-crumb="应用|应用目录"></header>
+      <main class="content" style="display:flex;flex-direction:column">
+        <div class="phead">
+          <div><div class="t">应用目录</div><div class="s">从模板一键部署，或导入已有 YAML</div></div>
+          <div class="acts"><button class="btn">导入 YAML</button><button class="btn primary">新建应用</button></div>
+        </div>
+
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:center">
+          <div style="text-align:center;margin-bottom:22px">
+            <svg width="92" height="66" viewBox="0 0 110 78" style="opacity:.32">
+              <rect x="6" y="16" width="98" height="56" rx="6" fill="none" stroke="#0F172A" stroke-width="2.2"/>
+              <path d="M6 30h98" stroke="#0F172A" stroke-width="2.2"/>
+              <circle cx="16" cy="23" r="2.2" fill="#0F172A"/><circle cx="24" cy="23" r="2.2" fill="#0F172A"/>
+              <path d="M34 48h20M34 58h32" stroke="#0F172A" stroke-width="2.2" stroke-linecap="round"/>
+              <rect x="70" y="44" width="22" height="20" rx="3" fill="none" stroke="#0F172A" stroke-width="2.2"/>
+            </svg>
+            <h3 style="font-size:17px;font-weight:600;margin:14px 0 6px">还没有应用</h3>
+            <p style="font-size:12.5px;color:var(--text-3);line-height:1.7;max-width:400px;margin:0 auto 14px">
+              应用目录里已有 18 个模板，覆盖 Web 服务、消息队列、数据库与定时任务。选一个改改就能跑起来。
+            </p>
+            <div style="display:flex;gap:8px;justify-content:center">
+              <button class="btn">浏览模板</button>
+              <button class="btn primary">新建应用</button>
+            </div>
+          </div>
+
+          <div class="steps3">
+            <div class="step3">
+              <div class="n">1</div>
+              <b>选择模板</b>
+              <p>Web 服务、中间件、数据库，都有预置的资源配置。</p>
+            </div>
+            <div class="step3">
+              <div class="n">2</div>
+              <b>填写参数</b>
+              <p>命名空间、副本数、镜像版本，其余用默认值即可。</p>
+            </div>
+            <div class="step3">
+              <div class="n">3</div>
+              <b>确认部署</b>
+              <p>平台会生成清单并滚动发布，进度可在列表页查看。</p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</section>
+
+<div style="max-width:1300px;margin:0 auto;padding:4px 30px 50px;font-size:12px;color:#7A8492;line-height:1.9">
+  8 套布局都按 1240×790 设计，对应 1440 屏去掉两边留白后的可用宽度。表格行高统一 34，字号只有 11.5 / 12.5 / 13 / 18 四档。
+</div>
+
+
+<script>
+/* 侧栏模板 */
+const NAV = [
+  { g:'集群', items:['总览','节点','存储','网络'] },
+  { g:'应用', items:['工作负载','数据库','配置'] },
+  { g:'平台', items:['用户','审计','设置'] }
+];
+function sideHTML(active){
+  let h = `<div class="lg"><i></i>LYRA</div>`;
+  NAV.forEach(sec=>{
+    h += `<div class="grp">${sec.g}</div>`;
+    sec.items.forEach(it=>{
+      h += `<a class="${it===active?'on':''}">${it}</a>`;
+    });
+  });
+  h += `<div class="foot">v1.4.2 · gaop-prod</div>`;
+  return h;
+}
+function topHTML(crumb){
+  const parts = crumb.split('|');
+  const c = parts.map((p,i)=> i===parts.length-1
+    ? `<b>${p}</b>` : `${p}<span style="color:var(--text-4)">/</span>`).join(' ');
+  return `<div class="crumb">${c} <span class="env">生产环境</span></div>
+    <div class="right">
+      <span class="mono" style="font-size:11px;color:var(--text-4)">v1.29.4</span>
+      <div class="ibtn">⌕</div><div class="ibtn">◔</div><div class="av">运</div>
+    </div>`;
+}
+document.querySelectorAll('.sidenav').forEach(el=>el.innerHTML = sideHTML(el.dataset.active||''));
+document.querySelectorAll('.topbar').forEach(el=>el.innerHTML = topHTML(el.dataset.crumb||''));
+</script>
+</body>
+</html>

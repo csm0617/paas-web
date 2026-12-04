@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>UI 风格选择</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    background: #fff; color: #111; padding: 32px 40px 64px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .intro { max-width: 1100px; margin: 0 auto 40px; }
+  .intro h1 { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+  .intro p { margin-top: 8px; font-size: 14px; color: #666; line-height: 1.6; }
+
+  .style-block { max-width: 1100px; margin: 0 auto 56px; }
+  .style-label {
+    display: flex; align-items: baseline; gap: 12px;
+    margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid #E8E8E8;
+  }
+  .style-label b { font-size: 15px; font-weight: 600; }
+  .style-label span { font-size: 13px; color: #777; }
+  .style-label em {
+    margin-left: auto; font-style: normal; font-size: 12px;
+    color: #999; letter-spacing: 0.04em;
+  }
+
+  .frame { border: 1px solid #E0E0E0; overflow: hidden; }
+
+  /* ============ A 克制白 ============ */
+  .a { display: flex; height: 420px; background: #fff; }
+  .a .side {
+    width: 184px; flex: none; border-right: 1px solid #ECECEC; padding: 18px 0;
+    background: #FCFCFC;
+  }
+  .a .brand { padding: 0 18px 20px; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; color: #111; }
+  .a .nav { padding: 6px 18px; font-size: 13px; color: #555; }
+  .a .nav.on { color: #111; font-weight: 500; background: #F1F1F1; border-left: 2px solid #111; padding-left: 16px; }
+  .a .nav.gap { margin-top: 14px; color: #AAA; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .a .main { flex: 1; padding: 22px 28px; overflow: hidden; }
+  .a .title { font-size: 19px; font-weight: 600; letter-spacing: -0.01em; }
+  .a .sub { margin-top: 4px; font-size: 13px; color: #777; }
+  .a .stats { display: flex; gap: 36px; margin-top: 20px; padding-bottom: 16px; border-bottom: 1px solid #ECECEC; }
+  .a .stat { display: flex; align-items: baseline; gap: 8px; }
+  .a .stat span { font-size: 12px; color: #888; }
+  .a .stat b { font-size: 20px; font-weight: 500; font-variant-numeric: tabular-nums; }
+  .a .gtitle { margin-top: 22px; font-size: 13px; font-weight: 600; }
+  .a .gtitle i { font-style: normal; font-weight: 400; color: #999; margin-left: 8px; font-size: 12px; }
+  .a table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  .a th { text-align: left; font-size: 12px; font-weight: 400; color: #999; padding: 6px 12px 6px 0; border-bottom: 1px solid #ECECEC; }
+  .a td { font-size: 13.5px; padding: 11px 12px 11px 0; border-bottom: 1px solid #F2F2F2; color: #222; }
+  .a td.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12.5px; color: #666; }
+  .a td.num { font-variant-numeric: tabular-nums; color: #555; }
+  .a .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #17A34A; margin-right: 7px; vertical-align: 1px; }
+  .a .act { text-align: right; color: #333; font-size: 12.5px; }
+  .a .act u { text-decoration: none; border: 1px solid #E4E4E4; padding: 4px 10px; border-radius: 4px; }
+
+  /* ============ B 密集工作台 ============ */
+  .b { display: flex; height: 420px; background: #F4F5F7; }
+  .b .side {
+    width: 184px; flex: none; background: #1F2733; padding: 18px 0; color: #C7CFDA;
+  }
+  .b .brand { padding: 0 18px 20px; font-size: 13px; font-weight: 600; color: #fff; letter-spacing: 0.06em; }
+  .b .nav { padding: 6px 18px; font-size: 13px; }
+  .b .nav.on { background: #2C3544; color: #fff; border-left: 2px solid #4C8DFF; padding-left: 16px; }
+  .b .nav.gap { margin-top: 14px; color: #6B7686; font-size: 11px; letter-spacing: 0.08em; }
+  .b .main { flex: 1; padding: 18px 22px; overflow: hidden; }
+  .b .title { font-size: 18px; font-weight: 600; }
+  .b .sub { margin-top: 3px; font-size: 13px; color: #6B7280; }
+  .b .stats { display: flex; gap: 12px; margin-top: 16px; }
+  .b .card {
+    flex: 1; background: #fff; border: 1px solid #E3E6EB; border-radius: 4px;
+    padding: 12px 14px; box-shadow: 0 1px 2px rgba(16,24,40,.04);
+  }
+  .b .card span { font-size: 12px; color: #6B7280; }
+  .b .card b { display: block; margin-top: 4px; font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .b .panel { margin-top: 14px; background: #fff; border: 1px solid #E3E6EB; border-radius: 4px; overflow: hidden; }
+  .b .phead { padding: 10px 14px; border-bottom: 1px solid #EDF0F3; font-size: 13.5px; font-weight: 600; }
+  .b .phead i { font-style: normal; font-weight: 400; color: #98A2B3; font-size: 12px; margin-left: 8px; }
+  .b table { width: 100%; border-collapse: collapse; }
+  .b th {
+    text-align: left; font-size: 12px; font-weight: 500; color: #667085;
+    background: #FAFBFC; padding: 8px 14px; border-bottom: 1px solid #EDF0F3;
+  }
+  .b td { font-size: 13px; padding: 9px 14px; border-bottom: 1px solid #F2F4F7; }
+  .b tr:last-child td { border-bottom: none; }
+  .b td.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; color: #667085; }
+  .b td.num { font-variant-numeric: tabular-nums; color: #475467; }
+  .b .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #12B76A; margin-right: 7px; vertical-align: 1px; }
+  .b .act { text-align: right; color: #344054; font-size: 12.5px; }
+
+  /* ============ C 深色 ============ */
+  .c { display: flex; height: 420px; background: #0B1220; color: #E2E8F0; }
+  .c .side { width: 184px; flex: none; background: #0E1626; border-right: 1px solid #1B2436; padding: 18px 0; }
+  .c .brand { padding: 0 18px 20px; font-size: 13px; font-weight: 600; color: #F1F5F9; letter-spacing: 0.06em; }
+  .c .nav { padding: 6px 18px; font-size: 13px; color: #94A3B8; }
+  .c .nav.on { background: #16213A; color: #E2E8F0; border-left: 2px solid #3B82F6; padding-left: 16px; }
+  .c .nav.gap { margin-top: 14px; color: #475569; font-size: 11px; letter-spacing: 0.08em; }
+  .c .main { flex: 1; padding: 22px 28px; overflow: hidden; }
+  .c .title { font-size: 19px; font-weight: 600; color: #F1F5F9; }
+  .c .sub { margin-top: 4px; font-size: 13px; color: #64748B; }
+  .c .stats { display: flex; gap: 36px; margin-top: 20px; padding-bottom: 16px; border-bottom: 1px solid #1B2436; }
+  .c .stat { display: flex; align-items: baseline; gap: 8px; }
+  .c .stat span { font-size: 12px; color: #64748B; }
+  .c .stat b { font-size: 20px; font-weight: 500; color: #E2E8F0; font-variant-numeric: tabular-nums; }
+  .c .gtitle { margin-top: 22px; font-size: 13px; font-weight: 600; color: #CBD5E1; }
+  .c .gtitle i { font-style: normal; font-weight: 400; color: #64748B; margin-left: 8px; font-size: 12px; }
+  .c table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  .c th { text-align: left; font-size: 12px; font-weight: 400; color: #64748B; padding: 6px 12px 6px 0; border-bottom: 1px solid #1B2436; }
+  .c td { font-size: 13.5px; padding: 11px 12px 11px 0; border-bottom: 1px solid #151F31; color: #CBD5E1; }
+  .c td.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12.5px; color: #7C8CA5; }
+  .c td.num { font-variant-numeric: tabular-nums; color: #94A3B8; }
+  .c .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #22C55E; margin-right: 7px; vertical-align: 1px; }
+  .c .act { text-align: right; color: #94A3B8; font-size: 12.5px; }
+  .c .act u { text-decoration: none; border: 1px solid #243147; padding: 4px 10px; border-radius: 4px; }
+
+  .note { margin-top: 10px; font-size: 12.5px; color: #888; line-height: 1.7; }
+  .note b { color: #444; font-weight: 500; }
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <h1>框架服务页 · 三种风格</h1>
+  <p>同一份数据、同一个信息层级，只换视觉。选一个（或指出要混搭的部分），我按它把 24 个页面统一改完。</p>
+</div>
+
+<!-- A -->
+<div class="style-block">
+  <div class="style-label">
+    <b>A · 克制白</b>
+    <span>细边框、无阴影、留白多，强调排版本身</span>
+    <em>Linear / Vercel 一类</em>
+  </div>
+  <div class="frame">
+    <div class="a">
+      <div class="side">
+        <div class="brand">LYRA CLOUD</div>
+        <div class="nav gap">集群</div>
+        <div class="nav on">框架服务</div>
+        <div class="nav">节点管理</div>
+        <div class="nav">资源总览</div>
+        <div class="nav gap">工作负载</div>
+        <div class="nav">应用服务</div>
+        <div class="nav">容器实例</div>
+      </div>
+      <div class="main">
+        <div class="title">框架服务</div>
+        <div class="sub">平台自身组件与中间件，确认它们是否在正常运行</div>
+        <div class="stats">
+          <div class="stat"><span>组件</span><b>28</b></div>
+          <div class="stat"><span>运行中</span><b>28</b></div>
+          <div class="stat"><span>异常</span><b>0</b></div>
+          <div class="stat"><span>节点代理</span><b>8</b></div>
+        </div>
+        <div class="gtitle">无状态服务<i>副本可水平扩展 · 20 个</i></div>
+        <table>
+          <tr><th>名称</th><th>命名空间</th><th>副本</th><th>状态</th><th>版本</th><th style="text-align:right">操作</th></tr>
+          <tr><td>控制平面<div class="mono" style="font-size:12px;color:#999">control-plane</div></td><td class="mono">gaop-namespace</td><td class="num">1/1</td><td><span class="dot"></span>运行中</td><td class="mono">0.3.7</td><td class="act"><u>重启</u></td></tr>
+          <tr><td>业务后端<div class="mono" style="font-size:12px;color:#999">gaop-be</div></td><td class="mono">gaop-namespace</td><td class="num">1/1</td><td><span class="dot"></span>运行中</td><td class="mono">V1.3.5-20260803</td><td class="act"><u>重启</u></td></tr>
+          <tr><td>MySQL 数据库<div class="mono" style="font-size:12px;color:#999">gaop-mysql</div></td><td class="mono">gaop-namespace</td><td class="num">1/1</td><td><span class="dot"></span>运行中</td><td class="mono">8.4.4</td><td class="act"><u>重启</u></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="note"><b>适合：</b>长时间盯屏幕、强调秩序感。表头无底色、行线极淡，靠字号与留白分层。</div>
+</div>
+
+<!-- B -->
+<div class="style-block">
+  <div class="style-label">
+    <b>B · 密集工作台</b>
+    <span>浅灰底、白卡片、表头带底色，信息密度高</span>
+    <em>Grafana / 阿里云一类</em>
+  </div>
+  <div class="frame">
+    <div class="b">
+      <div class="side">
+        <div class="brand">LYRA CLOUD</div>
+        <div class="nav gap">集群</div>
+        <div class="nav on">框架服务</div>
+        <div class="nav">节点管理</div>
+        <div class="nav">资源总览</div>
+        <div class="nav gap">工作负载</div>
+        <div class="nav">应用服务</div>
+        <div class="nav">容器实例</div>
+      </div>
+      <div class="main">
+        <div class="title">框架服务</div>
+        <div class="sub">平台自身组件与中间件，确认它们是否在正常运行</div>
+        <div class="stats">
+          <div class="card"><span>组件</span><b>28</b></div>
+          <div class="card"><span>运行中</span><b>28</b></div>
+          <div class="card"><span>异常</span><b>0</b></div>
+          <div class="card"><span>节点代理</span><b>8</b></div>
+        </div>
+        <div class="panel">
+          <div class="phead">无状态服务<i>副本可水平扩展 · 20 个</i></div>
+          <table>
+            <tr><th>名称</th><th>命名空间</th><th>副本</th><th>状态</th><th>版本</th><th style="text-align:right">操作</th></tr>
+            <tr><td>控制平面</td><td class="mono">gaop-namespace</td><td class="num">1/1</td><td><span class="dot"></span>运行中</td><td class="mono">0.3.7</td><td class="act">重启</td></tr>
+            <tr><td>业务后端</td><td class="mono">gaop-namespace</td><td class="num">1/1</td><td><span class="dot"></span>运行中</td><td class="mono">V1.3.5-20260803</td><td class="act">重启</td></tr>
+            <tr><td>MySQL 数据库</td><td class="mono">gaop-namespace</td><td class="num">1/1</td><td><span class="dot"></span>运行中</td><td class="mono">8.4.4</td><td class="act">重启</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="note"><b>适合：</b>单屏看更多行、多人共用的运维台。表头有底色、卡片分组，层级靠容器而非留白区分。</div>
+</div>
+
+<!-- C -->
+<div class="style-block">
+  <div class="style-label">
+    <b>C · 深色</b>
+    <span>深蓝底、低对比边框，夜间运维不刺眼</span>
+    <em>厂商 MSOP 的路子，但更克制</em>
+  </div>
+  <div class="frame">
+    <div class="c">
+      <div class="side">
+        <div class="brand">LYRA CLOUD</div>
+        <div class="nav gap">集群</div>
+        <div class="nav on">框架服务</div>
+        <div class="nav">节点管理</div>
+        <div class="nav">资源总览</div>
+        <div class="nav gap">工作负载</div>
+        <div class="nav">应用服务</div>
+        <div class="nav">容器实例</div>
+      </div>
+      <div class="main">
+        <div class="title">框架服务</div>
+        <div class="sub">平台自身组件与中间件，确认它们是否在正常运行</div>
+        <div class="stats">
+          <div class="stat"><span>组件</span><b>28</b></div>
+          <div class="stat"><span>运行中</span><b>28</b></div>
+          <div class="stat"><span>异常</span><b>0</b></div>
+          <div class="stat"><span>节点代理</span><b>8</b></div>
+        </div>
+        <div class="gtitle">无状态服务<i>副本可水平扩展 · 20 个</i></div>
+        <table>
+          <tr><th>名称</th><th>命名空间</th><th>副本</th><th>状态</th><th>版本</th><th style="text-align:right">操作</th></tr>
+          <tr><td>控制平面<div class="mono" style="font-size:12px;color:#5A6B85">control-plane</div></td><td class="mono">gaop-namespace</td><td class="num">1/1</td><td><span class="dot"></span>运行中</td><td class="mono">0.3.7</td><td class="act"><u>重启</u></td></tr>
+          <tr><td>业务后端<div class="mono" style="font-size:12px;color:#5A6B85">gaop-be</div></td><td class="mono">gaop-namespace</td><td class="num">1/1</td><td><span class="dot"></span>运行中</td><td class="mono">V1.3.5-20260803</td><td class="act"><u>重启</u></td></tr>
+          <tr><td>MySQL 数据库<div class="mono" style="font-size:12px;color:#5A6B85">gaop-mysql</div></td><td class="mono">gaop-namespace</td><td class="num">1/1</td><td><span class="dot"></span>运行中</td><td class="mono">8.4.4</td><td class="act"><u>重启</u></td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="note"><b>适合：</b>机房/大屏、夜间值班。代价是打印、截图、投屏到会议室投影时对比度吃亏。</div>
+</div>
+
+</body>
+</html>

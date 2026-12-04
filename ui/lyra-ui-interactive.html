@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>LYRA · 交互组件库</title>
+<style>
+:root{
+  --primary:#1677FF; --primary-h:#4096FF; --primary-a:#E6F4FF;
+  --success:#52C41A; --success-a:#F6FFED; --warning:#FAAD14; --warning-a:#FFFBE6;
+  --error:#FF4D4F; --error-a:#FFF2F0; --purple:#722ED1; --cyan:#13C2C2;
+  --text:rgba(0,0,0,.88); --text-2:rgba(0,0,0,.65); --text-3:rgba(0,0,0,.45); --text-4:rgba(0,0,0,.25);
+  --border:#F0F0F0; --border-2:#D9D9D9; --bg:#F4F6F9; --card:#FFF; --radius:8px;
+  --shadow:0 1px 2px rgba(0,0,0,.03),0 2px 8px -2px rgba(0,0,0,.06);
+  --shadow-lg:0 12px 30px -14px rgba(0,0,0,.24);
+  --ease:cubic-bezier(.4,0,.2,1);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:13.5px;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;padding-bottom:60px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+button{font-family:inherit}
+
+/* 顶栏 */
+.top{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);padding:0 26px}
+.top-in{max-width:1240px;margin:0 auto;height:56px;display:flex;align-items:center;gap:14px}
+.top h1{font-size:15px;font-weight:600;white-space:nowrap}
+.top h1 em{font-style:normal;font-size:12px;color:var(--text-4);font-weight:400;margin-left:7px}
+.top .tip{margin-left:auto;font-size:12px;color:var(--text-3)}
+.chip-on{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:12px;
+  background:var(--primary-a);color:#0958D9;font-size:11.5px}
+
+.wrap{max-width:1240px;margin:0 auto;padding:22px 26px 0}
+.lede{font-size:13px;color:var(--text-2);line-height:1.8;margin-bottom:22px;max-width:760px}
+
+.sec{margin-bottom:32px}
+.sec-h{display:flex;align-items:baseline;gap:9px;margin-bottom:12px;padding-bottom:9px;border-bottom:1px solid var(--border)}
+.sec-h b{font-size:15px;font-weight:600}
+.sec-h .k{font-family:var(--mono);font-size:10.5px;color:#fff;background:var(--text);border-radius:3px;padding:2px 5px}
+.sec-h span{font-size:12px;color:var(--text-3);margin-left:auto}
+
+.vg{display:grid;gap:16px 14px}
+.c2{grid-template-columns:repeat(2,1fr)}
+.c3{grid-template-columns:repeat(3,1fr)}
+.c4{grid-template-columns:repeat(4,1fr)}
+.demo{position:relative;display:flex;flex-direction:column;cursor:default}
+.demo>.card{flex:1}
+.demo::after{content:"";position:absolute;inset:-4px;border-radius:11px;border:1.5px solid transparent;pointer-events:none;transition:border-color .2s}
+.demo:hover::after{border-color:#D6E6FF}
+.cap{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:12px;color:var(--text-2)}
+.cap b{font-family:var(--mono);font-size:10px;font-weight:500;color:var(--text-3);border:1px solid var(--border-2);border-radius:3px;padding:0 4px;line-height:14px}
+.cap s{text-decoration:none;color:var(--text-3);font-size:11.5px}
+
+.card{background:#fff;border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);transition:box-shadow .22s var(--ease),transform .22s var(--ease)}
+.card.pad{padding:16px;display:flex;flex-direction:column}
+.card.pad>.hint{margin-top:auto;padding-top:10px}
+.card.pad>.tag,.card.pad>.chipx{align-self:flex-start}
+.hint{font-size:11.5px;color:var(--text-4);margin-top:8px;text-align:center}
+
+/* ===== 通用 ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:30px;padding:0 13px;border-radius:6px;
+  font-size:13px;border:1px solid var(--border-2);background:#fff;color:var(--text);cursor:pointer;
+  transition:all .18s var(--ease);position:relative;overflow:hidden;white-space:nowrap}
+.btn:hover{color:var(--primary);border-color:var(--primary)}
+.btn.primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn.primary:hover{background:var(--primary-h);box-shadow:0 5px 16px -5px rgba(22,119,255,.6);color:#fff}
+.btn.sm{height:26px;padding:0 10px;font-size:12px}
+.btn .rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:ripple .55s var(--ease) forwards;pointer-events:none}
+@keyframes ripple{to{transform:scale(2.8);opacity:0}}
+.btn.loading{pointer-events:none;color:transparent!important}
+.btn.loading::after{content:"";position:absolute;width:14px;height:14px;border:2px solid rgba(255,255,255,.35);
+  border-top-color:#fff;border-radius:50%;animation:spin .65s linear infinite}
+.btn.ghost.loading::after{border-color:rgba(22,119,255,.25);border-top-color:#1677FF}
+@keyframes spin{to{transform:rotate(360deg)}}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--success);position:relative;flex:none}
+.dot.w{background:var(--warning)}.dot.e{background:var(--error)}.dot.m{background:var(--border-2)}
+.dot.pulse::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:1px solid currentColor;
+  color:var(--error);animation:ping 1.8s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(.5);opacity:.9}75%,100%{transform:scale(1.9);opacity:0}}
+.tag{display:inline-flex;align-items:center;gap:5px;height:21px;padding:0 7px;border-radius:4px;font-size:11.5px;border:1px solid}
+.tag.ok{color:#389E0D;background:var(--success-a);border-color:#B7EB8F}
+.tag.warn{color:#D46B08;background:#FFF7E6;border-color:#FFD591}
+.tag.err{color:#CF1322;background:var(--error-a);border-color:#FFA39E}
+.tag.mute{color:var(--text-2);background:#FAFAFA;border-color:var(--border-2)}
+.kbd{font-family:var(--mono);font-size:10.5px;border:1px solid var(--border-2);border-bottom-width:2px;border-radius:3px;padding:0 4px;color:var(--text-2);background:#fff}
+
+/* ===== I 输入控制 ===== */
+.sw{width:40px;height:22px;border-radius:11px;background:rgba(0,0,0,.22);position:relative;cursor:pointer;transition:background .24s var(--ease);flex:none}
+.sw::after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#fff;top:2px;left:2px;
+  box-shadow:0 1px 3px rgba(0,0,0,.22);transition:transform .26s cubic-bezier(.34,1.4,.64,1)}
+.sw.on{background:var(--primary)}
+.sw.on::after{transform:translateX(18px)}
+.sw.sm{width:32px;height:18px}.sw.sm::after{width:14px;height:14px}.sw.sm.on::after{transform:translateX(14px)}
+
+.rng{-webkit-appearance:none;appearance:none;width:100%;height:5px;border-radius:3px;outline:none;cursor:pointer;
+  background:linear-gradient(to right,#1677FF 0%,#1677FF var(--p,50%),#EAECF0 var(--p,50%),#EAECF0 100%)}
+.rng::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:#fff;
+  border:2px solid var(--primary);box-shadow:0 1px 4px rgba(0,0,0,.2);transition:box-shadow .18s}
+.rng:hover::-webkit-slider-thumb{box-shadow:0 0 0 6px rgba(22,119,255,.14)}
+.rng:active::-webkit-slider-thumb{box-shadow:0 0 0 8px rgba(22,119,255,.18)}
+
+.seg2{position:relative;display:inline-flex;background:#EDF0F4;border-radius:7px;padding:2px;width:100%}
+.seg2 .pill{position:absolute;top:2px;bottom:2px;left:2px;background:#fff;border-radius:5px;
+  box-shadow:0 1px 3px rgba(0,0,0,.12);transition:left .28s var(--ease),width .28s var(--ease)}
+.seg2 button{position:relative;z-index:1;flex:1;border:none;background:none;padding:5px 0;font-size:12.5px;
+  color:var(--text-2);cursor:pointer;transition:color .2s;white-space:nowrap}
+.seg2 button.on{color:var(--primary);font-weight:500}
+
+.radio-card{display:flex;gap:9px;align-items:flex-start;padding:10px 11px;border:1px solid var(--border-2);
+  border-radius:7px;cursor:pointer;transition:all .2s var(--ease);position:relative;background:#fff}
+.radio-card:hover{border-color:#91CAFF}
+.radio-card.on{border-color:var(--primary);background:#F7FBFF;box-shadow:0 0 0 3px rgba(22,119,255,.08)}
+.radio-card .rdot{width:15px;height:15px;border-radius:50%;border:1px solid var(--border-2);flex:none;margin-top:1px;
+  position:relative;transition:border-color .2s}
+.radio-card.on .rdot{border-color:var(--primary)}
+.radio-card.on .rdot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--primary);animation:pop .22s var(--ease)}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
+.radio-card .t{font-size:13px}
+.radio-card .d{font-size:11.5px;color:var(--text-3);margin-top:1px;line-height:1.5}
+
+.rate{display:flex;gap:3px;font-size:20px;line-height:1;cursor:pointer}
+.rate span{color:#E4E8EE;transition:transform .16s var(--ease),color .16s}
+.rate span.on{color:#FAAD14}
+.rate span:hover{transform:scale(1.18)}
+
+.stepper{display:inline-flex;align-items:center;border:1px solid var(--border-2);border-radius:6px;overflow:hidden;height:30px}
+.stepper button{width:28px;height:30px;border:none;background:#fff;color:var(--text-2);cursor:pointer;font-size:15px;
+  transition:background .15s,color .15s}
+.stepper button:hover{background:#F3F6FA;color:var(--primary)}
+.stepper .v{width:44px;text-align:center;font-family:var(--mono);font-size:13px;border-left:1px solid var(--border);border-right:1px solid var(--border);line-height:30px}
+.stepper .v.bump{animation:bump .24s var(--ease)}
+@keyframes bump{50%{transform:scale(1.28);color:var(--primary)}}
+
+/* ===== J 反馈 ===== */
+.toastbox{position:relative;height:96px;display:flex;align-items:center;justify-content:center;gap:8px}
+.toast-demo{position:fixed;z-index:200;display:flex;align-items:center;gap:8px;padding:9px 14px;border-radius:7px;background:#fff;
+  box-shadow:0 10px 28px -10px rgba(0,0,0,.3);font-size:13px;transition:all .3s var(--ease);opacity:0;pointer-events:none}
+.toast-demo.show{opacity:1;pointer-events:auto}
+
+.tilt-card{background:#fff;border:1px solid var(--border);border-radius:10px;padding:16px;transition:transform .18s var(--ease),box-shadow .2s;
+  will-change:transform;transform-style:preserve-3d}
+.tilt-card:hover{box-shadow:var(--shadow-lg)}
+
+/* ===== K 展开 ===== */
+.colp{border:1px solid var(--border);border-radius:7px;overflow:hidden}
+.colp .it+.it{border-top:1px solid var(--border)}
+.colp .h{display:flex;align-items:center;gap:8px;padding:9px 12px;font-size:13px;cursor:pointer;user-select:none;transition:background .15s}
+.colp .h:hover{background:#FAFBFD}
+.colp .h .ar{color:var(--text-4);font-size:10px;transition:transform .26s var(--ease);flex:none}
+.colp .it.open .h .ar{transform:rotate(90deg)}
+.colp .it.open .h{color:var(--primary)}
+.colp .b{max-height:0;overflow:hidden;transition:max-height .3s var(--ease);font-size:12.5px;color:var(--text-2)}
+.colp .it.open .b{max-height:180px}
+.colp .b .in{padding:0 12px 11px 29px;line-height:1.8}
+
+.tree{font-size:13px}
+.tree .node{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:4px;cursor:pointer;transition:background .15s}
+.tree .node:hover{background:#F5F8FC}
+.tree .ar{width:12px;text-align:center;font-size:9px;color:var(--text-4);transition:transform .24s var(--ease);flex:none}
+.tree .node.open>.ar{transform:rotate(90deg)}
+.tree .kids{max-height:0;overflow:hidden;transition:max-height .28s var(--ease);padding-left:18px}
+.tree .node.open+.kids{max-height:160px}
+.tree .ic{color:var(--text-4);font-size:11px;flex:none}
+
+.exp-row{background:#FAFBFC}
+.exp-wrap{max-height:0;overflow:hidden;transition:max-height .3s var(--ease)}
+tr.expanded .exp-wrap{max-height:120px}
+
+.modal-demo{position:relative;height:190px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.modal-box{width:82%;background:#fff;border-radius:9px;padding:16px;box-shadow:0 16px 40px -16px rgba(0,0,0,.4);
+  transform:scale(.92);opacity:0;transition:all .24s var(--ease)}
+.modal-box.show{transform:none;opacity:1}
+.modal-box .mh{font-size:14.5px;font-weight:600;margin-bottom:5px}
+.modal-box .mb{font-size:12.5px;color:var(--text-2);line-height:1.65;margin-bottom:12px}
+.modal-box .mf{display:flex;justify-content:flex-end;gap:7px}
+
+.drawer-demo{position:relative;height:190px;overflow:hidden;border-radius:0 0 8px 8px;background:#F7F8FA}
+.drawer-panel{position:absolute;top:0;right:0;bottom:0;width:72%;background:#fff;box-shadow:-10px 0 26px -12px rgba(0,0,0,.28);
+  transform:translateX(100%);transition:transform .3s var(--ease);padding:14px}
+.drawer-panel.show{transform:none}
+.drawer-panel .dh{font-size:13.5px;font-weight:600;margin-bottom:10px;display:flex;justify-content:space-between}
+.drawer-panel .kv{display:flex;justify-content:space-between;font-size:12px;padding:5px 0;border-bottom:1px dashed #F0F2F5}
+.drawer-panel .kv span:first-child{color:var(--text-3)}
+
+/* ===== L 拖拽 ===== */
+.dlist{display:flex;flex-direction:column;gap:5px}
+.ditem{display:flex;align-items:center;gap:8px;padding:7px 10px;border:1px solid var(--border);border-radius:6px;
+  background:#fff;font-size:12.5px;cursor:grab;transition:all .18s var(--ease)}
+.ditem:hover{border-color:#BDD9FF;box-shadow:0 3px 10px -4px rgba(22,119,255,.25)}
+.ditem.dragging{opacity:.42;border-style:dashed;background:#F5F9FF}
+.ditem .hd{color:var(--text-4);letter-spacing:-1px;cursor:grab}
+.ditem .idx{font-family:var(--mono);font-size:10.5px;color:var(--text-4);width:12px}
+.ditem .tag{margin-left:auto}
+
+.drop-zone{border:1.5px dashed var(--border-2);border-radius:8px;padding:18px;text-align:center;
+  transition:all .2s var(--ease);cursor:pointer;font-size:12.5px;color:var(--text-2);line-height:1.7}
+.drop-zone.over{border-color:var(--primary);background:#F5FAFF;color:var(--primary);transform:scale(1.015)}
+
+.split{display:flex;border:1px solid var(--border);border-radius:7px;overflow:hidden;height:120px}
+.split .pane{background:#FBFCFD;display:flex;align-items:center;justify-content:center;font-size:11.5px;color:var(--text-4);overflow:hidden}
+.split .bar2{width:7px;background:#EEF1F5;cursor:col-resize;display:flex;align-items:center;justify-content:center;transition:background .15s;flex:none}
+.split .bar2:hover,.split .bar2.on{background:#D6E6FF}
+.split .bar2 i{width:2px;height:22px;border-radius:1px;background:#C4CEDC}
+
+thead th.sortable{cursor:pointer;user-select:none;transition:color .15s}
+thead th.sortable:hover{color:var(--primary)}
+th .sarr{display:inline-block;margin-left:4px;font-size:9px;color:var(--text-4);transition:transform .22s var(--ease)}
+th.sorted .sarr{color:var(--primary)}
+
+/* ===== M 图表交互 ===== */
+.chart-wrap{position:relative}
+.chtip{position:absolute;pointer-events:none;background:rgba(28,34,44,.94);color:#fff;font-size:11.5px;
+  padding:6px 9px;border-radius:5px;opacity:0;transition:opacity .15s;white-space:nowrap;z-index:10;transform:translate(-50%,-100%)}
+.chtip.on{opacity:1}
+.chtip b{font-family:var(--mono);font-size:12px}
+.pie-slice{cursor:pointer;transition:transform .24s var(--ease);transform-origin:75px 75px}
+.pie-slice:hover{transform:translate(var(--tx,0),var(--ty,0))}
+.heat{display:grid;grid-template-columns:repeat(24,1fr);gap:3px}
+.heat i{aspect-ratio:1;border-radius:2px;background:#EBEDF0;transition:transform .14s,box-shadow .14s;position:relative}
+.heat i:hover{transform:scale(1.3);box-shadow:0 2px 8px rgba(22,119,255,.3);z-index:2}
+
+/* ===== N 导航 ===== */
+.tabs2{position:relative;display:flex;border-bottom:1px solid var(--border)}
+.tabs2 .line{position:absolute;bottom:-1px;height:2px;background:var(--primary);transition:left .28s var(--ease),width .28s var(--ease)}
+.tabs2 button{border:none;background:none;padding:8px 0;margin-right:22px;font-size:13px;color:var(--text-2);cursor:pointer;transition:color .2s}
+.tabs2 button.on{color:var(--primary);font-weight:500}
+
+.searchbox{position:relative}
+.searchbox input{height:32px;width:100%;border:1px solid var(--border-2);border-radius:6px;padding:0 11px 0 30px;
+  font-size:13px;outline:none;font-family:inherit;transition:all .24s var(--ease);background:#fff}
+.searchbox input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(22,119,255,.12)}
+.searchbox .si{position:absolute;left:10px;top:9px;color:var(--text-4);font-size:12px}
+.sres{position:absolute;top:38px;left:0;right:0;background:#fff;border:1px solid var(--border);border-radius:7px;
+  box-shadow:0 12px 30px -12px rgba(0,0,0,.24);max-height:0;overflow:hidden;transition:max-height .26s var(--ease);z-index:5}
+.sres.show{max-height:170px}
+.sres .r{padding:7px 11px;font-size:12.5px;color:var(--text-2);cursor:pointer;display:flex;gap:8px;align-items:center}
+.sres .r:hover{background:#F5F9FF;color:var(--primary)}
+
+.taginput{display:flex;flex-wrap:wrap;gap:5px;padding:5px 7px;border:1px solid var(--border-2);border-radius:6px;min-height:32px;align-items:center;background:#fff;transition:all .2s}
+.taginput:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px rgba(22,119,255,.12)}
+.taginput input{border:none;outline:none;font-size:12.5px;flex:1 1 70px;min-width:0;font-family:inherit;background:transparent}
+.chipx{display:inline-flex;align-items:center;gap:4px;background:#F2F4F7;border-radius:4px;padding:1px 6px;font-size:11.5px;font-family:var(--mono);animation:chipIn .22s var(--ease)}
+@keyframes chipIn{from{transform:scale(.8);opacity:0}}
+.chipx i{font-style:normal;color:var(--text-4);cursor:pointer;font-family:inherit;font-size:12px}
+.chipx.removing{animation:chipOut .2s var(--ease) forwards}
+@keyframes chipOut{to{transform:scale(.75);opacity:0}}
+
+.fchips{display:flex;gap:6px;flex-wrap:wrap}
+.fchip{display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 6px 0 9px;border-radius:4px;font-size:11.5px;
+  background:var(--primary-a);color:#0958D9;transition:all .18s var(--ease);cursor:pointer}
+.fchip:hover{background:#D0E7FF}
+.fchip i{font-style:normal;font-size:12px;opacity:.6}
+.fchip.removing{animation:chipOut .2s var(--ease) forwards}
+
+.pager{display:flex;align-items:center;gap:4px;justify-content:center}
+.pager button{min-width:27px;height:27px;border:1px solid var(--border-2);background:#fff;border-radius:5px;
+  font-size:12.5px;color:var(--text-2);cursor:pointer;transition:all .16s var(--ease);font-family:var(--mono)}
+.pager button:hover:not(:disabled){color:var(--primary);border-color:var(--primary)}
+.pager button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.pager button:disabled{opacity:.35;cursor:not-allowed}
+
+/* ===== O 加载 ===== */
+.skel{background:linear-gradient(90deg,#EDF0F4 25%,#F8FAFC 37%,#EDF0F4 63%);background-size:400% 100%;
+  animation:shimmer 1.4s ease infinite;border-radius:3px}
+@keyframes shimmer{from{background-position:100% 50%}to{background-position:0 50%}}
+.fadein{animation:fadeUp .4s var(--ease) both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(8px)}}
+.more-row{animation:fadeUp .38s var(--ease) both}
+
+/* ===== P 细节 ===== */
+.copy-btn{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 9px;border:1px solid var(--border-2);
+  border-radius:5px;background:#fff;font-size:11.5px;color:var(--text-2);cursor:pointer;transition:all .18s var(--ease)}
+.copy-btn.done{border-color:#B7EB8F;color:#389E0D;background:var(--success-a)}
+.bell{position:relative;width:32px;height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:var(--text-3);transition:all .18s}
+.bell:hover{background:#F3F6FA;color:var(--text)}
+.bell .bd{position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--error);
+  border:1.5px solid #fff;transition:transform .24s cubic-bezier(.34,1.4,.64,1)}
+.bell .bd.hide{transform:scale(0)}
+.notif{position:absolute;top:38px;right:0;width:230px;background:#fff;border:1px solid var(--border);border-radius:8px;
+  box-shadow:0 14px 34px -14px rgba(0,0,0,.28);transform:scale(.94) translateY(-6px);opacity:0;pointer-events:none;
+  transform-origin:top right;transition:all .22s var(--ease);z-index:20;overflow:hidden}
+.notif.show{transform:none;opacity:1;pointer-events:auto}
+.notif .nh{padding:9px 12px;border-bottom:1px solid var(--border);font-size:12px;color:var(--text-3);display:flex;justify-content:space-between}
+.notif .ni{padding:9px 12px;font-size:12px;border-bottom:1px solid #F7F8FA;line-height:1.5}
+.notif .ni:last-child{border-bottom:none}
+.notif .ni b{font-weight:500}
+
+.sb{display:flex;height:150px;border:1px solid var(--border);border-radius:7px;overflow:hidden}
+.sb .side{width:150px;background:#fff;border-right:1px solid var(--border);transition:width .3s var(--ease);overflow:hidden;flex:none}
+.sb.collapsed .side{width:44px}
+.sb .side .it{display:flex;align-items:center;gap:9px;padding:7px 11px;font-size:12.5px;color:var(--text-2);white-space:nowrap}
+.sb .side .it .lb{transition:opacity .2s}
+.sb.collapsed .lb{opacity:0}
+.sb .body{flex:1;background:#F7F8FA;padding:10px;font-size:11px;color:var(--text-4)}
+.sb-tgl{position:absolute;right:-1px;top:8px;width:16px;height:16px;border-radius:3px;background:#fff;
+  border:1px solid var(--border-2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:9px;color:var(--text-3);z-index:3}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-in">
+    <h1>LYRA · 交互组件库<em>41 个可操作组件</em></h1>
+    <span class="chip-on">全部可点击 / 可拖拽</span>
+    <span class="tip">点一下就知道手感</span>
+  </div>
+</div>
+
+<div class="wrap">
+  <p class="lede">
+    这一批全是能操作的：拨一下开关、拖一下排序、点一下表头排序、把文件拖进虚线框。
+    每个都带操作后的反馈动效，可以直接对照着实现到 React 里。
+  </p>
+
+  <!-- ================= I ================= -->
+  <section class="sec">
+    <div class="sec-h"><b>输入控制</b><span class="k">I</span><span>6 个 · 都能拨、能拖</span></div>
+    <div class="vg c3">
+
+      <div class="demo"><div class="card pad">
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+          <span class="sw on" data-sw></span><span style="font-size:12.5px">自动伸缩</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:14px">
+          <span class="sw" data-sw></span><span style="font-size:12.5px;color:var(--text-3)">自动备份</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <span class="sw sm on" data-sw></span><span style="font-size:12px;color:var(--text-3)">小尺寸</span>
+        </div>
+        <div class="hint">开关滑块带轻微回弹</div>
+      </div><div class="cap"><b>I1</b>开关<span>拨动即切换</span></div></div>
+
+      <div class="demo"><div class="card pad">
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:10px">
+          <span style="color:var(--text-2)">副本数</span>
+          <span class="mono" id="rangeVal" style="color:var(--primary);font-weight:500">4</span>
+        </div>
+        <input type="range" class="rng" min="1" max="10" value="4" id="rangeIn" style="--p:33.3%">
+        <div style="display:flex;justify-content:space-between;font-size:10.5px;color:var(--text-4);margin-top:6px" class="mono">
+          <span>1</span><span>5</span><span>10</span></div>
+        <div class="hint">已填充轨道跟随拖动</div>
+      </div><div class="cap"><b>I2</b>滑块<span>实时数值</span></div></div>
+
+      <div class="demo"><div class="card pad">
+        <div class="seg2" id="segTime" style="margin-bottom:14px">
+          <div class="pill" style="width:calc(33.33% - 2px)"></div>
+          <button class="on">1 小时</button><button>6 小时</button><button>24 小时</button>
+        </div>
+        <div class="seg2" id="segView">
+          <div class="pill" style="width:calc(50% - 2px)"></div>
+          <button class="on">列表</button><button>拓扑</button>
+        </div>
+        <div class="hint">白色滑块跟着选中的段平移</div>
+      </div><div class="cap"><b>I3</b>分段控件<span>滑块跟随</span></div></div>
+
+      <div class="demo"><div class="card pad">
+        <div style="display:flex;flex-direction:column;gap:7px" data-radio-group>
+          <div class="radio-card on"><span class="rdot"></span><div><div class="t">滚动更新</div><div class="d">逐个替换，服务不中断</div></div></div>
+          <div class="radio-card"><span class="rdot"></span><div><div class="t">重建</div><div class="d">先全停再启动，会短暂中断</div></div></div>
+        </div>
+      </div><div class="cap"><b>I4</b>单选卡<span>整块可点，描边高亮</span></div></div>
+
+      <div class="demo"><div class="card pad">
+        <div style="font-size:12.5px;color:var(--text-3);margin-bottom:9px">操作风险评级</div>
+        <div class="rate" id="rate" data-val="3">
+          <span class="on">★</span><span class="on">★</span><span class="on">★</span><span>★</span><span>★</span>
+        </div>
+        <div style="font-size:12.5px;color:var(--text-2);margin-top:9px" id="rateTxt">3 星 · 中风险</div>
+        <div class="hint">悬停预览，点击确认</div>
+      </div><div class="cap"><b>I5</b>星标<span>悬停预览 + 缩放</span></div></div>
+
+      <div class="demo"><div class="card pad">
+        <div style="font-size:12.5px;color:var(--text-2);margin-bottom:8px">期望副本数</div>
+        <div style="display:flex;align-items:center;gap:10px">
+          <div class="stepper">
+            <button data-step="-1">−</button><span class="v" id="stepVal">3</span><button data-step="1">+</button>
+          </div>
+          <span style="font-size:11.5px;color:var(--text-3)">当前 2 个运行中</span>
+        </div>
+        <div class="hint">数字变化时弹一下</div>
+      </div><div class="cap"><b>I6</b>步进器<span>加减带弹跳</span></div></div>
+
+    </div>
+  </section>
+
+  <!-- ================= J ================= -->
+  <section class="sec">
+    <div class="sec-h"><b>按钮与反馈</b><span class="k">J</span><span>6 个 · 操作后的即时回应</span></div>
+    <div class="vg c3">
+
+      <div class="demo"><div class="card pad">
+        <button class="btn primary" id="btnLoad" style="width:100%">提交变更</button>
+        <div style="display:flex;gap:7px;margin-top:9px">
+          <button class="btn ghost sm" id="btnLoad2" style="flex:1">加载</button>
+          <button class="btn sm" id="btnLoad3" style="flex:1">加载</button>
+        </div>
+        <div class="hint">点击转圈 1.6 秒后恢复</div>
+      </div><div class="cap"><b>J1</b>加载态<span>文字隐去 + spinner</span></div></div>
+
+      <div class="demo"><div class="card pad">
+        <button class="btn primary" id="btnOk" style="width:100%">确认重启</button>
+        <div class="hint">成功时按钮变 ✓ 再回弹</div>
+      </div><div class="cap"><b>J2</b>成功变形<span>✓ 缩放出现</span></div></div>
+
+      <div class="demo"><div class="card pad">
+        <button class="btn" id="btnProg" style="width:100%;position:relative;overflow:hidden">
+          <span id="progTxt" style="position:relative;z-index:1">开始同步</span>
+          <i id="progFill" style="position:absolute;left:0;top:0;bottom:0;width:0;background:#E6F4FF;transition:width .12s linear"></i>
+        </button>
+        <div class="hint">按钮内部填充到 100%</div>
+      </div><div class="cap"><b>J3</b>进度按钮<span>填充式进度</span></div></div>
+
+      <div class="demo"><div class="card pad">
+        <div style="display:flex;gap:8px">
+          <button class="btn primary" id="ripBtn" style="flex:1">涟漪按钮</button>
+          <button class="btn" style="flex:1">次按钮</button>
+        </div>
+        <div class="hint">从指针位置扩散</div>
+      </div><div class="cap"><b>J4</b>点击涟漪<span>0.55s 扩散</span></div></div>
+
+      <div class="demo"><div class="card pad" style="perspective:700px">
+        <div class="tilt-card" id="tiltCard">
+          <div style="font-size:12.5px;color:var(--text-3)">node-03</div>
+          <div style="font-size:20px;font-weight:600;margin:3px 0">91<span style="font-size:11px;font-weight:400;color:var(--text-3)">% CPU</span></div>
+          <div style="font-size:11.5px;color:var(--text-3)">内存 87% · 已触发压力</div>
+        </div>
+        <div class="hint">鼠标移动时轻微 3D 倾斜</div>
+      </div><div class="cap"><b>J5</b>倾斜卡<span>跟随指针 ±10°</span></div></div>
+
+      <div class="demo"><div class="card pad">
+        <div style="font-size:12px;color:var(--text-3);margin-bottom:10px">四个方向弹出</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+          <button class="btn sm" data-toast="top">顶部</button>
+          <button class="btn sm" data-toast="right">右侧</button>
+          <button class="btn sm" data-toast="bottom">底部</button>
+          <button class="btn sm" data-toast="left">左侧</button>
+        </div>
+      </div><div class="cap"><b>J6</b>轻提示<span>四向滑入</span></div></div>
+
+    </div>
+  </section>
+
+  <!-- ================= K ================= -->
+  <section class="sec">
+    <div class="sec-h"><b>展开与收起</b><span class="k">K</span><span>6 个 · 高度过渡为主</span></div>
+    <div class="vg c3">
+
+      <div class="demo"><div class="card pad" style="padding:12px">
+        <div class="colp" data-colp>
+          <div class="it open"><div class="h"><span class="ar">▶</span>容器配置</div>
+            <div class="b"><div class="in">镜像 rdg/api:1.4.2<br>端口 8080/TCP<br>探针 10s</div></div></div>
+          <div class="it"><div class="h"><span class="ar">▶</span>调度约束</div>
+            <div class="b"><div class="in">nodeAffinity: zone=cn-north<br>容忍度 2 条</div></div></div>
+          <div class="it"><div class="h"><span class="ar">▶</span>环境变量</div>
+            <div class="b"><div class="in">6 个变量，2 个来自 Secret</div></div></div>
+        </div>
+      </div><div class="cap"><b>K1</b>折叠面板<span>可多开</span></div></div>
+
+      <div class="demo"><div class="card pad" style="padding:12px">
+        <div class="colp" data-accordion>
+          <div class="it open"><div class="h"><span class="ar">▶</span>最近 1 小时</div>
+            <div class="b"><div class="in">请求 128k · 错误 0.42%</div></div></div>
+          <div class="it"><div class="h"><span class="ar">▶</span>最近 6 小时</div>
+            <div class="b"><div class="in">请求 742k · 错误 0.51%</div></div></div>
+          <div class="it"><div class="h"><span class="ar">▶</span>最近 24 小时</div>
+            <div class="b"><div class="in">请求 2.8M · 错误 0.38%</div></div></div>
+        </div>
+        <div class="hint">同时只展开一项</div>
+      </div><div class="cap"><b>K2</b>手风琴<span>互斥展开</span></div></div>
+
+      <div class="demo"><div class="card pad" style="padding:12px">
+        <div class="tree" data-tree>
+          <div class="node open"><span class="ar">▶</span><span class="ic">▣</span>gaop-namespace</div>
+          <div class="kids">
+            <div class="node open"><span class="ar">▶</span><span class="ic">◫</span>工作负载</div>
+            <div class="kids" style="padding-left:16px">
+              <div class="node"><span class="ar" style="visibility:hidden">▶</span><span class="ic">·</span>api-server</div>
+              <div class="node"><span class="ar" style="visibility:hidden">▶</span><span class="ic">·</span>job-worker</div>
+            </div>
+            <div class="node"><span class="ar">▶</span><span class="ic">▤</span>配置</div>
+          </div>
+        </div>
+        <div class="hint">展开时箭头转 90°</div>
+      </div><div class="cap"><b>K3</b>树形展开<span>子项滑下</span></div></div>
+
+      <div class="demo"><div class="card" style="overflow:hidden;padding:12px">
+        <table style="width:100%;border-collapse:collapse;font-size:12px">
+          <thead><tr style="color:var(--text-3);text-align:left">
+            <th style="padding:5px 6px;font-weight:400">Pod</th><th style="padding:5px 6px;font-weight:400">状态</th><th style="padding:5px 6px;font-weight:400"></th></tr></thead>
+          <tbody id="expTable">
+            <tr data-exp style="cursor:pointer;border-top:1px solid var(--border)">
+              <td style="padding:7px 6px" class="mono">api-server-7f8</td><td style="padding:7px 6px"><span class="dot"></span> Running</td>
+              <td style="padding:7px 6px;text-align:right;color:var(--text-4);font-size:9px">▼</td></tr>
+            <tr class="exp-row"><td colspan="3" style="padding:0">
+              <div class="exp-wrap"><div style="padding:8px 10px;font-size:11.5px;line-height:1.8;color:var(--text-2)">
+                IP 10.244.1.37 · node-01<br>CPU 0.42 核 · 内存 512 Mi</div></div></td></tr>
+            <tr data-exp style="cursor:pointer;border-top:1px solid var(--border)">
+              <td style="padding:7px 6px" class="mono">redis-0</td><td style="padding:7px 6px"><span class="dot"></span> Running</td>
+              <td style="padding:7px 6px;text-align:right;color:var(--text-4);font-size:9px">▼</td></tr>
+            <tr class="exp-row"><td colspan="3" style="padding:0">
+              <div class="exp-wrap"><div style="padding:8px 10px;font-size:11.5px;line-height:1.8;color:var(--text-2)">
+                IP 10.244.4.12 · node-04<br>CPU 0.18 核 · 内存 1.2 Gi</div></div></td></tr>
+          </tbody>
+        </table>
+        <div class="hint">点行展开子信息</div>
+      </div><div class="cap"><b>K4</b>行内展开<span>不用跳页</span></div></div>
+
+      <div class="demo"><div class="card" style="overflow:hidden">
+        <div class="modal-demo" style="background:#F0F2F5">
+          <button class="btn sm primary" id="modalOpen" style="position:absolute;z-index:1">打开确认框</button>
+          <div class="modal-box" id="modalBox" style="position:absolute;z-index:2">
+            <div class="mh">确认删除配置组？</div>
+            <div class="mb">挂载它的 3 个工作负载将无法启动。</div>
+            <div class="mf"><button class="btn sm" data-close-modal>取消</button><button class="btn sm primary" data-close-modal>删除</button></div>
+          </div>
+        </div>
+      </div><div class="cap"><b>K5</b>模态框<span>缩放 + 淡入</span></div></div>
+
+      <div class="demo"><div class="card" style="overflow:hidden">
+        <div class="drawer-demo">
+          <button class="btn sm" id="drawerOpen" style="position:absolute;left:14px;top:14px">打开抽屉</button>
+          <div class="drawer-panel" id="drawerPanel">
+            <div class="dh"><span>控制平面</span><span id="drawerClose" style="cursor:pointer;color:var(--text-4)">✕</span></div>
+            <div class="kv"><span>命名空间</span><span class="mono">gaop-namespace</span></div>
+            <div class="kv"><span>副本</span><span>1 / 1</span></div>
+            <div class="kv" style="border:none"><span>镜像</span><span class="mono">0.3.7</span></div>
+          </div>
+        </div>
+      </div><div class="cap"><b>K6</b>侧滑抽屉<span>从右推入</span></div></div>
+
+    </div>
+  </section>
+
+  <!-- ================= L ================= -->
+  <section class="sec">
+    <div class="sec-h"><b>拖拽与排序</b><span class="k">L</span><span>4 个 · 真的能拖</span></div>
+    <div class="vg c2">
+
+      <div class="demo"><div class="card pad">
+        <div style="font-size:12px;color:var(--text-3);margin-bottom:9px">按住拖动，顺序会实时变化</div>
+        <div class="dlist" id="dragList">
+          <div class="ditem" draggable="true"><span class="hd">⋮⋮</span><span class="idx">1</span>api-server<span class="tag ok"><span class="dot"></span>运行中</span></div>
+          <div class="ditem" draggable="true"><span class="hd">⋮⋮</span><span class="idx">2</span>job-worker<span class="tag warn"><span class="dot w"></span>2/3</span></div>
+          <div class="ditem" draggable="true"><span class="hd">⋮⋮</span><span class="idx">3</span>redis-0<span class="tag ok"><span class="dot"></span>运行中</span></div>
+          <div class="ditem" draggable="true"><span class="hd">⋮⋮</span><span class="idx">4</span>loki-0<span class="tag mute"><span class="dot m"></span>已停止</span></div>
+        </div>
+        <div class="hint">拖动时原位置变虚线，落点即时让位</div>
+      </div><div class="cap"><b>L1</b>拖拽排序<span>调整部署优先级</span></div></div>
+
+      <div class="demo"><div class="card pad">
+        <div class="drop-zone" id="dropZone" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:110px">
+          把文件拖到这个区域<br><span style="font-size:11px;color:var(--text-4)">支持 yaml / json，单个不超过 2 MB</span>
+        </div>
+        <div id="dropList" style="margin-top:8px;display:flex;flex-direction:column;gap:5px"></div>
+      </div><div class="cap"><b>L2</b>拖拽上传<span>拖入高亮 + 列表追加</span></div></div>
+
+      <div class="demo"><div class="card pad">
+        <div style="font-size:12px;color:var(--text-3);margin-bottom:9px">拖动中间竖条调整分栏</div>
+        <div class="split" id="splitBox">
+          <div class="pane" id="paneL" style="flex:1 1 0">资源列表</div>
+          <div class="bar2" id="splitBar"><i></i></div>
+          <div class="pane" id="paneR" style="flex:1 1 0">详情面板</div>
+        </div>
+        <div class="hint">两侧最小 30%，拖动时光标变 col-resize</div>
+      </div><div class="cap"><b>L3</b>分栏拖动<span>自定义布局比例</span></div></div>
+
+      <div class="demo"><div class="card" style="overflow:hidden;padding:12px">
+        <div style="font-size:12px;color:var(--text-3);margin-bottom:6px">点表头切换排序，箭头跟着转</div>
+        <table style="width:100%;border-collapse:collapse;font-size:12.5px" id="sortTable">
+          <thead><tr style="color:var(--text-3);text-align:left">
+            <th class="sortable" data-k="0" style="padding:6px;font-weight:400">Pod <span class="sarr">↑</span></th>
+            <th class="sortable" data-k="1" style="padding:6px;font-weight:400">CPU <span class="sarr">↑</span></th>
+            <th class="sortable" data-k="2" style="padding:6px;font-weight:400">内存 <span class="sarr">↑</span></th></tr></thead>
+          <tbody id="sortBody">
+            <tr style="border-top:1px solid var(--border)"><td style="padding:7px 6px" class="mono">api-server</td><td style="padding:7px 6px" class="mono">0.42</td><td style="padding:7px 6px" class="mono">512</td></tr>
+            <tr style="border-top:1px solid var(--border)"><td style="padding:7px 6px" class="mono">redis-0</td><td style="padding:7px 6px" class="mono">0.18</td><td style="padding:7px 6px" class="mono">1229</td></tr>
+            <tr style="border-top:1px solid var(--border)"><td style="padding:7px 6px" class="mono">job-worker</td><td style="padding:7px 6px" class="mono">0.36</td><td style="padding:7px 6px" class="mono">768</td></tr>
+            <tr style="border-top:1px solid var(--border)"><td style="padding:7px 6px" class="mono">loki-0</td><td style="padding:7px 6px" class="mono">0.27</td><td style="padding:7px 6px" class="mono">2048</td></tr>
+          </tbody>
+        </table>
+      </div><div class="cap"><b>L4</b>排序表头<span>升序 / 降序</span></div></div>
+
+    </div>
+  </section>
+
+  <!-- ================= M ================= -->
+  <section class="sec">
+    <div class="sec-h"><b>图表交互</b><span class="k">M</span><span>5 个 · 鼠标悬上去看看</span></div>
+    <div class="vg c2">
+
+      <div class="demo"><div class="card pad">
+        <div style="font-size:12.5px;color:var(--text-3);margin-bottom:4px">请求量 · 近 1 小时</div>
+        <div class="chart-wrap">
+          <svg id="lineChart" width="100%" height="auto" viewBox="0 0 300 110" style="display:block">
+            <g stroke="#F4F5F7"><line x1="10" y1="24" x2="296" y2="24"/><line x1="10" y1="56" x2="296" y2="56"/><line x1="10" y1="88" x2="296" y2="88"/></g>
+            <defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1677FF" stop-opacity=".2"/><stop offset="100%" stop-color="#1677FF" stop-opacity="0"/></linearGradient></defs>
+            <path d="M10,78 L36,70 L62,74 L88,58 L114,64 L140,46 L166,52 L192,38 L218,44 L244,30 L270,36 L296,24 L296,100 L10,100 Z" fill="url(#lg1)"/>
+            <polyline id="lpoly" points="10,78 36,70 62,74 88,58 114,64 140,46 166,52 192,38 218,44 244,30 270,36 296,24" fill="none" stroke="#1677FF" stroke-width="1.8" stroke-linejoin="round"/>
+            <line id="vline" x1="0" y1="8" x2="0" y2="100" stroke="#1677FF" stroke-width="1" stroke-dasharray="3 3" opacity="0"/>
+            <circle id="hdot" r="3.5" fill="#fff" stroke="#1677FF" stroke-width="2" opacity="0"/>
+          </svg>
+          <div class="chtip" id="ltip"></div>
+        </div>
+        <div class="hint">移动鼠标出现竖线与数值</div>
+      </div><div class="cap"><b>M1</b>折线追踪<span>最近点高亮</span></div></div>
+
+      <div class="demo"><div class="card pad">
+        <div style="font-size:12.5px;color:var(--text-3);margin-bottom:4px">各命名空间 CPU · 核</div>
+        <div class="chart-wrap">
+          <svg id="barChart" width="100%" height="auto" viewBox="0 0 300 110" style="display:block">
+            <g stroke="#F4F5F7"><line x1="10" y1="24" x2="296" y2="24"/><line x1="10" y1="56" x2="296" y2="56"/><line x1="10" y1="88" x2="296" y2="88"/></g>
+            <line x1="10" y1="100" x2="296" y2="100" stroke="#E8EAED"/>
+            <g fill="#BAE0FF">
+              <rect class="bcol" x="22" y="40" width="18" height="60" rx="2" data-n="gaop" data-v="1.42"/>
+              <rect class="bcol" x="56" y="56" width="18" height="44" rx="2" data-n="monitor" data-v="1.05"/>
+              <rect class="bcol" x="90" y="70" width="18" height="30" rx="2" data-n="kube-system" data-v="0.74"/>
+              <rect class="bcol" x="124" y="82" width="18" height="18" rx="2" data-n="loki" data-v="0.47"/>
+              <rect class="bcol" x="158" y="88" width="18" height="12" rx="2" data-n="db" data-v="0.30"/>
+              <rect class="bcol" x="192" y="94" width="18" height="6" rx="2" data-n="default" data-v="0.16"/>
+            </g>
+          </svg>
+          <div class="chtip" id="btip"></div>
+        </div>
+        <div class="hint">悬停柱体变色并浮出数值</div>
+      </div><div class="cap"><b>M2</b>柱状高亮<span>单柱聚焦</span></div></div>
+
+      <div class="demo"><div class="card pad" style="display:flex;gap:14px;align-items:center">
+        <svg width="128" height="128" viewBox="0 0 150 150" style="flex:none">
+          <g id="pieG"></g>
+          <circle cx="75" cy="75" r="26" fill="#fff"/>
+          <text id="pieC" x="75" y="73" text-anchor="middle" font-size="15" font-weight="600" fill="rgba(0,0,0,.88)">45%</text>
+          <text id="pieN" x="75" y="84" text-anchor="middle" font-size="7" fill="rgba(0,0,0,.45)">中间件</text>
+        </svg>
+        <div style="font-size:11.5px;color:var(--text-3);line-height:1.9">
+          悬停扇区<br>它会外扩一点<br>中心文字随之切换
+        </div>
+      </div><div class="cap"><b>M3</b>饼图扇区<span>hover 放大 5%</span></div></div>
+
+      <div class="demo"><div class="card pad">
+        <div style="display:flex;justify-content:space-between;font-size:12.5px;margin-bottom:8px">
+          <span style="color:var(--text-3)">节点负载热力 · 7×24</span>
+          <span style="font-size:11px;color:var(--text-4)">悬停看具体时段</span></div>
+        <div class="heat" id="heatM"></div>
+        <div style="display:flex;align-items:center;gap:4px;margin-top:8px;font-size:10.5px;color:var(--text-4);justify-content:flex-end">
+          <span>低</span>
+          <i style="width:9px;height:9px;border-radius:2px;background:#EBEDF0"></i>
+          <i style="width:9px;height:9px;border-radius:2px;background:#C6E1FF"></i>
+          <i style="width:9px;height:9px;border-radius:2px;background:#7FBAFF"></i>
+          <i style="width:9px;height:9px;border-radius:2px;background:#3D8FFF"></i>
+          <i style="width:9px;height:9px;border-radius:2px;background:#1677FF"></i>
+          <span>高</span></div>
+      </div><div class="cap"><b>M4</b>热力悬停<span>格子放大 + 提示</span></div></div>
+
+      <div class="demo"><div class="card pad" style="display:flex;gap:16px;align-items:center">
+        <svg width="110" height="110" viewBox="0 0 100 100" style="flex:none">
+          <circle cx="50" cy="50" r="40" fill="none" stroke="#F0F2F5" stroke-width="9"/>
+          <circle id="dynRing" cx="50" cy="50" r="40" fill="none" stroke="#1677FF" stroke-width="9"
+            stroke-dasharray="251.3" stroke-dashoffset="125.7" stroke-linecap="round" transform="rotate(-90 50 50)"
+            style="transition:stroke-dashoffset .5s cubic-bezier(.4,0,.2,1)"/>
+          <text id="dynTxt" x="50" y="54" text-anchor="middle" font-size="16" font-weight="600" fill="rgba(0,0,0,.88)">50%</text>
+        </svg>
+        <div>
+          <div style="font-size:12.5px;color:var(--text-3);margin-bottom:8px">磁盘配额</div>
+          <div style="display:flex;gap:6px">
+            <button class="btn sm" data-ring="-10">−10%</button>
+            <button class="btn sm" data-ring="10">+10%</button>
+          </div>
+        </div>
+      </div><div class="cap"><b>M5</b>环形更新<span>数值变化带补间</span></div></div>
+
+    </div>
+  </section>
+
+  <!-- ================= N ================= -->
+  <section class="sec">
+    <div class="sec-h"><b>导航与筛选</b><span class="k">N</span><span>5 个 · 切换时的连贯感</span></div>
+    <div class="vg c3">
+
+      <div class="demo"><div class="card pad">
+        <div class="tabs2" id="tabs2">
+          <div class="line"></div>
+          <button class="on">概览</button><button>日志</button><button>终端</button><button>YAML</button>
+        </div>
+        <div style="padding:14px 0 6px;font-size:12px;color:var(--text-3)" id="tabBody">概览内容加载中…</div>
+        <div class="hint">下划线滑动跟随，内容淡入</div>
+      </div><div class="cap"><b>N1</b>滑动标签<span>下划线平移</span></div></div>
+
+      <div class="demo"><div class="card pad">
+        <div class="searchbox" id="searchBox">
+          <span class="si">⌕</span>
+          <input placeholder="搜索资源" id="searchIn">
+          <div class="sres" id="searchRes">
+            <div class="r"><span>▣</span>api-server <span style="margin-left:auto;color:var(--text-4);font-size:10.5px">Deployment</span></div>
+            <div class="r"><span>◫</span>api-server-7f8c9 <span style="margin-left:auto;color:var(--text-4);font-size:10.5px">ReplicaSet</span></div>
+            <div class="r"><span>·</span>api-server-7f8c9-x2k <span style="margin-left:auto;color:var(--text-4);font-size:10.5px">Pod</span></div>
+          </div>
+        </div>
+        <div class="hint">聚焦展开结果，失焦收起</div>
+      </div><div class="cap"><b>N2</b>搜索展开<span>结果面板下滑</span></div></div>
+
+      <div class="demo"><div class="card pad">
+        <div class="taginput" id="tagInput" style="margin-bottom:9px">
+          <span class="chipx">env=prod<i data-x>×</i></span>
+          <span class="chipx">team=infra<i data-x>×</i></span>
+          <input placeholder="输入后回车" id="tagIn">
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap">
+          <button class="btn sm" data-preset="tier=backend">+ tier=backend</button>
+          <button class="btn sm" data-preset="region=cn">+ region=cn</button>
+        </div>
+        <div class="hint">回车新增，点 × 移除</div>
+      </div><div class="cap"><b>N3</b>标签输入<span>新增带缩放</span></div></div>
+
+      <div class="demo"><div class="card pad">
+        <div style="font-size:12px;color:var(--text-3);margin-bottom:9px">筛选条件（点 × 移除）</div>
+        <div class="fchips" id="fchips">
+          <span class="fchip">状态=Running<i>×</i></span>
+          <span class="fchip">命名空间=gaop-namespace<i>×</i></span>
+          <span class="fchip">节点=node-01<i>×</i></span>
+        </div>
+        <div class="hint">移除时缩小淡出，不会跳位</div>
+      </div><div class="cap"><b>N4</b>筛选标签<span>删除动画</span></div></div>
+
+      <div class="demo"><div class="card pad">
+        <div style="font-size:12px;color:var(--text-3);margin-bottom:12px">共 128 条</div>
+        <div class="pager" id="pager">
+          <button disabled>‹</button>
+          <button class="on">1</button><button>2</button><button>3</button>
+          <span style="color:var(--text-4);padding:0 3px">…</span>
+          <button>9</button>
+          <button>›</button>
+        </div>
+        <div class="hint">当前页实心，边界禁用</div>
+      </div><div class="cap"><b>N5</b>分页<span>状态切换</span></div></div>
+
+      <div class="demo"><div class="card pad">
+        <div style="font-size:12px;color:var(--text-3);margin-bottom:9px">面包屑 · 点击跳转</div>
+        <div style="display:flex;align-items:center;gap:7px;font-size:12.5px" id="crumb2">
+          <span style="color:var(--primary);cursor:pointer">集群</span>
+          <span style="color:var(--text-4)">/</span>
+          <span style="color:var(--primary);cursor:pointer">工作负载</span>
+          <span style="color:var(--text-4)">/</span>
+          <span style="color:var(--text)">api-server</span>
+        </div>
+        <div class="hint">hover 时当前层级下沉 1px</div>
+      </div><div class="cap"><b>N6</b>面包屑<span>层级可点</span></div></div>
+
+    </div>
+  </section>
+
+  <!-- ================= O ================= -->
+  <section class="sec">
+    <div class="sec-h"><b>加载与过渡</b><span class="k">O</span><span>4 个 · 数据到达前后的衔接</span></div>
+    <div class="vg c2">
+
+      <div class="demo"><div class="card pad">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:11px">
+          <span style="font-size:12.5px;color:var(--text-3)">骨架 → 内容</span>
+          <button class="btn sm" id="skelBtn">重新加载</button>
+        </div>
+        <div id="skelArea">
+          <div style="display:flex;gap:10px;align-items:flex-start">
+            <div class="skel" style="width:44px;height:44px;border-radius:8px"></div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:7px">
+              <div class="skel" style="height:11px;width:55%"></div>
+              <div class="skel" style="height:11px;width:100%"></div>
+              <div class="skel" style="height:11px;width:78%"></div>
+            </div>
+          </div>
+        </div>
+      </div><div class="cap"><b>O1</b>骨架切换<span>流光 → 淡入内容</span></div></div>
+
+      <div class="demo"><div class="card pad">
+        <div id="moreList">
+          <div class="more-row" style="font-size:12.5px;padding:6px 0;border-bottom:1px solid #F7F8FA">api-server · Running</div>
+          <div class="more-row" style="font-size:12.5px;padding:6px 0;border-bottom:1px solid #F7F8FA">redis-0 · Running</div>
+        </div>
+        <button class="btn sm" id="moreBtn" style="width:100%;margin-top:9px">加载更多</button>
+      </div><div class="cap"><b>O2</b>加载更多<span>新行依次滑入</span></div></div>
+
+      <div class="demo"><div class="card pad">
+        <div style="font-size:12px;color:var(--text-3);margin-bottom:10px">数字缓出滚动到目标值</div>
+        <div style="display:flex;gap:22px">
+          <div>
+            <div style="font-size:24px;font-weight:600;font-family:var(--mono)"><span class="cntv" data-to="128">0</span></div>
+            <div style="font-size:11.5px;color:var(--text-3)">总 Pod</div>
+          </div>
+          <div>
+            <div style="font-size:24px;font-weight:600;font-family:var(--mono);color:#389E0D"><span class="cntv" data-to="99.4" data-dec="1">0</span><span style="font-size:12px">%</span></div>
+            <div style="font-size:11.5px;color:var(--text-3)">可用率</div>
+          </div>
+          <div>
+            <div style="font-size:24px;font-weight:600;font-family:var(--mono);color:#CF1322"><span class="cntv" data-to="7">0</span></div>
+            <div style="font-size:11.5px;color:var(--text-3)">告警</div>
+          </div>
+        </div>
+        <div class="hint">刷新按钮可重播</div>
+      </div><div class="cap"><b>O3</b>数字滚动<span>缓出曲线</span></div></div>
+
+      <div class="demo"><div class="card pad">
+        <div style="display:flex;align-items:center;gap:14px">
+          <svg width="72" height="72" viewBox="0 0 80 80" style="flex:none">
+            <circle cx="40" cy="40" r="30" fill="none" stroke="#F0F2F5" stroke-width="7"/>
+            <circle id="pgRing" cx="40" cy="40" r="30" fill="none" stroke="#52C41A" stroke-width="7"
+              stroke-dasharray="188.5" stroke-dashoffset="113.1" stroke-linecap="round" transform="rotate(-90 40 40)"
+              style="transition:stroke-dashoffset .45s var(--ease)"/>
+          </svg>
+          <div style="flex:1">
+            <div style="font-size:12.5px;color:var(--text-3);margin-bottom:7px">备份进度</div>
+            <div style="font-family:var(--mono);font-size:17px;font-weight:600" id="pgTxt">40%</div>
+            <button class="btn sm" id="pgBtn" style="margin-top:8px">推进 20%</button>
+          </div>
+        </div>
+      </div><div class="cap"><b>O4</b>进度环<span>步进补间</span></div></div>
+
+    </div>
+  </section>
+
+  <!-- ================= P ================= -->
+  <section class="sec">
+    <div class="sec-h"><b>细节交互</b><span class="k">P</span><span>4 个 · 小反馈</span></div>
+    <div class="vg c4">
+
+      <div class="demo"><div class="card pad">
+        <div style="font-size:12px;color:var(--text-3);margin-bottom:9px">复制到剪贴板</div>
+        <div style="display:flex;align-items:center;gap:8px">
+          <code class="mono" style="font-size:11.5px;background:#F5F7FA;border-radius:4px;padding:3px 7px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">rdg/api:1.4.2</code>
+          <button class="copy-btn" data-copy="rdg/api:1.4.2">复制</button>
+        </div>
+        <div class="hint">点击变 ✓，1.5s 复原</div>
+      </div><div class="cap"><b>P1</b>复制按钮<span>成功态回弹</span></div></div>
+
+      <div class="demo"><div class="card pad">
+        <div style="font-size:12px;color:var(--text-3);margin-bottom:9px">点击循环切换</div>
+        <span class="tag ok" id="cycleTag" style="cursor:pointer;height:24px;padding:0 9px;font-size:12px"><span class="dot"></span>运行中</span>
+        <div class="hint">运行中 → 部分就绪 → 异常</div>
+      </div><div class="cap"><b>P2</b>状态切换<span>标签原地变</span></div></div>
+
+      <div class="demo"><div class="card pad" style="position:relative">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <span style="font-size:12.5px;color:var(--text-3)">通知</span>
+          <div class="bell" id="bell">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10.5 21a2 2 0 0 0 3 0"/></svg>
+            <span class="bd" id="bellDot"></span>
+          </div>
+        </div>
+        <div class="notif" id="notif">
+          <div class="nh"><span>3 条未读</span><span style="color:var(--primary);cursor:pointer" id="readAll">全部已读</span></div>
+          <div class="ni"><b>node-03</b> 内存压力持续 12 分钟</div>
+          <div class="ni"><b>kafka-0</b> 进入 CrashLoopBackOff</div>
+          <div class="ni"><b>backup-job</b> 已完成</div>
+        </div>
+        <div class="hint">点击铃铛展开，红点消失</div>
+      </div><div class="cap"><b>P3</b>通知面板<span>缩放展开</span></div></div>
+
+      <div class="demo"><div class="card pad" style="position:relative;overflow:hidden">
+        <div class="sb" id="sbBox">
+          <div class="side">
+            <div class="it"><span>▣</span><span class="lb">总览</span></div>
+            <div class="it"><span>◫</span><span class="lb">工作负载</span></div>
+            <div class="it"><span>▤</span><span class="lb">配置</span></div>
+          </div>
+          <div class="body">内容区随之变宽</div>
+        </div>
+        <div class="sb-tgl" id="sbTgl" style="right:6px;top:6px">«</div>
+        <div class="hint">宽度过渡 0.3s，文字淡出</div>
+      </div><div class="cap"><b>P4</b>侧栏折叠<span>图标保留</span></div></div>
+
+    </div>
+  </section>
+
+
+</div>
+
+<div class="toast-demo" id="toastDemo">✓ <span id="toastTxt">操作成功</span></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+
+/* ---------- I1 开关 ---------- */
+$$('[data-sw]').forEach(sw=>{
+  sw.addEventListener('click', ()=>{
+    sw.classList.toggle('on');
+    const label = sw.nextElementSibling;
+    if(label) label.style.color = sw.classList.contains('on') ? '' : 'var(--text-3)';
+  });
+});
+
+/* ---------- I2 滑块 ---------- */
+const rIn = $('#rangeIn'), rVal = $('#rangeVal');
+if(rIn){
+  const sync = ()=>{
+    const p = (rIn.value - rIn.min) / (rIn.max - rIn.min) * 100;
+    rIn.style.setProperty('--p', p + '%');
+    rVal.textContent = rIn.value;
+  };
+  rIn.addEventListener('input', sync); sync();
+}
+
+/* ---------- I3 分段控件 ---------- */
+$$('.seg2').forEach(seg=>{
+  const pill = seg.querySelector('.pill');
+  const btns = [...seg.querySelectorAll('button')];
+  const move = ()=>{
+    const i = btns.findIndex(b=>b.classList.contains('on'));
+    const w = 100 / btns.length;
+    pill.style.width = `calc(${w}% - 2px)`;
+    pill.style.left = `calc(${i * w}% + 2px)`;
+  };
+  btns.forEach((b,i)=>b.addEventListener('click', ()=>{
+    btns.forEach(x=>x.classList.remove('on')); b.classList.add('on'); move();
+  }));
+  move();
+});
+
+/* ---------- I4 单选卡 ---------- */
+$$('[data-radio-group]').forEach(g=>{
+  const cards = [...g.querySelectorAll('.radio-card')];
+  cards.forEach(c=>c.addEventListener('click', ()=>{
+    cards.forEach(x=>x.classList.remove('on')); c.classList.add('on');
+  }));
+});
+
+/* ---------- I5 星标 ---------- */
+const rate = $('#rate'), rateTxt = $('#rateTxt');
+if(rate){
+  const stars = [...rate.children];
+  const fill = n => stars.forEach((s,i)=>s.classList.toggle('on', i < n));
+  const words = ['','1 星 · 低风险','2 星 · 较低','3 星 · 中风险','4 星 · 较高','5 星 · 高危'];
+  stars.forEach((s,i)=>{
+    s.addEventListener('mouseenter', ()=>fill(i+1));
+    s.addEventListener('click', ()=>{ rate.dataset.val = i+1; rateTxt.textContent = words[i+1]; });
+  });
+  rate.addEventListener('mouseleave', ()=>fill(+rate.dataset.val));
+  fill(3);
+}
+
+/* ---------- I6 步进器 ---------- */
+$$('.stepper button').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    const v = $('#stepVal');
+    let n = parseInt(v.textContent,10) + parseInt(b.dataset.step,10);
+    n = Math.max(0, Math.min(20, n));
+    v.textContent = n;
+    v.classList.remove('bump'); void v.offsetWidth; v.classList.add('bump');
+  });
+});
+
+/* ---------- J1 加载态 ---------- */
+['btnLoad','btnLoad2','btnLoad3'].forEach(id=>{
+  const b = document.getElementById(id); if(!b) return;
+  b.addEventListener('click', ()=>{
+    b.classList.add('loading');
+    setTimeout(()=>b.classList.remove('loading'), 1600);
+  });
+});
+
+/* ---------- J2 成功变形 ---------- */
+const btnOk = $('#btnOk');
+if(btnOk){
+  btnOk.addEventListener('click', ()=>{
+    const old = btnOk.innerHTML;
+    btnOk.innerHTML = '✓ 已提交';
+    btnOk.style.background = '#52C41A'; btnOk.style.borderColor = '#52C41A';
+    setTimeout(()=>{ btnOk.innerHTML = old; btnOk.style.background=''; btnOk.style.borderColor=''; }, 1700);
+  });
+}
+
+/* ---------- J3 进度按钮 ---------- */
+const btnProg = $('#btnProg');
+if(btnProg){
+  btnProg.addEventListener('click', ()=>{
+    if(btnProg.dataset.busy) return;
+    btnProg.dataset.busy = '1';
+    const fill = $('#progFill'), txt = $('#progTxt');
+    let p = 0;
+    const t = setInterval(()=>{
+      p += 4;
+      fill.style.width = p + '%';
+      txt.textContent = p < 100 ? `同步中 ${p}%` : '同步完成 ✓';
+      if(p >= 100){
+        clearInterval(t);
+        setTimeout(()=>{ fill.style.width='0'; txt.textContent='开始同步'; delete btnProg.dataset.busy; }, 900);
+      }
+    }, 46);
+  });
+}
+
+/* ---------- J4 涟漪 ---------- */
+$$('.btn').forEach(b=>{
+  b.addEventListener('click', e=>{
+    const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height);
+    const el = document.createElement('span');
+    el.className = 'rp';
+    el.style.width = el.style.height = s + 'px';
+    el.style.left = (e.clientX - r.left - s/2) + 'px';
+    el.style.top = (e.clientY - r.top - s/2) + 'px';
+    b.appendChild(el);
+    setTimeout(()=>el.remove(), 560);
+  });
+});
+
+/* ---------- J5 倾斜卡 ---------- */
+const tilt = $('#tiltCard');
+if(tilt){
+  tilt.addEventListener('mousemove', e=>{
+    const r = tilt.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - .5;
+    const y = (e.clientY - r.top) / r.height - .5;
+    tilt.style.transform = `rotateY(${x*12}deg) rotateX(${-y*12}deg)`;
+  });
+  tilt.addEventListener('mouseleave', ()=>tilt.style.transform = '');
+}
+
+/* ---------- J6 Toast ---------- */
+let toastTimer;
+$$('[data-toast]').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    const box = $('#toastDemo'), dir = b.dataset.toast;
+    const base = 'position:fixed;z-index:200;opacity:1;pointer-events:auto;';
+    const pos = {
+      top:'top:20px;left:50%;transform:translate(-50%,-16px);',
+      bottom:'bottom:26px;left:50%;transform:translate(-50%,16px);',
+      left:'left:26px;top:50%;transform:translate(-16px,-50%);',
+      right:'right:26px;top:50%;transform:translate(16px,-50%);'
+    }[dir];
+    const end = {
+      top:'top:20px;left:50%;transform:translate(-50%,0);',
+      bottom:'bottom:26px;left:50%;transform:translate(-50%,0);',
+      left:'left:26px;top:50%;transform:translate(0,-50%);',
+      right:'right:26px;top:50%;transform:translate(0,-50%);'
+    }[dir];
+    box.style.cssText = base + pos;
+    box.classList.add('show');
+    clearTimeout(toastTimer);
+    requestAnimationFrame(()=>{ box.style.cssText = base + end; });
+    toastTimer = setTimeout(()=>{ box.classList.remove('show'); box.style.cssText = base + pos; }, 1900);
+  });
+});
+
+/* ---------- K1 折叠 ---------- */
+$$('[data-colp] .h').forEach(h=>h.addEventListener('click', ()=>{
+  h.parentElement.classList.toggle('open');
+}));
+
+/* ---------- K2 手风琴 ---------- */
+$$('[data-accordion] .h').forEach(h=>h.addEventListener('click', ()=>{
+  const it = h.parentElement, box = it.parentElement, open = it.classList.contains('open');
+  [...box.children].forEach(x=>x.classList.remove('open'));
+  if(!open) it.classList.add('open');
+}));
+
+/* ---------- K3 树 ---------- */
+$$('[data-tree] .node').forEach(n=>{
+  if(!n.nextElementSibling || !n.nextElementSibling.classList.contains('kids')) return;
+  n.addEventListener('click', ()=>{
+    n.classList.toggle('open');
+    const kids = n.nextElementSibling;
+    kids.style.maxHeight = n.classList.contains('open') ? (kids.scrollHeight + 40) + 'px' : '0';
+  });
+});
+
+/* ---------- K4 表格行展开 ---------- */
+$$('#expTable tr[data-exp]').forEach(tr=>{
+  tr.addEventListener('click', ()=>{
+    tr.classList.toggle('expanded');
+    const exp = tr.nextElementSibling;
+    if(exp) exp.querySelector('.exp-wrap').style.maxHeight = tr.classList.contains('expanded') ? '120px' : '0';
+  });
+});
+
+/* ---------- K5 模态 ---------- */
+$('#modalOpen').onclick = ()=>$('#modalBox').classList.add('show');
+$$('[data-close-modal]').forEach(b=>b.onclick = ()=>$('#modalBox').classList.remove('show'));
+
+/* ---------- K6 抽屉 ---------- */
+$('#drawerOpen').onclick = ()=>$('#drawerPanel').classList.add('show');
+$('#drawerClose').onclick = ()=>$('#drawerPanel').classList.remove('show');
+/* ---------- L1 拖拽排序 ---------- */
+const dl = document.getElementById('dragList');
+if(dl){
+  let drag = null;
+  const renumber = ()=>[...dl.querySelectorAll('.ditem')].forEach((it,i)=>it.querySelector('.idx').textContent=i+1);
+  dl.addEventListener('dragstart', e=>{
+    drag = e.target.closest('.ditem'); if(!drag) return;
+    drag.classList.add('dragging'); e.dataTransfer.effectAllowed='move';
+  });
+  dl.addEventListener('dragend', ()=>{ if(drag) drag.classList.remove('dragging'); drag=null; renumber(); });
+  dl.addEventListener('dragover', e=>{
+    e.preventDefault(); if(!drag) return;
+    const items=[...dl.querySelectorAll('.ditem:not(.dragging)')];
+    const after=items.find(el=>{ const r=el.getBoundingClientRect(); return e.clientY < r.top + r.height/2; });
+    dl.insertBefore(drag, after || null);
+  });
+  dl.addEventListener('drop', e=>e.preventDefault());
+}
+
+/* ---------- L2 拖拽上传 ---------- */
+const dz = document.getElementById('dropZone');
+if(dz){
+  const list = document.getElementById('dropList');
+  const add = name=>{
+    const row=document.createElement('div');
+    row.className='ditem fadein';
+    row.innerHTML=`<span style="color:#389E0D">✓</span><span class="mono" style="flex:1;overflow:hidden;text-overflow:ellipsis">${name}</span><span style="color:var(--text-3);font-size:11px">已加入</span>`;
+    list.appendChild(row);
+  };
+  ['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('over');}));
+  ['dragleave','drop'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.remove('over');}));
+  dz.addEventListener('drop', e=>{
+    const f=e.dataTransfer.files && e.dataTransfer.files[0];
+    add(f ? f.name : 'deployment.yaml');
+  });
+  dz.addEventListener('click', ()=>add('config-map.yaml'));
+}
+
+/* ---------- L3 分栏拖动 ---------- */
+(function(){
+  const bar=document.getElementById('splitBar');
+  if(!bar) return;
+  const box=document.getElementById('splitBox'), pl=document.getElementById('paneL'), pr=document.getElementById('paneR');
+  let dragging=false;
+  const move=ev=>{
+    if(!dragging) return;
+    const r=box.getBoundingClientRect();
+    let pct=(ev.clientX-r.left)/r.width*100;
+    pct=Math.max(28,Math.min(72,pct));
+    pl.style.flex='0 0 '+pct+'%'; pr.style.flex='0 0 '+(100-pct)+'%';
+  };
+  bar.addEventListener('mousedown', e=>{ e.preventDefault(); dragging=true; bar.classList.add('on'); });
+  window.addEventListener('mousemove', move);
+  window.addEventListener('mouseup', ()=>{ dragging=false; bar.classList.remove('on'); });
+})();
+
+/* ---------- L4 表头排序 ---------- */
+(function(){
+  const tbl=document.getElementById('sortTable');
+  if(!tbl) return;
+  const body=document.getElementById('sortBody');
+  tbl.querySelectorAll('th.sortable').forEach(th=>{
+    th.addEventListener('click', ()=>{
+      const k=+th.dataset.k, asc = th.dataset.dir !== 'asc';
+      tbl.querySelectorAll('th.sortable').forEach(x=>{
+        x.classList.remove('sorted'); x.dataset.dir=''; x.querySelector('.sarr').textContent='↑';
+      });
+      th.dataset.dir = asc ? 'asc' : 'desc';
+      th.classList.add('sorted');
+      th.querySelector('.sarr').textContent = asc ? '↑' : '↓';
+      const rows=[...body.children].sort((a,b)=>{
+        const av=a.children[k].textContent.trim(), bv=b.children[k].textContent.trim();
+        const an=parseFloat(av), bn=parseFloat(bv);
+        const v=(!isNaN(an)&&!isNaN(bn)) ? an-bn : av.localeCompare(bv);
+        return asc ? v : -v;
+      });
+      rows.forEach(r=>body.appendChild(r));
+    });
+  });
+})();
+
+/* ---------- M1 折线追踪 ---------- */
+(function(){
+  const svg=document.getElementById('lineChart');
+  if(!svg) return;
+  const pts=[[10,78],[36,70],[62,74],[88,58],[114,64],[140,46],[166,52],[192,38],[218,44],[244,30],[270,36],[296,24]];
+  const vline=document.getElementById('vline'), hdot=document.getElementById('hdot'),
+        tip=document.getElementById('ltip'), wrap=svg.parentElement;
+  svg.addEventListener('mousemove', e=>{
+    const r=svg.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width*300;
+    let idx=0, best=1e9;
+    pts.forEach((p,i)=>{ const d=Math.abs(p[0]-x); if(d<best){best=d;idx=i;} });
+    const [px,py]=pts[idx];
+    vline.setAttribute('x1',px); vline.setAttribute('x2',px); vline.setAttribute('opacity','.5');
+    hdot.setAttribute('cx',px); hdot.setAttribute('cy',py); hdot.setAttribute('opacity','1');
+    const sx=px/300*r.width, sy=py/110*r.height;
+    tip.style.left=sx+'px'; tip.style.top=(sy-6)+'px';
+    tip.innerHTML=`<b>${(1.28-idx*0.035).toFixed(2)}k</b> req/s<div style="opacity:.55;font-size:10px">${String(idx*5).padStart(2,'0')}:00</div>`;
+    tip.classList.add('on');
+  });
+  svg.addEventListener('mouseleave', ()=>{
+    vline.setAttribute('opacity','0'); hdot.setAttribute('opacity','0'); tip.classList.remove('on');
+  });
+})();
+
+/* ---------- M2 柱状高亮 ---------- */
+(function(){
+  const tip=document.getElementById('btip');
+  if(!tip) return;
+  document.querySelectorAll('.bcol').forEach(b=>{
+    b.addEventListener('mouseenter', ()=>{
+      b.setAttribute('fill','#1677FF');
+      const wrap=b.ownerSVGElement.parentElement.getBoundingClientRect();
+      const r=b.getBoundingClientRect();
+      tip.style.left=(r.left-wrap.left+r.width/2)+'px';
+      tip.style.top=(r.top-wrap.top-4)+'px';
+      tip.innerHTML=`<b>${b.dataset.v}</b> 核<div style="opacity:.55;font-size:10px">${b.dataset.n}</div>`;
+      tip.classList.add('on');
+    });
+    b.addEventListener('mouseleave', ()=>{ b.setAttribute('fill','#BAE0FF'); tip.classList.remove('on'); });
+  });
+})();
+
+/* ---------- M3 饼图 ---------- */
+(function(){
+  const g=document.getElementById('pieG');
+  const c=document.getElementById('pieC'), n=document.getElementById('pieN');
+  if(!g) return;
+  const data=[
+    {p:45,c:'#1677FF',n:'中间件'},
+    {p:25,c:'#13C2C2',n:'监控'},
+    {p:18,c:'#722ED1',n:'存储'},
+    {p:12,c:'#FAAD14',n:'其他'}
+  ];
+  const cx=75, cy=75, r=60, NS='http://www.w3.org/2000/svg';
+  let a=-90;
+  data.forEach(d=>{
+    const a2=a+d.p*3.6;
+    const rad=x=>x*Math.PI/180;
+    const x1=cx+r*Math.cos(rad(a)), y1=cy+r*Math.sin(rad(a));
+    const x2=cx+r*Math.cos(rad(a2)), y2=cy+r*Math.sin(rad(a2));
+    const large=d.p>50?1:0;
+    const path=document.createElementNS(NS,'path');
+    path.setAttribute('d',`M${cx},${cy} L${x1.toFixed(2)},${y1.toFixed(2)} A${r},${r} 0 ${large} 1 ${x2.toFixed(2)},${y2.toFixed(2)} Z`);
+    path.setAttribute('fill',d.c);
+    path.setAttribute('class','pie-slice');
+    path.dataset.p=d.p; path.dataset.n=d.n;
+    const mid=rad((a+a2)/2);
+    path.style.setProperty('--tx',(Math.cos(mid)*5).toFixed(2)+'px');
+    path.style.setProperty('--ty',(Math.sin(mid)*5).toFixed(2)+'px');
+    path.addEventListener('mouseenter', ()=>{ c.textContent=d.p+'%'; n.textContent=d.n; });
+    path.addEventListener('mouseleave', ()=>{ c.textContent='45%'; n.textContent='中间件'; });
+    g.appendChild(path);
+    a=a2;
+  });
+})();
+
+/* ---------- M4 热力生成 ---------- */
+(function(){
+  const host=document.getElementById('heatM');
+  if(!host) return;
+  let seed=17;
+  const rnd=()=>{ seed=(seed*9301+49297)%233280; return seed/233280; };
+  const colors=['#EBEDF0','#C6E1FF','#7FBAFF','#3D8FFF','#1677FF'];
+  const days=['一','二','三','四','五','六','日'];
+  for(let i=0;i<168;i++){
+    const day=Math.floor(i/24), hr=i%24;
+    const el=document.createElement('i');
+    const wd = day<5 ? 1 : .4;
+    const v = rnd()*.45 + (hr>=9&&hr<=19 ? .5 : .12)*wd;
+    const lv=Math.min(4,Math.max(0,Math.round(v*4)));
+    el.style.background=colors[lv];
+    el.title=`周${days[day]} ${String(hr).padStart(2,'0')}:00 · ${Math.round(v*100)}%`;
+    host.appendChild(el);
+  }
+})();
+
+/* ---------- M5 环形更新 ---------- */
+(function(){
+  let p=50;
+  document.querySelectorAll('[data-ring]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      p=Math.max(0,Math.min(100,p+parseInt(b.dataset.ring,10)));
+      document.getElementById('dynRing').setAttribute('stroke-dashoffset', (251.3*(1-p/100)).toFixed(1));
+      document.getElementById('dynTxt').textContent=p+'%';
+    });
+  });
+})();
+
+/* ---------- N1 滑动标签 ---------- */
+(function(){
+  const box=document.getElementById('tabs2');
+  if(!box) return;
+  const btns=[...box.querySelectorAll('button')], line=box.querySelector('.line'), body=document.getElementById('tabBody');
+  body.style.transition='opacity .16s';
+  const texts=['概览：12 节点 / 46 Pod','日志流已连接，最新 200 行','终端就绪，按 Enter 执行','YAML 清单共 128 行'];
+  const move=()=>{
+    const b=btns.find(x=>x.classList.contains('on'));
+    line.style.left=b.offsetLeft+'px'; line.style.width=b.offsetWidth+'px';
+  };
+  btns.forEach((b,i)=>b.addEventListener('click', ()=>{
+    btns.forEach(x=>x.classList.remove('on')); b.classList.add('on'); move();
+    body.style.opacity=0;
+    setTimeout(()=>{ body.textContent=texts[i]; body.style.opacity=1; }, 120);
+  }));
+  setTimeout(move, 80);
+})();
+
+/* ---------- N2 搜索 ---------- */
+(function(){
+  const i=document.getElementById('searchIn'), r=document.getElementById('searchRes');
+  if(!i) return;
+  i.addEventListener('focus', ()=>r.classList.add('show'));
+  i.addEventListener('blur', ()=>setTimeout(()=>r.classList.remove('show'), 160));
+})();
+
+/* ---------- N3 标签输入 ---------- */
+(function(){
+  const input=document.getElementById('tagIn');
+  if(!input) return;
+  const add=v=>{
+    if(!v) return;
+    const chip=document.createElement('span');
+    chip.className='chipx';
+    chip.innerHTML=v+'<i data-x>×</i>';
+    input.parentElement.insertBefore(chip, input);
+    input.value='';
+  };
+  input.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); add(input.value.trim()); } });
+  document.querySelectorAll('[data-preset]').forEach(b=>b.addEventListener('click', ()=>add(b.dataset.preset)));
+  document.addEventListener('click', e=>{
+    if(e.target.hasAttribute && e.target.hasAttribute('data-x')){
+      const c=e.target.closest('.chipx');
+      if(c){ c.classList.add('removing'); setTimeout(()=>c.remove(), 210); }
+    }
+  });
+})();
+
+/* ---------- N4 筛选 chips ---------- */
+(function(){
+  const box=document.getElementById('fchips');
+  if(!box) return;
+  box.addEventListener('click', e=>{
+    const c=e.target.closest('.fchip'); if(!c) return;
+    c.classList.add('removing'); setTimeout(()=>c.remove(), 210);
+  });
+})();
+
+/* ---------- N5 分页 ---------- */
+(function(){
+  const p=document.getElementById('pager');
+  if(!p) return;
+  p.addEventListener('click', e=>{
+    const b=e.target.closest('button');
+    if(!b || b.disabled || !/^\d+$/.test(b.textContent)) return;
+    p.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+  });
+})();
+
+/* ---------- O1 骨架切换 ---------- */
+(function(){
+  const btn=document.getElementById('skelBtn');
+  if(!btn) return;
+  const area=document.getElementById('skelArea');
+  btn.addEventListener('click', ()=>{
+    area.innerHTML=`<div style="display:flex;gap:10px;align-items:flex-start">
+      <div class="skel" style="width:44px;height:44px;border-radius:8px"></div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:7px">
+        <div class="skel" style="height:11px;width:55%"></div>
+        <div class="skel" style="height:11px;width:100%"></div>
+        <div class="skel" style="height:11px;width:78%"></div>
+      </div></div>`;
+    setTimeout(()=>{
+      area.innerHTML=`<div class="fadein" style="display:flex;gap:10px;align-items:center">
+        <div style="width:44px;height:44px;border-radius:8px;background:#E6F4FF;display:flex;align-items:center;justify-content:center;font-size:11px;color:#0958D9;font-weight:600">api</div>
+        <div style="flex:1;font-size:12.5px;line-height:1.85">
+          <div style="font-weight:500">api-server</div>
+          <div style="color:var(--text-3)">4 副本 · 全部就绪 · 1.4.2</div></div></div>`;
+    }, 1150);
+  });
+})();
+
+/* ---------- O2 加载更多 ---------- */
+(function(){
+  const btn=document.getElementById('moreBtn');
+  if(!btn) return;
+  let n=0;
+  const pool=[['job-worker','Running'],['loki-0','Running'],['grafana-0','Running'],['kafka-0','CrashLoop']];
+  btn.addEventListener('click', ()=>{
+    if(n>=pool.length){ btn.textContent='没有更多了'; btn.disabled=true; return; }
+    const [nm,st]=pool[n++];
+    const row=document.createElement('div');
+    row.className='more-row';
+    row.style.cssText='font-size:12.5px;padding:6px 0;border-bottom:1px solid #F7F8FA;display:flex;align-items:center;gap:6px';
+    row.innerHTML=`<span class="dot ${st==='CrashLoop'?'e':''}"></span>${nm} · ${st}`;
+    document.getElementById('moreList').appendChild(row);
+    if(n>=pool.length){ btn.textContent='没有更多了'; btn.disabled=true; }
+  });
+})();
+
+/* ---------- O3 数字滚动 ---------- */
+function countUp(el){
+  const to=parseFloat(el.dataset.to), dec=parseInt(el.dataset.dec||'0',10);
+  let t0=null;
+  const step=ts=>{
+    if(!t0) t0=ts;
+    const p=Math.min((ts-t0)/1000,1), e=1-Math.pow(1-p,3);
+    el.textContent=(to*e).toFixed(dec);
+    if(p<1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+(function(){
+  const els=document.querySelectorAll('.cntv');
+  if(!els.length) return;
+  els.forEach(countUp);
+})();
+
+/* ---------- O4 进度环 ---------- */
+(function(){
+  const btn=document.getElementById('pgBtn');
+  if(!btn) return;
+  let p=40;
+  btn.addEventListener('click', ()=>{
+    p=Math.min(100,p+20);
+    document.getElementById('pgRing').setAttribute('stroke-dashoffset',(188.5*(1-p/100)).toFixed(1));
+    document.getElementById('pgTxt').textContent=p+'%';
+    if(p>=100){ btn.textContent='已完成'; btn.disabled=true; }
+  });
+})();
+
+/* ---------- P1 复制 ---------- */
+document.querySelectorAll('[data-copy]').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    const v=b.dataset.copy;
+    if(navigator.clipboard) navigator.clipboard.writeText(v).catch(()=>{});
+    const old=b.textContent;
+    b.textContent='✓ 已复制'; b.classList.add('done');
+    setTimeout(()=>{ b.textContent=old; b.classList.remove('done'); }, 1500);
+  });
+});
+
+/* ---------- P2 状态循环 ---------- */
+(function(){
+  const el=document.getElementById('cycleTag');
+  if(!el) return;
+  const st=[['ok','运行中',''],['warn','部分就绪','w'],['err','异常','e']];
+  let i=0;
+  el.addEventListener('click', ()=>{
+    i=(i+1)%3;
+    const [k,t,d]=st[i];
+    el.className='tag '+k;
+    el.style.cssText='cursor:pointer;height:24px;padding:0 9px;font-size:12px';
+    el.innerHTML=`<span class="dot ${d}"></span>${t}`;
+  });
+})();
+
+/* ---------- P3 通知 ---------- */
+(function(){
+  const bell=document.getElementById('bell'), notif=document.getElementById('notif'), dot=document.getElementById('bellDot');
+  if(!bell) return;
+  bell.addEventListener('click', e=>{
+    e.stopPropagation();
+    notif.classList.toggle('show');
+    dot.classList.add('hide');
+  });
+  document.getElementById('readAll').addEventListener('click', ()=>{ notif.classList.remove('show'); });
+  document.addEventListener('click', ()=>{ notif.classList.remove('show'); });
+  notif.addEventListener('click', e=>e.stopPropagation());
+})();
+
+/* ---------- P4 侧栏折叠 ---------- */
+(function(){
+  const tgl=document.getElementById('sbTgl'), box=document.getElementById('sbBox');
+  if(!tgl) return;
+  tgl.addEventListener('click', ()=>{
+    box.classList.toggle('collapsed');
+    tgl.textContent=box.classList.contains('collapsed') ? '»' : '«';
+  });
+})();
+</script>
+</body>
+</html>

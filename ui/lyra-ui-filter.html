@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>LYRA · 筛选条三版对比</title>
+<style>
+:root{
+  --c-text:rgba(0,0,0,.88); --c-text-2:rgba(0,0,0,.62); --c-text-3:rgba(0,0,0,.42); --c-text-4:rgba(0,0,0,.24);
+  --c-line:#EDEFF2; --c-line-2:#D9DDE3; --c-fill:#F7F8FA; --c-fill-2:#FAFBFC;
+  --c-bg:#F2F4F7; --c-card:#fff;
+  --c-primary:#1668DC; --c-primary-h:#3C89F0; --c-primary-bg:#EAF2FE;
+  --c-success:#3FA034; --c-warning:#C97A0A; --c-error:#D23B3B;
+  --r:6px; --r-sm:4px; --fs-xs:11.5px; --fs:12.5px;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --ease:cubic-bezier(.4,0,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:var(--fs);color:var(--c-text);background:var(--c-bg);-webkit-font-smoothing:antialiased;padding-bottom:60px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+.doc{max-width:1280px;margin:0 auto;padding:24px 26px 6px}
+.doc h1{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.doc p{font-size:12.5px;color:var(--c-text-2);line-height:1.8;margin-top:5px;max-width:820px}
+
+/* 对比总表 */
+.cmp{width:100%;border-collapse:collapse;margin:16px 0 4px;background:#fff;border:1px solid var(--c-line);border-radius:var(--r);overflow:hidden}
+.cmp th,.cmp td{padding:8px 12px;font-size:11.5px;text-align:left;border-bottom:1px solid var(--c-line)}
+.cmp th{background:var(--c-fill-2);font-weight:500;color:var(--c-text-3)}
+.cmp tr:last-child td{border-bottom:none}
+.cmp td:first-child{color:var(--c-text-3);width:150px}
+.cmp td b{font-weight:500}
+.good{color:var(--c-success)}.bad{color:var(--c-error)}.mid{color:var(--c-warning)}
+
+/* 每个方案 */
+.plan{max-width:1280px;margin:0 auto 26px;padding:0 26px}
+.ph{display:flex;align-items:baseline;gap:9px;margin-bottom:9px}
+.ph .k{font-family:var(--mono);font-size:11px;color:#fff;background:#2C3542;border-radius:3px;padding:2px 6px}
+.ph h2{font-size:15px;font-weight:600}
+.ph .tag{font-size:10.5px;padding:1px 6px;border-radius:3px;background:var(--c-primary-bg);color:var(--c-primary);
+  border:1px solid #B8D4F8}
+.ph span.d{font-size:12px;color:var(--c-text-3)}
+
+.frame{background:#fff;border:1px solid var(--c-line);border-radius:8px;overflow:hidden;position:relative;
+  box-shadow:0 10px 30px -18px rgba(16,24,40,.28);min-height:360px}
+
+/* ===== 通用件 ===== */
+.tb{display:flex;align-items:center;gap:7px;padding:9px 12px;border-bottom:1px solid var(--c-line);background:#fff;height:46px}
+.search{position:relative;width:190px;flex:none}
+.search input{width:100%;height:28px;border:1px solid var(--c-line-2);border-radius:var(--r-sm);
+  padding:0 9px 0 26px;font-size:var(--fs);outline:none;font-family:inherit;transition:all .16s}
+.search input:focus{border-color:var(--c-primary);box-shadow:0 0 0 3px rgba(22,104,220,.1)}
+.search span{position:absolute;left:8px;top:7px;color:var(--c-text-4);font-size:11px}
+.sel{height:28px;border:1px solid var(--c-line-2);border-radius:var(--r-sm);padding:0 7px;display:inline-flex;
+  align-items:center;gap:6px;font-size:var(--fs);color:var(--c-text-2);background:#fff;cursor:pointer;flex:none;
+  transition:all .16s}
+.sel:hover{border-color:var(--c-primary);color:var(--c-primary)}
+.sel.on{border-color:var(--c-primary);color:var(--c-primary);background:var(--c-primary-bg)}
+.caret{width:0;height:0;border-left:3px solid transparent;border-right:3px solid transparent;border-top:4px solid currentColor;opacity:.6}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;height:28px;padding:0 10px;border-radius:var(--r-sm);
+  font-size:var(--fs);border:1px solid var(--c-line-2);background:#fff;color:var(--c-text);cursor:pointer;font-family:inherit;white-space:nowrap}
+.btn:hover{border-color:var(--c-primary);color:var(--c-primary)}
+.btn.pri{background:var(--c-primary);border-color:var(--c-primary);color:#fff}
+.btn.sm{height:26px;padding:0 9px;font-size:11.5px}
+.btn.ico{width:28px;padding:0}
+.tb-r{margin-left:auto;display:flex;align-items:center;gap:6px;flex:none}
+.dens{display:inline-flex;background:var(--c-fill);border-radius:var(--r-sm);padding:2px;gap:1px}
+.dens b{font-weight:400;font-size:11px;padding:2px 7px;border-radius:3px;color:var(--c-text-3);cursor:pointer}
+.dens b.on{background:#fff;color:var(--c-text);box-shadow:0 1px 2px rgba(16,24,40,.1)}
+
+/* 计数徽标 */
+.n{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 4px;
+  border-radius:8px;background:var(--c-primary);color:#fff;font-size:10px;font-family:var(--mono);font-weight:600;line-height:1}
+.n.gray{background:#E4E8EE;color:var(--c-text-2)}
+
+/* chips 行 */
+.chips{display:flex;align-items:center;gap:6px;padding:0 12px;height:34px;border-bottom:1px solid var(--c-line);
+  background:var(--c-fill-2);font-size:11.5px;overflow:hidden}
+.chips .lbl{color:var(--c-text-3);margin-right:2px}
+.fchip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 4px 0 8px;border-radius:3px;
+  background:var(--c-primary-bg);color:var(--c-primary);border:1px solid #C7DCFB;font-size:11px}
+.fchip i{font-style:normal;cursor:pointer;opacity:.55;font-size:12px;line-height:1;padding:0 2px}
+.fchip i:hover{opacity:1}
+.chips .add{color:var(--c-text-3);cursor:pointer;border:1px dashed var(--c-line-2);height:22px;padding:0 8px;
+  border-radius:3px;display:inline-flex;align-items:center}
+.chips .add:hover{border-color:var(--c-primary);color:var(--c-primary)}
+.chips .clr{margin-left:auto;color:var(--c-text-3);cursor:pointer}
+.chips .clr:hover{color:var(--c-error)}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+col.c-ck{width:32px}col.c-ns{width:150px}col.c-st{width:122px}col.c-n{width:72px}col.c-node{width:96px}col.c-age{width:86px}col.c-op{width:76px}
+th{height:30px;text-align:left;font-size:var(--fs-xs);font-weight:500;color:var(--c-text-3);background:var(--c-fill-2);
+  padding:0 10px;border-bottom:1px solid var(--c-line);white-space:nowrap}
+th.r{text-align:right}
+td{height:32px;padding:0 10px;border-bottom:1px solid var(--c-line);font-size:var(--fs);color:var(--c-text-2);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:#F7FAFF}
+td.nm{color:var(--c-text);font-weight:500;font-family:var(--mono);font-size:11.5px}
+td.r{text-align:right;font-family:var(--mono)}
+td.ns{font-family:var(--mono);font-size:11px;color:var(--c-text-3)}
+td.op{text-align:right}
+.ck{width:13px;height:13px;border-radius:3px;border:1px solid var(--c-line-2);display:inline-block;background:#fff;vertical-align:middle}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:var(--fs)}
+.st i{width:6px;height:6px;border-radius:50%;background:var(--c-success);flex:none}
+.st.p i{background:var(--c-warning)}.st.f i{background:var(--c-error)}
+
+/* 筛选面板（B 版） */
+.fmask{position:absolute;inset:0;background:rgba(16,24,40,.28);opacity:0;pointer-events:none;transition:opacity .25s var(--ease);z-index:8}
+.fmask.on{opacity:1;pointer-events:auto}
+.fpanel{position:absolute;top:0;right:0;bottom:0;width:320px;background:#fff;z-index:9;display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform .28s var(--ease);box-shadow:-12px 0 32px -16px rgba(16,24,40,.34)}
+.fpanel.on{transform:none}
+.fp-h{height:46px;flex:none;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid var(--c-line);
+  font-size:13px;font-weight:600}
+.fp-h .x{margin-left:auto;color:var(--c-text-4);cursor:pointer;font-weight:400;font-size:14px}
+.fp-b{flex:1;overflow:auto;padding:14px 16px}
+.fp-g{margin-bottom:16px}
+.fp-g .lab{font-size:11.5px;color:var(--c-text-3);margin-bottom:7px;display:flex;align-items:center}
+.fp-g .opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{height:26px;padding:0 9px;border:1px solid var(--c-line-2);border-radius:var(--r-sm);font-size:11.5px;
+  color:var(--c-text-2);display:inline-flex;align-items:center;gap:5px;cursor:pointer;background:#fff;transition:all .15s}
+.opt:hover{border-color:var(--c-primary);color:var(--c-primary)}
+.opt.on{border-color:var(--c-primary);background:var(--c-primary-bg);color:var(--c-primary)}
+.opt.on::before{content:"✓";font-size:10px}
+.fp-f{flex:none;padding:11px 16px;border-top:1px solid var(--c-line);display:flex;gap:8px;justify-content:flex-end;background:var(--c-fill-2)}
+
+/* C 版 chip 下拉 */
+.csel{position:relative;flex:none}
+.csel .sel{max-width:196px;overflow:hidden}
+.cmenu{position:absolute;top:32px;left:0;min-width:150px;background:#fff;border:1px solid var(--c-line);
+  border-radius:var(--r);box-shadow:0 10px 28px -12px rgba(16,24,40,.28);padding:4px;z-index:12;display:none}
+.cmenu.on{display:block;animation:pop .16s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(-4px)}}
+.cmenu div{height:28px;display:flex;align-items:center;padding:0 9px;border-radius:var(--r-sm);font-size:12px;
+  color:var(--c-text-2);cursor:pointer}
+.cmenu div:hover{background:var(--c-fill)}
+.cmenu div.on{color:var(--c-primary);background:var(--c-primary-bg)}
+
+/* 底部说明 */
+.note{max-width:1280px;margin:0 auto 22px;padding:0 26px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.note .n-card{background:#fff;border:1px solid var(--c-line);border-radius:var(--r);padding:10px 12px;font-size:11.5px;line-height:1.75}
+.note .n-card b{display:block;font-size:12px;font-weight:600;margin-bottom:3px}
+.note .pro{color:var(--c-success)}
+.note .con{color:var(--c-error)}
+
+.hint{font-size:11.5px;color:var(--c-text-3);margin-top:7px;padding-left:2px}
+.hint b{color:var(--c-text-2);font-weight:500}
+</style>
+</head>
+<body>
+
+<div class="doc">
+  <h1>筛选条 · 三版对比</h1>
+  <p>只有工具条区域不同，表格、密度、状态全部一致。点一下就知道差异——目标是在 46px 高度里放下最多有效信息，同时不牺牲窄屏可用性。</p>
+
+  <table class="cmp">
+    <tr><th></th><th>A 常驻筛选</th><th>B 收敛式</th><th>C Chips 直选</th></tr>
+    <tr><td>工具条高度</td><td>46px</td><td>46px（有条件时 +34）</td><td>46px（有条件时 +34）</td></tr>
+    <tr><td>默认可见条件</td><td>4 个下拉全展开</td><td>0 个（1 个按钮）</td><td>2 个常用</td></tr>
+    <tr><td>应用一个条件的点击次数</td><td class="good">2 次</td><td class="mid">3 次</td><td class="good">2 次</td></tr>
+    <tr><td>窄屏（&lt;1200）表现</td><td class="bad">放不下，要换行</td><td class="good">完好</td><td class="mid">要收「更多」</td></tr>
+    <tr><td>条件多于 6 个</td><td class="bad">挤爆</td><td class="good">面板可滚动</td><td class="bad">chips 排不下</td></tr>
+    <tr><td>一眼看到「当前在筛什么」</td><td class="good">是</td><td class="mid">要读 chip 行</td><td class="good">是</td></tr>
+  </table>
+</div>
+
+<!-- ================= A ================= -->
+<section class="plan">
+  <div class="ph"><span class="k">A</span><h2>常驻筛选</h2><span class="tag">当前做法</span>
+    <span class="d">所有条件平铺，不需要二次点击</span></div>
+  <div class="frame">
+    <div class="tb">
+      <div class="search"><span>⌕</span><input placeholder="名称 / 标签 / IP"></div>
+      <div class="sel">全部状态<span class="caret"></span></div>
+      <div class="sel">全部命名空间<span class="caret"></span></div>
+      <div class="sel">全部节点<span class="caret"></span></div>
+      <div class="sel">全部启动时间<span class="caret"></span></div>
+      <button class="btn sm">重置</button>
+      <div class="tb-r">
+        <div class="dens"><b class="on">标准</b><b>紧凑</b></div>
+        <button class="btn sm ico" title="列设置">⚙</button>
+      </div>
+    </div>
+
+    <table>
+      <colgroup><col class="c-ck"><col><col class="c-ns"><col class="c-st"><col class="c-n"><col class="c-n"><col class="c-node"><col class="c-age"><col class="c-op"></colgroup>
+      <thead><tr><th><span class="ck"></span></th><th>名称</th><th>命名空间</th><th>状态</th><th class="r">CPU</th><th class="r">内存</th><th>节点</th><th>时长</th><th style="text-align:right">操作</th></tr></thead>
+      <tbody>
+        <tr><td><span class="ck"></span></td><td class="nm">api-server-7f8c9-x2k</td><td class="ns">gaop-namespace-v2-prod</td>
+          <td><span class="st"><i></i>Running</span></td><td class="r">0.421</td><td class="r">512 Mi</td><td class="mono">node-01</td><td>3d 4h</td><td class="op"><span style="color:var(--c-primary);cursor:pointer;font-size:11.5px">日志</span></td></tr>
+        <tr><td><span class="ck"></span></td><td class="nm">kafka-0</td><td class="ns">gaop-namespace-v2-prod</td>
+          <td><span class="st f"><i></i>CrashLoopBackOff</span></td><td class="r">—</td><td class="r">—</td><td class="mono">node-03</td><td>3d 4h</td><td class="op"><span style="color:var(--c-primary);cursor:pointer;font-size:11.5px">日志</span></td></tr>
+        <tr><td><span class="ck"></span></td><td class="nm">redis-0</td><td class="ns">gaop-namespace-v2-prod</td>
+          <td><span class="st"><i></i>Running</span></td><td class="r">0.005</td><td class="r">1.2 Gi</td><td class="mono">node-04</td><td>3d 4h</td><td class="op"><span style="color:var(--c-primary);cursor:pointer;font-size:11.5px">日志</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="hint"><b>适合</b>：条件固定且不超过 4 个；用户每天用，已经形成肌肉记忆。</div>
+</section>
+
+<!-- ================= B ================= -->
+<section class="plan">
+  <div class="ph"><span class="k">B</span><h2>收敛式（单按钮 + 侧滑面板）</h2><span class="d">Headlamp / AWS 控制台的做法</span></div>
+  <div class="frame" id="bFrame">
+    <div class="tb">
+      <div class="search"><span>⌕</span><input placeholder="名称 / 标签 / IP"></div>
+      <button class="btn sm" id="bOpen" style="border-color:var(--c-line-2)">
+        <span style="font-size:11px">⊞</span> 筛选 <span class="n" id="bCount">2</span>
+      </button>
+      <div class="tb-r">
+        <div class="dens"><b class="on">标准</b><b>紧凑</b></div>
+        <button class="btn sm ico" title="刷新">↻</button>
+        <button class="btn sm ico" title="列设置">⚙</button>
+      </div>
+    </div>
+
+    <div class="chips" id="bChips">
+      <span class="lbl">已筛选</span>
+      <span class="fchip">状态 = Running<i data-x>✕</i></span>
+      <span class="fchip">命名空间 = gaop-namespace-v2-prod<i data-x>✕</i></span>
+      <span class="clr" id="bClear">清除全部</span>
+    </div>
+
+    <table>
+      <colgroup><col class="c-ck"><col><col class="c-ns"><col class="c-st"><col class="c-n"><col class="c-n"><col class="c-node"><col class="c-age"><col class="c-op"></colgroup>
+      <thead><tr><th><span class="ck"></span></th><th>名称</th><th>命名空间</th><th>状态</th><th class="r">CPU</th><th class="r">内存</th><th>节点</th><th>时长</th><th style="text-align:right">操作</th></tr></thead>
+      <tbody>
+        <tr><td><span class="ck"></span></td><td class="nm">api-server-7f8c9-x2k</td><td class="ns">gaop-namespace-v2-prod</td>
+          <td><span class="st"><i></i>Running</span></td><td class="r">0.421</td><td class="r">512 Mi</td><td class="mono">node-01</td><td>3d 4h</td><td class="op"><span style="color:var(--c-primary);cursor:pointer;font-size:11.5px">日志</span></td></tr>
+        <tr><td><span class="ck"></span></td><td class="nm">redis-0</td><td class="ns">gaop-namespace-v2-prod</td>
+          <td><span class="st"><i></i>Running</span></td><td class="r">0.005</td><td class="r">1.2 Gi</td><td class="mono">node-04</td><td>3d 4h</td><td class="op"><span style="color:var(--c-primary);cursor:pointer;font-size:11.5px">日志</span></td></tr>
+        <tr><td><span class="ck"></span></td><td class="nm">web-frontend-6c8d9f4-lm3</td><td class="ns">gaop-namespace-v2-prod</td>
+          <td><span class="st"><i></i>Running</span></td><td class="r">0.064</td><td class="r">224 Mi</td><td class="mono">node-05</td><td>3d 4h</td><td class="op"><span style="color:var(--c-primary);cursor:pointer;font-size:11.5px">日志</span></td></tr>
+      </tbody>
+    </table>
+
+    <div class="fmask" id="bMask"></div>
+    <aside class="fpanel" id="bPanel">
+      <div class="fp-h">筛选<span class="x" id="bClose">✕</span></div>
+      <div class="fp-b">
+        <div class="fp-g">
+          <div class="lab">状态</div>
+          <div class="opts">
+            <span class="opt on">Running</span><span class="opt">Pending</span>
+            <span class="opt">CrashLoopBackOff</span><span class="opt">Succeeded</span>
+          </div>
+        </div>
+        <div class="fp-g">
+          <div class="lab">命名空间</div>
+          <div class="opts">
+            <span class="opt on">gaop-namespace-v2-prod</span><span class="opt">kube-system</span>
+            <span class="opt">monitoring-system-prod</span><span class="opt">db-prod</span>
+          </div>
+        </div>
+        <div class="fp-g">
+          <div class="lab">节点</div>
+          <div class="opts">
+            <span class="opt">node-01</span><span class="opt">node-02</span>
+            <span class="opt">node-03</span><span class="opt">node-04</span>
+          </div>
+        </div>
+        <div class="fp-g">
+          <div class="lab">启动时间</div>
+          <div class="opts">
+            <span class="opt">1 小时内</span><span class="opt">24 小时内</span><span class="opt">7 天内</span>
+          </div>
+        </div>
+      </div>
+      <div class="fp-f"><button class="btn sm">重置</button><button class="btn sm pri" id="bApply">应用（2）</button></div>
+    </aside>
+  </div>
+  <div class="hint"><b>适合</b>：条件会增长（今天 4 个，半年后 10 个）；需要兼顾 1280 笔记本。</div>
+</section>
+
+<!-- ================= C ================= -->
+<section class="plan">
+  <div class="ph"><span class="k">C</span><h2>Chips 直选</h2><span class="d">PatternFly / 阿里云的做法</span></div>
+  <div class="frame">
+    <div class="tb">
+      <div class="search"><span>⌕</span><input placeholder="名称 / 标签 / IP"></div>
+
+      <div class="csel">
+        <div class="sel on" data-menu="m1">状态: Running<span class="caret"></span></div>
+        <div class="cmenu" id="m1">
+          <div class="on">Running</div><div>Pending</div><div>CrashLoopBackOff</div><div>Succeeded</div>
+        </div>
+      </div>
+
+      <div class="csel">
+        <div class="sel on" data-menu="m2">命名空间: gaop...<span class="caret"></span></div>
+        <div class="cmenu" id="m2" style="min-width:210px">
+          <div class="on">gaop-namespace-v2-prod</div><div>kube-system</div><div>db-prod</div>
+        </div>
+      </div>
+
+      <button class="btn sm" style="border-style:dashed">+ 更多</button>
+
+      <div class="tb-r">
+        <div class="dens"><b class="on">标准</b><b>紧凑</b></div>
+        <button class="btn sm ico" title="列设置">⚙</button>
+      </div>
+    </div>
+
+    <div class="chips">
+      <span class="lbl">条件</span>
+      <span class="fchip">状态 = Running<i data-x>✕</i></span>
+      <span class="fchip">命名空间 = gaop-namespace-v2-prod<i data-x>✕</i></span>
+      <span class="add">+ 添加条件</span>
+      <span class="clr">清除全部</span>
+    </div>
+
+    <table>
+      <colgroup><col class="c-ck"><col><col class="c-ns"><col class="c-st"><col class="c-n"><col class="c-n"><col class="c-node"><col class="c-age"><col class="c-op"></colgroup>
+      <thead><tr><th><span class="ck"></span></th><th>名称</th><th>命名空间</th><th>状态</th><th class="r">CPU</th><th class="r">内存</th><th>节点</th><th>时长</th><th style="text-align:right">操作</th></tr></thead>
+      <tbody>
+        <tr><td><span class="ck"></span></td><td class="nm">api-server-7f8c9-x2k</td><td class="ns">gaop-namespace-v2-prod</td>
+          <td><span class="st"><i></i>Running</span></td><td class="r">0.421</td><td class="r">512 Mi</td><td class="mono">node-01</td><td>3d 4h</td><td class="op"><span style="color:var(--c-primary);cursor:pointer;font-size:11.5px">日志</span></td></tr>
+        <tr><td><span class="ck"></span></td><td class="nm">redis-0</td><td class="ns">gaop-namespace-v2-prod</td>
+          <td><span class="st"><i></i>Running</span></td><td class="r">0.005</td><td class="r">1.2 Gi</td><td class="mono">node-04</td><td>3d 4h</td><td class="op"><span style="color:var(--c-primary);cursor:pointer;font-size:11.5px">日志</span></td></tr>
+        <tr><td><span class="ck"></span></td><td class="nm">web-frontend-6c8d9f4-lm3</td><td class="ns">gaop-namespace-v2-prod</td>
+          <td><span class="st"><i></i>Running</span></td><td class="r">0.064</td><td class="r">224 Mi</td><td class="mono">node-05</td><td>3d 4h</td><td class="op"><span style="color:var(--c-primary);cursor:pointer;font-size:11.5px">日志</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="hint"><b>适合</b>：常用条件只有 2–3 个且固定；用户想看“当前筛了什么”而不点开任何面板。</div>
+</section>
+
+<div class="note">
+  <div class="n-card">
+    <b class="pro">共同遵守的几点</b>
+    搜索框永远在最左；重置/清除永远在最右；条件变化后表格不重新挂载（保留滚动位置）；筛选项全部来自后端字典，不写死。
+  </div>
+  <div class="n-card">
+    <b class="con">三版都别犯的错</b>
+    不要「搜索 + 4 个下拉 + 6 个按钮」堆一行；不要用输入框当筛选（除了搜索）；不要在筛选条里放「导出」「新建」这类动作按钮——那是页头的事。
+  </div>
+</div>
+
+<script>
+/* B */
+const bFrame=document.getElementById('bFrame'), bPanel=document.getElementById('bPanel'),
+      bMask=document.getElementById('bMask');
+function bToggle(on){
+  bPanel.classList.toggle('on', on);
+  bMask.classList.toggle('on', on);
+}
+document.getElementById('bOpen').onclick=()=>bToggle(true);
+document.getElementById('bClose').onclick=()=>bToggle(false);
+bMask.onclick=()=>bToggle(false);
+document.getElementById('bApply').onclick=()=>bToggle(false);
+document.getElementById('bClear').onclick=()=>{
+  document.getElementById('bChips').style.display='none';
+  document.getElementById('bCount').textContent='0';
+  document.getElementById('bCount').classList.add('gray');
+};
+document.querySelectorAll('#bChips .fchip i').forEach(x=>{
+  x.onclick=()=>{
+    x.parentElement.remove();
+    const left=document.querySelectorAll('#bChips .fchip').length;
+    const c=document.getElementById('bCount');
+    c.textContent=left;
+    if(!left){ c.classList.add('gray'); document.getElementById('bChips').style.display='none'; }
+  };
+});
+/* B 面板里的选项切换 */
+document.querySelectorAll('#bPanel .opt').forEach(o=>{
+  o.onclick=()=>o.classList.toggle('on');
+});
+
+/* C */
+document.querySelectorAll('.csel').forEach(box=>{
+  const trigger=box.querySelector('.sel');
+  const menu=box.querySelector('.cmenu');
+  trigger.onclick=e=>{
+    e.stopPropagation();
+    document.querySelectorAll('.cmenu').forEach(m=>{ if(m!==menu) m.classList.remove('on'); });
+    menu.classList.toggle('on');
+  };
+  menu.querySelectorAll('div').forEach(d=>{
+    d.onclick=()=>{
+      menu.querySelectorAll('div').forEach(x=>x.classList.remove('on'));
+      d.classList.add('on');
+      const key=trigger.textContent.split(':')[0];
+      trigger.innerHTML=key+': '+d.textContent+'<span class="caret"></span>';
+      menu.classList.remove('on');
+    };
+  });
+});
+document.addEventListener('click',()=>document.querySelectorAll('.cmenu').forEach(m=>m.classList.remove('on')));
+
+/* C 删 chip */
+document.querySelectorAll('.chips .fchip i').forEach(x=>{
+  x.onclick=()=>x.parentElement.remove();
+});
+</script>
+</body>
+</html>

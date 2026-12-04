@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>LYRA · 平台图标库</title>
+<style>
+:root{
+  --primary:#1677FF; --primary-a:#E6F4FF;
+  --text:rgba(0,0,0,.88); --text-2:rgba(0,0,0,.65); --text-3:rgba(0,0,0,.45); --text-4:rgba(0,0,0,.25);
+  --border:#F0F0F0; --border-2:#D9D9D9; --bg:#F4F6F9; --card:#FFF;
+  --shadow:0 1px 2px rgba(0,0,0,.03),0 2px 8px -2px rgba(0,0,0,.06);
+  --ease:cubic-bezier(.4,0,.2,1);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --isz:26px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-size:13.5px;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased;padding-bottom:60px}
+
+.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border)}
+.top-in{max-width:1280px;margin:0 auto;height:56px;display:flex;align-items:center;gap:14px;padding:0 24px}
+.top h1{font-size:15px;font-weight:600;white-space:nowrap}
+.top h1 em{font-style:normal;font-size:12px;color:var(--text-4);font-weight:400;margin-left:7px}
+.sbox{position:relative;margin-left:auto;width:200px}
+.sbox input{width:100%;height:30px;border:1px solid var(--border-2);border-radius:6px;padding:0 10px 0 29px;
+  font-size:12.5px;outline:none;font-family:inherit;transition:all .2s var(--ease);background:#fff}
+.sbox input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(22,119,255,.12)}
+.sbox .si{position:absolute;left:9px;top:8px;color:var(--text-4);font-size:12px}
+.sizes{display:inline-flex;background:#EEF1F5;border-radius:6px;padding:2px;gap:1px}
+.sizes button{border:none;background:none;padding:3px 7px;border-radius:4px;font-size:11.5px;color:var(--text-2);
+  cursor:pointer;font-family:var(--mono);transition:all .18s}
+.sizes button.on{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.1)}
+
+.tabs{max-width:1280px;margin:0 auto;padding:0 24px;display:flex;gap:4px;border-bottom:1px solid var(--border);overflow-x:auto}
+.tabs button{border:none;background:none;padding:9px 12px;font-size:12.5px;color:var(--text-3);cursor:pointer;
+  border-bottom:2px solid transparent;transition:all .2s var(--ease);white-space:nowrap;font-family:inherit;
+  display:flex;align-items:center;gap:6px}
+.tabs button:hover{color:var(--text)}
+.tabs button.on{color:var(--primary);border-bottom-color:var(--primary);font-weight:500}
+.tabs button i{font-style:normal;font-family:var(--mono);font-size:10px;background:#EEF1F5;color:var(--text-3);
+  border-radius:8px;padding:0 5px;line-height:14px}
+.tabs button.on i{background:var(--primary-a);color:var(--primary)}
+
+.wrap{max-width:1280px;margin:0 auto;padding:18px 24px 0}
+.lede{font-size:12.5px;color:var(--text-2);line-height:1.85;margin-bottom:20px}
+.lede b{color:var(--text);font-weight:500}
+
+.sec{margin-bottom:26px;scroll-margin-top:110px}
+.sec-h{display:flex;align-items:center;gap:9px;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.sec-h b{font-size:13.5px;font-weight:600}
+.sec-h .lic{font-size:10.5px;font-family:var(--mono);color:var(--text-3);border:1px solid var(--border-2);
+  border-radius:3px;padding:0 5px;line-height:16px}
+.sec-h .cnt{font-size:11px;color:var(--text-4);font-family:var(--mono);margin-left:auto}
+.sec-h .note{font-size:11.5px;color:var(--text-3)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(86px,1fr));gap:8px}
+.ic{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px 8px;background:#fff;
+  border:1px solid var(--border);border-radius:7px;cursor:pointer;transition:all .18s var(--ease);position:relative;
+  min-height:78px;justify-content:center}
+.ic:hover{border-color:#91CAFF;box-shadow:0 4px 14px -6px rgba(22,119,255,.35);transform:translateY(-1px)}
+.ic .box{width:36px;height:36px;display:flex;align-items:center;justify-content:center;flex:none}
+.ic svg{width:var(--isz);height:var(--isz);max-width:100%;max-height:100%;color:var(--text-2);transition:color .18s}
+.ic:hover svg{color:var(--primary)}
+.ic .nm{font-size:10px;color:var(--text-3);font-family:var(--mono);max-width:100%;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.ic.done{border-color:#B7EB8F;background:#F6FFED}
+.ic.done .nm{color:#389E0D}
+.ic .ok{position:absolute;top:4px;right:4px;width:12px;height:12px;border-radius:50%;background:#52C41A;color:#fff;
+  font-size:8px;display:none;align-items:center;justify-content:center;line-height:1}
+.ic.done .ok{display:flex;animation:pop .2s var(--ease)}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+
+.skel{background:linear-gradient(90deg,#EDF0F4 25%,#F8FAFC 37%,#EDF0F4 63%);background-size:400% 100%;
+  animation:shimmer 1.4s ease infinite;border-radius:7px;height:78px}
+@keyframes shimmer{from{background-position:100% 50%}to{background-position:0 50%}}
+
+/* K8s 官方图标细节多，同尺寸下放大 1.45 倍才看得清 */
+.sec[data-src="k8s"] .ic .box{width:calc(var(--isz) * 1.6);height:calc(var(--isz) * 1.6)}
+.sec[data-src="k8s"] .ic svg{width:calc(var(--isz) * 1.45);height:calc(var(--isz) * 1.45)}
+.sec[data-src="k8s"] .ic{min-height:calc(var(--isz) * 1.6 + 34px)}
+
+/* 品牌 logo 细节密，稍放大 */
+.sec[data-src="brand"] .ic .box{width:calc(var(--isz) * 1.45);height:calc(var(--isz) * 1.45)}
+.sec[data-src="brand"] .ic svg{width:calc(var(--isz) * 1.3);height:calc(var(--isz) * 1.3)}
+.sec[data-src="brand"] .ic{min-height:calc(var(--isz) * 1.45 + 34px)}
+
+.empty{text-align:center;padding:36px;color:var(--text-3);font-size:12.5px;display:none}
+.empty.show{display:block}
+.warn{display:none;background:#FFFBE6;border:1px solid #FFE58F;border-radius:7px;padding:9px 12px;
+  font-size:12px;color:#D46B08;margin-bottom:14px;line-height:1.7}
+.warn.show{display:block}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,14px);background:rgba(24,30,40,.92);color:#fff;
+  font-size:12.5px;padding:8px 14px;border-radius:6px;opacity:0;transition:all .24s var(--ease);pointer-events:none;z-index:100}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+.foot{margin-top:24px;padding-top:14px;border-top:1px solid var(--border);font-size:11.5px;color:var(--text-4);line-height:1.95}
+.foot code{font-family:var(--mono);background:#EAEEF4;border-radius:3px;padding:1px 5px;font-size:11px;color:var(--text-2)}
+.foot b{color:var(--text-2);font-weight:500}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-in">
+    <h1>LYRA · 平台图标库<em>4 个来源横向对比</em></h1>
+    <div class="sbox">
+      <span class="si">⌕</span>
+      <input id="search" placeholder="搜索图标名，如 pod / lock">
+    </div>
+    <div class="sizes" id="sizes">
+      <button data-sz="20">20</button><button data-sz="26" class="on">26</button>
+      <button data-sz="32">32</button><button data-sz="40">40</button>
+    </div>
+  </div>
+  <div class="tabs" id="tabs">
+    <button data-src="all" class="on">全部 <i id="cAll">0</i></button>
+    <button data-src="k8s">Kubernetes 官方 <i id="cK8s">0</i></button>
+    <button data-src="lucide">Lucide <i id="cLucide">0</i></button>
+    <button data-src="tabler">Tabler <i id="cTabler">0</i></button>
+    <button data-src="brand">品牌 <i id="cBrand">0</i></button>
+    <button data-src="lyra">自绘 <i id="cLyra">0</i></button>
+  </div>
+</div>
+
+<div class="wrap">
+  <p class="lede">
+    <b>K8s 官方</b>是彩色架构图风格，适合拓扑图与资源卡片；<b>Lucide / Tabler</b> 是线条风格，适合导航与表格；
+    <b>品牌</b>是单色 logo，用于中间件。点任意图标复制 SVG。
+  </p>
+  <div class="warn" id="warn"></div>
+  <div id="content"></div>
+  <div class="empty" id="empty">没有匹配的图标，换个关键词</div>
+
+  <div class="foot">
+    <b>来源与许可</b>：Kubernetes 图标 APACHE-2.0（The Kubernetes Authors）· Lucide ISC · Tabler MIT · Simple Icons CC0。<br>
+    本页通过 Iconify 公共 API 实时取图，需要联网；离线时只有自绘部分可用。<br>
+    <b>接入</b>：<code>pnpm add lucide-react</code> · <code>pnpm add @iconify/react @iconify-json/k8s</code>
+  </div>
+</div>
+
+<div class="toast" id="toast">已复制 SVG</div>
+
+<script>
+/* ============ 自绘：官方图标没覆盖的资源语义 ============ */
+const LYRA = [
+  ['pod','Pod','<path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7Z"/><path d="M12 7.5 16.5 10v5L12 17.5 7.5 15v-5Z"/>'],
+  ['deployment','Deployment','<rect x="3" y="3" width="12" height="12" rx="2"/><rect x="9" y="9" width="12" height="12" rx="2"/>'],
+  ['statefulset','StatefulSet','<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5" stroke-dasharray="2.5 2"/>'],
+  ['daemonset','DaemonSet','<rect x="2.5" y="3" width="19" height="4.5" rx="1.4"/><rect x="2.5" y="9.75" width="19" height="4.5" rx="1.4"/><rect x="2.5" y="16.5" width="19" height="4.5" rx="1.4"/><path d="M12 7.5v2.25M12 14.25v2.25"/>'],
+  ['cronjob','CronJob','<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 1.5M9 2.5h6"/>'],
+  ['pvc','PVC','<ellipse cx="11" cy="6" rx="6.5" ry="2.8"/><path d="M4.5 6v8c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8V6"/><rect x="15" y="14" width="6" height="5" rx="1"/><path d="M16.5 14v-1.5a1.5 1.5 0 0 1 3 0V14"/>'],
+  ['pv','PV','<ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v11c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6"/>'],
+  ['storageclass','StorageClass','<path d="M3 6.5 12 3l9 3.5L12 10Z"/><path d="M3 6.5v9L12 19l9-3.5v-9"/><path d="M12 10v9"/>'],
+  ['configmap','ConfigMap','<path d="M6 3h7l5 5v13H6Z"/><path d="M13 3v5h5"/><path d="M9 13h6M9 17h4"/>'],
+  ['secret','Secret','<rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8.5 10V7a3.5 3.5 0 0 1 7 0v3"/><circle cx="12" cy="15" r="1.4"/>'],
+  ['service','Service','<circle cx="12" cy="12" r="3"/><circle cx="12" cy="4" r="2"/><circle cx="12" cy="20" r="2"/><circle cx="4" cy="12" r="2"/><circle cx="20" cy="12" r="2"/><path d="M12 6v3M12 15v3M6 12h3M15 12h3"/>'],
+  ['ingress','Ingress','<path d="M4 21V4a1 1 0 0 1 1-1h9v18"/><path d="M14 12h7M18 9l3 3-3 3"/>'],
+  ['hpa','HPA','<rect x="2.5" y="9" width="6" height="6" rx="1.4"/><rect x="15.5" y="3" width="6" height="6" rx="1.4"/><rect x="15.5" y="15" width="6" height="6" rx="1.4"/><path d="M8.5 12h3.5V6h3.5M12 12v6h3.5"/>'],
+  ['namespace','Namespace','<path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h8A1.5 1.5 0 0 1 20 10v8a1.5 1.5 0 0 1-1.5 1.5h-14A1.5 1.5 0 0 1 3 18Z"/>'],
+  ['quota','配额','<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 16V9M12 16v-4M16 16v-7"/>'],
+  ['pipeline','流水线','<path d="M4 6h5a3 3 0 0 1 3 3v6a3 3 0 0 0 3 3h5"/><circle cx="4" cy="6" r="1.8"/><circle cx="20" cy="18" r="1.8"/>'],
+  ['microservice','微服务','<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.5 6h7M7.2 8.2 10.8 15.7M16.8 8.2 13.2 15.7"/>'],
+  ['tenant','租户','<path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-5h6v5"/><path d="M7.5 11h2M14.5 11h2"/>']
+];
+
+/* ============ 远程图标集 ============ */
+const SOURCES = [
+  {
+    key:'k8s', label:'Kubernetes 官方', lic:'APACHE-2.0',
+    note:'彩色架构图风格 · 拓扑图与资源卡片用',
+    prefix:'k8s',
+    short:{'api-server':'api','cloud-controller-manager':'ccm','controller-manager':'c-mgr','clusterrole':'c-role',
+      'clusterrolebinding':'c-rb','customresourcedefinition':'crd','horizontalpodautoscaler':'hpa',
+      'persistentvolume':'pv','persistentvolumeclaim':'pvc','podsecuritypolicy':'psp','serviceaccount':'sa',
+      'resourcequota':'quota','limitrange':'limits','etcd-cluster':'etcd','worker-node':'node',
+      'networkpolicy':'netpol','rolebinding':'role-bind'},
+    names:['api-server','cloud-controller-manager','clusterrole','clusterrolebinding','configmap','controller-manager','cronjob','customresourcedefinition','daemonset','deployment','endpoints','etcd-cluster','group','horizontalpodautoscaler','ingress','job','kube-proxy','kubelet','limitrange','namespace','networkpolicy','persistentvolume','persistentvolumeclaim','pod','podsecuritypolicy','replicaset','resourcequota','role','rolebinding','scheduler','secret','service','serviceaccount','statefulset','storageclass','user','volume','worker-node']
+  },
+  {
+    key:'lucide', label:'Lucide', lic:'ISC',
+    note:'线条风格 · 导航与表格首选',
+    prefix:'lucide',
+    short:{'battery-charging':'battery','sliders-horizontal':'sliders','server-cog':'server-cog',
+      'cloud-upload':'cloud-up','external-link':'external','more-horizontal':'more',
+      'shield-check':'shield-ok','shield-alert':'shield-warn','check-circle':'check',
+      'x-circle':'close','alert-triangle':'alert','folder-tree':'tree','memory-stick':'memory',
+      'heart-pulse':'pulse','git-branch':'branch','git-merge':'merge'},
+    names:['server','server-cog','database','hard-drive','cloud','cloud-upload','network','router','globe','lock','key-round','shield','shield-check','shield-alert','bell','activity','box','boxes','package','layers','container','terminal','code','file-code','file-json','file-text','folder-tree','users','user-cog','settings','sliders-horizontal','refresh-cw','download','upload','copy','external-link','search','filter','star','pin','trash-2','plus','minus','more-horizontal','check-circle','x-circle','alert-triangle','info','loader','pause','play','square','eye','eye-off','clock','calendar','gauge','flame','rocket','wrench','tag','heart-pulse','cpu','memory-stick','git-branch','git-merge','workflow','chart-line','chart-bar','chart-pie','list-tree','scan-line','crosshair','compass','archive','zap','timer','battery-charging','circle-dot','shield-plus']
+  },
+  {
+    key:'tabler', label:'Tabler', lic:'MIT',
+    note:'线条风格 · 覆盖最广，描边可调 1.5',
+    prefix:'tabler',
+    short:{'cloud-computing':'cloud','external-link':'external','alert-triangle':'alert',
+      'adjustments-horizontal':'adjust','circle-check':'check','circle-x':'close','info-circle':'info',
+      'player-pause':'pause','player-play':'play','toggle-right':'toggle','list-details':'list',
+      'access-point':'ap','shield-lock':'shield','file-code':'file-code','server-bolt':'server-bolt',
+      'database-cog':'db-cog','brand-kubernetes':'k8s','brand-docker':'docker','brand-redis':'redis',
+      'brand-kafka':'kafka'},
+    names:['server','server-2','server-bolt','database','database-cog','cloud','cloud-computing','network','router','access-point','firewall','shield-lock','key','certificate','activity','chart-line','chart-bar','chart-donut','gauge','clock','calendar','terminal-2','code','bug','git-branch','git-merge','sitemap','hierarchy','stack-2','box','packages','archive','file-code','file-text','list-details','adjustments-horizontal','toggle-right','link','pin','star','trash','plus','minus','dots','external-link','refresh','download','upload','copy','search','filter','eye','eye-off','alert-triangle','circle-check','circle-x','info-circle','loader','player-pause','player-play','brand-docker','brand-kubernetes','brand-redis','brand-kafka']
+  },
+  {
+    key:'brand', label:'品牌（Simple Icons）', lic:'CC0',
+    note:'单色 logo · 中间件与基础设施标识',
+    prefix:'simple-icons',
+    names:['redis','apache-kafka','mysql','postgresql','mongodb','nginx','docker','kubernetes','helm','elasticsearch','grafana','prometheus','rabbitmq','minio','etcd','terraform']
+  }
+];
+
+const content = document.getElementById('content');
+const tabs = document.getElementById('tabs');
+const searchIn = document.getElementById('search');
+const empty = document.getElementById('empty');
+const warn = document.getElementById('warn');
+
+let activeSrc = 'all';
+const rendered = {};
+
+function makeCard(src, name, label, svgCode, display){
+  const el = document.createElement('div');
+  el.className = 'ic';
+  el.dataset.src = src;
+  el.dataset.name = (name + ' ' + (label||'') + ' ' + (display||'')).toLowerCase();
+  el.title = `${name}${label ? ' · ' + label : ''}  [${src}]`;
+  el.innerHTML = `<div class="box">${svgCode}</div><span class="nm">${display || name}</span><span class="ok">✓</span>`;
+  el.addEventListener('click', ()=>copy(el, name, svgCode));
+  return el;
+}
+
+function section(key, title, lic, note, count, prepend){
+  const sec = document.createElement('section');
+  sec.className = 'sec';
+  sec.id = 's-' + key;
+  sec.dataset.src = key;
+  sec.innerHTML = `<div class="sec-h"><b>${title}</b><span class="lic">${lic}</span>
+    <span class="note">${note}</span><span class="cnt">${count} 个</span></div>`;
+  const grid = document.createElement('div');
+  grid.className = 'grid';
+  grid.innerHTML = '<div class="skel"></div>'.repeat(Math.min(count, 12));
+  sec.appendChild(grid);
+  if(prepend && content.firstChild) content.insertBefore(sec, content.firstChild);
+  else content.appendChild(sec);
+  return grid;
+}
+
+/* 自绘 */
+const lyraGrid = section('lyra', 'LYRA 自绘', 'INTERNAL', '线条风格 · 与 Lucide 同一视觉规格', LYRA.length, true);
+LYRA.forEach(([name,label,paths])=>{
+  const svg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${paths}</svg>`;
+  lyraGrid.appendChild(makeCard('lyra', name, label, svg));
+});
+lyraGrid.querySelectorAll('.skel').forEach(e=>e.remove());
+rendered.lyra = LYRA.length;
+
+/* 远程 */
+async function loadSource(src){
+  const grid = section(src.key, src.label, src.lic, src.note, src.names.length);
+  try{
+    const url = `https://api.iconify.design/${src.prefix}.json?icons=${src.names.join(',')}`;
+    const res = await fetch(url, {mode:'cors'});
+    if(!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    const icons = data.icons || {};
+    const W = data.width || 24, H = data.height || 24;
+    let n = 0;
+    src.names.forEach(name=>{
+      const item = icons[name];
+      if(!item) return;
+      const svg = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${item.body}</svg>`;
+      const disp = (src.short && src.short[name]) || name;
+      grid.appendChild(makeCard(src.key, name, '', svg, disp));
+      n++;
+    });
+    if(n === 0) throw new Error('没有返回图标');
+    grid.querySelectorAll('.skel').forEach(e=>e.remove());
+    rendered[src.key] = n;
+    const cntEl = grid.parentElement.querySelector('.cnt');
+    if(cntEl) cntEl.textContent = n + ' 个';
+  }catch(err){
+    grid.innerHTML = '<div style="grid-column:1/-1;padding:14px;font-size:12px;color:#CF1322">加载失败：' +
+      (err.message || '网络不可用') + '，请确认可以访问 api.iconify.design</div>';
+    warn.classList.add('show');
+    warn.textContent = '部分图标集加载失败（' + src.label + '）。检查网络或代理后刷新页面。';
+  }
+  refreshCounts();
+}
+
+/* 复制 */
+let toastTimer;
+function showToast(t){
+  const el = document.getElementById('toast');
+  el.textContent = t; el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('on'), 1500);
+}
+function copy(el, name, svg){
+  const code = svg.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ');
+  const done = ()=>{
+    el.classList.add('done');
+    setTimeout(()=>el.classList.remove('done'), 1200);
+    showToast('已复制 ' + name);
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(code).then(done).catch(()=>{ legacy(code); done(); });
+  } else { legacy(code); done(); }
+}
+function legacy(t){
+  const ta = document.createElement('textarea');
+  ta.value = t; ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); }catch(e){}
+  ta.remove();
+}
+
+/* 计数 */
+function refreshCounts(){
+  const n = k => rendered[k] || 0;
+  document.getElementById('cAll').textContent = n('k8s')+n('lucide')+n('tabler')+n('brand')+n('lyra');
+  document.getElementById('cK8s').textContent = n('k8s');
+  document.getElementById('cLucide').textContent = n('lucide');
+  document.getElementById('cTabler').textContent = n('tabler');
+  document.getElementById('cBrand').textContent = n('brand');
+  document.getElementById('cLyra').textContent = n('lyra');
+}
+
+/* 来源切换 */
+tabs.addEventListener('click', e=>{
+  const b = e.target.closest('button'); if(!b) return;
+  tabs.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  activeSrc = b.dataset.src;
+  applyFilter();
+  if(activeSrc !== 'all'){
+    const sec = document.querySelector('.sec[data-src="' + activeSrc + '"]');
+    if(sec) window.scrollTo({top: Math.max(0, sec.offsetTop - 108), behavior:'smooth'});
+  } else {
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+});
+
+/* 搜索 */
+function applyFilter(){
+  const q = searchIn.value.trim().toLowerCase();
+  let visible = 0;
+  document.querySelectorAll('.sec').forEach(sec=>{
+    if(activeSrc !== 'all' && sec.dataset.src !== activeSrc){ sec.style.display = 'none'; return; }
+    let n = 0;
+    sec.querySelectorAll('.ic').forEach(el=>{
+      const hit = !q || el.dataset.name.includes(q);
+      el.style.display = hit ? '' : 'none';
+      if(hit) n++;
+    });
+    sec.style.display = n ? '' : 'none';
+    visible += n;
+  });
+  empty.classList.toggle('show', visible === 0);
+}
+searchIn.addEventListener('input', applyFilter);
+
+/* 尺寸 */
+document.querySelectorAll('#sizes button').forEach(b=>{
+  b.addEventListener('click', ()=>{
+    document.querySelectorAll('#sizes button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    document.documentElement.style.setProperty('--isz', b.dataset.sz + 'px');
+  });
+});
+
+/* 启动 */
+(async ()=>{
+  refreshCounts();
+  await Promise.all(SOURCES.map(s => loadSource(s)));
+  refreshCounts();
+})();
+</script>
+</body>
+</html>

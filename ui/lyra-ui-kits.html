@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>UI 方案 · 三套完整风格</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+    background:#fff;color:#222;padding:28px 32px 72px;-webkit-font-smoothing:antialiased;
+  }
+  .head{max-width:1180px;margin:0 auto 32px}
+  .head h1{font-size:20px;font-weight:600}
+  .head p{margin-top:8px;font-size:14px;color:#666;line-height:1.7}
+  .kit{max-width:1180px;margin:0 auto 52px}
+  .kit-head{display:flex;align-items:baseline;gap:12px;padding-bottom:10px;margin-bottom:14px;border-bottom:1px solid #E6E6E6}
+  .kit-head b{font-size:16px}
+  .kit-head span{font-size:13px;color:#777}
+  .kit-head em{margin-left:auto;font-style:normal;font-size:12px;color:#999;letter-spacing:.05em}
+
+  /* ---------- 通用外壳 ---------- */
+  .shell{display:flex;height:600px;border:1px solid #E0E0E0;overflow:hidden;font-size:14px}
+  .side{width:196px;flex:none;padding:16px 0}
+  .brand{padding:0 20px 18px;font-size:13px;font-weight:600;letter-spacing:.07em}
+  .nav{padding:8px 20px;font-size:13.5px;border-left:2px solid transparent}
+  .cap{margin:16px 20px 6px;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase}
+  .main{flex:1;padding:20px 24px;overflow:hidden}
+  .ptitle{font-size:19px;font-weight:600;letter-spacing:-.01em}
+  .pdesc{margin-top:4px;font-size:13px}
+
+  /* ---------- A: Ant Design 浅色 ---------- */
+  .A{background:#F0F2F5;color:#262626}
+  .A .side{background:#001529}
+  .A .brand{color:#fff}
+  .A .nav{color:rgba(255,255,255,.65)}
+  .A .nav.on{background:#1677FF;color:#fff;border-left-color:transparent}
+  .A .cap{color:rgba(255,255,255,.35)}
+  .A .pdesc{color:#8C8C8C}
+  .A .card{background:#fff;border-radius:8px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+  .A .stat{padding:16px 18px;display:flex;align-items:center;gap:16px}
+  .A .stat .lab{font-size:13px;color:#8C8C8C}
+  .A .stat .val{font-size:24px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+  .A table{width:100%;border-collapse:collapse}
+  .A th{text-align:left;font-size:12.5px;font-weight:500;color:#8C8C8C;background:#FAFAFA;padding:9px 14px;border-bottom:1px solid #F0F0F0}
+  .A td{padding:10px 14px;border-bottom:1px solid #F5F5F5;font-size:13.5px}
+  .A .mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12.5px;color:#595959}
+  .A .tag{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;padding:1px 8px;border-radius:4px;background:#F6FFED;color:#389E0D;border:1px solid #B7EB8F}
+
+  /* ---------- B: Ant Design 深色 ---------- */
+  .B{background:#141414;color:#E6E8EA}
+  .B .side{background:#1F1F1F;border-right:1px solid #303030}
+  .B .brand{color:#fff}
+  .B .nav{color:#A6ADB4}
+  .B .nav.on{background:#1677FF;color:#fff}
+  .B .cap{color:#5C5C5C}
+  .B .pdesc{color:#8C8C8C}
+  .B .card{background:#1F1F1F;border:1px solid #303030;border-radius:8px}
+  .B .stat{padding:16px 18px;display:flex;align-items:center;gap:16px}
+  .B .stat .lab{font-size:13px;color:#8C8C8C}
+  .B .stat .val{font-size:24px;font-weight:600;line-height:1.1;color:#fff;font-variant-numeric:tabular-nums}
+  .B table{width:100%;border-collapse:collapse}
+  .B th{text-align:left;font-size:12.5px;font-weight:500;color:#8C8C8C;background:#262626;padding:9px 14px;border-bottom:1px solid #303030}
+  .B td{padding:10px 14px;border-bottom:1px solid #262626;font-size:13.5px}
+  .B .mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12.5px;color:#A6ADB4}
+  .B .tag{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;padding:1px 8px;border-radius:4px;background:#162312;color:#6ABE39;border:1px solid #274916}
+
+  /* ---------- C: 数据大屏 ---------- */
+  .C{background:radial-gradient(1200px 600px at 20% -10%,#0D1B36 0%,#060B18 60%);color:#CBD5E1}
+  .C .side{background:rgba(12,20,36,.7);border-right:1px solid #16233D}
+  .C .brand{color:#E2F3FF;letter-spacing:.12em}
+  .C .nav{color:#7E8FA8}
+  .C .nav.on{color:#5EE9F5;background:rgba(94,233,245,.08);border-left-color:#5EE9F5}
+  .C .cap{color:#44556E}
+  .C .pdesc{color:#5D6E88}
+  .C .card{background:linear-gradient(180deg,rgba(16,28,50,.92),rgba(11,20,38,.92));border:1px solid #1B2C4B;border-radius:4px;box-shadow:inset 0 1px 0 rgba(94,233,245,.06)}
+  .C .stat{padding:14px 16px;display:flex;align-items:center;gap:14px}
+  .C .stat .lab{font-size:12.5px;color:#6B7F9B}
+  .C .stat .val{font-size:25px;font-weight:600;line-height:1.1;color:#E8F6FF;font-variant-numeric:tabular-nums;text-shadow:0 0 18px rgba(94,233,245,.35)}
+  .C table{width:100%;border-collapse:collapse}
+  .C th{text-align:left;font-size:12.5px;font-weight:400;color:#5D7292;padding:9px 14px;border-bottom:1px solid #16233D}
+  .C td{padding:10px 14px;border-bottom:1px solid #111C30;font-size:13.5px;color:#A9BCD4}
+  .C .mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:12.5px;color:#6B8AAE}
+  .C .tag{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;padding:1px 8px;border-radius:2px;background:rgba(94,233,245,.1);color:#5EE9F5;border:1px solid rgba(94,233,245,.28)}
+
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .grid2{display:grid;grid-template-columns:1.55fr 1fr;gap:12px;margin-top:12px}
+  .cbody{padding:14px 16px}
+  .chead{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid}
+  .A .chead{border-color:#F0F0F0}
+  .B .chead{border-color:#303030}
+  .C .chead{border-color:#16233D}
+  .chead b{font-size:14px;font-weight:600}
+  .chead span{font-size:12.5px}
+  .A .chead span{color:#8C8C8C}.B .chead span{color:#8C8C8C}.C .chead span{color:#5D7292}
+  .legend{display:flex;gap:14px;font-size:12.5px}
+  .legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
+
+  .note{max-width:1180px;margin:8px auto 0;font-size:12.5px;color:#888;line-height:1.8}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <h1>三套完整风格</h1>
+  <p>每套都含：侧边导航、统计卡（环形进度 / 水位球）、面积趋势、环形占比、表格。选定后我按它重做全部页面。</p>
+</div>
+
+<!-- ================= A ================= -->
+<div class="kit">
+  <div class="kit-head"><b>A · Ant Design 浅色</b><span>白卡片 + 蓝色主色，最稳的企业后台观感</span><em>antd v5 light</em></div>
+  <div class="shell A">
+    <div class="side">
+      <div class="brand">LYRA CLOUD</div>
+      <div class="cap">集群</div>
+      <div class="nav on">框架服务</div>
+      <div class="nav">节点管理</div>
+      <div class="nav">资源总览</div>
+      <div class="cap">工作负载</div>
+      <div class="nav">应用服务</div>
+      <div class="nav">容器实例</div>
+      <div class="nav">配置组</div>
+    </div>
+    <div class="main">
+      <div class="ptitle">框架服务</div>
+      <div class="pdesc">28 个组件 · 全部运行中</div>
+
+      <div class="grid4" style="margin-top:16px">
+        <!-- 环形 -->
+        <div class="card stat">
+          <svg width="52" height="52" viewBox="0 0 52 52">
+            <circle cx="26" cy="26" r="21" fill="none" stroke="#F0F0F0" stroke-width="5"/>
+            <circle cx="26" cy="26" r="21" fill="none" stroke="#1677FF" stroke-width="5"
+              stroke-dasharray="131.9" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 26 26)"/>
+            <text x="26" y="30" text-anchor="middle" font-size="13" font-weight="600" fill="#262626">100%</text>
+          </svg>
+          <div><div class="lab">运行中</div><div class="val">28</div></div>
+        </div>
+        <!-- 环形 2 -->
+        <div class="card stat">
+          <svg width="52" height="52" viewBox="0 0 52 52">
+            <circle cx="26" cy="26" r="21" fill="none" stroke="#F0F0F0" stroke-width="5"/>
+            <circle cx="26" cy="26" r="21" fill="none" stroke="#52C41A" stroke-width="5"
+              stroke-dasharray="131.9" stroke-dashoffset="33" stroke-linecap="round" transform="rotate(-90 26 26)"/>
+            <text x="26" y="30" text-anchor="middle" font-size="13" font-weight="600" fill="#262626">75%</text>
+          </svg>
+          <div><div class="lab">副本就绪</div><div class="val">21/28</div></div>
+        </div>
+        <!-- 水位 -->
+        <div class="card stat">
+          <svg width="52" height="52" viewBox="0 0 52 52">
+            <defs><clipPath id="a-water"><circle cx="26" cy="26" r="21"/></clipPath></defs>
+            <circle cx="26" cy="26" r="21" fill="#F5F8FF" stroke="#E6EEFF"/>
+            <g clip-path="url(#a-water)">
+              <path d="M2 30 Q 12 25, 26 30 T 50 30 L 50 52 L 2 52 Z" fill="#1677FF" opacity=".22"/>
+              <path d="M2 33 Q 14 28, 26 33 T 50 33 L 50 52 L 2 52 Z" fill="#1677FF" opacity=".38"/>
+            </g>
+            <text x="26" y="30" text-anchor="middle" font-size="13" font-weight="600" fill="#1677FF">62%</text>
+          </svg>
+          <div><div class="lab">CPU 水位</div><div class="val">2.5<small style="font-size:12px;color:#8C8C8C"> 核</small></div></div>
+        </div>
+        <!-- 迷你柱 -->
+        <div class="card stat">
+          <svg width="56" height="48" viewBox="0 0 56 48">
+            <rect x="2"  y="30" width="8" height="16" fill="#91CAFF" rx="1"/>
+            <rect x="14" y="22" width="8" height="24" fill="#69B1FF" rx="1"/>
+            <rect x="26" y="14" width="8" height="32" fill="#4096FF" rx="1"/>
+            <rect x="38" y="8"  width="8" height="38" fill="#1677FF" rx="1"/>
+          </svg>
+          <div><div class="lab">节点代理</div><div class="val">8</div></div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <!-- 面积图 -->
+        <div class="card">
+          <div class="chead"><b>集群 CPU 使用率</b><span>近 1 小时</span></div>
+          <div class="cbody">
+            <svg width="100%" height="118" viewBox="0 0 520 118" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="a-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1677FF" stop-opacity=".28"/>
+                  <stop offset="100%" stop-color="#1677FF" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="29" x2="520" y2="29" stroke="#F5F5F5"/>
+              <line x1="0" y1="59" x2="520" y2="59" stroke="#F5F5F5"/>
+              <line x1="0" y1="89" x2="520" y2="89" stroke="#F5F5F5"/>
+              <path d="M0,78 L52,66 L104,72 L156,48 L208,55 L260,38 L312,44 L364,30 L416,36 L468,24 L520,29 L520,110 L0,110 Z" fill="url(#a-grad)"/>
+              <polyline points="0,78 52,66 104,72 156,48 208,55 260,38 312,44 364,30 416,36 468,24 520,29"
+                fill="none" stroke="#1677FF" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="468" cy="24" r="3.5" fill="#fff" stroke="#1677FF" stroke-width="2"/>
+            </svg>
+            <div class="legend" style="margin-top:8px">
+              <span style="color:#8C8C8C"><i style="background:#1677FF"></i>CPU</span>
+              <span style="color:#8C8C8C">当前 42.6%</span>
+              <span style="color:#8C8C8C">峰值 58.1%</span>
+            </div>
+          </div>
+        </div>
+        <!-- 环形占比 -->
+        <div class="card">
+          <div class="chead"><b>组件构成</b><span>28 个</span></div>
+          <div class="cbody" style="display:flex;align-items:center;gap:20px">
+            <svg width="112" height="112" viewBox="0 0 42 42">
+              <circle cx="21" cy="21" r="15.9" fill="none" stroke="#1677FF" stroke-width="6" stroke-dasharray="71 29" stroke-dashoffset="25"/>
+              <circle cx="21" cy="21" r="15.9" fill="none" stroke="#52C41A" stroke-width="6" stroke-dasharray="25 75" stroke-dashoffset="54"/>
+              <circle cx="21" cy="21" r="15.9" fill="none" stroke="#FAAD14" stroke-width="6" stroke-dasharray="4 96" stroke-dashoffset="79"/>
+            </svg>
+            <div style="font-size:13px;line-height:2">
+              <div><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#1677FF;margin-right:8px"></i>无状态 20</div>
+              <div><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#52C41A;margin-right:8px"></i>节点代理 7</div>
+              <div><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#FAAD14;margin-right:8px"></i>有状态 1</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <div class="chead"><b>无状态服务</b><span>20 个</span></div>
+        <table>
+          <tr><th>名称</th><th>命名空间</th><th>副本</th><th>状态</th><th>版本</th><th style="text-align:right">操作</th></tr>
+          <tr><td>控制平面</td><td class="mono">gaop-namespace</td><td>1/1</td><td><span class="tag">运行中</span></td><td class="mono">0.3.7</td><td style="text-align:right;color:#1677FF;font-size:13px">重启</td></tr>
+          <tr><td>业务后端</td><td class="mono">gaop-namespace</td><td>1/1</td><td><span class="tag">运行中</span></td><td class="mono">V1.3.5-20260803</td><td style="text-align:right;color:#1677FF;font-size:13px">重启</td></tr>
+          <tr><td>MySQL 数据库</td><td class="mono">gaop-namespace</td><td>1/1</td><td><span class="tag">运行中</span></td><td class="mono">8.4.4</td><td style="text-align:right;color:#1677FF;font-size:13px">重启</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= B ================= -->
+<div class="kit">
+  <div class="kit-head"><b>B · Ant Design 深色</b><span>同一套组件语言换成暗色，更接近现在的界面</span><em>antd v5 dark</em></div>
+  <div class="shell B">
+    <div class="side">
+      <div class="brand">LYRA CLOUD</div>
+      <div class="cap">集群</div>
+      <div class="nav on">框架服务</div>
+      <div class="nav">节点管理</div>
+      <div class="nav">资源总览</div>
+      <div class="cap">工作负载</div>
+      <div class="nav">应用服务</div>
+      <div class="nav">容器实例</div>
+      <div class="nav">配置组</div>
+    </div>
+    <div class="main">
+      <div class="ptitle">框架服务</div>
+      <div class="pdesc">28 个组件 · 全部运行中</div>
+
+      <div class="grid4" style="margin-top:16px">
+        <div class="card stat">
+          <svg width="52" height="52" viewBox="0 0 52 52">
+            <circle cx="26" cy="26" r="21" fill="none" stroke="#303030" stroke-width="5"/>
+            <circle cx="26" cy="26" r="21" fill="none" stroke="#1677FF" stroke-width="5"
+              stroke-dasharray="131.9" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 26 26)"/>
+            <text x="26" y="30" text-anchor="middle" font-size="13" font-weight="600" fill="#E6E8EA">100%</text>
+          </svg>
+          <div><div class="lab">运行中</div><div class="val">28</div></div>
+        </div>
+        <div class="card stat">
+          <svg width="52" height="52" viewBox="0 0 52 52">
+            <circle cx="26" cy="26" r="21" fill="none" stroke="#303030" stroke-width="5"/>
+            <circle cx="26" cy="26" r="21" fill="none" stroke="#49AA19" stroke-width="5"
+              stroke-dasharray="131.9" stroke-dashoffset="33" stroke-linecap="round" transform="rotate(-90 26 26)"/>
+            <text x="26" y="30" text-anchor="middle" font-size="13" font-weight="600" fill="#E6E8EA">75%</text>
+          </svg>
+          <div><div class="lab">副本就绪</div><div class="val">21/28</div></div>
+        </div>
+        <div class="card stat">
+          <svg width="52" height="52" viewBox="0 0 52 52">
+            <defs><clipPath id="b-water"><circle cx="26" cy="26" r="21"/></clipPath></defs>
+            <circle cx="26" cy="26" r="21" fill="#141C2B" stroke="#233246"/>
+            <g clip-path="url(#b-water)">
+              <path d="M2 30 Q 12 25, 26 30 T 50 30 L 50 52 L 2 52 Z" fill="#1677FF" opacity=".3"/>
+              <path d="M2 33 Q 14 28, 26 33 T 50 33 L 50 52 L 2 52 Z" fill="#1677FF" opacity=".5"/>
+            </g>
+            <text x="26" y="30" text-anchor="middle" font-size="13" font-weight="600" fill="#69B1FF">62%</text>
+          </svg>
+          <div><div class="lab">CPU 水位</div><div class="val">2.5<small style="font-size:12px;color:#8C8C8C"> 核</small></div></div>
+        </div>
+        <div class="card stat">
+          <svg width="56" height="48" viewBox="0 0 56 48">
+            <rect x="2"  y="30" width="8" height="16" fill="#15395B" rx="1"/>
+            <rect x="14" y="22" width="8" height="24" fill="#1C4E7A" rx="1"/>
+            <rect x="26" y="14" width="8" height="32" fill="#25649B" rx="1"/>
+            <rect x="38" y="8"  width="8" height="38" fill="#1677FF" rx="1"/>
+          </svg>
+          <div><div class="lab">节点代理</div><div class="val">8</div></div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <div class="chead"><b>集群 CPU 使用率</b><span>近 1 小时</span></div>
+          <div class="cbody">
+            <svg width="100%" height="118" viewBox="0 0 520 118" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="b-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1677FF" stop-opacity=".42"/>
+                  <stop offset="100%" stop-color="#1677FF" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="29" x2="520" y2="29" stroke="#262626"/>
+              <line x1="0" y1="59" x2="520" y2="59" stroke="#262626"/>
+              <line x1="0" y1="89" x2="520" y2="89" stroke="#262626"/>
+              <path d="M0,78 L52,66 L104,72 L156,48 L208,55 L260,38 L312,44 L364,30 L416,36 L468,24 L520,29 L520,110 L0,110 Z" fill="url(#b-grad)"/>
+              <polyline points="0,78 52,66 104,72 156,48 208,55 260,38 312,44 364,30 416,36 468,24 520,29"
+                fill="none" stroke="#4096FF" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="468" cy="24" r="3.5" fill="#1F1F1F" stroke="#4096FF" stroke-width="2"/>
+            </svg>
+            <div class="legend" style="margin-top:8px">
+              <span style="color:#8C8C8C"><i style="background:#4096FF"></i>CPU</span>
+              <span style="color:#8C8C8C">当前 42.6%</span>
+              <span style="color:#8C8C8C">峰值 58.1%</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="chead"><b>组件构成</b><span>28 个</span></div>
+          <div class="cbody" style="display:flex;align-items:center;gap:20px">
+            <svg width="112" height="112" viewBox="0 0 42 42">
+              <circle cx="21" cy="21" r="15.9" fill="none" stroke="#1677FF" stroke-width="6" stroke-dasharray="71 29" stroke-dashoffset="25"/>
+              <circle cx="21" cy="21" r="15.9" fill="none" stroke="#49AA19" stroke-width="6" stroke-dasharray="25 75" stroke-dashoffset="54"/>
+              <circle cx="21" cy="21" r="15.9" fill="none" stroke="#D89614" stroke-width="6" stroke-dasharray="4 96" stroke-dashoffset="79"/>
+            </svg>
+            <div style="font-size:13px;line-height:2;color:#A6ADB4">
+              <div><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#1677FF;margin-right:8px"></i>无状态 20</div>
+              <div><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#49AA19;margin-right:8px"></i>节点代理 7</div>
+              <div><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#D89614;margin-right:8px"></i>有状态 1</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <div class="chead"><b>无状态服务</b><span>20 个</span></div>
+        <table>
+          <tr><th>名称</th><th>命名空间</th><th>副本</th><th>状态</th><th>版本</th><th style="text-align:right">操作</th></tr>
+          <tr><td>控制平面</td><td class="mono">gaop-namespace</td><td>1/1</td><td><span class="tag">运行中</span></td><td class="mono">0.3.7</td><td style="text-align:right;color:#4096FF;font-size:13px">重启</td></tr>
+          <tr><td>业务后端</td><td class="mono">gaop-namespace</td><td>1/1</td><td><span class="tag">运行中</span></td><td class="mono">V1.3.5-20260803</td><td style="text-align:right;color:#4096FF;font-size:13px">重启</td></tr>
+          <tr><td>MySQL 数据库</td><td class="mono">gaop-namespace</td><td>1/1</td><td><span class="tag">运行中</span></td><td class="mono">8.4.4</td><td style="text-align:right;color:#4096FF;font-size:13px">重启</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ================= C ================= -->
+<div class="kit">
+  <div class="kit-head"><b>C · 数据大屏</b><span>深色 + 发光 + 渐变，图表是主角，适合监控场景</span><em>dataviz</em></div>
+  <div class="shell C">
+    <div class="side">
+      <div class="brand">LYRA CLOUD</div>
+      <div class="cap">集群</div>
+      <div class="nav on">框架服务</div>
+      <div class="nav">节点管理</div>
+      <div class="nav">资源总览</div>
+      <div class="cap">工作负载</div>
+      <div class="nav">应用服务</div>
+      <div class="nav">容器实例</div>
+      <div class="nav">配置组</div>
+    </div>
+    <div class="main">
+      <div class="ptitle">框架服务</div>
+      <div class="pdesc">28 个组件 · 全部运行中</div>
+
+      <div class="grid4" style="margin-top:16px">
+        <div class="card stat">
+          <svg width="52" height="52" viewBox="0 0 52 52">
+            <circle cx="26" cy="26" r="21" fill="none" stroke="#152238" stroke-width="4"/>
+            <circle cx="26" cy="26" r="21" fill="none" stroke="#5EE9F5" stroke-width="4"
+              stroke-dasharray="131.9" stroke-dashoffset="0" stroke-linecap="round" transform="rotate(-90 26 26)"
+              style="filter:drop-shadow(0 0 6px rgba(94,233,245,.6))"/>
+            <text x="26" y="30" text-anchor="middle" font-size="13" font-weight="600" fill="#9BF3FB">100%</text>
+          </svg>
+          <div><div class="lab">运行中</div><div class="val">28</div></div>
+        </div>
+        <div class="card stat">
+          <svg width="52" height="52" viewBox="0 0 52 52">
+            <circle cx="26" cy="26" r="21" fill="none" stroke="#152238" stroke-width="4"/>
+            <circle cx="26" cy="26" r="21" fill="none" stroke="#34D399" stroke-width="4"
+              stroke-dasharray="131.9" stroke-dashoffset="33" stroke-linecap="round" transform="rotate(-90 26 26)"
+              style="filter:drop-shadow(0 0 6px rgba(52,211,153,.55))"/>
+            <text x="26" y="30" text-anchor="middle" font-size="13" font-weight="600" fill="#A7F3D0">75%</text>
+          </svg>
+          <div><div class="lab">副本就绪</div><div class="val">21/28</div></div>
+        </div>
+        <div class="card stat">
+          <svg width="52" height="52" viewBox="0 0 52 52">
+            <defs>
+              <clipPath id="c-water"><circle cx="26" cy="26" r="21"/></clipPath>
+              <linearGradient id="c-wave" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38BDF8"/><stop offset="100%" stop-color="#6366F1"/>
+              </linearGradient>
+            </defs>
+            <circle cx="26" cy="26" r="21" fill="#0B1626" stroke="#1E3A5F"/>
+            <g clip-path="url(#c-water)">
+              <path d="M2 29 Q 12 24, 26 29 T 50 29 L 50 52 L 2 52 Z" fill="url(#c-wave)" opacity=".45"/>
+              <path d="M2 33 Q 14 28, 26 33 T 50 33 L 50 52 L 2 52 Z" fill="url(#c-wave)" opacity=".8"/>
+            </g>
+            <text x="26" y="30" text-anchor="middle" font-size="13" font-weight="600" fill="#7DD3FC">62%</text>
+          </svg>
+          <div><div class="lab">CPU 水位</div><div class="val">2.5<small style="font-size:12px;color:#6B7F9B"> 核</small></div></div>
+        </div>
+        <div class="card stat">
+          <svg width="56" height="48" viewBox="0 0 56 48">
+            <defs><linearGradient id="c-bar" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0%" stop-color="#1E3A8A"/><stop offset="100%" stop-color="#38BDF8"/>
+            </linearGradient></defs>
+            <rect x="2"  y="30" width="8" height="16" fill="url(#c-bar)" opacity=".5" rx="1"/>
+            <rect x="14" y="22" width="8" height="24" fill="url(#c-bar)" opacity=".7" rx="1"/>
+            <rect x="26" y="14" width="8" height="32" fill="url(#c-bar)" opacity=".85" rx="1"/>
+            <rect x="38" y="8"  width="8" height="38" fill="url(#c-bar)" rx="1"/>
+          </svg>
+          <div><div class="lab">节点代理</div><div class="val">8</div></div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <div class="chead"><b>集群 CPU 使用率</b><span>近 1 小时</span></div>
+          <div class="cbody">
+            <svg width="100%" height="118" viewBox="0 0 520 118" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="c-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#5EE9F5" stop-opacity=".38"/>
+                  <stop offset="100%" stop-color="#5EE9F5" stop-opacity="0"/>
+                </linearGradient>
+              </defs>
+              <line x1="0" y1="29" x2="520" y2="29" stroke="#132038"/>
+              <line x1="0" y1="59" x2="520" y2="59" stroke="#132038"/>
+              <line x1="0" y1="89" x2="520" y2="89" stroke="#132038"/>
+              <path d="M0,78 L52,66 L104,72 L156,48 L208,55 L260,38 L312,44 L364,30 L416,36 L468,24 L520,29 L520,110 L0,110 Z" fill="url(#c-grad)"/>
+              <polyline points="0,78 52,66 104,72 156,48 208,55 260,38 312,44 364,30 416,36 468,24 520,29"
+                fill="none" stroke="#5EE9F5" stroke-width="1.8" stroke-linejoin="round"
+                style="filter:drop-shadow(0 0 5px rgba(94,233,245,.45))"/>
+              <circle cx="468" cy="24" r="3.5" fill="#060B18" stroke="#5EE9F5" stroke-width="2"/>
+            </svg>
+            <div class="legend" style="margin-top:8px">
+              <span style="color:#6B7F9B"><i style="background:#5EE9F5"></i>CPU</span>
+              <span style="color:#6B7F9B">当前 42.6%</span>
+              <span style="color:#6B7F9B">峰值 58.1%</span>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="chead"><b>组件构成</b><span>28 个</span></div>
+          <div class="cbody" style="display:flex;align-items:center;gap:20px">
+            <svg width="112" height="112" viewBox="0 0 42 42">
+              <circle cx="21" cy="21" r="15.9" fill="none" stroke="#5EE9F5" stroke-width="6" stroke-dasharray="71 29" stroke-dashoffset="25"
+                style="filter:drop-shadow(0 0 4px rgba(94,233,245,.4))"/>
+              <circle cx="21" cy="21" r="15.9" fill="none" stroke="#34D399" stroke-width="6" stroke-dasharray="25 75" stroke-dashoffset="54"/>
+              <circle cx="21" cy="21" r="15.9" fill="none" stroke="#818CF8" stroke-width="6" stroke-dasharray="4 96" stroke-dashoffset="79"/>
+            </svg>
+            <div style="font-size:13px;line-height:2;color:#93A7C0">
+              <div><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#5EE9F5;margin-right:8px"></i>无状态 20</div>
+              <div><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#34D399;margin-right:8px"></i>节点代理 7</div>
+              <div><i style="display:inline-block;width:8px;height:8px;border-radius:2px;background:#818CF8;margin-right:8px"></i>有状态 1</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px">
+        <div class="chead"><b>无状态服务</b><span>20 个</span></div>
+        <table>
+          <tr><th>名称</th><th>命名空间</th><th>副本</th><th>状态</th><th>版本</th><th style="text-align:right">操作</th></tr>
+          <tr><td>控制平面</td><td class="mono">gaop-namespace</td><td>1/1</td><td><span class="tag">运行中</span></td><td class="mono">0.3.7</td><td style="text-align:right;color:#5EE9F5;font-size:13px">重启</td></tr>
+          <tr><td>业务后端</td><td class="mono">gaop-namespace</td><td>1/1</td><td><span class="tag">运行中</span></td><td class="mono">V1.3.5-20260803</td><td style="text-align:right;color:#5EE9F5;font-size:13px">重启</td></tr>
+          <tr><td>MySQL 数据库</td><td class="mono">gaop-namespace</td><td>1/1</td><td><span class="tag">运行中</span></td><td class="mono">8.4.4</td><td style="text-align:right;color:#5EE9F5;font-size:13px">重启</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="note">
+  三套都遵守同一条基线：正文 14、辅助 12、标题 19；数字等宽；状态用「小标签 + 语义色」；
+  统计区用环形/水位/柱状图代替纯数字。差别只在配色、圆角和图表的表现力。
+</div>
+
+</body>
+</html>
