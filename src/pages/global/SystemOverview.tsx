@@ -79,7 +79,10 @@ interface ServiceStatusData {
   appstatus?: { deployments?: ServiceStatusDeployment[] }
 }
 
-const FILE_STORAGE_URL = 'http://172.16.209.170:19527/v1/pub/file/storage'
+// 默认沿用厂商独立文件服务；联调自建后端时用 VITE_FILE_STORAGE_URL 指向 /api/gaop/v1/pub/file/storage
+const FILE_STORAGE_URL =
+  (import.meta.env.VITE_FILE_STORAGE_URL as string | undefined) ||
+  'http://172.16.209.170:19527/v1/pub/file/storage'
 
 function QuestionIcon({ tip }: { tip: ReactNode }) {
   return (
