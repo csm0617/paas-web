@@ -82,10 +82,10 @@ function PolicyField({
 }) {
   return (
     <div className="flex items-center gap-2.5">
-      <div className="w-[104px] flex-none text-right text-[14px] text-white">
+      <div className="w-[104px] flex-none text-right text-[14px] text-ink">
         {label ? (
           <>
-            {required && <span className="mr-1 text-[#ff5c5c]">*</span>}
+            {required && <span className="mr-1 text-danger">*</span>}
             {label}：
           </>
         ) : null}
@@ -329,13 +329,13 @@ export default function AutoscalePage() {
       cell: (row) => (
         <div className="flex items-center justify-center gap-2.5 text-[14px]">
           <button
-            className="text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+            className="text-signal transition-colors hover:text-info"
             onClick={() => setEventsTarget(row)}
           >
             伸缩事件
           </button>
           <button
-            className="text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+            className="text-signal transition-colors hover:text-info"
             onClick={() => openEdit(row)}
           >
             编辑
@@ -512,7 +512,7 @@ export default function AutoscalePage() {
                     'flex-none text-[14px] transition-colors',
                     form.thresholds.length === 1
                       ? 'cursor-not-allowed text-mute'
-                      : 'text-[#ff7b7b] hover:text-[#ff9a9a]',
+                      : 'text-danger hover:text-danger',
                   )}
                   onClick={() =>
                     setForm({
@@ -533,7 +533,7 @@ export default function AutoscalePage() {
               className={cn(
                 'text-[14px] transition-colors',
                 nextThresholdType
-                  ? 'text-[#4aa3f0] hover:text-[#7cc4ff]'
+                  ? 'text-signal hover:text-info'
                   : 'cursor-not-allowed text-mute',
               )}
               onClick={() => {

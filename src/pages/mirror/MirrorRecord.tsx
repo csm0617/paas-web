@@ -71,7 +71,7 @@ export default function MirrorRecordPage() {
       cell: (row) => (
         <span
           className={`text-[14px] ${
-            row.status === 1 ? 'text-[#31c48d]' : row.status === 0 ? 'text-[#ff7b7b]' : 'text-[#52a8ff]'
+            row.status === 1 ? 'text-[#31c48d]' : row.status === 0 ? 'text-danger' : 'text-info'
           }`}
         >
           {row.status === 1 ? '成功' : row.status === 0 ? '失败' : '处理中'}
@@ -87,7 +87,7 @@ export default function MirrorRecordPage() {
       cell: (row) => (
         <button
           type="button"
-          className="text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+          className="text-[14px] text-signal transition-colors hover:text-info"
           onClick={() => setLogTarget(row)}
         >
           查看日志

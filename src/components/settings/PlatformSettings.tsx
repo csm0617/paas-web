@@ -62,7 +62,7 @@ function SettingRow({
         <div className="flex flex-none items-center gap-1">
           <button
             type="button"
-            className="px-1.5 text-[14px] text-signal transition-colors hover:text-[#7cc4ff]"
+            className="px-1.5 text-[14px] text-signal transition-colors hover:text-info"
             onClick={onConfirm}
           >
             确定
@@ -335,7 +335,7 @@ export function SettingsModal({ open, onOpenChange }: { open: boolean; onOpenCha
                 action={
                   <button
                     type="button"
-                    className="text-[14px] text-danger transition-colors hover:text-[#ff9a9a]"
+                    className="text-[14px] text-danger transition-colors hover:text-danger"
                     disabled={logoutAllMutation.isPending}
                     onClick={clearLoginStatus}
                   >

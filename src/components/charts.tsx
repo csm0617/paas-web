@@ -360,7 +360,7 @@ export function AreaTrend({
           className={cn(
             'pointer-events-none absolute z-10 border px-2 py-1.5',
             dark
-              ? 'border-[#2b3f5c] bg-[#1b2740] shadow-[0_4px_16px_rgba(0,0,0,0.45)]'
+              ? 'border-line bg-[#1b2740] shadow-[0_4px_16px_rgba(0,0,0,0.45)]'
               : 'border-ink bg-paper shadow-[3px_3px_0_rgba(21,24,27,0.12)]',
           )}
           style={{
@@ -378,8 +378,8 @@ export function AreaTrend({
             .map(({ s, si }) => (
               <div key={s.name} className="mt-0.5 flex items-center gap-1.5 whitespace-nowrap">
                 <span className="h-1.5 w-1.5" style={{ background: s.color || colors[si % colors.length] }} />
-                <span className={cn('text-[12px]', dark ? 'text-[#c9d6e3]' : 'text-ink-3')}>{s.name}</span>
-                <span className={cn('num ml-auto text-[14px]', dark ? 'text-white' : 'text-ink')}>
+                <span className={cn('text-[12px]', dark ? 'text-ink-2' : 'text-ink-3')}>{s.name}</span>
+                <span className={cn('num ml-auto text-[14px]', dark ? 'text-ink' : 'text-ink')}>
                   {formatNumber(s.points[hover]?.value ?? 0, valueDecimals)}
                   {unit}
                   {s.percentBase ? (

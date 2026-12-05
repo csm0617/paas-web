@@ -290,13 +290,13 @@ export default function SubRolesPage() {
             {names.length > 0 && (
               <TagList
                 names={names}
-                tagClassName="inline-flex h-5 items-center rounded-[2px] border border-[#2b6ea8] bg-[#12354f] px-1.5 text-[12px] text-[#7cc4ff]"
-                restClassName="inline-flex h-5 items-center rounded-[2px] border border-[#2b6ea8] bg-[#12354f] px-1.5 text-[12px] text-[#7cc4ff]"
+                tagClassName="inline-flex h-5 items-center rounded-[2px] border border-line-strong bg-active px-1.5 text-[12px] text-info"
+                restClassName="inline-flex h-5 items-center rounded-[2px] border border-line-strong bg-active px-1.5 text-[12px] text-info"
               />
             )}
             <button
               type="button"
-              className="inline-flex h-5 items-center gap-1 rounded-[2px] border border-[#2b6ea8] px-1.5 text-[12px] text-[#7cc4ff] transition-colors hover:border-[#4aa3f0] hover:text-white"
+              className="inline-flex h-5 items-center gap-1 rounded-[2px] border border-line-strong px-1.5 text-[12px] text-info transition-colors hover:border-signal hover:text-ink"
               onClick={() => {
                 setAddUserTarget(row)
                 setAddUserIds([])
@@ -342,7 +342,7 @@ export default function SubRolesPage() {
         <div className="flex items-center justify-center gap-3 text-[14px]">
           <button
             type="button"
-            className="text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+            className="text-signal transition-colors hover:text-info"
             onClick={() => openEdit(row)}
           >
             编辑
@@ -352,7 +352,7 @@ export default function SubRolesPage() {
           ) : (
             <button
               type="button"
-              className="text-[#ff7b7b] transition-colors hover:text-[#ff9a9a]"
+              className="text-danger transition-colors hover:text-danger"
               onClick={() => remove([row.id])}
             >
               删除

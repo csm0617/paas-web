@@ -313,7 +313,7 @@ export default function ConfigGroupPage() {
                     onChange={() => toggle(group.name)}
                     aria-label={`选择 ${group.name}`}
                   />
-                  <Folder size={13} className="flex-none text-[#4aa3f0]" />
+                  <Folder size={13} className="flex-none text-signal" />
                   <button
                     className="min-w-0 truncate text-left text-[14px] text-ink transition-colors hover:text-signal"
                     onClick={() => setExpandedName(expanded ? null : group.name)}
@@ -328,7 +328,7 @@ export default function ConfigGroupPage() {
                 <div className="flex flex-1 items-center justify-between">
                   <div className="flex items-center">
                     <button
-                      className="inline-flex h-[26px] items-center gap-1 border border-[#2f6fa8] bg-transparent px-2.5 text-[14px] text-[#4aa3f0] transition-colors hover:border-signal hover:text-[#7cc4ff]"
+                      className="inline-flex h-[26px] items-center gap-1 border border-signal bg-transparent px-2.5 text-[14px] text-signal transition-colors hover:border-signal hover:text-info"
                       onClick={() => {
                         setActive(group)
                         setFileMode('create')
@@ -340,7 +340,7 @@ export default function ConfigGroupPage() {
                       <Plus size={10} /> 创建配置文件
                     </button>
                     <button
-                      className="inline-flex h-[26px] items-center border border-l-0 border-[#2f6fa8] px-1 text-[#4aa3f0] transition-colors hover:border-signal hover:text-[#7cc4ff]"
+                      className="inline-flex h-[26px] items-center border border-l-0 border-signal px-1 text-signal transition-colors hover:border-signal hover:text-info"
                       title="更多"
                       onClick={() => {
                         setActive(group)
@@ -366,7 +366,7 @@ export default function ConfigGroupPage() {
                 </div>
               </div>
               {expanded && (
-                <div className="border-t border-line bg-[#0c1b2a] py-8">
+                <div className="border-t border-line bg-paper-3 py-8">
                   {files.length === 0 ? (
                     <div className="py-6 text-center text-[14px] text-mute">暂无配置文件</div>
                   ) : (
@@ -380,23 +380,23 @@ export default function ConfigGroupPage() {
                         <div key={name} className={cn('relative pl-[46px]', index < files.length - 1 && 'pb-5')}>
                           {/* 子级缩进：时间线竖线、圆点与横向连接线 */}
                           <span className="absolute bottom-0 left-[16px] top-0 border-l border-[#1f3b55]" />
-                          <span className="absolute left-[12px] top-[40px] h-[9px] w-[9px] rounded-full border border-[#4aa3f0] bg-[#0c1b2a]" />
+                          <span className="absolute left-[12px] top-[40px] h-[9px] w-[9px] rounded-full border border-signal bg-paper-3" />
                           <span className="absolute left-[21px] top-[44px] h-px w-[25px] bg-[#1f3b55]" />
                           <table className="border-collapse">
                             <tbody>
                               <tr>
-                                <td className="w-[307px] border border-[#2b4c6d] px-[15px] py-[15px] align-middle">
+                                <td className="w-[307px] border border-line-strong px-[15px] py-[15px] align-middle">
                                   <div className="flex items-center gap-2">
-                                    <FileText size={13} className="flex-none text-[#4aa3f0]" />
+                                    <FileText size={13} className="flex-none text-signal" />
                                     <span className="w-[250px] truncate text-[14px] text-ink" title={name}>
                                       {name}
                                     </span>
                                   </div>
                                 </td>
-                                <td className="w-[150px] border border-[#2b4c6d] px-5 py-[15px] align-middle">
+                                <td className="w-[150px] border border-line-strong px-5 py-[15px] align-middle">
                                   <div className="flex items-center gap-2.5">
                                     <button
-                                      className="flex h-6 w-6 items-center justify-center bg-[#1670c2] text-white transition-colors hover:bg-[#1a82dd]"
+                                      className="flex h-6 w-6 items-center justify-center bg-signal text-white transition-colors hover:bg-[#1a82dd]"
                                       title="编辑"
                                       onClick={() => {
                                         setActive(group)
@@ -409,7 +409,7 @@ export default function ConfigGroupPage() {
                                       <Pencil size={11} />
                                     </button>
                                     <button
-                                      className="flex h-6 w-6 items-center justify-center bg-[#25384a] text-ink-3 transition-colors hover:text-white"
+                                      className="flex h-6 w-6 items-center justify-center bg-[#25384a] text-ink-3 transition-colors hover:text-ink"
                                       title="删除"
                                       onClick={async () => {
                                         const ok = await confirm({
@@ -425,22 +425,22 @@ export default function ConfigGroupPage() {
                                     </button>
                                   </div>
                                 </td>
-                                <td className="w-[150px] border border-[#2b4c6d] align-middle">
+                                <td className="w-[150px] border border-line-strong align-middle">
                                   <div className="flex h-10 items-center gap-1.5 px-[15px] text-[14px] text-ink-3">
                                     关联服务
                                     <span className="inline-flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-[#3fbf7f] px-1 text-[12px] text-[#0a1622]">
                                       {related.length}
                                     </span>
                                   </div>
-                                  <div className="flex h-10 items-center border-t border-[#2b4c6d] px-[15px] text-[14px] text-ink-3">
+                                  <div className="flex h-10 items-center border-t border-line-strong px-[15px] text-[14px] text-ink-3">
                                     挂载路径
                                   </div>
                                 </td>
-                                <td className="w-[150px] border border-[#2b4c6d] align-middle">
+                                <td className="w-[150px] border border-line-strong align-middle">
                                   <div className="flex h-10 items-center truncate px-[15px] text-[14px] text-ink-3">
                                     {services}
                                   </div>
-                                  <div className="flex h-10 items-center truncate border-t border-[#2b4c6d] px-[15px] text-[14px] text-ink-3">
+                                  <div className="flex h-10 items-center truncate border-t border-line-strong px-[15px] text-[14px] text-ink-3">
                                     {mounts}
                                   </div>
                                 </td>
@@ -691,7 +691,7 @@ export default function ConfigGroupPage() {
               }}
             />
             <button
-              className="inline-flex h-8 items-center gap-1.5 border border-[#2f6fa8] px-3 text-[14px] text-[#4aa3f0] transition-colors hover:border-signal hover:text-[#7cc4ff]"
+              className="inline-flex h-8 items-center gap-1.5 border border-signal px-3 text-[14px] text-signal transition-colors hover:border-signal hover:text-info"
               onClick={() => fileInputRef.current?.click()}
             >
               <Upload size={12} /> 读取文件内容

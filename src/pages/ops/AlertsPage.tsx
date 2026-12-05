@@ -349,7 +349,7 @@ export default function AlertsPage() {
       cell: (row) => (
         <button
           type="button"
-          className="block w-full truncate text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+          className="block w-full truncate text-[14px] text-signal transition-colors hover:text-info"
           title={row.strategyName}
           onClick={() => openEdit(row)}
         >
@@ -376,7 +376,7 @@ export default function AlertsPage() {
       cell: (row) => {
         const enabled = Number(row.enable) === 1 || row.enable === true
         return (
-          <span className={enabled ? 'text-[14px] text-[#6cc06c]' : 'text-[14px] text-[#ff7b7b]'}>
+          <span className={enabled ? 'text-[14px] text-ok' : 'text-[14px] text-danger'}>
             {enabled ? '已启用' : '已停用'}
           </span>
         )
@@ -410,7 +410,7 @@ export default function AlertsPage() {
           <div className="flex items-center justify-center gap-4">
             <button
               type="button"
-              className="text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+              className="text-[14px] text-signal transition-colors hover:text-info"
               onClick={() => viewRecords(row)}
             >
               查看记录
@@ -483,7 +483,7 @@ export default function AlertsPage() {
       cell: (row) => {
         const firing = row.status === 'firing' || Number(row.status) === 1
         return (
-          <span className={firing ? 'text-[14px] text-[#ff7b7b]' : 'text-[14px] text-[#6cc06c]'}>
+          <span className={firing ? 'text-[14px] text-danger' : 'text-[14px] text-ok'}>
             {firing ? '未处理' : '已处理'}
           </span>
         )
@@ -675,7 +675,7 @@ export default function AlertsPage() {
               setNameError(null)
             }}
           />
-          {nameError && <div className="mt-1 text-[14px] text-[#ff5c5c]">{nameError}</div>}
+          {nameError && <div className="mt-1 text-[14px] text-danger">{nameError}</div>}
         </FormRow>
         <div className="mt-3">
           <FormRow label="服务" required labelWidth={104}>
@@ -759,7 +759,7 @@ export default function AlertsPage() {
                       />
                       <button
                         type="button"
-                        className="w-[60px] flex-none text-center text-[14px] text-[#ff7b7b] transition-colors hover:text-[#ff9a9a]"
+                        className="w-[60px] flex-none text-center text-[14px] text-danger transition-colors hover:text-danger"
                         onClick={() =>
                           setResourceRules((prev) =>
                             prev.length > 1 ? prev.filter((_, i) => i !== index) : prev,
@@ -773,7 +773,7 @@ export default function AlertsPage() {
                 })}
                 <button
                   type="button"
-                  className="text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+                  className="text-[14px] text-signal transition-colors hover:text-info"
                   onClick={() => setResourceRules((prev) => [...prev, emptyRule()])}
                 >
                   添加告警规则

@@ -510,7 +510,7 @@ export default function HostServicePage() {
           <div className="flex items-center justify-center gap-2">
             <button
               type="button"
-              className="inline-flex h-8 min-w-[35px] items-center justify-center text-[14px] text-[#177ddc] transition-colors hover:text-[#7cc4ff]"
+              className="inline-flex h-8 min-w-[35px] items-center justify-center text-[14px] text-signal transition-colors hover:text-info"
               onClick={() => setConfigTarget(row)}
             >
               配置
@@ -519,13 +519,13 @@ export default function HostServicePage() {
               type="button"
               className={cn(
                 'inline-flex h-8 min-w-[35px] items-center justify-center text-[14px] transition-colors',
-                running ? 'text-[#a61d24] hover:text-[#d4383f]' : 'text-[#177ddc] hover:text-[#7cc4ff]',
+                running ? 'text-danger hover:text-[#d4383f]' : 'text-signal hover:text-info',
               )}
               onClick={() => toggleService(row)}
             >
               {running ? '停止' : '启动'}
             </button>
-            <div className="inline-flex [&>button]:inline-flex [&>button]:h-8 [&>button]:min-w-[35px] [&>button]:items-center [&>button]:justify-center [&>button]:text-[#177ddc] [&>button]:hover:text-[#7cc4ff]">
+            <div className="inline-flex [&>button]:inline-flex [&>button]:h-8 [&>button]:min-w-[35px] [&>button]:items-center [&>button]:justify-center [&>button]:text-signal [&>button]:hover:text-info">
               <ActionMenu
                 triggerText="更多"
                 items={[
@@ -639,7 +639,7 @@ export default function HostServicePage() {
         <div className="flex items-center justify-end gap-3 border-t border-line px-4 py-2.5 text-[14px] text-ink-3">
           <button
             type="button"
-            className="inline-flex h-6 w-6 items-center justify-center text-[#8fb4d4] transition-colors hover:text-white disabled:opacity-30"
+            className="inline-flex h-6 w-6 items-center justify-center text-ink-3 transition-colors hover:text-ink disabled:opacity-30"
             disabled={currentPage <= 1}
             onClick={() => setPage(currentPage - 1)}
             aria-label="上一页"
@@ -651,7 +651,7 @@ export default function HostServicePage() {
           </span>
           <button
             type="button"
-            className="inline-flex h-6 w-6 items-center justify-center text-[#8fb4d4] transition-colors hover:text-white disabled:opacity-30"
+            className="inline-flex h-6 w-6 items-center justify-center text-ink-3 transition-colors hover:text-ink disabled:opacity-30"
             disabled={currentPage >= totalPages}
             onClick={() => setPage(currentPage + 1)}
             aria-label="下一页"
@@ -678,7 +678,7 @@ export default function HostServicePage() {
             <Button
               size="sm"
               variant="signal"
-              className="!h-8 !bg-[#177ddc] !border-[#177ddc] disabled:!bg-white/[0.08] disabled:!text-white/30"
+              className="!h-8 !bg-signal !border-signal disabled:!bg-white/[0.08] disabled:!text-white/30"
               loading={restartNodeMutation.isPending || uninstallNodeMutation.isPending}
               onClick={async () => {
                 if (!nodeAction) return
@@ -764,7 +764,7 @@ export default function HostServicePage() {
             <Button
               size="sm"
               variant="signal"
-              className="!h-8 disabled:!bg-white/[0.08] disabled:!text-white/30"
+              className="!h-8 disabled:!bg-white/[0.08] disabled:!text-ink/30"
               loading={versionMutation.isPending}
               disabled={!versionTag}
               onClick={() => versionMutation.mutate()}

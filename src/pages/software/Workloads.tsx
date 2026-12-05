@@ -315,7 +315,7 @@ export default function WorkloadsPage() {
         return (
           <div className="flex items-center justify-center gap-2.5 text-[14px]">
             <button
-              className="text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+              className="text-signal transition-colors hover:text-info"
               onClick={() => openYaml(row)}
             >
               查看/编辑Yaml
@@ -327,7 +327,7 @@ export default function WorkloadsPage() {
                 'transition-colors',
                 locked
                   ? 'cursor-not-allowed text-mute'
-                  : 'text-[#ff7b7b] hover:text-[#ff9a9a]',
+                  : 'text-danger hover:text-danger',
               )}
               onClick={() => {
                 if (!locked) remove([nameOf(row)])
@@ -418,7 +418,7 @@ export default function WorkloadsPage() {
             </Suspense>
           )}
         </div>
-        <div className="mt-2 flex min-h-8 items-start gap-4 border border-line bg-[#0c1b2a] px-3 py-1.5 text-[12px] text-ink-3">
+        <div className="mt-2 flex min-h-8 items-start gap-4 border border-line bg-paper-3 px-3 py-1.5 text-[12px] text-ink-3">
           <span className="flex-none pt-[1px]">错误信息栏</span>
           {yamlErrors.length > 0 ? (
             <span className="min-w-0 flex-1 whitespace-pre-wrap text-danger">
@@ -481,7 +481,7 @@ export default function WorkloadsPage() {
             />
           </Suspense>
         </div>
-        <div className="mt-2 flex min-h-8 items-start gap-4 border border-line bg-[#0c1b2a] px-3 py-1.5 text-[12px] text-ink-3">
+        <div className="mt-2 flex min-h-8 items-start gap-4 border border-line bg-paper-3 px-3 py-1.5 text-[12px] text-ink-3">
           <span className="flex-none pt-[1px]">错误信息栏</span>
           {createErrors.length > 0 ? (
             <span className="min-w-0 flex-1 whitespace-pre-wrap text-danger">

@@ -110,7 +110,7 @@ export default function ContainerOverviewPage() {
             <button
               type="button"
               onClick={() => queryClient.invalidateQueries({ queryKey: ['software-overview'] })}
-              className="inline-flex items-center gap-1 rounded border border-line px-2 h-[30px] text-[12px] text-ink-3 hover:border-[#177ddc] hover:text-[#4aa3f0]"
+              className="inline-flex items-center gap-1 rounded border border-line px-2 h-[30px] text-[12px] text-ink-3 hover:border-signal hover:text-signal"
             >
               <RefreshCw size={11} /> 刷新
             </button>

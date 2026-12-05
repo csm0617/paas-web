@@ -102,7 +102,7 @@ export function PasswordPrompt({
                   autoFocus
                 />
               </FormRow>
-              {error && <div className="mt-1 text-[14px] text-[#ff5c5c]">{error}</div>}
+              {error && <div className="mt-1 text-[14px] text-danger">{error}</div>}
             </div>
             <div className="mt-5 flex justify-center gap-2">
               <Button size="sm" onClick={close}>

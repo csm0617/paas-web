@@ -225,27 +225,27 @@ export function NodeTerminalModal({
             </div>
           </div>
           <div className="ml-auto flex items-center gap-2">
-            <div className="flex h-8 items-center gap-2 border border-[#343c41] px-2.5">
+            <div className="flex h-8 items-center gap-2 border border-line px-2.5">
               <span
                 className={cn(
                   'h-1.5 w-1.5',
                   conn === 'open' ? 'bg-[#3fa87a]' : conn === 'connecting' ? 'bg-[#d29a1c]' : conn === 'error' ? 'bg-signal' : 'bg-[#6b7275]',
                 )}
               />
-              <span className="font-mono text-[12px] tracking-[0.14em] text-[#aab1b0]">{stateLabel[conn]}</span>
+              <span className="font-mono text-[12px] tracking-[0.14em] text-ink-2">{stateLabel[conn]}</span>
             </div>
             <Tip content="重新获取 ticket 并连接">
               <button
                 onClick={() => connect(false)}
                 disabled={loading || !info}
-                className="flex h-8 w-8 items-center justify-center border border-[#343c41] text-[#8b9492] transition-colors hover:border-[#59656b] hover:text-[#e7e2d5] disabled:opacity-40"
+                className="flex h-8 w-8 items-center justify-center border border-line text-[#8b9492] transition-colors hover:border-[#59656b] hover:text-[#e7e2d5] disabled:opacity-40"
               >
                 <RotateCw size={13} />
               </button>
             </Tip>
             <button
               onClick={onClose}
-              className="flex h-8 w-8 items-center justify-center border border-[#343c41] text-[#8b9492] transition-colors hover:border-signal hover:bg-signal hover:text-[#fff8ef]"
+              className="flex h-8 w-8 items-center justify-center border border-line text-[#8b9492] transition-colors hover:border-signal hover:bg-signal hover:text-[#fff8ef]"
               title="关闭"
             >
               <X size={14} />
@@ -262,11 +262,11 @@ export function NodeTerminalModal({
               </div>
               <div className="space-y-3">
                 <Field label="主机地址">
-                  <input className="field border-[#3a4247] bg-[#1a1f23] font-mono text-[#d5d9d8]" value={host} disabled />
+                  <input className="field border-[#3a4247] bg-[#1a1f23] font-mono text-ink-2" value={host} disabled />
                 </Field>
                 <Field label="SSH 用户名" required>
                   <input
-                    className="field border-[#3a4247] bg-[#1a1f23] font-mono text-[#d5d9d8]"
+                    className="field border-[#3a4247] bg-[#1a1f23] font-mono text-ink-2"
                     value={username}
                     onChange={(event) => setUsername(event.target.value)}
                     autoFocus
@@ -274,7 +274,7 @@ export function NodeTerminalModal({
                 </Field>
                 <Field label="SSH 密码" required>
                   <input
-                    className="field border-[#3a4247] bg-[#1a1f23] text-[#d5d9d8]"
+                    className="field border-[#3a4247] bg-[#1a1f23] text-ink-2"
                     type="password"
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}
@@ -308,17 +308,17 @@ export function NodeTerminalModal({
             <div ref={termHostRef} className="console-term h-full w-full" />
             {loading && (
               <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#0d1012]/70">
-                <div className="flex items-center gap-2 border border-[#343c41] bg-[#14181b] px-3 py-2">
+                <div className="flex items-center gap-2 border border-line bg-[#14181b] px-3 py-2">
                   <Loader2 size={12} className="animate-spin text-[#d29a1c]" />
-                  <span className="font-mono text-[12px] tracking-[0.16em] text-[#aab1b0]">REQUESTING TICKET…</span>
+                  <span className="font-mono text-[12px] tracking-[0.16em] text-ink-2">REQUESTING TICKET…</span>
                 </div>
               </div>
             )}
             {conn === 'closed' && !loading && (
               <div className="absolute inset-0 flex items-center justify-center bg-[#0d1012]/60">
-                <div className="flex items-center gap-2 border border-[#343c41] bg-[#14181b] px-3 py-2">
+                <div className="flex items-center gap-2 border border-line bg-[#14181b] px-3 py-2">
                   <span className="h-1.5 w-1.5 bg-signal" />
-                  <span className="font-mono text-[12px] tracking-[0.16em] text-[#aab1b0]">SSH SESSION CLOSED</span>
+                  <span className="font-mono text-[12px] tracking-[0.16em] text-ink-2">SSH SESSION CLOSED</span>
                   <button onClick={() => connect(false)} className="mono ml-2 text-[12px] tracking-widest text-signal hover:underline">
                     RECONNECT
                   </button>

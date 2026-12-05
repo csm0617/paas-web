@@ -424,7 +424,7 @@ export function ServiceConsole({
     <div className="fixed inset-0 z-[95] flex justify-center overflow-y-auto bg-[#090b0d]/70" role="dialog" aria-modal="true">
       <div
         className={cn(
-          'console-log relative flex flex-col overflow-hidden rounded-[2px] border-2 border-[#3a6288] bg-[#1f1f1f] shadow-[0_30px_80px_rgba(0,0,0,0.55)]',
+          'console-log relative flex flex-col overflow-hidden rounded-[2px] border-2 border-line-strong bg-[#1f1f1f] shadow-[0_30px_80px_rgba(0,0,0,0.55)]',
           maximized
             ? 'h-full w-full max-w-none'
             : 'mb-10 mt-[100px] w-[calc(100vw_-_32px)] max-w-[1200px] flex-none',
@@ -440,13 +440,13 @@ export function ServiceConsole({
           <X size={16} />
         </button>
 
-        <div className="flex min-h-0 flex-1 flex-col bg-[#111930] p-5">
+        <div className="flex min-h-0 flex-1 flex-col bg-paper p-5">
           {/* 头部表单行：与厂商 antd 弹窗一致（42px 高、控件顶部对齐） */}
           <div className="flex h-[42px] flex-none items-start">
             {singleSelect ? (
               <>
                 <span className="flex h-8 w-[58px] shrink-0 items-center pr-3 text-[14px] text-white/85">
-                  {!isSystemLogs && <span className="mr-1 text-[#a61d24]">*</span>}
+                  {!isSystemLogs && <span className="mr-1 text-danger">*</span>}
                   {isSystemLogs ? '容器:' : '实例:'}
                 </span>
                 <Select
@@ -464,7 +464,7 @@ export function ServiceConsole({
             ) : (
               <>
                 <span className="flex h-8 w-[92px] shrink-0 items-center pr-3 text-[14px] text-white/85">
-                  <span className="mr-1 text-[#a61d24]">*</span>实例:
+                  <span className="mr-1 text-danger">*</span>实例:
                 </span>
                 <Select
                   className="h-[30px] w-[277px] flex-none"
@@ -474,7 +474,7 @@ export function ServiceConsole({
                   onChange={(value) => setPod(value)}
                 />
                 <span className="ml-6 flex h-8 w-[92px] shrink-0 items-center pr-3 text-[14px] text-white/85">
-                  <span className="mr-1 text-[#a61d24]">*</span>容器:
+                  <span className="mr-1 text-danger">*</span>容器:
                 </span>
                 <Select
                   className="h-[30px] w-[277px] flex-none"
@@ -534,7 +534,7 @@ export function ServiceConsole({
                       if (!atBottom) scrollToBottom()
                       else togglePause()
                     }}
-                    className="absolute bottom-[15px] right-[30px] flex h-8 w-8 items-center justify-center rounded-full bg-[#177ddc] text-white opacity-90 transition-opacity hover:opacity-100"
+                    className="absolute bottom-[15px] right-[30px] flex h-8 w-8 items-center justify-center rounded-full bg-signal text-white opacity-90 transition-opacity hover:opacity-100"
                   >
                     {!atBottom ? <ChevronDown size={16} /> : paused ? <Play size={16} /> : <Pause size={16} />}
                   </button>
@@ -550,9 +550,9 @@ export function ServiceConsole({
                 <div ref={termHostRef} className="console-term h-full w-full" />
                 {conn !== 'open' && (
                   <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#0d1012]/60">
-                    <div className="flex items-center gap-2 border border-[#343c41] bg-[#14181b] px-3 py-2">
+                    <div className="flex items-center gap-2 border border-line bg-[#14181b] px-3 py-2">
                       <StateDot state={conn} />
-                      <span className="font-mono text-[12px] tracking-[0.16em] text-[#aab1b0]">
+                      <span className="font-mono text-[12px] tracking-[0.16em] text-ink-2">
                         {conn === 'connecting'
                           ? 'ESTABLISHING SHELL…'
                           : conn === 'error'

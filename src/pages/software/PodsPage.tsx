@@ -139,15 +139,15 @@ function YamlView({ text }: { text: string }) {
             if (match) {
               return (
                 <div key={index}>
-                  <span className="text-[#cfe3f5]">{match[1]}</span>
+                  <span className="text-ink-2">{match[1]}</span>
                   <span className="text-[#7fb3f0]">{match[2]}</span>
                   <span className="text-[#9db4ca]">:</span>
-                  <span className="text-[#cfe3f5]">{match[4]}</span>
+                  <span className="text-ink-2">{match[4]}</span>
                 </div>
               )
             }
             return (
-              <div key={index} className="text-[#cfe3f5]">
+              <div key={index} className="text-ink-2">
                 {line || ' '}
               </div>
             )
@@ -427,7 +427,7 @@ export default function PodsPage() {
       cell: (row) => (
         <button
           onClick={() => setDetail(row)}
-          className="mx-auto block max-w-[220px] truncate text-center text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+          className="mx-auto block max-w-[220px] truncate text-center text-[14px] text-signal transition-colors hover:text-info"
         >
           {row.metadata?.name || '—'}
         </button>
@@ -503,7 +503,7 @@ export default function PodsPage() {
         return (
           <div className="flex items-center justify-center gap-2.5 text-[14px]">
             <button
-              className="text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+              className="text-signal transition-colors hover:text-info"
               onClick={() => {
                 if (!service) {
                   toast.error('该容器没有关联服务名称')
@@ -544,9 +544,9 @@ export default function PodsPage() {
           size="sm"
           disabled={selected.length === 0}
           className={cn(
-            'border-[#a01820] bg-[#a01820] text-white hover:border-[#c03039] hover:bg-[#b8202a]',
+            'border-[#a01820] bg-[#a01820] text-ink hover:border-[#c03039] hover:bg-[#b8202a]',
             selected.length === 0 &&
-              'border-[#1e3448] bg-[#122434] text-[#4f6a82] hover:border-[#1e3448] hover:bg-[#122434]',
+              'border-line bg-paper-3 text-[#4f6a82] hover:border-line hover:bg-paper-3',
           )}
           loading={deleteMutation.isPending}
           onClick={() => batch(true)}
@@ -627,8 +627,8 @@ export default function PodsPage() {
                     className={cn(
                       'inline-flex h-7 items-center border px-3 text-[14px] transition-colors',
                       customRange
-                        ? 'border-signal bg-[#1670c2] text-white'
-                        : 'border-[#2f6fa8] text-ink-3 hover:text-ink',
+                        ? 'border-signal bg-signal text-white'
+                        : 'border-signal text-ink-3 hover:text-ink',
                     )}
                   >
                     自定义日期
@@ -643,8 +643,8 @@ export default function PodsPage() {
                       className={cn(
                         '-ml-px inline-flex h-7 items-center border px-3 text-[14px] transition-colors',
                         !customRange && podRange === range.key
-                          ? 'border-signal bg-[#1670c2] text-white'
-                          : 'border-[#2f6fa8] text-ink-3 hover:text-ink',
+                          ? 'border-signal bg-signal text-white'
+                          : 'border-signal text-ink-3 hover:text-ink',
                       )}
                     >
                       {range.label}
@@ -744,7 +744,7 @@ export default function PodsPage() {
                 <div className="relative min-h-0 flex-1">
                   <div
                     ref={logBoxRef}
-                    className="h-full overflow-auto border border-line bg-[#0e2233] px-3 py-2 font-mono text-[12px] leading-[18px] text-[#cfe3f5]"
+                    className="h-full overflow-auto border border-line bg-[#0e2233] px-3 py-2 font-mono text-[12px] leading-[18px] text-ink-2"
                   >
                     {logState === 'connecting' && !logText ? (
                       <div className="py-16 text-center font-sans text-[14px] text-mute">正在连接日志…</div>
@@ -759,7 +759,7 @@ export default function PodsPage() {
                     aria-label={logPaused ? '继续' : '暂停'}
                     title={logPaused ? '继续' : '暂停'}
                     onClick={toggleLogPause}
-                    className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#1670c2] text-white shadow-[0_4px_12px_rgba(0,0,0,0.45)] transition-colors hover:bg-[#1a82dd]"
+                    className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full bg-signal text-white shadow-[0_4px_12px_rgba(0,0,0,0.45)] transition-colors hover:bg-[#1a82dd]"
                   >
                     {logPaused ? <Play size={14} /> : <Pause size={14} />}
                   </button>

@@ -515,7 +515,7 @@ export function DateTimeRangePicker({
             )}
           />
         </span>
-        <span className={cn('flex-none', dark ? 'text-[#5d7892]' : 'text-mute')}>→</span>
+        <span className={cn('flex-none', dark ? 'text-mute' : 'text-mute')}>→</span>
         <span
           className={cn(
             'flex min-w-0 flex-1 border-b pb-px',

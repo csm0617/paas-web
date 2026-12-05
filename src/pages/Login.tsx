@@ -20,7 +20,7 @@ function LoginRow({
 }) {
   return (
     <div className="flex h-[34px] items-center border border-[#40627b] bg-[#0a1d2c]/70">
-      <div className="flex w-[81px] flex-none items-center gap-1.5 pl-3 text-[14px] text-white">
+      <div className="flex w-[81px] flex-none items-center gap-1.5 pl-3 text-[14px] text-ink">
         {icon}
         <span>{label}</span>
       </div>
@@ -114,7 +114,7 @@ export default function LoginPage() {
       <div className="pointer-events-none absolute left-1/2 top-1/2 h-[760px] w-[760px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(22,112,194,0.16),transparent_62%)]" />
 
       <div className="relative mb-6 flex flex-col items-center">
-        <span className="flex h-12 w-12 items-center justify-center rounded bg-[#1670c2] text-[22px] font-bold text-white shadow-[0_6px_20px_rgba(22,112,194,0.4)]">
+        <span className="flex h-12 w-12 items-center justify-center rounded bg-signal text-[22px] font-bold text-white shadow-[0_6px_20px_rgba(22,112,194,0.4)]">
           M
         </span>
         <h1 className="mt-4 text-[22px] font-semibold tracking-[0.04em] text-[#eaf4ff]">微服务公共平台</h1>
@@ -136,7 +136,7 @@ export default function LoginPage() {
           <LoginRow icon={<UserRound size={13} />} label="账号">
             <div className="relative h-full">
               <input
-                className="h-full w-full bg-transparent px-1 text-[14px] text-white outline-none placeholder:text-[#6f8ba3]"
+                className="h-full w-full bg-transparent px-1 text-[14px] text-ink outline-none placeholder:text-[#6f8ba3]"
                 autoComplete="off"
                 placeholder="请输入账号"
                 value={username}
@@ -158,7 +158,7 @@ export default function LoginPage() {
                     <button
                       key={user.username}
                       type="button"
-                      className="block h-8 w-full px-3 text-left text-[14px] text-white transition-colors hover:bg-[#123a5a]"
+                      className="block h-8 w-full px-3 text-left text-[14px] text-ink transition-colors hover:bg-[#123a5a]"
                       onMouseDown={(event) => {
                         event.preventDefault()
                         setUsername(user.username)
@@ -177,7 +177,7 @@ export default function LoginPage() {
 
           <LoginRow icon={<Lock size={13} />} label="密码">
             <input
-              className="h-full w-full bg-transparent px-1 text-[14px] text-white outline-none placeholder:text-[#6f8ba3]"
+              className="h-full w-full bg-transparent px-1 text-[14px] text-ink outline-none placeholder:text-[#6f8ba3]"
               type="password"
               autoComplete="current-password"
               placeholder="请输入密码"
@@ -191,7 +191,7 @@ export default function LoginPage() {
 
           <LoginRow icon={<Monitor size={13} />} label="门户">
             <Select
-              className="h-full w-full border-0 bg-transparent px-1 text-[14px] text-white"
+              className="h-full w-full border-0 bg-transparent px-1 text-[14px] text-ink"
               searchable={false}
               value={role}
               options={roles.map((item) => ({ value: item.key, label: item.name }))}
@@ -199,13 +199,13 @@ export default function LoginPage() {
             />
           </LoginRow>
 
-          {error && <div className="text-[14px] leading-relaxed text-[#ff6b6b]">{error}</div>}
+          {error && <div className="text-[14px] leading-relaxed text-danger">{error}</div>}
 
           <Button
             type="submit"
             variant="primary"
             loading={loading}
-            className="h-8 w-full justify-center !border-transparent !bg-[#2db7f5] text-[14px] text-white hover:!bg-[#45c2f7]"
+            className="h-8 w-full justify-center !border-transparent !bg-[#2db7f5] text-[14px] text-ink hover:!bg-[#45c2f7]"
           >
             {loading ? '正在登录' : '登 录'}
           </Button>

@@ -70,13 +70,13 @@ export default function AppPortalPage() {
         type="button"
         onClick={logout}
         aria-label="退出登录"
-        className="absolute right-5 top-2.5 z-20 flex h-8 w-8 items-center justify-center text-white/90 transition-colors hover:text-white"
+        className="absolute right-5 top-2.5 z-20 flex h-8 w-8 items-center justify-center text-ink/90 transition-colors hover:text-ink"
       >
         <LogOut size={22} />
       </button>
 
       {notice && (
-        <div className="absolute left-1/2 top-[15px] z-30 flex h-[40px] -translate-x-1/2 items-center gap-2 rounded-[2px] border border-[#2f8fd6] bg-[#1670c2]/90 px-4 text-[14px] text-white shadow-[0_3px_10px_rgba(0,0,0,0.35)]">
+        <div className="absolute left-1/2 top-[15px] z-30 flex h-[40px] -translate-x-1/2 items-center gap-2 rounded-[2px] border border-[#2f8fd6] bg-signal/90 px-4 text-[14px] text-white shadow-[0_3px_10px_rgba(0,0,0,0.35)]">
           <Info size={15} />
           <span>{notice}</span>
         </div>
@@ -98,11 +98,11 @@ export default function AppPortalPage() {
             className="absolute left-5 top-[90px] z-[99] h-[105px] w-[105px] rounded-full bg-[#808080]/50 object-cover"
           />
           <div className="absolute left-[88px] top-[105px] flex h-[78px] w-[177px] items-center rounded-[2px] border border-[#797979] bg-[#233855] pl-[46px]">
-            <span className="max-w-[124px] truncate text-[14px] font-bold leading-[34px] text-white">
+            <span className="max-w-[124px] truncate text-[14px] font-bold leading-[34px] text-ink">
               {user?.username || user?.nickname || '—'}
             </span>
           </div>
-          <div className="absolute left-[19px] top-[194px] w-[250px] overflow-y-auto pt-4 text-center text-[16px] text-white">
+          <div className="absolute left-[19px] top-[194px] w-[250px] overflow-y-auto pt-4 text-center text-[16px] text-ink">
             暂无通讯录信息
           </div>
         </aside>
@@ -115,7 +115,7 @@ export default function AppPortalPage() {
               type="button"
               onClick={() => launch(app)}
               className={cn(
-                'flex h-[120px] w-[200px] items-center justify-center p-[15px] text-[14px] font-bold text-white',
+                'flex h-[120px] w-[200px] items-center justify-center p-[15px] text-[14px] font-bold text-ink',
                 index % 2 === 1 && 'ml-[30px]',
                 index >= 2 && 'mt-[50px]',
                 app.routerKey ? 'cursor-pointer' : 'cursor-not-allowed',
@@ -126,7 +126,7 @@ export default function AppPortalPage() {
             </button>
           ))}
           {apps.length === 0 && !query.isLoading && (
-            <div className="w-full py-10 text-center text-[14px] text-white/70">当前席位暂无可用应用</div>
+            <div className="w-full py-10 text-center text-[14px] text-ink/70">当前席位暂无可用应用</div>
           )}
         </div>
 

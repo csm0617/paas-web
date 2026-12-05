@@ -142,7 +142,7 @@ function AddressPopover({ addresses }: { addresses: string[] }) {
       <button
         ref={triggerRef}
         type="button"
-        className="text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+        className="text-[14px] text-signal transition-colors hover:text-info"
         onClick={toggle}
       >
         查看访问地址
@@ -152,7 +152,7 @@ function AddressPopover({ addresses }: { addresses: string[] }) {
           <div
             ref={panelRef}
             style={{ top: position.top, left: position.left }}
-            className="fixed z-[80] min-w-[180px] space-y-1 rounded border border-[#2b4c6d] bg-[#0b1c2d] px-2.5 py-2 shadow-lg"
+            className="fixed z-[80] min-w-[180px] space-y-1 rounded border border-line-strong bg-[#0b1c2d] px-2.5 py-2 shadow-lg"
           >
             {addresses.map((address) => (
               <div key={address} className="flex items-center gap-2">
@@ -411,14 +411,14 @@ export default function NetworkPage() {
         <div className="flex items-center justify-center gap-3 text-[14px]">
           <button
             type="button"
-            className="text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+            className="text-signal transition-colors hover:text-info"
             onClick={() => openEditYaml(row)}
           >
             查看/编辑Yaml
           </button>
           <button
             type="button"
-            className="text-[#ff7b7b] transition-colors hover:text-[#ff9a9a]"
+            className="text-danger transition-colors hover:text-danger"
             onClick={() => removeService(row)}
           >
             删除
@@ -458,7 +458,7 @@ export default function NetworkPage() {
       cell: (row) => (
         <button
           type="button"
-          className="text-[14px] text-[#ff7b7b] transition-colors hover:text-[#ff9a9a]"
+          className="text-[14px] text-danger transition-colors hover:text-danger"
           onClick={() => removeVip(row)}
         >
           删除
@@ -622,7 +622,7 @@ export default function NetworkPage() {
               <div className="text-[12px] text-ink-3">暂未发现错误</div>
             ) : (
               yamlErrors.map((message, index) => (
-                <div key={index} className="text-[12px] text-[#ff7b7b]">
+                <div key={index} className="text-[12px] text-danger">
                   {message}
                 </div>
               ))

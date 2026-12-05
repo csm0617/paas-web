@@ -113,7 +113,7 @@ function PasswordCell({ value }: { value?: string }) {
             event.stopPropagation()
             setVisible((prev) => !prev)
           }}
-          className="flex h-4 w-4 items-center justify-center text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+          className="flex h-4 w-4 items-center justify-center text-signal transition-colors hover:text-info"
         >
           {visible ? <EyeOff size={12} /> : <Eye size={12} />}
         </button>
@@ -607,14 +607,14 @@ export default function DatabasePage() {
         <div className="flex items-center justify-center gap-4 text-[14px]">
           <button
             type="button"
-            className="text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+            className="text-signal transition-colors hover:text-info"
             onClick={() => openEditUser(row)}
           >
             编辑
           </button>
           <button
             type="button"
-            className="text-[#ff7b7b] transition-colors hover:text-[#ff9a9a]"
+            className="text-danger transition-colors hover:text-danger"
             onClick={async () => {
               const ok = await confirm({
                 title: `删除数据库用户「${row.username}」？`,
@@ -711,7 +711,7 @@ export default function DatabasePage() {
       cell: (row, index) => (
         <button
           type="button"
-          className="text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+          className="text-[14px] text-signal transition-colors hover:text-info"
           onClick={() => downloadSqlLog(row)}
         >
           下载
@@ -975,7 +975,7 @@ export default function DatabasePage() {
                     <button
                       type="button"
                       aria-label="初始化SQL文件说明"
-                      className="ml-1 inline-flex translate-y-[3px] cursor-pointer items-center text-white/45 transition-colors hover:text-white/80"
+                      className="ml-1 inline-flex translate-y-[3px] cursor-pointer items-center text-ink/45 transition-colors hover:text-ink/80"
                     >
                       <AlertCircle size={14} />
                     </button>

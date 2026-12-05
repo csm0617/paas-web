@@ -93,7 +93,7 @@ export default function WhitelistPage() {
       cell: (row) => (
         <button
           type="button"
-          className="text-[14px] text-[#ff7b7b] transition-colors hover:text-[#ff9a9a]"
+          className="text-[14px] text-danger transition-colors hover:text-danger"
           onClick={() => remove(row)}
         >
           删除
@@ -162,11 +162,11 @@ export default function WhitelistPage() {
           />
         </FormRow>
         <div className="mt-1 pl-[92px] text-[14px] leading-[22px] text-ink-3">
-          <div className="text-[#ff5c5c]">例如：</div>
+          <div className="text-danger">例如：</div>
           <div>/xx/**，表示网关对xx应用下,所有服务放行</div>
           <div>/xx/yy/**，表示网关对xx应用下的yy服务的所有路径放行</div>
         </div>
-        {error && <div className="mt-2 pl-[92px] text-[14px] text-[#ff5c5c]">{error}</div>}
+        {error && <div className="mt-2 pl-[92px] text-[14px] text-danger">{error}</div>}
       </Modal>
     </div>
   )

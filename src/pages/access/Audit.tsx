@@ -131,7 +131,7 @@ export default function AuditPage() {
         const isLogin = row.reason === 'LOGIN'
         return (
           <span className="inline-flex items-center justify-center">
-            <span className={cn('text-[14px]', isLogin ? 'text-[#33b867]' : 'text-ink')}>
+            <span className={cn('text-[14px]', isLogin ? 'text-ok' : 'text-ink')}>
               {row.reasonName || row.reason || '--'}
             </span>
             {!isLogin && row.dictionaryType ? (
@@ -139,7 +139,7 @@ export default function AuditPage() {
                 <button
                   type="button"
                   aria-label={row.dictionaryType}
-                  className="ml-[5px] inline-flex items-center text-mute transition-colors hover:text-[#7cc4ff]"
+                  className="ml-[5px] inline-flex items-center text-mute transition-colors hover:text-info"
                 >
                   <Info size={12} />
                 </button>

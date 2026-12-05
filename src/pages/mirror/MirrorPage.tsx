@@ -50,7 +50,7 @@ export function ServiceTagList({ names }: { names: string[] }) {
       {names.slice(0, 2).map((name) => (
         <span
           key={name}
-          className="inline-flex h-[22px] max-w-[160px] items-center truncate rounded-[2px] border border-[#15395b] bg-[#111d2c] px-[7px] text-[12px] text-[#3c9ae8]"
+          className="inline-flex h-[22px] max-w-[160px] items-center truncate rounded-[2px] border border-[#15395b] bg-[#111d2c] px-[7px] text-[12px] text-signal"
         >
           {name}
         </span>
@@ -65,7 +65,7 @@ export function ServiceTagList({ names }: { names: string[] }) {
               {names.slice(2).map((name) => (
                 <span
                   key={name}
-                  className="mb-2 mr-2 block h-[22px] max-w-[220px] truncate rounded-[2px] border border-[#15395b] bg-[#111d2c] px-[7px] text-[12px] leading-5 text-[#3c9ae8] last:mb-0"
+                  className="mb-2 mr-2 block h-[22px] max-w-[220px] truncate rounded-[2px] border border-[#15395b] bg-[#111d2c] px-[7px] text-[12px] leading-5 text-signal last:mb-0"
                 >
                   {name}
                 </span>
@@ -73,7 +73,7 @@ export function ServiceTagList({ names }: { names: string[] }) {
             </div>
           }
         >
-          <span className="inline-flex h-[22px] cursor-default items-center rounded-[2px] border border-[#15395b] bg-[#111d2c] px-[7px] text-[12px] text-[#3c9ae8]">
+          <span className="inline-flex h-[22px] cursor-default items-center rounded-[2px] border border-[#15395b] bg-[#111d2c] px-[7px] text-[12px] text-signal">
             + {names.length - 2} ...
           </span>
         </Tip>
@@ -185,14 +185,14 @@ export function ImageDetailDrawer({
         <div className="flex items-center justify-center gap-3 text-[14px]">
           <button
             type="button"
-            className="text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+            className="text-signal transition-colors hover:text-info"
             onClick={() => download(row.name)}
           >
             下载
           </button>
           <button
             type="button"
-            className="text-[#ff7b7b] transition-colors hover:text-[#ff9a9a]"
+            className="text-danger transition-colors hover:text-danger"
             onClick={() => removeTags([row.name])}
           >
             删除
@@ -225,7 +225,7 @@ export function ImageDetailDrawer({
             value={keyword}
             onChange={(event) => setKeyword(event.target.value)}
           />
-          <span className="flex w-9 items-center justify-center rounded-r-[3px] border border-l-0 border-[#1a7ad1] bg-[#1670c2] text-white">
+          <span className="flex w-9 items-center justify-center rounded-r-[3px] border border-l-0 border-[#1a7ad1] bg-signal text-white">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-3.5-3.5" />
@@ -395,7 +395,7 @@ export default function MirrorPage() {
       cell: (row) => (
         <button
           type="button"
-          className="text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+          className="text-[14px] text-signal transition-colors hover:text-info"
           onClick={() => setDetailName(row.name)}
         >
           {row.name.split('/').pop()}
@@ -451,7 +451,7 @@ export default function MirrorPage() {
       cell: (row) => (
         <button
           type="button"
-          className="text-[14px] text-[#ff7b7b] transition-colors hover:text-[#ff9a9a]"
+          className="text-[14px] text-danger transition-colors hover:text-danger"
           onClick={() => removeImages([row.name])}
         >
           删除
@@ -482,9 +482,9 @@ export default function MirrorPage() {
         <span className="ml-1 text-[14px] text-ink-3">
           存储容量（{usedGb} G / {totalGb} G）
         </span>
-        <span className="h-[10px] w-[180px] overflow-hidden rounded-[2px] bg-[#0d2033]">
+        <span className="h-[10px] w-[180px] overflow-hidden rounded-[2px] bg-paper-3">
           <span
-            className="block h-full bg-[#1670c2]"
+            className="block h-full bg-signal"
             style={{ width: `${Math.min(100, usedPercent)}%` }}
           />
         </span>

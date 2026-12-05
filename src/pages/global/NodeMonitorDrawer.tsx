@@ -188,7 +188,7 @@ export function NodeMonitorDrawer({
             }}
             className={cn(
               'inline-flex h-7 items-center border px-3 text-[14px] transition-colors',
-              monitorCustom ? 'border-signal bg-[#1670c2] text-white' : 'border-[#2f6fa8] text-ink-3 hover:text-ink',
+              monitorCustom ? 'border-signal bg-signal text-white' : 'border-signal text-ink-3 hover:text-ink',
             )}
           >
             自定义日期
@@ -203,8 +203,8 @@ export function NodeMonitorDrawer({
               className={cn(
                 '-ml-px inline-flex h-7 items-center border px-3 text-[14px] transition-colors',
                 !monitorCustom && monitorRange === item.key
-                  ? 'border-signal bg-[#1670c2] text-white'
-                  : 'border-[#2f6fa8] text-ink-3 hover:text-ink',
+                  ? 'border-signal bg-signal text-white'
+                  : 'border-signal text-ink-3 hover:text-ink',
               )}
             >
               {item.label}
@@ -351,7 +351,7 @@ export function NodeMonitorDrawer({
             {usedPorts.map((item) => (
               <span
                 key={`${item.name}-${item.port}`}
-                className="inline-flex h-5 items-center rounded-[2px] border border-[#2b6ea8] bg-[#12354f] px-1.5 font-mono text-[12px] text-[#7cc4ff]"
+                className="inline-flex h-5 items-center rounded-[2px] border border-line-strong bg-active px-1.5 font-mono text-[12px] text-info"
               >
                 {item.port} · {item.name}
               </span>

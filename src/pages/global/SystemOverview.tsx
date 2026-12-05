@@ -597,7 +597,7 @@ export default function SystemOverviewPage() {
                   const fsOk = storage?.status === 7
                   const checked = selected.includes(name)
                   return (
-                    <tr key={name} style={{ height: 104 }} className={checked ? 'bg-[#16395a]' : undefined}>
+                    <tr key={name} style={{ height: 104 }} className={checked ? 'bg-active' : undefined}>
                       <td className="pl-2 pr-0">
                         <input
                           type="checkbox"
@@ -621,7 +621,7 @@ export default function SystemOverviewPage() {
                           {ready ? (
                             <>
                               <CheckCircleIcon />
-                              <span className="text-[#33b867]">运行中</span>
+                              <span className="text-ok">运行中</span>
                             </>
                           ) : (
                             <>
@@ -694,7 +694,7 @@ export default function SystemOverviewPage() {
                             title={`${schedulingOk ? '正常调度' : '暂停调度'}（当前仅展示状态）`}
                             className={cn(
                               'relative inline-flex h-4 w-7 cursor-pointer items-center rounded-full transition-colors hover:opacity-90',
-                              schedulingOk ? 'bg-[#177ddc]' : 'bg-white/20',
+                              schedulingOk ? 'bg-signal' : 'bg-white/20',
                             )}
                           >
                             <span
@@ -718,7 +718,7 @@ export default function SystemOverviewPage() {
                             <div className="whitespace-nowrap">
                               <span
                                 className={cn(
-                                  'mr-1 inline-block rounded-[2px] px-1 align-middle text-[12px] leading-[16px] text-white',
+                                  'mr-1 inline-block rounded-[2px] px-1 align-middle text-[12px] leading-[16px] text-ink',
                                   diskAlert ? 'bg-[#f85a59]' : 'bg-[#33b867]',
                                 )}
                               >
@@ -744,7 +744,7 @@ export default function SystemOverviewPage() {
                             <div className="whitespace-nowrap">
                               <span
                                 className={cn(
-                                  'mr-1 inline-block rounded-[2px] px-1 align-middle text-[12px] leading-[16px] text-white',
+                                  'mr-1 inline-block rounded-[2px] px-1 align-middle text-[12px] leading-[16px] text-ink',
                                   fsOk ? 'bg-[#33b867]' : 'bg-[#f85a59]',
                                 )}
                               >
@@ -815,7 +815,7 @@ export default function SystemOverviewPage() {
         <div className="flex items-center justify-end gap-3 border-t border-line px-4 py-2.5 text-[14px] text-ink-3">
           <button
             type="button"
-            className="inline-flex h-6 w-6 items-center justify-center text-[#8fb4d4] transition-colors hover:text-white disabled:opacity-30"
+            className="inline-flex h-6 w-6 items-center justify-center text-ink-3 transition-colors hover:text-ink disabled:opacity-30"
             disabled={currentPage <= 1}
             onClick={() => setPage(currentPage - 1)}
             aria-label="上一页"
@@ -827,7 +827,7 @@ export default function SystemOverviewPage() {
           </span>
           <button
             type="button"
-            className="inline-flex h-6 w-6 items-center justify-center text-[#8fb4d4] transition-colors hover:text-white disabled:opacity-30"
+            className="inline-flex h-6 w-6 items-center justify-center text-ink-3 transition-colors hover:text-ink disabled:opacity-30"
             disabled={currentPage >= totalPages}
             onClick={() => setPage(currentPage + 1)}
             aria-label="下一页"
@@ -869,7 +869,7 @@ export default function SystemOverviewPage() {
             <Button
               size="sm"
               variant="signal"
-              className="!h-8 !bg-[#177ddc] !border-[#177ddc] disabled:!bg-white/[0.08] disabled:!text-white/30"
+              className="!h-8 !bg-signal !border-signal disabled:!bg-white/[0.08] disabled:!text-white/30"
               disabled={balanceSelected.length === 0}
               loading={restartPodsMutation.isPending}
               onClick={() => restartPodsMutation.mutate(balanceSelected)}

@@ -332,7 +332,7 @@ export default function BackupSyncPage() {
       description: (
         <div className="space-y-1">
           <div>在导出之前，请确保已进行备份操作，否则将会导出上次的备份数据！</div>
-          <div className="text-[#ff5c5c]">
+          <div className="text-danger">
             注意：若在导出过程中出现某项的下载进度卡住了，请关闭弹窗，把已经下载好的文件从下载列表中删除，重新导出。
           </div>
         </div>
@@ -525,21 +525,21 @@ export default function BackupSyncPage() {
         <div className="flex items-center justify-center gap-6">
           <button
             type="button"
-            className="text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+            className="text-[14px] text-signal transition-colors hover:text-info"
             onClick={() => backupOneMutation.mutate(row.databaseKey)}
           >
             备份
           </button>
           <button
             type="button"
-            className="text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+            className="text-[14px] text-signal transition-colors hover:text-info"
             onClick={() => downloadBackupFile(row)}
           >
             导出
           </button>
           <button
             type="button"
-            className="text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+            className="text-[14px] text-signal transition-colors hover:text-info"
             onClick={() => {
               setRestoreFile(null)
               setRestoreRow(row)
@@ -549,7 +549,7 @@ export default function BackupSyncPage() {
           </button>
           <button
             type="button"
-            className="text-[14px] text-[#ff7b7b] transition-colors hover:text-[#ff9a9a]"
+            className="text-[14px] text-danger transition-colors hover:text-danger"
             onClick={() => setResetTarget({ type: 'row', row })}
           >
             重置
@@ -574,8 +574,8 @@ export default function BackupSyncPage() {
       align: 'center',
       cell: (row) => (
         <div className="flex items-center gap-2">
-          <div className="h-[6px] flex-1 overflow-hidden rounded-[3px] bg-[#0d2033]">
-            <div className="h-full bg-[#1670c2] transition-all" style={{ width: `${row.progress}%` }} />
+          <div className="h-[6px] flex-1 overflow-hidden rounded-[3px] bg-paper-3">
+            <div className="h-full bg-signal transition-all" style={{ width: `${row.progress}%` }} />
           </div>
           <span className="w-9 text-right text-[14px] text-ink-3">{row.progress}%</span>
         </div>
@@ -599,8 +599,8 @@ export default function BackupSyncPage() {
           <span
             className={cn(
               'text-[14px]',
-              row.status === 'done' && 'text-[#6cc06c]',
-              row.status === 'error' && 'text-[#ff7b7b]',
+              row.status === 'done' && 'text-ok',
+              row.status === 'error' && 'text-danger',
               (row.status === 'ready' || row.status === 'uploading') && 'text-ink',
             )}
           >
@@ -617,7 +617,7 @@ export default function BackupSyncPage() {
       cell: (row) => (
         <button
           type="button"
-          className="text-[14px] text-[#ff7b7b] transition-colors hover:text-[#ff9a9a] disabled:opacity-40"
+          className="text-[14px] text-danger transition-colors hover:text-danger disabled:opacity-40"
           disabled={row.status === 'uploading'}
           onClick={() => setQueue((prev) => prev.filter((item) => item.uid !== row.uid))}
         >
@@ -649,10 +649,10 @@ export default function BackupSyncPage() {
       header: '导出进度',
       align: 'center',
       cell: (row) => {
-        const tone = row.status === 2 ? 'bg-[#52c41a]' : row.status >= 3 ? 'bg-[#ff5c5c]' : 'bg-[#1670c2]'
+        const tone = row.status === 2 ? 'bg-[#52c41a]' : row.status >= 3 ? 'bg-[#ff5c5c]' : 'bg-signal'
         return (
           <div className="flex items-center gap-2">
-            <div className="h-[6px] flex-1 overflow-hidden rounded-[3px] bg-[#0d2033]">
+            <div className="h-[6px] flex-1 overflow-hidden rounded-[3px] bg-paper-3">
               <div className={cn('h-full transition-all', tone)} style={{ width: `${row.progress}%` }} />
             </div>
             <span className="w-9 text-right text-[14px] text-ink-3">{row.progress}%</span>
@@ -669,10 +669,10 @@ export default function BackupSyncPage() {
         <span
           className={cn(
             'text-[14px]',
-            row.status === 2 && 'text-[#6cc06c]',
-            row.status >= 3 && 'text-[#ff7b7b]',
+            row.status === 2 && 'text-ok',
+            row.status >= 3 && 'text-danger',
             row.status === 0 && 'text-ink',
-            row.status === 1 && 'text-[#4aa3f0]',
+            row.status === 1 && 'text-signal',
           )}
         >
           {EXPORT_STATUS[row.status] || '未开始'}
@@ -709,7 +709,7 @@ export default function BackupSyncPage() {
                   连接测试
                 </Button>
               </div>
-              <div className="-mt-1 text-[14px] text-[#ff6b6b]">提示：源服务器的数据将同步到本服务器</div>
+              <div className="-mt-1 text-[14px] text-danger">提示：源服务器的数据将同步到本服务器</div>
             </FormRow>
 
             <div>
@@ -798,7 +798,7 @@ export default function BackupSyncPage() {
 
         {isSyncing && (
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#0b1d2e]/60">
-            <Loader2 size={24} className="animate-spin text-[#4aa3f0]" />
+            <Loader2 size={24} className="animate-spin text-signal" />
             <span className="text-[14px] text-ink">
               同步中，请稍候
               {syncStatusQuery.data?.total ? `（${syncStatusQuery.data.current ?? 0} / ${syncStatusQuery.data.total}）` : ''}

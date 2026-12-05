@@ -1104,7 +1104,7 @@ export function AppShell() {
             <div className="absolute inset-y-0 left-0 w-[184px] border-r border-line bg-nav">
               <Sidebar groupIndex={activeGroup.index} onNavigate={() => setMobileOpen(false)} />
               <button
-                className="absolute -right-9 top-2 flex h-7 w-7 items-center justify-center rounded border border-white/25 text-white"
+                className="absolute -right-9 top-2 flex h-7 w-7 items-center justify-center rounded border border-white/25 text-ink"
                 onClick={() => setMobileOpen(false)}
                 aria-label="关闭菜单"
               >

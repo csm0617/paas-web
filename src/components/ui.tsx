@@ -530,7 +530,7 @@ export function MultiSelect({
             <button
               type="button"
               aria-label={`移除 ${option.label}`}
-              className="text-mute transition-colors hover:text-white"
+              className="text-mute transition-colors hover:text-ink"
               onClick={(event) => {
                 event.stopPropagation()
                 onChange(value.filter((item) => item !== option.value))
@@ -567,7 +567,7 @@ export function MultiSelect({
               event.stopPropagation()
               onChange([])
             }}
-            className="flex-none text-mute transition-colors hover:text-white"
+            className="flex-none text-mute transition-colors hover:text-ink"
           >
             <XCircle size={12} />
           </button>
@@ -931,7 +931,7 @@ export function Tip({
           className={cn(
             'z-[80]',
             bare
-              ? 'rounded-[2px] bg-[#111930] p-2.5 text-[12px] text-white shadow-[0_3px_6px_-4px_rgba(0,0,0,0.48),0_6px_16px_rgba(0,0,0,0.32),0_9px_28px_8px_rgba(0,0,0,0.2)]'
+              ? 'rounded-[2px] bg-paper p-2.5 text-[12px] text-ink shadow-[0_3px_6px_-4px_rgba(0,0,0,0.48),0_6px_16px_rgba(0,0,0,0.32),0_9px_28px_8px_rgba(0,0,0,0.2)]'
               : 'max-w-[260px] rounded border border-line-strong bg-paper-2 px-2.5 py-1.5 text-[14px] leading-relaxed text-ink shadow-lg',
             className,
           )}
@@ -1081,7 +1081,7 @@ export function Drawer({
                 className={cn(
                   'inline-flex h-7 w-7 flex-none items-center justify-center rounded outline-none transition-colors',
                   primary
-                    ? 'text-white/85 hover:bg-white/10 hover:text-white'
+                    ? 'text-ink/85 hover:bg-white/10 hover:text-ink'
                     : 'text-ink-3 hover:bg-hover hover:text-ink',
                 )}
               >
@@ -1092,7 +1092,7 @@ export function Drawer({
                 <Dialog.Title
                   className={cn(
                     'truncate text-[16px] font-semibold leading-6',
-                    primary ? 'text-white' : 'text-ink',
+                    primary ? 'text-ink' : 'text-ink',
                   )}
                 >
                   {title}

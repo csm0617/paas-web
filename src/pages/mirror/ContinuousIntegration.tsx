@@ -47,8 +47,8 @@ function formatDateTime(value?: number | string | null) {
 
 function statusOf(status?: number | null) {
   if (status === 1) return { label: '执行完成', className: 'text-[#31c48d]' }
-  if (status === 0) return { label: '执行失败', className: 'text-[#ff7b7b]' }
-  if (status === 2) return { label: '运行中', className: 'text-[#52a8ff]' }
+  if (status === 0) return { label: '执行失败', className: 'text-danger' }
+  if (status === 2) return { label: '运行中', className: 'text-info' }
   return { label: '', className: 'text-ink' }
 }
 
@@ -274,7 +274,7 @@ export default function ContinuousIntegrationPage() {
         row.imageName ? (
           <button
             type="button"
-            className="text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+            className="text-[14px] text-signal transition-colors hover:text-info"
             onClick={() => setDetailName(`${row.imageStorage || ''}/${row.imageName}`)}
           >
             {row.imageName}
@@ -329,28 +329,28 @@ export default function ContinuousIntegrationPage() {
         <div className="flex items-center justify-center gap-3 text-[14px]">
           <button
             type="button"
-            className="text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+            className="text-signal transition-colors hover:text-info"
             onClick={() => openEdit(row)}
           >
             修改
           </button>
           <button
             type="button"
-            className="text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+            className="text-signal transition-colors hover:text-info"
             onClick={() => openExec(row)}
           >
             执行
           </button>
           <button
             type="button"
-            className="text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+            className="text-signal transition-colors hover:text-info"
             onClick={() => setLogTarget(row)}
           >
             查看日志
           </button>
           <button
             type="button"
-            className="text-[#ff7b7b] transition-colors hover:text-[#ff9a9a]"
+            className="text-danger transition-colors hover:text-danger"
             onClick={() => remove(row)}
           >
             删除
@@ -372,7 +372,7 @@ export default function ContinuousIntegrationPage() {
           type="button"
           aria-label="刷新"
           onClick={() => listQuery.refetch()}
-          className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-[#1e3d5a] bg-[#10293f] text-[#8fb4d4] transition-colors hover:text-white"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-[#1e3d5a] bg-[#10293f] text-ink-3 transition-colors hover:text-ink"
         >
           <RefreshCw size={12} className={listQuery.isFetching ? 'animate-spin' : undefined} />
         </button>

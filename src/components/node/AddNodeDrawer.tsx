@@ -22,16 +22,16 @@ function StepBar({ step }: { step: number }) {
                 className={cn(
                   'flex h-7 w-7 items-center justify-center rounded-full border text-[13px] leading-none',
                   active || done
-                    ? 'border-[#1a7ad1] bg-[#1670c2] text-white'
-                    : 'border-[#2b4c6d] bg-transparent text-[#6f8aa5]',
+                    ? 'border-[#1a7ad1] bg-signal text-white'
+                    : 'border-line-strong bg-transparent text-mute',
                 )}
               >
                 {index + 1}
               </span>
-              <span className={cn('text-[14px]', active ? 'text-white' : 'text-[#6f8aa5]')}>{label}</span>
+              <span className={cn('text-[14px]', active ? 'text-ink' : 'text-mute')}>{label}</span>
             </div>
             {index < ADD_STEPS.length - 1 && (
-              <div className="mx-3 min-w-4 flex-1 border-t border-dashed border-[#2b4c6d]" />
+              <div className="mx-3 min-w-4 flex-1 border-t border-dashed border-line-strong" />
             )}
           </Fragment>
         )

@@ -9,7 +9,7 @@ import { DataTable, type Column } from '@/components/DataTable'
 import { Button, Drawer, FormRow, Modal, MultiSelect, PageToolbar, Panel, TagList, useConfirm } from '@/components/ui'
 
 const CHIP_CLASS =
-  'inline-flex h-5 items-center rounded-[2px] border border-[#2b6ea8] bg-[#12354f] px-1.5 text-[12px] text-[#7cc4ff]'
+  'inline-flex h-5 items-center rounded-[2px] border border-line-strong bg-active px-1.5 text-[12px] text-info'
 
 function formatDateTime(value?: string | number | null) {
   if (value === undefined || value === null || value === '') return '--'
@@ -342,7 +342,7 @@ export default function RolesPage() {
             {names.length > 0 && <TagList names={names} tagClassName={CHIP_CLASS} restClassName={CHIP_CLASS} />}
             <button
               type="button"
-              className="inline-flex h-5 items-center gap-1 rounded-[2px] border border-[#2b6ea8] px-1.5 text-[12px] text-[#7cc4ff] transition-colors hover:border-[#4aa3f0] hover:text-white"
+              className="inline-flex h-5 items-center gap-1 rounded-[2px] border border-line-strong px-1.5 text-[12px] text-info transition-colors hover:border-signal hover:text-ink"
               onClick={() => {
                 setAppTarget(row)
                 setAddAppIds([])
@@ -368,7 +368,7 @@ export default function RolesPage() {
             {names.length > 0 && <TagList names={names} tagClassName={CHIP_CLASS} restClassName={CHIP_CLASS} />}
             <button
               type="button"
-              className="inline-flex h-5 items-center gap-1 rounded-[2px] border border-[#2b6ea8] px-1.5 text-[12px] text-[#7cc4ff] transition-colors hover:border-[#4aa3f0] hover:text-white"
+              className="inline-flex h-5 items-center gap-1 rounded-[2px] border border-line-strong px-1.5 text-[12px] text-info transition-colors hover:border-signal hover:text-ink"
               onClick={() => {
                 setSubRoleTarget(row)
                 setAddSubRoleIds([])
@@ -419,7 +419,7 @@ export default function RolesPage() {
         <div className="flex items-center justify-center gap-3 text-[14px]">
           <button
             type="button"
-            className="text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+            className="text-signal transition-colors hover:text-info"
             onClick={() => openEdit(row)}
           >
             配置
@@ -429,7 +429,7 @@ export default function RolesPage() {
           ) : (
             <button
               type="button"
-              className="text-[#ff7b7b] transition-colors hover:text-[#ff9a9a]"
+              className="text-danger transition-colors hover:text-danger"
               onClick={() => remove([row.id])}
             >
               删除
@@ -588,7 +588,7 @@ export default function RolesPage() {
                   type="button"
                   className={`-mb-px border-b-2 pb-2 text-[14px] transition-colors ${
                     configTab === tab.key
-                      ? 'border-[#1670c2] text-[#4aa3f0]'
+                      ? 'border-[#1670c2] text-signal'
                       : 'border-transparent text-ink-3 hover:text-ink'
                   }`}
                   onClick={() => setConfigTab(tab.key as 'info' | 'users' | 'apps')}
@@ -684,7 +684,7 @@ export default function RolesPage() {
                             <td className="px-4 py-2.5 text-center">
                               <button
                                 type="button"
-                                className="text-[#ff7b7b] transition-colors hover:text-[#ff9a9a]"
+                                className="text-danger transition-colors hover:text-danger"
                                 onClick={async () => {
                                   if (!userId) return
                                   const ok = await confirm({
@@ -752,7 +752,7 @@ export default function RolesPage() {
                           <td className="px-4 py-2.5 text-center">
                             <button
                               type="button"
-                              className="text-[#ff7b7b] transition-colors hover:text-[#ff9a9a]"
+                              className="text-danger transition-colors hover:text-danger"
                               onClick={async () => {
                                 const appId = app.appId || (typeof app.id === 'string' ? app.id : '')
                                 if (!appId) return

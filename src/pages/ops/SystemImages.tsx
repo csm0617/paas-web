@@ -148,7 +148,7 @@ export default function SystemImagesPage() {
       cell: (row) => (
         <button
           type="button"
-          className="block w-full truncate text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+          className="block w-full truncate text-[14px] text-signal transition-colors hover:text-info"
           title={row.name.split('/').pop()}
           onClick={() => setDetailName(row.name)}
         >
@@ -217,7 +217,7 @@ export default function SystemImagesPage() {
       cell: (row) => (
         <button
           type="button"
-          className="text-[14px] text-[#ff7b7b] transition-colors hover:text-[#ff9a9a]"
+          className="text-[14px] text-danger transition-colors hover:text-danger"
           onClick={() => removeImages([row.name])}
         >
           删除
@@ -251,8 +251,8 @@ export default function SystemImagesPage() {
         <span className="ml-1 text-[14px] text-ink-3">
           存储容量（{usedGb} G / {totalGb} G）
         </span>
-        <span className="h-[10px] w-[140px] overflow-hidden rounded-[2px] bg-[#0d2033]">
-          <span className="block h-full bg-[#1670c2]" style={{ width: `${Math.min(100, usedPercent)}%` }} />
+        <span className="h-[10px] w-[140px] overflow-hidden rounded-[2px] bg-paper-3">
+          <span className="block h-full bg-signal" style={{ width: `${Math.min(100, usedPercent)}%` }} />
         </span>
         <span className="text-[14px] text-ink">{usedPercent.toFixed(2)}%</span>
         <span className="text-[14px] text-ink">镜像数量：{images.length}</span>

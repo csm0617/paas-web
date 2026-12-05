@@ -363,7 +363,7 @@ export default function SystemServicesPage() {
             >
               <ChevronLeft size={12} /> 返回
             </Button>
-            <span className="pl-2.5 text-[20px] leading-8 text-white">系统服务：{detailWorkload.name}</span>
+            <span className="pl-2.5 text-[20px] leading-8 text-ink">系统服务：{detailWorkload.name}</span>
             <Button
               size="sm"
               variant="primary"
@@ -374,12 +374,12 @@ export default function SystemServicesPage() {
             </Button>
           </div>
 
-          <div className="bg-[#182445]">
+          <div className="bg-paper-2">
             <table className="w-full table-fixed border-collapse text-[14px]">
               <thead>
-                <tr className="h-[30px] bg-[#1d335d] text-white/85">
+                <tr className="h-[30px] bg-[#1d335d] text-ink/85">
                   {['服务实例', '状态', '所属节点', '重启次数', '操作'].map((header) => (
-                    <th key={header} className="w-1/5 border-b border-[#303030] px-2 text-center font-semibold">
+                    <th key={header} className="w-1/5 border-b border-line px-2 text-center font-semibold">
                       {header}
                     </th>
                   ))}
@@ -394,29 +394,29 @@ export default function SystemServicesPage() {
                   const allReady = total > 0 && ready === total
                   const partial = ready > 0 && ready < total
                   return (
-                    <tr key={pod.metadata?.name} className="h-[74px] text-white/85">
-                      <td className="truncate border-b border-[#3a6288] px-4 text-center">{pod.metadata?.name || '—'}</td>
-                      <td className="border-b border-[#3a6288] px-4 text-center">
-                        <div className={allReady ? 'text-[#33b867]' : partial ? 'text-warn' : 'text-[#f23e3f]'}>
+                    <tr key={pod.metadata?.name} className="h-[74px] text-ink/85">
+                      <td className="truncate border-b border-line-strong px-4 text-center">{pod.metadata?.name || '—'}</td>
+                      <td className="border-b border-line-strong px-4 text-center">
+                        <div className={allReady ? 'text-ok' : partial ? 'text-warn' : 'text-[#f23e3f]'}>
                           {allReady ? '全部运行' : partial ? '部分运行' : '未运行'}
                         </div>
                         <div className="text-[12px] text-[#808080]">
                           容器数量: {ready} / {total}
                         </div>
                       </td>
-                      <td className="border-b border-[#3a6288] px-4 text-center">{pod.spec?.nodeName || '—'}</td>
-                      <td className="border-b border-[#3a6288] px-4 text-center">{restarts}</td>
-                      <td className="border-b border-[#3a6288] px-4 text-center">
+                      <td className="border-b border-line-strong px-4 text-center">{pod.spec?.nodeName || '—'}</td>
+                      <td className="border-b border-line-strong px-4 text-center">{restarts}</td>
+                      <td className="border-b border-line-strong px-4 text-center">
                         <button
                           type="button"
-                          className="h-8 px-[15px] text-[14px] text-[#177ddc] transition-colors hover:text-[#3c9ae8]"
+                          className="h-8 px-[15px] text-[14px] text-signal transition-colors hover:text-signal"
                           onClick={() => openDetailConsole('logs', pod)}
                         >
                           实时日志
                         </button>
                         <button
                           type="button"
-                          className="h-8 px-[15px] text-[14px] text-[#177ddc] transition-colors hover:text-[#3c9ae8]"
+                          className="h-8 px-[15px] text-[14px] text-signal transition-colors hover:text-signal"
                           onClick={() =>
                             setMonitorTarget({ pod: pod.metadata?.name || '', namespace: detailWorkload.namespace })
                           }
@@ -429,7 +429,7 @@ export default function SystemServicesPage() {
                 })}
                 {detailPagePods.length === 0 && (
                   <tr>
-                    <td colSpan={5} className="h-[167px] border-b border-[#3a6288] text-center text-white/85">
+                    <td colSpan={5} className="h-[167px] border-b border-line-strong text-center text-ink/85">
                       暂无数据
                     </td>
                   </tr>
@@ -487,7 +487,7 @@ export default function SystemServicesPage() {
                 )}
               >
                 {item.label}
-                <span className={cn('ml-1.5 text-[12px]', filter === item.value ? 'text-white/70' : 'text-mute')}>
+                <span className={cn('ml-1.5 text-[12px]', filter === item.value ? 'text-ink/70' : 'text-mute')}>
                   {item.count}
                 </span>
               </button>
@@ -564,7 +564,7 @@ export default function SystemServicesPage() {
               {groupedWithCore.map((group) => (
                 <div key={group.label}>
                   <div
-                    className="mb-2.5 h-[35px] border-l-[3px] pl-4 text-[20px] font-bold leading-[35px] text-white/85"
+                    className="mb-2.5 h-[35px] border-l-[3px] pl-4 text-[20px] font-bold leading-[35px] text-ink/85"
                     style={{ borderLeftColor: '#2db7f5' }}
                   >
                     {group.label}
@@ -577,9 +577,9 @@ export default function SystemServicesPage() {
                           key={row.key}
                           type="button"
                           onClick={() => navigate(`/ops/status-monitor/sys-service-detail/${encodeURIComponent(row.name)}`)}
-                          className="flex h-[121px] w-[165px] flex-col items-start overflow-hidden rounded-[2px] border border-[#24405a] bg-[#182445]/60 px-6 py-6 text-left transition-colors hover:border-[#2f6fa8] hover:bg-[#1a2c4a]"
+                          className="flex h-[121px] w-[165px] flex-col items-start overflow-hidden rounded-[2px] border border-[#24405a] bg-paper-2/60 px-6 py-6 text-left transition-colors hover:border-signal hover:bg-[#1a2c4a]"
                         >
-                          <span className="w-full truncate text-[14px] leading-[22px] text-white/85">{row.name}</span>
+                          <span className="w-full truncate text-[14px] leading-[22px] text-ink/85">{row.name}</span>
                           <span className="w-full truncate text-[12px] leading-[19px] text-[#808080]">
                             实例数：{row.ready} / {row.desired}
                           </span>
@@ -587,7 +587,7 @@ export default function SystemServicesPage() {
                             className={cn(
                               'text-[14px] leading-[22px]',
                               status.tone === 'ok'
-                                ? 'text-[#33b867]'
+                                ? 'text-ok'
                                 : status.tone === 'warn'
                                   ? 'text-warn'
                                   : 'text-[#f23e3f]',
@@ -854,7 +854,7 @@ function ServiceMonitorDrawer({
   const tabClass = (active: boolean) =>
     cn(
       'inline-flex h-7 items-center border px-3 text-[14px] transition-colors',
-      active ? 'border-[#1890ff] bg-[#1670c2] text-white' : 'border-[#2f6fa8] text-ink-3 hover:text-ink',
+      active ? 'border-[#1890ff] bg-signal text-white' : 'border-signal text-ink-3 hover:text-ink',
     )
 
   return (

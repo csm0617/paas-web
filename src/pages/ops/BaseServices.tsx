@@ -152,7 +152,7 @@ function statusOf(service: ServiceItem) {
   const ready = service.deployment?.status?.readyReplicas ?? 0
   const desired = service.deployment?.status?.replicas ?? service.deployment?.spec?.replicas ?? 0
   if (service.terminated) return { label: '已停止', tone: 'text-mute', ready, desired }
-  if (ready > 0 && desired > 0 && ready < desired) return { label: '滚动发布中', tone: 'text-[#4aa3f0]', ready, desired }
+  if (ready > 0 && desired > 0 && ready < desired) return { label: '滚动发布中', tone: 'text-signal', ready, desired }
   if (ready > 0) return { label: '运行中', tone: 'text-ok', ready, desired }
   if (desired > 0) return { label: '启动中', tone: 'text-warn', ready, desired }
   return { label: '已停止', tone: 'text-mute', ready, desired }
@@ -438,7 +438,7 @@ export default function BaseServicesPage({ type = 2 }: { type?: number }) {
         return (
           <div className="flex items-center justify-center gap-2.5 text-[14px]">
             <button
-              className="text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+              className="text-signal transition-colors hover:text-info"
               onClick={() => setConfigTarget(row)}
             >
               配置
@@ -446,7 +446,7 @@ export default function BaseServicesPage({ type = 2 }: { type?: number }) {
             <button
               className={cn(
                 'transition-colors',
-                running ? 'text-[#ff7b7b] hover:text-[#ff9a9a]' : 'text-[#4aa3f0] hover:text-[#7cc4ff]',
+                running ? 'text-danger hover:text-danger' : 'text-signal hover:text-info',
               )}
               onClick={async () => {
                 const name = k8sName(row)
@@ -594,7 +594,7 @@ export default function BaseServicesPage({ type = 2 }: { type?: number }) {
             }}
             className={cn(
               'inline-flex h-7 items-center border px-3 text-[14px] transition-colors',
-              monitorCustom ? 'border-signal bg-[#1670c2] text-white' : 'border-[#2f6fa8] text-ink-3 hover:text-ink',
+              monitorCustom ? 'border-signal bg-signal text-white' : 'border-signal text-ink-3 hover:text-ink',
             )}
           >
             自定义日期
@@ -609,8 +609,8 @@ export default function BaseServicesPage({ type = 2 }: { type?: number }) {
               className={cn(
                 '-ml-px inline-flex h-7 items-center border px-3 text-[14px] transition-colors',
                 !monitorCustom && monitorRange === item.key
-                  ? 'border-signal bg-[#1670c2] text-white'
-                  : 'border-[#2f6fa8] text-ink-3 hover:text-ink',
+                  ? 'border-signal bg-signal text-white'
+                  : 'border-signal text-ink-3 hover:text-ink',
               )}
             >
               {item.label}
@@ -658,7 +658,7 @@ export default function BaseServicesPage({ type = 2 }: { type?: number }) {
                   onClick={() => setMonitorMode(item.key)}
                   className={cn(
                     'px-3 py-1 text-[14px] transition-colors',
-                    monitorMode === item.key ? 'bg-[#1670c2] text-white' : 'text-ink-3 hover:text-ink',
+                    monitorMode === item.key ? 'bg-signal text-white' : 'text-ink-3 hover:text-ink',
                   )}
                 >
                   {item.label}

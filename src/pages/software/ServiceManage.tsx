@@ -226,8 +226,8 @@ function sumTrend(list: MonitorSeries[] | undefined, factor = 1) {
     .map(([timestamp, value]) => ({ ...monitorPointLabel(timestamp, span), value }))
 }
 
-const CREATE_INPUT = 'field h-[32px] rounded-none border-[#3a6288] bg-[#182445] text-[14px]'
-const CREATE_SELECT = 'h-[32px] rounded-none border-[#3a6288] bg-[#182445] text-[14px]'
+const CREATE_INPUT = 'field h-[32px] rounded-none border-line-strong bg-paper-2 text-[14px]'
+const CREATE_SELECT = 'h-[32px] rounded-none border-line-strong bg-paper-2 text-[14px]'
 
 const RESOURCE_PRESETS = [
   { key: '1X', memory: '128M 内存', cpu: '0.1~0.5CPU', memoryMin: '100', memoryMax: '128', cpuMin: '0.1', cpuMax: '0.5' },
@@ -433,8 +433,8 @@ function buildCreateTemplate(form: CreateFormState, env: Array<Record<string, un
 function CreateField({ label, required, children }: { label: string; required?: boolean; children: ReactNode }) {
   return (
     <div className="flex items-start gap-2.5">
-      <div className="w-[110px] flex-none pt-[7px] text-[14px] leading-4 text-white">
-        {required && <span className="mr-1 text-[#ff5c5c]">*</span>}
+      <div className="w-[110px] flex-none pt-[7px] text-[14px] leading-4 text-ink">
+        {required && <span className="mr-1 text-danger">*</span>}
         {label}:
       </div>
       <div className="min-w-0 flex-1">{children}</div>
@@ -444,7 +444,7 @@ function CreateField({ label, required, children }: { label: string; required?: 
 
 function RadioDot({ checked, onChange, children }: { checked: boolean; onChange: () => void; children: ReactNode }) {
   return (
-    <button type="button" onClick={onChange} className="inline-flex items-center gap-2 text-[14px] text-white/85">
+    <button type="button" onClick={onChange} className="inline-flex items-center gap-2 text-[14px] text-ink/85">
       <span className="radio-dot flex h-4 w-4 flex-none items-center justify-center rounded-full border border-[#1f95ff] transition-colors">
         {checked && <span className="h-2 w-2 rounded-full bg-[#1f95ff]" />}
       </span>
@@ -503,13 +503,13 @@ function MultiSelectBox({
         {value.map((item) => (
           <span
             key={item}
-            className="inline-flex items-center gap-1 border border-[#3a6288] bg-[#223a5e] px-1.5 py-[1px] text-[12px] text-white"
+            className="inline-flex items-center gap-1 border border-line-strong bg-[#223a5e] px-1.5 py-[1px] text-[12px] text-ink"
           >
             {item}
             <button
               type="button"
               onClick={() => onChange(value.filter((entry) => entry !== item))}
-              className="text-white/70 transition-colors hover:text-white"
+              className="text-ink/70 transition-colors hover:text-ink"
             >
               <X size={10} />
             </button>
@@ -523,7 +523,7 @@ function MultiSelectBox({
           }}
           onFocus={() => setOpen(true)}
           placeholder={value.length === 0 ? placeholder : ''}
-          className="h-5 min-w-[80px] flex-1 bg-transparent text-[14px] text-ink outline-none placeholder:text-[#5d7892]"
+          className="h-5 min-w-[80px] flex-1 bg-transparent text-[14px] text-ink outline-none placeholder:text-mute"
         />
         {value.length > 0 ? (
           <button
@@ -533,16 +533,16 @@ function MultiSelectBox({
               event.stopPropagation()
               onChange([])
             }}
-            className="flex-none text-[#6f8aa5] transition-colors hover:text-white"
+            className="flex-none text-mute transition-colors hover:text-ink"
           >
             <CircleX size={12} />
           </button>
         ) : (
-          <Search size={12} className="flex-none text-[#6f8aa5]" />
+          <Search size={12} className="flex-none text-mute" />
         )}
       </div>
       {open && (
-        <div className="absolute left-0 right-0 top-full z-30 mt-0.5 max-h-[180px] overflow-auto border border-[#3a6288] bg-[#16293c] py-1 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+        <div className="absolute left-0 right-0 top-full z-30 mt-0.5 max-h-[180px] overflow-auto border border-line-strong bg-[#16293c] py-1 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
           {list.length > 0 ? (
             list.map((option) => {
               const checked = value.includes(option)
@@ -557,7 +557,7 @@ function MultiSelectBox({
                   className="flex w-full items-center justify-between gap-2 px-2 py-1.5 text-left text-[14px] text-ink-3 transition-colors hover:bg-line/40 hover:text-ink"
                 >
                   <span className="truncate">{option}</span>
-                  {checked && <Check size={12} className="flex-none text-[#177ddc]" />}
+                  {checked && <Check size={12} className="flex-none text-signal" />}
                 </button>
               )
             })
@@ -1210,7 +1210,7 @@ export default function ServiceManagePage() {
           status.label === 'PENDING'
             ? 'text-warn'
             : partial
-              ? 'text-[#4aa3f0]'
+              ? 'text-signal'
               : status.label === 'RUNNING'
                 ? 'text-ok'
                 : 'text-mute'
@@ -1289,7 +1289,7 @@ export default function ServiceManagePage() {
             <button
               type="button"
               aria-label="筛选授权状态"
-              className="inline-flex items-center gap-1 outline-none transition-colors hover:text-white"
+              className="inline-flex items-center gap-1 outline-none transition-colors hover:text-ink"
             >
               <span>授权状态</span>
               <Filter size={10} className="text-[#269dfb]" />
@@ -1314,7 +1314,7 @@ export default function ServiceManagePage() {
                           checked ? prev.filter((item) => item !== option.value) : [...prev, option.value],
                         )
                       }}
-                      className="flex h-8 cursor-pointer items-center gap-2 px-3 text-[14px] text-white/85 outline-none data-[highlighted]:bg-white/10"
+                      className="flex h-8 cursor-pointer items-center gap-2 px-3 text-[14px] text-ink/85 outline-none data-[highlighted]:bg-white/10"
                     >
                       <span
                         className={cn(
@@ -1323,7 +1323,7 @@ export default function ServiceManagePage() {
                         )}
                         style={{ borderColor: '#1f95ff' }}
                       >
-                        {checked ? <Check size={12} strokeWidth={3} className="text-white" /> : null}
+                        {checked ? <Check size={12} strokeWidth={3} className="text-ink" /> : null}
                       </span>
                       <span>{option.label}</span>
                     </DropdownMenu.Item>
@@ -1340,7 +1340,7 @@ export default function ServiceManagePage() {
                   onClick={() => setAuthDraft([])}
                   className={cn(
                     'text-[12px] transition-colors',
-                    authDraft.length > 0 ? 'text-[#4aa3f0] hover:text-[#7cc4ff]' : 'cursor-not-allowed text-white/30',
+                    authDraft.length > 0 ? 'text-signal hover:text-info' : 'cursor-not-allowed text-ink/30',
                   )}
                 >
                   重置
@@ -1351,7 +1351,7 @@ export default function ServiceManagePage() {
                     setAuthFilter(authDraft)
                     setAuthFilterOpen(false)
                   }}
-                  className="h-6 rounded-[2px] bg-[#177ddc] px-2 text-[12px] text-white transition-colors hover:bg-[#1f95ff]"
+                  className="h-6 rounded-[2px] bg-signal px-2 text-[12px] text-white transition-colors hover:bg-[#1f95ff]"
                 >
                   确定
                 </button>
@@ -1411,7 +1411,7 @@ export default function ServiceManagePage() {
         return (
           <div className="flex items-center justify-center gap-2.5 text-[14px]">
             <button
-              className="text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+              className="text-signal transition-colors hover:text-info"
               onClick={() => setConfigTarget(row)}
             >
               配置
@@ -1419,7 +1419,7 @@ export default function ServiceManagePage() {
             <button
               className={cn(
                 'transition-colors',
-                running ? 'text-[#ff7b7b] hover:text-[#ff9a9a]' : 'text-[#4aa3f0] hover:text-[#7cc4ff]',
+                running ? 'text-danger hover:text-danger' : 'text-signal hover:text-info',
               )}
               onClick={() =>
                 actionMutation.mutate({
@@ -1431,7 +1431,7 @@ export default function ServiceManagePage() {
               {running ? '停止' : '启动'}
             </button>
             <button
-              className="text-[#ff7b7b] transition-colors hover:text-[#ff9a9a]"
+              className="text-danger transition-colors hover:text-danger"
               onClick={() => batch('/v1/service', [serviceKey(row)], '删除', true)}
             >
               删除
@@ -1752,11 +1752,11 @@ export default function ServiceManagePage() {
       >
         <CreateField label="服务名称" required>
           <input
-            className={cn(CREATE_INPUT, serviceNameError && '!border-[#ff4d4f]')}
+            className={cn(CREATE_INPUT, serviceNameError && '!border-danger')}
             value={createForm.serviceName}
             onChange={(event) => setCreateForm({ ...createForm, serviceName: event.target.value })}
           />
-          {serviceNameError && <div className="mt-1 text-[14px] leading-5 text-[#ff4d4f]">{serviceNameError}</div>}
+          {serviceNameError && <div className="mt-1 text-[14px] leading-5 text-danger">{serviceNameError}</div>}
         </CreateField>
         <CreateField label="英文名称">
           <input
@@ -1774,12 +1774,12 @@ export default function ServiceManagePage() {
         </CreateField>
         <CreateField label="服务标识" required>
           <input
-            className={cn(CREATE_INPUT, 'font-mono', serviceKeyError && '!border-[#ff4d4f]')}
+            className={cn(CREATE_INPUT, 'font-mono', serviceKeyError && '!border-danger')}
             value={createForm.serviceKey}
             onChange={(event) => applyServiceKey(event.target.value)}
           />
           {serviceKeyError && (
-            <div className="mt-1 text-[14px] leading-5 text-[#ff4d4f]">{serviceKeyError}</div>
+            <div className="mt-1 text-[14px] leading-5 text-danger">{serviceKeyError}</div>
           )}
         </CreateField>
         <CreateField label="服务类型">
@@ -1836,7 +1836,7 @@ export default function ServiceManagePage() {
         </CreateField>
 
         <CreateField label="环境变量">
-          <div className={cn(CREATE_TABLE_ROW, 'h-8 text-[14px] text-[#c6dbef]')}>
+          <div className={cn(CREATE_TABLE_ROW, 'h-8 text-[14px] text-ink-2')}>
             <span className={cn(CREATE_CELL, 'w-1/4')}>变量名</span>
             <span className={cn(CREATE_CELL, 'w-1/4')}>类型</span>
             <span className={cn(CREATE_CELL, 'w-[33.33%]')}>变量值</span>
@@ -1849,7 +1849,7 @@ export default function ServiceManagePage() {
               <div key={index} className="-mx-3 flex items-start">
                 <div className={cn(CREATE_CELL, 'w-1/4')}>
                   <input
-                    className={cn(CREATE_INPUT, 'h-8', nameError && '!border-[#ff4d4f]')}
+                    className={cn(CREATE_INPUT, 'h-8', nameError && '!border-danger')}
                     placeholder="变量名"
                     value={row.name}
                     onChange={(event) =>
@@ -1858,7 +1858,7 @@ export default function ServiceManagePage() {
                       )
                     }
                   />
-                  {nameError && <div className="mt-1 text-[12px] leading-4 text-[#ff4d4f]">{nameError}</div>}
+                  {nameError && <div className="mt-1 text-[12px] leading-4 text-danger">{nameError}</div>}
                 </div>
                 <div className={cn(CREATE_CELL, 'w-1/4')}>
                   <Select
@@ -1879,7 +1879,7 @@ export default function ServiceManagePage() {
                 <div className={cn(CREATE_CELL, 'w-[33.33%]')}>
                   {row.type === 'Pod类型' ? (
                     <Select
-                      className={cn(CREATE_SELECT, 'h-8 text-[14px]', valueError && '!border-[#ff4d4f]')}
+                      className={cn(CREATE_SELECT, 'h-8 text-[14px]', valueError && '!border-danger')}
                       searchable={false}
                       placeholder="请选择"
                       value={row.value}
@@ -1890,7 +1890,7 @@ export default function ServiceManagePage() {
                     />
                   ) : (
                     <input
-                      className={cn(CREATE_INPUT, 'h-8', valueError && '!border-[#ff4d4f]')}
+                      className={cn(CREATE_INPUT, 'h-8', valueError && '!border-danger')}
                       placeholder="变量值"
                       value={row.value}
                       onChange={(event) =>
@@ -1900,13 +1900,13 @@ export default function ServiceManagePage() {
                       }
                     />
                   )}
-                  {valueError && <div className="mt-1 text-[12px] leading-4 text-[#ff4d4f]">{valueError}</div>}
+                  {valueError && <div className="mt-1 text-[12px] leading-4 text-danger">{valueError}</div>}
                 </div>
                 <div className={cn(CREATE_CELL, 'w-[16.67%] pt-2')}>
                   <button
                     type="button"
                     onClick={() => setEnvRows((rows) => rows.filter((_, i) => i !== index))}
-                    className="text-[14px] leading-4 text-[#ff0000] transition-colors hover:text-[#ff6b6b]"
+                    className="text-[14px] leading-4 text-danger transition-colors hover:text-danger"
                   >
                     删除
                   </button>
@@ -1917,7 +1917,7 @@ export default function ServiceManagePage() {
           <button
             type="button"
             onClick={() => setEnvRows((rows) => [...rows, { name: '', type: '普通变量', value: '' }])}
-            className="mb-3 mt-2 block text-[14px] leading-[22px] text-[#177ddc] transition-colors hover:text-[#3c9ae8]"
+            className="mb-3 mt-2 block text-[14px] leading-[22px] text-signal transition-colors hover:text-signal"
           >
             添加环境变量
           </button>
@@ -1953,7 +1953,7 @@ export default function ServiceManagePage() {
                     }
                     className={cn(
                       'preset-card mr-2.5 flex h-[120px] flex-col justify-center rounded-[2px] border px-[7px] text-left transition-colors',
-                      selected ? 'border-[#177ddc]' : 'border-[#434343] hover:border-[#5b8ab8]',
+                      selected ? 'border-signal' : 'border-[#434343] hover:border-[#5b8ab8]',
                     )}
                   >
                     {[preset.key, preset.memory, preset.cpu].map((text) => (
@@ -1961,7 +1961,7 @@ export default function ServiceManagePage() {
                         key={text}
                         className={cn(
                           'h-[30px] whitespace-nowrap text-[14px] leading-[30px]',
-                          selected ? 'text-[#177ddc]' : 'text-white/85',
+                          selected ? 'text-signal' : 'text-ink/85',
                         )}
                       >
                         {text}
@@ -1975,97 +1975,97 @@ export default function ServiceManagePage() {
                 data-selected={createForm.preset === 'custom'}
                 className={cn(
                   'preset-card flex h-[120px] w-[300px] flex-col justify-center rounded-[2px] border px-[7px]',
-                  createForm.preset === 'custom' ? 'border-[#177ddc]' : 'border-[#434343]',
+                  createForm.preset === 'custom' ? 'border-signal' : 'border-[#434343]',
                 )}
               >
                 <span
                   className={cn(
                     'h-[30px] text-[14px] leading-[30px]',
-                    createForm.preset === 'custom' ? 'text-[#177ddc]' : 'text-white/85',
+                    createForm.preset === 'custom' ? 'text-signal' : 'text-ink/85',
                   )}
                 >
                   自定义
                 </span>
                 <div className="flex items-center">
                   <input
-                    className={cn(CREATE_INPUT, 'h-[30px] w-[78px] px-2 text-center text-white')}
+                    className={cn(CREATE_INPUT, 'h-[30px] w-[78px] px-2 text-center text-ink')}
                     value={customPreset ? createForm.memoryMin : '100'}
                     onFocus={activateCustom}
                     onChange={(event) =>
                       setCreateForm((prev) => ({ ...prev, preset: 'custom', memoryMin: event.target.value }))
                     }
                   />
-                  <span className="px-1 text-[14px] leading-[30px] text-white/85">~</span>
+                  <span className="px-1 text-[14px] leading-[30px] text-ink/85">~</span>
                   <input
-                    className={cn(CREATE_INPUT, 'h-[30px] w-[78px] px-2 text-center text-white')}
+                    className={cn(CREATE_INPUT, 'h-[30px] w-[78px] px-2 text-center text-ink')}
                     value={customPreset ? createForm.memoryMax : '100'}
                     onFocus={activateCustom}
                     onChange={(event) =>
                       setCreateForm((prev) => ({ ...prev, preset: 'custom', memoryMax: event.target.value }))
                     }
                   />
-                  <span className="ml-1 text-[14px] leading-[30px] text-white/85">MB内存</span>
+                  <span className="ml-1 text-[14px] leading-[30px] text-ink/85">MB内存</span>
                 </div>
                 <div className="mt-[5px] flex items-center">
                   <input
-                    className={cn(CREATE_INPUT, 'h-[30px] w-[78px] px-2 text-center text-white')}
+                    className={cn(CREATE_INPUT, 'h-[30px] w-[78px] px-2 text-center text-ink')}
                     value={customPreset ? createForm.cpuMin : '0.5'}
                     onFocus={activateCustom}
                     onChange={(event) => setCreateForm((prev) => ({ ...prev, preset: 'custom', cpuMin: event.target.value }))}
                   />
-                  <span className="px-1 text-[14px] leading-[30px] text-white/85">~</span>
+                  <span className="px-1 text-[14px] leading-[30px] text-ink/85">~</span>
                   <input
-                    className={cn(CREATE_INPUT, 'h-[30px] w-[78px] px-2 text-center text-white')}
+                    className={cn(CREATE_INPUT, 'h-[30px] w-[78px] px-2 text-center text-ink')}
                     value={customPreset ? createForm.cpuMax : '0.5'}
                     onFocus={activateCustom}
                     onChange={(event) => setCreateForm((prev) => ({ ...prev, preset: 'custom', cpuMax: event.target.value }))}
                   />
-                  <span className="ml-1 text-[14px] leading-[30px] text-white/85">核CPU</span>
+                  <span className="ml-1 text-[14px] leading-[30px] text-ink/85">核CPU</span>
                 </div>
               </div>
             ) : (
               <div className="preset-card flex h-[170px] w-[300px] flex-col justify-center rounded-[2px] border border-[#434343] px-[7px]">
-                <span className="h-[30px] text-[14px] leading-[30px] text-white/85">自定义</span>
+                <span className="h-[30px] text-[14px] leading-[30px] text-ink/85">自定义</span>
                 <div className="flex items-center">
                   <input
-                    className={cn(CREATE_INPUT, 'h-[30px] w-[78px] px-2 text-center text-white')}
+                    className={cn(CREATE_INPUT, 'h-[30px] w-[78px] px-2 text-center text-ink')}
                     value={createForm.memoryMin}
                     onChange={(event) => setCreateForm({ ...createForm, memoryMin: event.target.value })}
                   />
-                  <span className="px-1 text-[14px] leading-[30px] text-white/85">~</span>
+                  <span className="px-1 text-[14px] leading-[30px] text-ink/85">~</span>
                   <input
-                    className={cn(CREATE_INPUT, 'h-[30px] w-[78px] px-2 text-center text-white')}
+                    className={cn(CREATE_INPUT, 'h-[30px] w-[78px] px-2 text-center text-ink')}
                     value={createForm.memoryMax}
                     onChange={(event) => setCreateForm({ ...createForm, memoryMax: event.target.value })}
                   />
-                  <span className="ml-1 text-[14px] leading-[30px] text-white/85">MB内存</span>
+                  <span className="ml-1 text-[14px] leading-[30px] text-ink/85">MB内存</span>
                 </div>
                 <div className="mt-[5px] flex items-center">
                   <input
-                    className={cn(CREATE_INPUT, 'h-[30px] w-[78px] px-2 text-center text-white')}
+                    className={cn(CREATE_INPUT, 'h-[30px] w-[78px] px-2 text-center text-ink')}
                     value={createForm.cpuMin}
                     onChange={(event) => setCreateForm({ ...createForm, cpuMin: event.target.value })}
                   />
-                  <span className="px-1 text-[14px] leading-[30px] text-white/85">~</span>
+                  <span className="px-1 text-[14px] leading-[30px] text-ink/85">~</span>
                   <input
-                    className={cn(CREATE_INPUT, 'h-[30px] w-[78px] px-2 text-center text-white')}
+                    className={cn(CREATE_INPUT, 'h-[30px] w-[78px] px-2 text-center text-ink')}
                     value={createForm.cpuMax}
                     onChange={(event) => setCreateForm({ ...createForm, cpuMax: event.target.value })}
                   />
-                  <span className="ml-1 text-[14px] leading-[30px] text-white/85">核CPU</span>
+                  <span className="ml-1 text-[14px] leading-[30px] text-ink/85">核CPU</span>
                 </div>
                 <div className="mt-[5px] flex items-center">
                   <input
-                    className={cn(CREATE_INPUT, 'h-[30px] w-[78px] px-2 text-center text-white')}
+                    className={cn(CREATE_INPUT, 'h-[30px] w-[78px] px-2 text-center text-ink')}
                     value={createForm.gpuMin}
                     onChange={(event) => setCreateForm({ ...createForm, gpuMin: event.target.value })}
                   />
                   <input
-                    className={cn(CREATE_INPUT, 'ml-[14px] h-[30px] w-[78px] px-2 text-center text-white')}
+                    className={cn(CREATE_INPUT, 'ml-[14px] h-[30px] w-[78px] px-2 text-center text-ink')}
                     value={createForm.gpuMax}
                     onChange={(event) => setCreateForm({ ...createForm, gpuMax: event.target.value })}
                   />
-                  <span className="text-[14px] leading-[30px] text-white/85">颗GPU</span>
+                  <span className="text-[14px] leading-[30px] text-ink/85">颗GPU</span>
                 </div>
               </div>
             )}
@@ -2073,7 +2073,7 @@ export default function ServiceManagePage() {
         </CreateField>
 
         <CreateField label="访问方式">
-          <div className={cn(CREATE_TABLE_ROW, 'h-8 text-[14px] text-[#c6dbef]')}>
+          <div className={cn(CREATE_TABLE_ROW, 'h-8 text-[14px] text-ink-2')}>
             <span className={cn(CREATE_CELL, 'w-1/3')}>容器端口</span>
             <span className={cn(CREATE_CELL, 'w-1/3')}>协议</span>
             <span className={cn(CREATE_CELL, 'w-1/3')}>操作</span>
@@ -2084,7 +2084,7 @@ export default function ServiceManagePage() {
               <div key={index} className="-mx-3 flex items-start">
                 <div className={cn(CREATE_CELL, 'w-1/3')}>
                   <input
-                    className={cn(CREATE_INPUT, 'h-8', portError && '!border-[#ff4d4f]')}
+                    className={cn(CREATE_INPUT, 'h-8', portError && '!border-danger')}
                     placeholder="请输入端口号"
                     value={row.port}
                     onChange={(event) =>
@@ -2096,7 +2096,7 @@ export default function ServiceManagePage() {
                       }))
                     }
                   />
-                  {portError && <div className="mt-1 text-[12px] leading-4 text-[#ff4d4f]">{portError}</div>}
+                  {portError && <div className="mt-1 text-[12px] leading-4 text-danger">{portError}</div>}
                 </div>
                 <div className={cn(CREATE_CELL, 'w-1/3')}>
                   <Select
@@ -2119,7 +2119,7 @@ export default function ServiceManagePage() {
                   <button
                     type="button"
                     onClick={() => setCreateForm((prev) => ({ ...prev, ports: prev.ports.filter((_, i) => i !== index) }))}
-                    className="text-[14px] leading-4 text-[#ff0000] transition-colors hover:text-[#ff6b6b]"
+                    className="text-[14px] leading-4 text-danger transition-colors hover:text-danger"
                   >
                     删除
                   </button>
@@ -2132,7 +2132,7 @@ export default function ServiceManagePage() {
             onClick={() =>
               setCreateForm((prev) => ({ ...prev, ports: [...prev.ports, { port: '', protocol: 'TCP' }] }))
             }
-            className="mb-3 mt-2 block text-[14px] leading-[22px] text-[#177ddc] transition-colors hover:text-[#3c9ae8]"
+            className="mb-3 mt-2 block text-[14px] leading-[22px] text-signal transition-colors hover:text-signal"
           >
             添加映射端口
           </button>
@@ -2173,7 +2173,7 @@ export default function ServiceManagePage() {
               <button
                 type="button"
                 onClick={() => setCreateForm((prev) => ({ ...prev, commands: [...prev.commands, ''] }))}
-                className="mb-[18px] mt-1 inline-flex items-center gap-1 text-[14px] leading-[22px] text-[#177ddc] transition-colors hover:text-[#3c9ae8]"
+                className="mb-[18px] mt-1 inline-flex items-center gap-1 text-[14px] leading-[22px] text-signal transition-colors hover:text-signal"
               >
                 <CirclePlus size={14} /> 添加一个命令
               </button>
@@ -2216,7 +2216,7 @@ export default function ServiceManagePage() {
               <button
                 type="button"
                 onClick={() => setCreateForm((prev) => ({ ...prev, args: [...prev.args, ''] }))}
-                className="mb-[18px] mt-1 inline-flex items-center gap-1 text-[14px] leading-[22px] text-[#177ddc] transition-colors hover:text-[#3c9ae8]"
+                className="mb-[18px] mt-1 inline-flex items-center gap-1 text-[14px] leading-[22px] text-signal transition-colors hover:text-signal"
               >
                 <CirclePlus size={14} /> 添加一个命令
               </button>
@@ -2225,7 +2225,7 @@ export default function ServiceManagePage() {
         </CreateField>
 
         <CreateField label="文件映射">
-          <div className={cn(CREATE_TABLE_ROW, 'h-8 text-[14px] text-[#c6dbef]')}>
+          <div className={cn(CREATE_TABLE_ROW, 'h-8 text-[14px] text-ink-2')}>
             <span className={cn(CREATE_CELL, 'w-1/4')}>挂载目录</span>
             <span className={cn(CREATE_CELL, 'w-1/4')}>配置组</span>
             <span className={cn(CREATE_CELL, 'w-[33.33%]')}>配置文件</span>
@@ -2237,7 +2237,7 @@ export default function ServiceManagePage() {
               <div key={index} className="-mx-3 flex items-start">
                 <div className={cn(CREATE_CELL, 'w-1/4')}>
                   <input
-                    className={cn(CREATE_INPUT, 'h-8', mountError && '!border-[#ff4d4f]')}
+                    className={cn(CREATE_INPUT, 'h-8', mountError && '!border-danger')}
                     placeholder="挂载目录"
                     value={row.mountPath}
                     onChange={(event) =>
@@ -2249,7 +2249,7 @@ export default function ServiceManagePage() {
                       }))
                     }
                   />
-                  {mountError && <div className="mt-1 text-[12px] leading-4 text-[#ff4d4f]">{mountError}</div>}
+                  {mountError && <div className="mt-1 text-[12px] leading-4 text-danger">{mountError}</div>}
                 </div>
                 <div className={cn(CREATE_CELL, 'w-1/4')}>
                 <Select
@@ -2286,7 +2286,7 @@ export default function ServiceManagePage() {
                 <button
                   type="button"
                   onClick={() => setCreateForm((prev) => ({ ...prev, files: prev.files.filter((_, i) => i !== index) }))}
-                  className="text-[14px] leading-4 text-[#ff0000] transition-colors hover:text-[#ff6b6b]"
+                  className="text-[14px] leading-4 text-danger transition-colors hover:text-danger"
                 >
                   删除
                 </button>
@@ -2302,7 +2302,7 @@ export default function ServiceManagePage() {
                 files: [...prev.files, { mountPath: '', configMap: '', files: [] }],
               }))
             }
-            className="mb-3 mt-2 block text-[14px] leading-[22px] text-[#177ddc] transition-colors hover:text-[#3c9ae8]"
+            className="mb-3 mt-2 block text-[14px] leading-[22px] text-signal transition-colors hover:text-signal"
           >
             添加配置目录
           </button>
@@ -2319,7 +2319,7 @@ export default function ServiceManagePage() {
           </div>
           {createForm.nodePort === '1' && (
             <>
-              <div className={cn(CREATE_TABLE_ROW, 'mt-3 h-8 text-[14px] text-[#c6dbef]')}>
+              <div className={cn(CREATE_TABLE_ROW, 'mt-3 h-8 text-[14px] text-ink-2')}>
                 <span className={cn(CREATE_CELL, 'w-1/3')}>端口</span>
                 <span className={cn(CREATE_CELL, 'w-1/3')}>容器端口</span>
                 <span className={cn(CREATE_CELL, 'w-1/3')}>协议</span>
@@ -2330,7 +2330,7 @@ export default function ServiceManagePage() {
                   <div key={index} className="-mx-3 flex items-start">
                     <div className={cn(CREATE_CELL, 'w-1/3')}>
                       <input
-                        className={cn(CREATE_INPUT, 'h-8', nodePortError && '!border-[#ff4d4f]')}
+                        className={cn(CREATE_INPUT, 'h-8', nodePortError && '!border-danger')}
                         placeholder="不填则自动分配端口号"
                         value={createForm.nodePortList[index]?.nodePort ?? ''}
                         onChange={(event) =>
@@ -2342,11 +2342,11 @@ export default function ServiceManagePage() {
                         }
                       />
                       {nodePortError && (
-                        <div className="mt-1 text-[12px] leading-4 text-[#ff4d4f]">{nodePortError}</div>
+                        <div className="mt-1 text-[12px] leading-4 text-danger">{nodePortError}</div>
                       )}
                     </div>
-                    <div className={cn(CREATE_CELL, 'w-1/3 text-[14px] leading-8 text-white/85')}>{row.port || ''}</div>
-                    <div className={cn(CREATE_CELL, 'w-1/3 text-[14px] leading-8 text-white/85')}>{row.protocol}</div>
+                    <div className={cn(CREATE_CELL, 'w-1/3 text-[14px] leading-8 text-ink/85')}>{row.port || ''}</div>
+                    <div className={cn(CREATE_CELL, 'w-1/3 text-[14px] leading-8 text-ink/85')}>{row.protocol}</div>
                   </div>
                 )
               })}
@@ -2385,7 +2385,7 @@ export default function ServiceManagePage() {
           type="button"
           onClick={() => createMutation.mutate()}
           disabled={createMutation.isPending}
-          className="mt-1.5 h-8 w-full rounded-[2px] bg-[#177ddc] text-[14px] text-white transition-colors hover:bg-[#1a8ce8] disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-1.5 h-8 w-full rounded-[2px] bg-signal text-[14px] text-white transition-colors hover:bg-[#1a8ce8] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {createMutation.isPending ? '提交中…' : '提 交'}
         </button>
@@ -2548,7 +2548,7 @@ export default function ServiceManagePage() {
             }}
             className={cn(
               'inline-flex h-7 items-center border px-3 text-[14px] transition-colors',
-              monitorCustom ? 'border-signal bg-[#1670c2] text-white' : 'border-[#2f6fa8] text-ink-3 hover:text-ink',
+              monitorCustom ? 'border-signal bg-signal text-white' : 'border-signal text-ink-3 hover:text-ink',
             )}
           >
             自定义日期
@@ -2563,8 +2563,8 @@ export default function ServiceManagePage() {
               className={cn(
                 '-ml-px inline-flex h-7 items-center border px-3 text-[14px] transition-colors',
                 !monitorCustom && monitorRange === item.key
-                  ? 'border-signal bg-[#1670c2] text-white'
-                  : 'border-[#2f6fa8] text-ink-3 hover:text-ink',
+                  ? 'border-signal bg-signal text-white'
+                  : 'border-signal text-ink-3 hover:text-ink',
               )}
             >
               {item.label}
@@ -2608,7 +2608,7 @@ export default function ServiceManagePage() {
                 onClick={() => setMonitorMode(item.key)}
                 className={cn(
                   'px-3 py-1 text-[14px] transition-colors',
-                  monitorMode === item.key ? 'bg-[#1670c2] text-white' : 'text-ink-3 hover:text-ink',
+                  monitorMode === item.key ? 'bg-signal text-white' : 'text-ink-3 hover:text-ink',
                 )}
               >
                 {item.label}

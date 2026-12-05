@@ -752,12 +752,12 @@ body {
   gap: 2px;
 }
 .log-query .btn-primary {
-  background: #177ddc;
+  background: var(--color-signal);
   border-color: var(--color-signal);
 }
 .log-query .btn-primary:hover {
-  background: #2a8ae0;
-  border-color: #2a8ae0;
+  background: var(--color-signal-deep);
+  border-color: var(--color-signal-deep);
   color: #ffffff;
 }
 .log-query .btn-outline {
@@ -817,13 +817,13 @@ body {
   border-color: var(--color-signal);
 }
 .console-log .console-reconnect {
-  background: #177ddc;
+  background: var(--color-signal);
   border: 1px solid #177ddc;
   color: #ffffff;
 }
 .console-log .console-reconnect:hover:not(:disabled) {
-  background: #2a8ae0;
-  border-color: #2a8ae0;
+  background: var(--color-signal-deep);
+  border-color: var(--color-signal-deep);
 }
 .console-log .console-reconnect:disabled {
   background: rgba(255, 255, 255, 0.08);
@@ -832,13 +832,13 @@ body {
   cursor: not-allowed;
 }
 .console-log .console-fullscreen {
-  background: #177ddc;
+  background: var(--color-signal);
   border: 1px solid #177ddc;
   color: #ffffff;
 }
 .console-log .console-fullscreen:hover {
-  background: #2a8ae0;
-  border-color: #2a8ae0;
+  background: var(--color-signal-deep);
+  border-color: var(--color-signal-deep);
 }
 .console-log .console-close {
   color: rgba(255, 255, 255, 0.45);
@@ -867,14 +867,14 @@ body {
 
 .global-page .btn-primary,
 .global-page .btn-signal {
-  background: #177ddc;
+  background: var(--color-signal);
   border-color: var(--color-signal);
 }
 
 .global-page .btn-primary:hover,
 .global-page .btn-signal:hover {
-  background: #1f8ae8;
-  border-color: #1f8ae8;
+  background: var(--color-signal-deep);
+  border-color: var(--color-signal-deep);
   color: #ffffff;
 }
 
@@ -968,15 +968,15 @@ body {
 
 /* 驾驶舱资源告警：表头 #1d335d、表体 #182445，与厂商一致 */
 .cockpit-alert .data-table thead th {
-  background: #1d335d;
-  border-bottom-color: #1d335d;
-  color: rgba(255, 255, 255, 0.85);
+  background: var(--color-head);
+  border-bottom-color: var(--color-head);
+  color: var(--color-ink);
 }
 
 .cockpit-alert .data-table tbody tr,
 .cockpit-alert .data-table tbody tr:hover,
 .cockpit-alert .data-table tbody td {
-  background: #182445;
+  background: var(--color-paper-2);
 }
 
 .cockpit-alert .data-table tbody td {
@@ -992,14 +992,14 @@ body {
   height: 32px;
   min-width: 60px;
   font-size: 14px;
-  color: #177ddc;
+  color: var(--color-signal);
   background: transparent;
   transition: color 0.15s ease;
 }
 
 .global-page .global-inline-action:hover,
 .global-page .global-inline-action > button:hover {
-  color: #7cc4ff;
+  color: var(--color-info);
 }
 
 /* ------------------------------------------------------------------ */

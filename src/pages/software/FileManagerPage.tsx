@@ -244,12 +244,12 @@ export default function FileManagerPage() {
         </Button>
       </PageToolbar>
 
-      <div className="bg-[#182445]">
+      <div className="bg-paper-2">
         <table className="w-full table-fixed border-collapse text-[14px]">
           <thead>
-            <tr className="h-[30px] bg-[#1d335d] text-white/85">
+            <tr className="h-[30px] bg-[#1d335d] text-ink/85">
               {inside && (
-                <th className="w-[40px] border-b border-[#303030] px-4">
+                <th className="w-[40px] border-b border-line px-4">
                   <input
                     type="checkbox"
                     aria-label="全选"
@@ -259,12 +259,12 @@ export default function FileManagerPage() {
                   />
                 </th>
               )}
-              <th className={cn('border-b border-[#303030] px-2 text-left font-semibold', inside ? 'w-[27%]' : 'w-[29%]')}>
+              <th className={cn('border-b border-line px-2 text-left font-semibold', inside ? 'w-[27%]' : 'w-[29%]')}>
                 文件名
               </th>
-              <th className="w-[24%] border-b border-[#303030] px-2 text-center font-semibold">大小</th>
-              <th className="w-[24%] border-b border-[#303030] px-2 text-center font-semibold">MODIFICATION_TIME</th>
-              <th className={cn('border-b border-[#303030] px-2 text-center font-semibold', inside ? 'w-[25%]' : 'w-[23%]')}>
+              <th className="w-[24%] border-b border-line px-2 text-center font-semibold">大小</th>
+              <th className="w-[24%] border-b border-line px-2 text-center font-semibold">MODIFICATION_TIME</th>
+              <th className={cn('border-b border-line px-2 text-center font-semibold', inside ? 'w-[25%]' : 'w-[23%]')}>
                 行为
               </th>
             </tr>
@@ -274,9 +274,9 @@ export default function FileManagerPage() {
               const isFile = inside
               const checked = selected.includes(row.id)
               return (
-                <tr key={row.id} className="h-[65px] text-white/85">
+                <tr key={row.id} className="h-[65px] text-ink/85">
                   {inside && (
-                    <td className="border-b border-[#3a6288] px-4">
+                    <td className="border-b border-line-strong px-4">
                       <input
                         type="checkbox"
                         aria-label={`选择 ${row.name}`}
@@ -290,14 +290,14 @@ export default function FileManagerPage() {
                       />
                     </td>
                   )}
-                  <td className="border-b border-[#3a6288] px-4">
+                  <td className="border-b border-line-strong px-4">
                     <button
                       type="button"
                       onClick={() => {
                         if (!isFile) enterFolder(row)
                       }}
                       className={cn(
-                        'flex max-w-full items-center gap-2 px-[15px] py-1 text-left text-white/85',
+                        'flex max-w-full items-center gap-2 px-[15px] py-1 text-left text-ink/85',
                         !isFile && 'cursor-pointer transition-colors hover:bg-white/[0.08]',
                       )}
                     >
@@ -305,15 +305,15 @@ export default function FileManagerPage() {
                       <span className="truncate">{row.name}</span>
                     </button>
                   </td>
-                  <td className="border-b border-[#3a6288] px-4 text-center">{isFile ? formatSize(row.size) : ''}</td>
-                  <td className="border-b border-[#3a6288] px-4 text-center">
+                  <td className="border-b border-line-strong px-4 text-center">{isFile ? formatSize(row.size) : ''}</td>
+                  <td className="border-b border-line-strong px-4 text-center">
                     {row.updatedAt ? formatDate(row.updatedAt) : ''}
                   </td>
-                  <td className="border-b border-[#3a6288] px-4 text-center">
+                  <td className="border-b border-line-strong px-4 text-center">
                     {isFile ? (
                       <button
                         type="button"
-                        className="text-white/85 transition-colors hover:text-[#4aa3f0]"
+                        className="text-ink/85 transition-colors hover:text-signal"
                         onClick={() => download(row)}
                       >
                         下载
@@ -321,7 +321,7 @@ export default function FileManagerPage() {
                     ) : (
                       <button
                         type="button"
-                        className="text-white/85 transition-colors hover:text-[#4aa3f0]"
+                        className="text-ink/85 transition-colors hover:text-signal"
                         onClick={() => enterFolder(row)}
                       >
                         进入
@@ -333,7 +333,7 @@ export default function FileManagerPage() {
             })}
             {!loading && rows.length === 0 && (
               <tr className="h-[65px]">
-                <td colSpan={inside ? 5 : 4} className="border-b border-[#3a6288] text-center text-white/85">
+                <td colSpan={inside ? 5 : 4} className="border-b border-line-strong text-center text-ink/85">
                   暂无数据
                 </td>
               </tr>
@@ -349,7 +349,7 @@ export default function FileManagerPage() {
         <PagerButton disabled={page <= 1} label="上一页" onClick={() => setPage((value) => Math.max(1, value - 1))}>
           <ChevronLeft size={16} />
         </PagerButton>
-        <span className="mx-1 text-white">
+        <span className="mx-1 text-ink">
           当前第{' '}
           <span className="text-[#2db7f5]">
             {page} / {lastPage}
@@ -398,7 +398,7 @@ export default function FileManagerPage() {
               if (event.key === 'Enter') submitFolder()
             }}
           />
-          {folderError && <div className="mt-1 text-[14px] text-[#ff5c5c]">{folderError}</div>}
+          {folderError && <div className="mt-1 text-[14px] text-danger">{folderError}</div>}
         </FormRow>
       </Modal>
 
@@ -430,7 +430,7 @@ export default function FileManagerPage() {
         }
       >
         <label
-          className="flex h-[300px] cursor-pointer flex-col items-center justify-center gap-2.5 border border-dashed border-[#3a6288] bg-[#182445] text-center transition-colors hover:border-[#177ddc]"
+          className="flex h-[300px] cursor-pointer flex-col items-center justify-center gap-2.5 border border-dashed border-line-strong bg-paper-2 text-center transition-colors hover:border-signal"
           onDragOver={(event) => event.preventDefault()}
           onDrop={(event) => {
             event.preventDefault()
@@ -447,15 +447,15 @@ export default function FileManagerPage() {
               event.target.value = ''
             }}
           />
-          <Inbox size={48} className="text-[#4aa3f0]" />
-          <span className="text-[14px] text-white/85">
+          <Inbox size={48} className="text-signal" />
+          <span className="text-[14px] text-ink/85">
             {uploadFile ? uploadFile.name : '单击或拖动文件到该区域以上传'}
           </span>
         </label>
         {uploading && (
           <div className="mt-3 flex items-center gap-2.5">
             <div className="h-2 flex-1 overflow-hidden rounded-full border border-line bg-[#0d1f2f]">
-              <div className="h-full bg-[#177ddc] transition-[width] duration-300" style={{ width: `${progress}%` }} />
+              <div className="h-full bg-signal transition-[width] duration-300" style={{ width: `${progress}%` }} />
             </div>
             <span className="w-9 flex-none text-right text-[12px] text-ink-3">{progress}%</span>
           </div>
@@ -484,7 +484,7 @@ function PagerButton({
       onClick={onClick}
       className={cn(
         'inline-flex h-4 items-center justify-center px-[5px] transition-colors',
-        disabled ? 'cursor-default text-[#919191]' : 'text-white hover:text-[#2db7f5]',
+        disabled ? 'cursor-default text-[#919191]' : 'text-ink hover:text-[#2db7f5]',
       )}
     >
       {children}

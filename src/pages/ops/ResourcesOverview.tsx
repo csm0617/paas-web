@@ -159,7 +159,7 @@ function LiquidGauge({ value, size = 126 }: { value: number; size?: number }) {
 
 function LegendItem({ color, children }: { color: string; children: ReactNode }) {
   return (
-    <div className="flex items-center gap-[6px] text-[12px] leading-[22px] text-white">
+    <div className="flex items-center gap-[6px] text-[12px] leading-[22px] text-ink">
       {/* 厂商图例：12px 圆角方块 + 白色文字 */}
       <span className="h-[12px] w-[12px] flex-none rounded-[2px]" style={{ background: color }} />
       <span className="whitespace-nowrap">{children}</span>
@@ -208,7 +208,7 @@ function ChartLegend({
             onClick={() => onToggle?.(item.name)}
             className={cn(
               'flex items-center gap-[6px] text-[12px] leading-[22px] transition-colors',
-              off ? 'text-[#5c6f8a]' : 'text-white',
+              off ? 'text-[#5c6f8a]' : 'text-ink',
             )}
           >
             <span
@@ -225,7 +225,7 @@ function ChartLegend({
 
 function SectionTitle({ children, className }: { children: ReactNode; className?: string }) {
   return (
-    <div className={cn('flex h-12 items-center pl-[15px] text-[18px] font-bold text-white/85', className)}>
+    <div className={cn('flex h-12 items-center pl-[15px] text-[18px] font-bold text-ink/85', className)}>
       {children}
     </div>
   )
@@ -243,7 +243,7 @@ function CardTitle({
   className?: string
 }) {
   return (
-    <div className={cn('flex h-[22px] items-center gap-1.5 text-[12px] leading-[22px] text-[#c9d6e3]', className)}>
+    <div className={cn('flex h-[22px] items-center gap-1.5 text-[12px] leading-[22px] text-ink-2', className)}>
       <span className="truncate">{title}</span>
       {suffix && <span className="truncate text-[#8494a9]">{suffix}</span>}
       {icon && <span className="ml-auto flex flex-none items-center gap-[5px]">{icon}</span>}
@@ -518,7 +518,7 @@ export default function ResourcesOverviewPage() {
         <button
           type="button"
           onClick={() => strip.setOpen(!strip.open)}
-          className="h-8 w-[102px] flex-none bg-[#177ddc] text-[12px] text-white hover:bg-[#2a8ae0]"
+          className="h-8 w-[102px] flex-none bg-signal text-[12px] text-white hover:bg-[#2a8ae0]"
         >
           自定义日期
         </button>
@@ -549,8 +549,8 @@ export default function ResourcesOverviewPage() {
                   'relative h-8 border px-4 text-[12px] transition-colors',
                   index > 0 && '-ml-px',
                   !strip.start && !strip.end && strip.range === item.key
-                    ? 'z-10 border-[#177ddc] text-[#40a9ff]'
-                    : 'border-[#2b3f5c] text-[#c9d6e3] hover:border-[#3b5a80]',
+                    ? 'z-10 border-signal text-[#40a9ff]'
+                    : 'border-line text-ink-2 hover:border-[#3b5a80]',
                 )}
               >
                 {item.label}
@@ -563,7 +563,7 @@ export default function ResourcesOverviewPage() {
   }
 
   return (
-    <div className="global-page min-h-[calc(100vh-132px)] bg-[#182445]">
+    <div className="global-page min-h-[calc(100vh-132px)] bg-paper-2">
       <SectionTitle>集群资源分配情况</SectionTitle>
       <div className="grid grid-cols-2 items-start gap-[10px] lg:h-[180px] lg:grid-cols-4">
         <DonutCard
@@ -670,7 +670,7 @@ export default function ResourcesOverviewPage() {
               }}
               className="inline-flex cursor-pointer items-center justify-center transition-opacity hover:opacity-80"
             >
-              <Settings size={20} className="text-[#177ddc]" />
+              <Settings size={20} className="text-signal" />
             </button>
           }
           ring={
@@ -704,7 +704,7 @@ export default function ResourcesOverviewPage() {
                 }}
                 className="inline-flex cursor-pointer items-center justify-center transition-opacity hover:opacity-80"
               >
-                <Settings size={20} className="text-[#177ddc]" />
+                <Settings size={20} className="text-signal" />
               </button>
               <button
                 type="button"
@@ -715,7 +715,7 @@ export default function ResourcesOverviewPage() {
                 }}
                 className="inline-flex cursor-pointer items-center justify-center transition-opacity hover:opacity-80"
               >
-                <Trash2 size={20} className="text-[#a61d24]" />
+                <Trash2 size={20} className="text-danger" />
               </button>
             </>
           }
@@ -750,7 +750,7 @@ export default function ResourcesOverviewPage() {
         </TabButton>
       </div>
       <div className="flex h-8 flex-wrap items-center justify-between gap-2 pl-[15px] pr-[15px]">
-        <div className="text-[12px] text-[#c9d6e3]">
+        <div className="text-[12px] text-ink-2">
           {etcdTab === 'raft' ? 'Raft提议(次/秒)' : etcdTab === 'db' ? '库大小(MB)' : '客户端流量(MB/s)'}
         </div>
         {rangeStrip('etcd')}
@@ -795,7 +795,7 @@ export default function ResourcesOverviewPage() {
         </TabButton>
       </div>
       <div className="flex h-8 flex-wrap items-center justify-between gap-2 pl-[15px] pr-[15px]">
-        <div className="text-[12px] text-[#c9d6e3]">{apiTab === 'rate' ? '请求速率(次/秒)' : '请求延迟(毫秒)'}</div>
+        <div className="text-[12px] text-ink-2">{apiTab === 'rate' ? '请求速率(次/秒)' : '请求延迟(毫秒)'}</div>
         {rangeStrip('api')}
       </div>
       {activeApiSeries.some((series) => series.points.length > 0) ? (
@@ -949,7 +949,7 @@ export default function ResourcesOverviewPage() {
 
 function EmptyChart() {
   return (
-    <div className="flex h-[400px] items-center justify-center border border-dashed border-[#2b3f5c] text-[12px] text-[#5d7892]">
+    <div className="flex h-[400px] items-center justify-center border border-dashed border-line text-[12px] text-mute">
       暂无数据
     </div>
   )
@@ -973,8 +973,8 @@ function TabButton({
       className={cn(
         'inline-flex h-[42px] w-[220px] items-center gap-[6px] border px-4 text-[12px] transition-colors',
         active
-          ? 'border-[#177ddc] text-[#177ddc]'
-          : 'border-[#2b3f5c] text-white/85 hover:border-[#3b5a80]',
+          ? 'border-signal text-signal'
+          : 'border-line text-ink/85 hover:border-[#3b5a80]',
       )}
     >
       {icon}

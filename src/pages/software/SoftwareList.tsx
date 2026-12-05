@@ -173,7 +173,7 @@ function ProgressBar({ percent }: { percent: number }) {
     <div className="flex items-center gap-2.5">
       <div className="h-2 flex-1 overflow-hidden rounded-full border border-line bg-[#0d1f2f]">
         <div
-          className="h-full bg-[#1670c2] transition-[width] duration-300"
+          className="h-full bg-signal transition-[width] duration-300"
           style={{ width: `${Math.max(0, Math.min(100, percent))}%` }}
         />
       </div>
@@ -269,7 +269,7 @@ function serviceStatusOf(service: ServiceItem) {
   const ready = service.deployment?.status?.readyReplicas ?? 0
   const desired = service.deployment?.spec?.replicas ?? 0
   if (service.terminated) return { text: '已停止', tone: 'text-mute', ready, desired }
-  if (ready > 0 && desired > 0 && ready < desired) return { text: '滚动发布中', tone: 'text-[#4aa3f0]', ready, desired }
+  if (ready > 0 && desired > 0 && ready < desired) return { text: '滚动发布中', tone: 'text-signal', ready, desired }
   if (ready > 0) return { text: '运行中', tone: 'text-ok', ready, desired }
   if (desired > 0) return { text: '启动中', tone: 'text-warn', ready, desired }
   return { text: '已停止', tone: 'text-mute', ready, desired }
@@ -306,17 +306,17 @@ function ConfigRow({
       <div className="min-w-0 flex-1">{children}</div>
       {editing ? (
         <div className="flex flex-none items-start gap-2 pt-[7px] text-[14px]">
-          <button onClick={onSave} className="text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]">
+          <button onClick={onSave} className="text-signal transition-colors hover:text-info">
             保存
           </button>
-          <button onClick={onCancel} className="text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]">
+          <button onClick={onCancel} className="text-signal transition-colors hover:text-info">
             取消
           </button>
         </div>
       ) : onEdit ? (
         <button
           onClick={onEdit}
-          className="w-8 flex-none pt-[7px] text-left text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+          className="w-8 flex-none pt-[7px] text-left text-[14px] text-signal transition-colors hover:text-info"
         >
           修改
         </button>
@@ -340,7 +340,7 @@ function MappingPopover({
   return (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
-        <button className="whitespace-nowrap text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]">
+        <button className="whitespace-nowrap text-[14px] text-signal transition-colors hover:text-info">
           {text}
         </button>
       </DropdownMenu.Trigger>
@@ -360,7 +360,7 @@ function MappingPopover({
                 target="_blank"
                 rel="noreferrer"
                 title={url}
-                className="min-w-0 flex-1 truncate text-[#4aa3f0] hover:underline"
+                className="min-w-0 flex-1 truncate text-signal hover:underline"
               >
                 {url}
               </a>
@@ -368,7 +368,7 @@ function MappingPopover({
                 onSelect={onToggle}
                 className={cn(
                   'flex-none cursor-pointer whitespace-nowrap text-[12px] outline-none transition-opacity data-[highlighted]:opacity-80',
-                  mapping.web ? 'text-[#ff5c5c]' : 'text-[#4aa3f0]',
+                  mapping.web ? 'text-danger' : 'text-signal',
                 )}
               >
                 {mapping.web ? '取消入口' : '设为入口'}
@@ -1369,7 +1369,7 @@ export default function SoftwareListPage() {
                       onClick={() => toggleSort('key')}
                       className={cn(
                         'inline-flex items-center gap-1 transition-colors hover:text-ink',
-                        sortField === 'key' && 'text-[#4aa3f0]',
+                        sortField === 'key' && 'text-signal',
                       )}
                     >
                       标识
@@ -1385,7 +1385,7 @@ export default function SoftwareListPage() {
                       onClick={() => toggleSort('createdAt')}
                       className={cn(
                         'inline-flex items-center gap-1 transition-colors hover:text-ink',
-                        sortField === 'createdAt' && 'text-[#4aa3f0]',
+                        sortField === 'createdAt' && 'text-signal',
                       )}
                     >
                       创建时间
@@ -1410,11 +1410,11 @@ export default function SoftwareListPage() {
                     <Fragment key={item.id}>
                       <tr
                         onClick={() => setExpandedId(expanded ? null : item.id)}
-                        className={cn('h-[64px] cursor-pointer', expanded && 'bg-[#16395a]')}
+                        className={cn('h-[64px] cursor-pointer', expanded && 'bg-active')}
                       >
                         <td onClick={(event) => event.stopPropagation()}>
                           <button
-                            className="inline-flex h-6 w-6 items-center justify-center text-ink-3 transition-colors hover:text-white"
+                            className="inline-flex h-6 w-6 items-center justify-center text-ink-3 transition-colors hover:text-ink"
                             aria-label={expanded ? '收起' : '展开'}
                             onClick={() => setExpandedId(expanded ? null : item.id)}
                           >
@@ -1478,7 +1478,7 @@ export default function SoftwareListPage() {
                           <div className="flex items-center justify-center gap-2.5 text-[14px]">
                             <button
                               disabled={item.framework !== 'CS' && (!item.routerKey || item.web !== 1)}
-                              className="text-[#4aa3f0] transition-colors hover:text-[#7cc4ff] disabled:cursor-not-allowed disabled:text-mute"
+                              className="text-signal transition-colors hover:text-info disabled:cursor-not-allowed disabled:text-mute"
                               onClick={() =>
                                 window.open(`http://${platformHost}${item.routerKey}`, '_blank', 'noopener')
                               }
@@ -1486,7 +1486,7 @@ export default function SoftwareListPage() {
                               访问
                             </button>
                             <button
-                              className="text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+                              className="text-signal transition-colors hover:text-info"
                               onClick={() => openEdit(item)}
                             >
                               配置
@@ -1530,7 +1530,7 @@ export default function SoftwareListPage() {
                       </tr>
                       {expanded && (
                         <tr>
-                          <td colSpan={10} className="bg-[#0c1b2a] p-0">
+                          <td colSpan={10} className="bg-paper-3 p-0">
                             <div className="border-y border-line">
                               <table className="data-table">
                                 <thead>
@@ -1545,8 +1545,8 @@ export default function SoftwareListPage() {
                                         <DropdownMenu.Trigger asChild>
                                           <button
                                             className={cn(
-                                              'inline-flex items-center gap-1 transition-colors hover:text-white',
-                                              authFilter !== 'all' && 'text-[#4aa3f0]',
+                                              'inline-flex items-center gap-1 transition-colors hover:text-ink',
+                                              authFilter !== 'all' && 'text-signal',
                                             )}
                                           >
                                             授权状态 <Filter size={10} />
@@ -1668,7 +1668,7 @@ export default function SoftwareListPage() {
                                         <td className="is-sticky-right">
                                           <div className="flex items-center justify-center gap-2.5 text-[14px]">
                                             <button
-                                              className="text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+                                              className="text-signal transition-colors hover:text-info"
                                               onClick={() => setConfigTarget(service)}
                                             >
                                               配置
@@ -1677,8 +1677,8 @@ export default function SoftwareListPage() {
                                               className={cn(
                                                 'transition-colors',
                                                 status.text === '已停止'
-                                                  ? 'text-[#4aa3f0] hover:text-[#7cc4ff]'
-                                                  : 'text-[#ff7b7b] hover:text-[#ff9a9a]',
+                                                  ? 'text-signal hover:text-info'
+                                                  : 'text-danger hover:text-danger',
                                               )}
                                               onClick={() =>
                                                 serviceAction.mutate({
@@ -1745,7 +1745,7 @@ export default function SoftwareListPage() {
           <div className="flex items-center justify-end gap-2 border-t border-line px-4 py-2">
             {totalPages > 1 && (
               <button
-                className="inline-flex h-6 w-6 items-center justify-center text-[#8fb4d4] transition-colors hover:text-white disabled:opacity-30"
+                className="inline-flex h-6 w-6 items-center justify-center text-ink-3 transition-colors hover:text-ink disabled:opacity-30"
                 disabled={current <= 1}
                 onClick={() => setPage(1)}
                 aria-label="首页"
@@ -1755,7 +1755,7 @@ export default function SoftwareListPage() {
             )}
             {totalPages > 1 && (
               <button
-                className="inline-flex h-6 w-6 items-center justify-center text-[#8fb4d4] transition-colors hover:text-white disabled:opacity-30"
+                className="inline-flex h-6 w-6 items-center justify-center text-ink-3 transition-colors hover:text-ink disabled:opacity-30"
                 disabled={current <= 1}
                 onClick={() => setPage(current - 1)}
                 aria-label="上一页"
@@ -1768,7 +1768,7 @@ export default function SoftwareListPage() {
             </span>
             {totalPages > 1 && (
               <button
-                className="inline-flex h-6 w-6 items-center justify-center text-[#8fb4d4] transition-colors hover:text-white disabled:opacity-30"
+                className="inline-flex h-6 w-6 items-center justify-center text-ink-3 transition-colors hover:text-ink disabled:opacity-30"
                 disabled={current >= totalPages}
                 onClick={() => setPage(current + 1)}
                 aria-label="下一页"
@@ -1778,7 +1778,7 @@ export default function SoftwareListPage() {
             )}
             {totalPages > 1 && (
               <button
-                className="inline-flex h-6 w-6 items-center justify-center text-[#8fb4d4] transition-colors hover:text-white disabled:opacity-30"
+                className="inline-flex h-6 w-6 items-center justify-center text-ink-3 transition-colors hover:text-ink disabled:opacity-30"
                 disabled={current >= totalPages}
                 onClick={() => setPage(totalPages)}
                 aria-label="末页"
@@ -2009,7 +2009,7 @@ export default function SoftwareListPage() {
                   <img src={iconSrc(shot)} alt="" className="h-full w-full object-cover" />
                   <button
                     onClick={() => setShots((prev) => prev.filter((_, i) => i !== index))}
-                    className="absolute right-0 top-0 bg-black/60 px-1 text-[12px] text-white opacity-0 transition-opacity group-hover:opacity-100"
+                    className="absolute right-0 top-0 bg-black/60 px-1 text-[12px] text-ink opacity-0 transition-opacity group-hover:opacity-100"
                   >
                     ×
                   </button>
@@ -2193,7 +2193,7 @@ export default function SoftwareListPage() {
                       <img src={iconSrc(shot)} alt="" className="h-full w-full object-cover" />
                       <button
                         onClick={() => setShots((prev) => prev.filter((_, i) => i !== index))}
-                        className="absolute right-0 top-0 bg-black/60 px-1 text-[12px] text-white opacity-0 transition-opacity group-hover:opacity-100"
+                        className="absolute right-0 top-0 bg-black/60 px-1 text-[12px] text-ink opacity-0 transition-opacity group-hover:opacity-100"
                       >
                         ×
                       </button>
@@ -2224,7 +2224,7 @@ export default function SoftwareListPage() {
                       <span className="num text-[16px] text-mute">{(form.name || form.key || 'A').slice(0, 1).toUpperCase()}</span>
                     )}
                   </div>
-                  <label className="cursor-pointer text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]">
+                  <label className="cursor-pointer text-[14px] text-signal transition-colors hover:text-info">
                     修改
                     <input
                       type="file"
@@ -2264,7 +2264,7 @@ export default function SoftwareListPage() {
                   }
                   className={cn(
                     'relative h-[18px] w-[34px] rounded-full transition-colors disabled:opacity-50',
-                    appRunning ? 'bg-[#1670c2]' : 'bg-[#2b4c6d]',
+                    appRunning ? 'bg-signal' : 'bg-[#2b4c6d]',
                   )}
                 >
                   <span
@@ -2304,13 +2304,13 @@ export default function SoftwareListPage() {
               <div className="flex flex-none items-start gap-2 pt-[7px] text-[14px]">
                 <button
                   onClick={() => fieldSaveMutation.mutate()}
-                  className="text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+                  className="text-signal transition-colors hover:text-info"
                 >
                   保存
                 </button>
                 <button
                   onClick={cancelFieldEdit}
-                  className="text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+                  className="text-signal transition-colors hover:text-info"
                 >
                   取消
                 </button>
@@ -2318,7 +2318,7 @@ export default function SoftwareListPage() {
             ) : (
               <button
                 onClick={() => setEditField('routerKey')}
-                className="w-8 flex-none pt-[7px] text-left text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+                className="w-8 flex-none pt-[7px] text-left text-[14px] text-signal transition-colors hover:text-info"
               >
                 修改
               </button>
@@ -2391,7 +2391,7 @@ export default function SoftwareListPage() {
                     </td>
                     <td>
                       {mapping?.web ? (
-                        <span className="inline-flex items-center whitespace-nowrap rounded-sm border border-[#3d5b76] px-1.5 py-0.5 text-[14px] text-[#4aa3f0]">
+                        <span className="inline-flex items-center whitespace-nowrap rounded-sm border border-[#3d5b76] px-1.5 py-0.5 text-[14px] text-signal">
                           {name}（入口）
                         </span>
                       ) : (
@@ -2423,7 +2423,7 @@ export default function SoftwareListPage() {
                     <td>
                       <div className="flex items-center justify-end gap-2.5 whitespace-nowrap text-[14px]">
                         <button
-                          className="text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+                          className="text-signal transition-colors hover:text-info"
                           onClick={() => {
                             const port = String(mapping?.port ?? servicePortsOf(service)[0])
                             setMappingPort(port)
@@ -2434,7 +2434,7 @@ export default function SoftwareListPage() {
                           映射路径
                         </button>
                         <button
-                          className="text-[#ff7b7b] transition-colors hover:text-[#ff9a9a]"
+                          className="text-danger transition-colors hover:text-danger"
                           onClick={async () => {
                             if (!editing) return
                             const ok = await confirm({
@@ -2534,7 +2534,7 @@ export default function SoftwareListPage() {
                   }
                   className={cn(
                     'flex w-full items-center gap-2 px-2.5 py-1.5 text-left text-[14px] transition-colors',
-                    checked ? 'bg-[#16395a] text-white' : 'text-ink-3 hover:bg-[#142a3e]',
+                    checked ? 'bg-active text-ink' : 'text-ink-3 hover:bg-[#142a3e]',
                   )}
                 >
                   <span className="flex-1 truncate">{name}</span>
@@ -2841,7 +2841,7 @@ export default function SoftwareListPage() {
           <span className="flex items-center gap-1.5">
             运行最小集
             <Tip content="仅启动最小集中的应用，停止其他应用运行" className="max-w-[320px] whitespace-nowrap text-[12px] leading-[20px] py-1">
-              <Info size={15} className="text-white/70" />
+              <Info size={15} className="text-ink/70" />
             </Tip>
           </span>
         }
@@ -3259,7 +3259,7 @@ export default function SoftwareListPage() {
             }}
             className={cn(
               'inline-flex h-7 items-center border px-3 text-[14px] transition-colors',
-              monitorCustom ? 'border-signal bg-[#1670c2] text-white' : 'border-[#2f6fa8] text-ink-3 hover:text-ink',
+              monitorCustom ? 'border-signal bg-signal text-white' : 'border-signal text-ink-3 hover:text-ink',
             )}
           >
             自定义日期
@@ -3274,8 +3274,8 @@ export default function SoftwareListPage() {
               className={cn(
                 '-ml-px inline-flex h-7 items-center border px-3 text-[14px] transition-colors',
                 !monitorCustom && monitorRange === item.key
-                  ? 'border-signal bg-[#1670c2] text-white'
-                  : 'border-[#2f6fa8] text-ink-3 hover:text-ink',
+                  ? 'border-signal bg-signal text-white'
+                  : 'border-signal text-ink-3 hover:text-ink',
               )}
             >
               {item.label}
@@ -3319,7 +3319,7 @@ export default function SoftwareListPage() {
                 onClick={() => setMonitorMode(item.key)}
                 className={cn(
                   'px-3 py-1 text-[14px] transition-colors',
-                  monitorMode === item.key ? 'bg-[#1670c2] text-white' : 'text-ink-3 hover:text-ink',
+                  monitorMode === item.key ? 'bg-signal text-white' : 'text-ink-3 hover:text-ink',
                 )}
               >
                 {item.label}

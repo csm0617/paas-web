@@ -67,8 +67,8 @@ function authStatus(service: AuthService) {
   const auth = service.serviceAuth?.auth
   if (auth === 1) return { label: '已授权', className: 'text-[#31c48d]' }
   if (auth === 2) return { label: '已过期', className: 'text-[#e6a23c]' }
-  if (auth === 3) return { label: '授权中', className: 'text-[#52a8ff]' }
-  if (auth === 4) return { label: '授权失败', className: 'text-[#ff7b7b]' }
+  if (auth === 3) return { label: '授权中', className: 'text-info' }
+  if (auth === 4) return { label: '授权失败', className: 'text-danger' }
   return { label: '未授权', className: 'text-ink' }
 }
 
@@ -218,7 +218,7 @@ export default function ServiceAuthPage() {
   const statusHeader = (
     <DropdownMenu.Root>
       <DropdownMenu.Trigger asChild>
-        <button type="button" className="inline-flex items-center gap-1 text-[14px] text-ink-3 hover:text-white">
+        <button type="button" className="inline-flex items-center gap-1 text-[14px] text-ink-3 hover:text-ink">
           授权状态
           <Filter size={10} />
         </button>
@@ -233,7 +233,7 @@ export default function ServiceAuthPage() {
             <DropdownMenu.Item
               key={item.value || 'all'}
               onSelect={() => setAuthFilter(item.value)}
-              className="cursor-pointer px-3 py-1.5 text-[14px] text-ink-3 outline-none data-[highlighted]:bg-[#16304a] data-[highlighted]:text-white"
+              className="cursor-pointer px-3 py-1.5 text-[14px] text-ink-3 outline-none data-[highlighted]:bg-[#16304a] data-[highlighted]:text-ink"
             >
               {item.label}
             </DropdownMenu.Item>
@@ -318,7 +318,7 @@ export default function ServiceAuthPage() {
       cell: (row) => (
         <button
           type="button"
-          className="text-[14px] text-[#4aa3f0] transition-colors hover:text-[#7cc4ff]"
+          className="text-[14px] text-signal transition-colors hover:text-info"
           onClick={() => {
             const info = row.serviceAuth
             setSettingRow(row)

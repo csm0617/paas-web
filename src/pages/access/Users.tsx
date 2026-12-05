@@ -68,7 +68,7 @@ function formatDateTime(value?: number | string | null) {
 }
 
 const tagClass =
-  'inline-flex h-5 items-center rounded-[2px] border border-[#2b6ea8] bg-[#12354f] px-1.5 text-[12px] text-[#7cc4ff]'
+  'inline-flex h-5 items-center rounded-[2px] border border-line-strong bg-active px-1.5 text-[12px] text-info'
 
 const SEAT_OPERATOR = '席位操作员'
 
@@ -440,7 +440,7 @@ export default function UsersPage() {
             {canAdd && (
               <button
                 type="button"
-                className="inline-flex h-5 items-center gap-1 rounded-[2px] border border-[#2b6ea8] px-1.5 text-[12px] text-[#7cc4ff] transition-colors hover:border-[#4aa3f0] hover:text-white"
+                className="inline-flex h-5 items-center gap-1 rounded-[2px] border border-line-strong px-1.5 text-[12px] text-info transition-colors hover:border-signal hover:text-ink"
                 onClick={() => {
                   setSeatToBind('')
                   setSeatDialog(row)
@@ -469,7 +469,7 @@ export default function UsersPage() {
             {canAdd && (
               <button
                 type="button"
-                className="inline-flex h-5 items-center gap-1 rounded-[2px] border border-[#2b6ea8] px-1.5 text-[12px] text-[#7cc4ff] transition-colors hover:border-[#4aa3f0] hover:text-white"
+                className="inline-flex h-5 items-center gap-1 rounded-[2px] border border-line-strong px-1.5 text-[12px] text-info transition-colors hover:border-signal hover:text-ink"
                 onClick={() => {
                   setSubRoleToBind('')
                   setSubRoleDialog(row)
@@ -514,7 +514,7 @@ export default function UsersPage() {
             aria-checked={enabled}
             disabled={toggleDisabled}
             className={`relative inline-flex h-[22px] w-[48px] flex-none items-center rounded-full px-0.5 text-[12px] text-white transition-colors ${
-              enabled ? 'bg-[#177ddc]' : 'bg-black/25'
+              enabled ? 'bg-signal' : 'bg-black/25'
             } ${toggleDisabled ? 'opacity-40 cursor-not-allowed' : ''}`}
             onClick={() => toggleStatusMutation.mutate({ user: row, status: enabled ? 0 : 1 })}
           >
@@ -543,7 +543,7 @@ export default function UsersPage() {
             ) : (
               <button
                 type="button"
-                className="text-[#177ddc] transition-colors hover:text-[#7cc4ff]"
+                className="text-signal transition-colors hover:text-info"
                 onClick={() => openEdit(row)}
               >
                 编辑
@@ -554,7 +554,7 @@ export default function UsersPage() {
             ) : (
               <button
                 type="button"
-                className="text-[#a61d24] transition-colors hover:text-[#ff9a9a]"
+                className="text-danger transition-colors hover:text-danger"
                 onClick={() => remove([row.id])}
               >
                 删除

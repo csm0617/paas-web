@@ -66,10 +66,10 @@ export function useCellTip() {
         className="pointer-events-none fixed z-[85] max-w-[260px] -translate-x-1/2 -translate-y-full"
         style={{ left: cellTip.x, top: cellTip.y - 8 }}
       >
-        <div className="rounded-[2px] bg-[#111930] px-2.5 py-2.5 text-center text-[12px] leading-[19px] text-white shadow-[0_3px_6px_-4px_rgba(0,0,0,0.48),0_6px_16px_rgba(0,0,0,0.32),0_9px_28px_8px_rgba(0,0,0,0.2)]">
+        <div className="rounded-[2px] bg-paper px-2.5 py-2.5 text-center text-[12px] leading-[19px] text-ink shadow-[0_3px_6px_-4px_rgba(0,0,0,0.48),0_6px_16px_rgba(0,0,0,0.32),0_9px_28px_8px_rgba(0,0,0,0.2)]">
           {cellTip.text}
         </div>
-        <span className="absolute left-1/2 top-full h-2 w-2 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-[#111930]" />
+        <span className="absolute left-1/2 top-full h-2 w-2 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-paper" />
       </div>,
       document.body,
     )
@@ -415,7 +415,7 @@ export function DataTable<T>({
               key={key}
               onClick={() => onRowClick?.(row)}
               style={rowHeight ? { height: rowHeight } : undefined}
-              className={cn(onRowClick && 'cursor-pointer', selected && 'bg-[#16395a]')}
+              className={cn(onRowClick && 'cursor-pointer', selected && 'bg-active')}
             >
               {selectable && (
                 <td
@@ -519,7 +519,7 @@ export function DataTable<T>({
             {totalPages > 1 && (
               <div className="flex items-center gap-0.5">
                 <button
-                  className="inline-flex h-6 w-6 items-center justify-center text-[#8fb4d4] transition-colors hover:text-white disabled:opacity-30 disabled:hover:text-[#8fb4d4]"
+                  className="inline-flex h-6 w-6 items-center justify-center text-ink-3 transition-colors hover:text-ink disabled:opacity-30 disabled:hover:text-ink-3"
                   disabled={current <= 1}
                   onClick={() => setPage(1)}
                   aria-label="首页"
@@ -527,7 +527,7 @@ export function DataTable<T>({
                   <ChevronsLeft size={14} />
                 </button>
                 <button
-                  className="inline-flex h-6 w-6 items-center justify-center text-[#8fb4d4] transition-colors hover:text-white disabled:opacity-30 disabled:hover:text-[#8fb4d4]"
+                  className="inline-flex h-6 w-6 items-center justify-center text-ink-3 transition-colors hover:text-ink disabled:opacity-30 disabled:hover:text-ink-3"
                   disabled={current <= 1}
                   onClick={() => setPage(current - 1)}
                   aria-label="上一页"
@@ -543,7 +543,7 @@ export function DataTable<T>({
             {totalPages > 1 && (
               <div className="flex items-center gap-0.5">
                 <button
-                  className="inline-flex h-6 w-6 items-center justify-center text-[#8fb4d4] transition-colors hover:text-white disabled:opacity-30 disabled:hover:text-[#8fb4d4]"
+                  className="inline-flex h-6 w-6 items-center justify-center text-ink-3 transition-colors hover:text-ink disabled:opacity-30 disabled:hover:text-ink-3"
                   disabled={current >= totalPages}
                   onClick={() => setPage(current + 1)}
                   aria-label="下一页"
@@ -551,7 +551,7 @@ export function DataTable<T>({
                   <ChevronRight size={14} />
                 </button>
                 <button
-                  className="inline-flex h-6 w-6 items-center justify-center text-[#8fb4d4] transition-colors hover:text-white disabled:opacity-30 disabled:hover:text-[#8fb4d4]"
+                  className="inline-flex h-6 w-6 items-center justify-center text-ink-3 transition-colors hover:text-ink disabled:opacity-30 disabled:hover:text-ink-3"
                   disabled={current >= totalPages}
                   onClick={() => setPage(totalPages)}
                   aria-label="末页"
