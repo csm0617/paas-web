@@ -126,7 +126,7 @@ function YamlView({ text }: { text: string }) {
   return (
     <div className="h-full overflow-auto border border-line bg-paper-2">
       <div className="flex min-w-max">
-        <div className="select-none bg-paper-2 py-2 text-right font-mono text-[12px] leading-[18px] text-[#d7e6f5]">
+        <div className="select-none bg-paper-2 py-2 text-right font-mono text-[12px] leading-[18px] text-ink-3">
           {lines.map((_, index) => (
             <div key={index} className="px-2">
               {index + 1}

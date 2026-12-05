@@ -2154,7 +2154,7 @@ export default function ServiceManagePage() {
             </RadioDot>
           </div>
           {createForm.entryMode === 'default' ? (
-            <input className={cn(CREATE_INPUT, 'mt-1.5 w-[317px] disabled:text-[#7f8ea3]')} disabled value="镜像默认" />
+            <input className={cn(CREATE_INPUT, 'mt-1.5 w-[317px] disabled:text-mute')} disabled value="镜像默认" />
           ) : (
             <div className="pt-3">
               {createForm.commands.map((value, index) => (
@@ -2197,7 +2197,7 @@ export default function ServiceManagePage() {
             </RadioDot>
           </div>
           {createForm.commandMode === 'default' ? (
-            <input className={cn(CREATE_INPUT, 'mt-1.5 w-[317px] disabled:text-[#7f8ea3]')} disabled value="镜像默认" />
+            <input className={cn(CREATE_INPUT, 'mt-1.5 w-[317px] disabled:text-mute')} disabled value="镜像默认" />
           ) : (
             <div className="pt-3">
               {createForm.args.map((value, index) => (

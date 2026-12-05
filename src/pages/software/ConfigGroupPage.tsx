@@ -46,7 +46,7 @@ function CodeEditor({ value, onChange }: { value: string; onChange: (value: stri
     <div className="flex h-[360px] overflow-hidden border border-line-strong bg-paper-2">
       <div
         ref={gutterRef}
-        className="w-[42px] flex-none overflow-hidden bg-paper-2 py-2 text-right font-mono text-[12px] leading-[18px] text-[#d7e6f5]"
+        className="w-[42px] flex-none overflow-hidden bg-paper-2 py-2 text-right font-mono text-[12px] leading-[18px] text-ink-3"
       >
         {Array.from({ length: lines }, (_, index) => (
           <div key={index} className="pr-2">

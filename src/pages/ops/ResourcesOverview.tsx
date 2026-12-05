@@ -860,7 +860,7 @@ export default function ResourcesOverviewPage() {
               value={memoryValue}
               onChange={(event) => setMemoryValue(event.target.value)}
             />
-            <span className="flex h-8 w-10 flex-none items-center justify-center border border-l-0 border-line bg-paper text-[14px] text-[#d9e2ec]">
+            <span className="flex h-8 w-10 flex-none items-center justify-center border border-l-0 border-line bg-paper text-[14px] text-ink-3">
               G
             </span>
           </div>
@@ -901,7 +901,7 @@ export default function ResourcesOverviewPage() {
               value={daysValue}
               onChange={(event) => setDaysValue(event.target.value)}
             />
-            <span className="flex h-8 w-10 flex-none items-center justify-center border border-l-0 border-line bg-paper text-[14px] text-[#d9e2ec]">
+            <span className="flex h-8 w-10 flex-none items-center justify-center border border-l-0 border-line bg-paper text-[14px] text-ink-3">
               天
             </span>
           </div>

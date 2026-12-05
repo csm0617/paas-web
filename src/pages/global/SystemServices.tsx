@@ -400,7 +400,7 @@ export default function SystemServicesPage() {
                         <div className={allReady ? 'text-ok' : partial ? 'text-warn' : 'text-[#f23e3f]'}>
                           {allReady ? '全部运行' : partial ? '部分运行' : '未运行'}
                         </div>
-                        <div className="text-[12px] text-[#808080]">
+                        <div className="text-[12px] text-mute">
                           容器数量: {ready} / {total}
                         </div>
                       </td>
@@ -580,7 +580,7 @@ export default function SystemServicesPage() {
                           className="flex h-[121px] w-[165px] flex-col items-start overflow-hidden rounded-[2px] border border-[#24405a] bg-paper-2/60 px-6 py-6 text-left transition-colors hover:border-signal hover:bg-paper-2"
                         >
                           <span className="w-full truncate text-[14px] leading-[22px] text-ink/85">{row.name}</span>
-                          <span className="w-full truncate text-[12px] leading-[19px] text-[#808080]">
+                          <span className="w-full truncate text-[12px] leading-[19px] text-mute">
                             实例数：{row.ready} / {row.desired}
                           </span>
                           <span
