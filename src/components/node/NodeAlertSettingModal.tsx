@@ -73,7 +73,7 @@ export function NodeAlertSettingModal({
       title="节点告警设置"
       titleAlign="center"
       width={460}
-      headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+      headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
       bodyStyle={{ padding: 20 }}
       footer={
         <div className="flex w-full justify-center gap-2">

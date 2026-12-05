@@ -413,7 +413,7 @@ export default function SubRolesPage() {
         title={editing ? '编辑子角色' : '新增子角色'}
         titleAlign="center"
         width={450}
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyStyle={{ padding: 20 }}
       >
         <div className="space-y-2.5">
@@ -491,7 +491,7 @@ export default function SubRolesPage() {
         title="新增关联用户"
         titleAlign="center"
         width={544}
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyStyle={{ padding: 20 }}
       >
         <FormRow label="关联用户">
@@ -532,7 +532,7 @@ export default function SubRolesPage() {
         title="导入子角色"
         titleAlign="center"
         width={520}
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         footer={
           <>
             <Button size="sm" onClick={() => setImportOpen(false)}>

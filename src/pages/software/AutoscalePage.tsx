@@ -399,7 +399,7 @@ export default function AutoscalePage() {
         }}
         title={editing ? '修改自动伸缩策略' : '创建自动伸缩策略'}
         titleAlign="center"
-        headerClassName="h-[30px] border-b-0 bg-[#28538f] px-2.5 py-0"
+        headerClassName="h-[30px] border-b-0 bg-head px-2.5 py-0"
         bodyClassName="px-6 py-5"
         width={500}
         footer={

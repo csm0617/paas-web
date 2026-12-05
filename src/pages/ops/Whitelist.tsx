@@ -134,7 +134,7 @@ export default function WhitelistPage() {
         title="新增白名单"
         titleAlign="center"
         width={400}
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyStyle={{ padding: 20 }}
         footer={
           <div className="flex w-full justify-center gap-2">

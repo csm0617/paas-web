@@ -443,7 +443,7 @@ export default function WorkloadsPage() {
         title="创建部署文件"
         width={1080}
         titleAlign="center"
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyStyle={{ padding: 20 }}
         footerClassName="border-t-0 bg-transparent"
         footer={

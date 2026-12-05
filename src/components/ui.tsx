@@ -999,10 +999,10 @@ export function Modal({
             {titleAlign === 'center' ? (
               <>
                 <span className="h-8 w-8 flex-none" />
-                <Dialog.Title className="flex-1 text-center text-[14px] font-medium leading-[30px] text-white">
+                <Dialog.Title className="flex-1 text-center text-[14px] font-medium leading-[30px] text-ink">
                   {title}
                 </Dialog.Title>
-                <Dialog.Close className="inline-flex h-8 w-8 flex-none items-center justify-center rounded text-white/45 outline-none transition-colors hover:bg-white/10 hover:text-white">
+                <Dialog.Close className="inline-flex h-8 w-8 flex-none items-center justify-center rounded text-ink-3 outline-none transition-colors hover:bg-hover hover:text-ink">
                   <X size={14} />
                 </Dialog.Close>
               </>

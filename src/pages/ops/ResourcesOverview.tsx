@@ -832,7 +832,7 @@ export default function ResourcesOverviewPage() {
         title={<span className="text-[16px]">设置存储内存告警值</span>}
         titleAlign="center"
         width={400}
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyClassName="px-6 py-5"
         footerClassName="border-0 bg-transparent"
         footer={
@@ -873,7 +873,7 @@ export default function ResourcesOverviewPage() {
         title={<span className="text-[16px]">设置存储时长</span>}
         titleAlign="center"
         width={400}
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyClassName="px-6 py-5"
         footerClassName="border-0 bg-transparent"
         footer={
@@ -914,7 +914,7 @@ export default function ResourcesOverviewPage() {
         title={<span className="text-[16px]">日志清理</span>}
         titleAlign="center"
         width={350}
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyClassName="px-6 py-5"
         footerClassName="border-0 bg-transparent"
         footer={

@@ -867,7 +867,7 @@ export default function BackupSyncPage() {
         }
         titleAlign="center"
         width={1200}
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyStyle={{ height: 600, padding: '10px 20px' }}
       >
         <div className="mb-2.5 flex flex-wrap items-center gap-2 [&_.btn]:h-8">
@@ -907,7 +907,7 @@ export default function BackupSyncPage() {
         title="数据还原"
         titleAlign="center"
         width={520}
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyStyle={{ padding: 20 }}
         footer={
           <div className="flex w-full justify-center gap-2">
@@ -983,7 +983,7 @@ export default function BackupSyncPage() {
         title="一键还原"
         titleAlign="center"
         width={1168}
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyStyle={{ padding: 20 }}
         footer={
           <div className="flex w-full justify-center gap-2">
@@ -1043,7 +1043,7 @@ export default function BackupSyncPage() {
         title="查看日志"
         titleAlign="center"
         width={1168}
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyStyle={{ padding: 16 }}
       >
         <LogViewer lines={logLines} />

@@ -1746,7 +1746,7 @@ export default function ServiceManagePage() {
         title="创建服务"
         width={1000}
         titleAlign="center"
-        headerClassName="h-[30px] border-b-0 bg-[#28538f] px-2.5 py-0"
+        headerClassName="h-[30px] border-b-0 bg-head px-2.5 py-0"
         bodyClassName="create-service space-y-[10px] overflow-y-auto"
         bodyStyle={{ padding: 20, maxHeight: 'min(650px, calc(100vh - 170px))' }}
       >

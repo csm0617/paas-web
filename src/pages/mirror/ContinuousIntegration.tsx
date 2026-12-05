@@ -402,7 +402,7 @@ export default function ContinuousIntegrationPage() {
         title={editing ? '修改任务' : '创建任务'}
         titleAlign="center"
         width={920}
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyStyle={{ padding: 20 }}
         footer={
           <div className="flex w-full justify-center gap-2">

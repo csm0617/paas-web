@@ -790,7 +790,7 @@ function Sidebar({
         title="创建仓库组"
         width={460}
         titleAlign="center"
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyStyle={{ padding: 20 }}
         footerClassName="border-t-0 bg-transparent"
         footer={

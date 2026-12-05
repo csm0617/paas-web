@@ -37,7 +37,7 @@ interface FileListResponse {
 }
 
 const PAGE_SIZE = 10
-const BLUE_HEADER = { background: '#28538f', borderBottomColor: '#28538f' }
+const BLUE_HEADER = { background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }
 
 function formatSize(size?: number) {
   if (!size) return ''

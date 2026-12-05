@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { api } from '@/lib/api'
 import { formatDate } from '@/lib/format'
 import { Button, Select } from '@/components/ui'
+import { useTheme } from '@/stores/theme'
 import { DateTimeRangePicker } from '@/components/DateTimeRangePicker'
 import type { PodInfoItem, ServiceLogData } from '@/types'
 import { cn } from '@/lib/utils'
@@ -66,6 +67,7 @@ export function HistoryLogModal({
   containerOverride?: string
   onClose: () => void
 }) {
+  const { mode } = useTheme()
   const [fullscreen, setFullscreen] = useState(false)
   const [keyword, setKeyword] = useState('')
   const initial = defaultRange()
@@ -188,7 +190,7 @@ export function HistoryLogModal({
     <div className="fixed inset-0 z-[95] flex justify-center overflow-y-auto bg-[#090b0d]/70" role="dialog" aria-modal="true">
       <div
         className={cn(
-          'log-query flex flex-col overflow-hidden rounded-[2px] border-2 border-line-strong bg-[#1f1f1f] shadow-[0_30px_80px_rgba(0,0,0,0.55)]',
+          'log-query flex flex-col overflow-hidden rounded-[2px] border-2 border-line-strong bg-paper-2 shadow-[0_30px_80px_rgba(0,0,0,0.55)]',
           fullscreen ? 'h-full w-full max-w-none' : 'mb-10 mt-[100px] w-[calc(100vw-32px)] max-w-[1400px]',
         )}
         style={fullscreen ? undefined : { height: isSystemVariant ? 556 : 656 }}
@@ -209,7 +211,7 @@ export function HistoryLogModal({
           <div className="flex flex-none flex-wrap items-center gap-x-[18px] gap-y-2">
             {!isSystemVariant && (
               <div className="flex flex-none items-center gap-2">
-                <span className="w-[68px] shrink-0 text-right text-[14px] text-[#9fb3c8]">服务:</span>
+                <span className="w-[68px] shrink-0 text-right text-[14px] text-ink-3">服务:</span>
                 <Select
                   className="h-8 w-[320px] flex-none"
                   value={activeService}
@@ -224,7 +226,7 @@ export function HistoryLogModal({
               </div>
             )}
             <div className="flex flex-none items-center gap-2">
-              <span className="w-[68px] shrink-0 text-right text-[14px] text-[#9fb3c8]">Pod:</span>
+              <span className="w-[68px] shrink-0 text-right text-[14px] text-ink-3">Pod:</span>
               <Select
                 className="h-8 w-[320px] flex-none"
                 value={pod}
@@ -237,7 +239,7 @@ export function HistoryLogModal({
               />
             </div>
             <div className="flex flex-none items-center gap-2">
-              <span className="w-[68px] shrink-0 text-right text-[14px] text-[#9fb3c8]">容器:</span>
+              <span className="w-[68px] shrink-0 text-right text-[14px] text-ink-3">容器:</span>
               <Select
                 className="h-8 w-[320px] flex-none"
                 value={container}
@@ -258,7 +260,7 @@ export function HistoryLogModal({
 
           <div className="mt-3 flex flex-none flex-wrap items-center gap-x-[18px] gap-y-2">
             <div className="flex flex-none items-center gap-2">
-              <span className="w-[68px] shrink-0 text-right text-[14px] text-[#9fb3c8]">关键字:</span>
+              <span className="w-[68px] shrink-0 text-right text-[14px] text-ink-3">关键字:</span>
               <input
                 value={keyword}
                 onChange={(event) => setKeyword(event.target.value)}
@@ -269,9 +271,9 @@ export function HistoryLogModal({
               />
             </div>
             <div className="flex flex-none items-center gap-2">
-              <span className="w-[68px] shrink-0 text-right text-[14px] text-[#9fb3c8]">时间范围:</span>
+              <span className="w-[68px] shrink-0 text-right text-[14px] text-ink-3">时间范围:</span>
               <DateTimeRangePicker
-                dark
+                dark={mode === 'dark'}
                 align="start"
                 className="log-range h-8 w-[320px] flex-none"
                 start={startDraft}
@@ -285,7 +287,7 @@ export function HistoryLogModal({
               />
             </div>
             <div className="ml-auto flex flex-none items-center gap-2.5">
-              <span className="mr-1 text-[12px] text-[#7d8fa3]">共 {lines.length} 条</span>
+              <span className="mr-1 text-[12px] text-ink-3">共 {lines.length} 条</span>
               <Button
                 variant="primary"
                 className="h-8 w-16 flex-none rounded-[2px]"
@@ -304,15 +306,15 @@ export function HistoryLogModal({
             </div>
           </div>
 
-          <div className="mt-4 flex min-h-0 flex-1 flex-col border-t border-[#26384c] pt-3">
+          <div className="mt-4 flex min-h-0 flex-1 flex-col border-t border-line pt-3">
             <div
               className="log-scroll min-h-0 flex-1 overflow-auto bg-[#1e1e1e] font-mono text-[12px] leading-[20px] text-[#d4d4d4]"
               style={{ fontFamily: 'Menlo, Monaco, "Courier New", monospace' }}
             >
               {logsQuery.isLoading ? (
-                <div className="py-10 text-center font-sans text-[12px] text-[#7d8fa3]">正在查询历史日志…</div>
+                <div className="py-10 text-center font-sans text-[12px] text-ink-3">正在查询历史日志…</div>
               ) : lines.length === 0 ? (
-                <div className="py-10 text-center font-sans text-[12px] text-[#7d8fa3]">暂无日志</div>
+                <div className="py-10 text-center font-sans text-[12px] text-ink-3">暂无日志</div>
               ) : (
                 lines.map((line, index) => (
                   <div key={index} className="flex whitespace-pre">

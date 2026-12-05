@@ -141,7 +141,7 @@ export function AddNodeDrawer({
       title="添加主机节点"
       titleAlign="center"
       width={800}
-      headerStyle={{ background: '#28538f', borderBottomColor: '#28538f', paddingTop: 5, paddingBottom: 5 }}
+      headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)', paddingTop: 5, paddingBottom: 5 }}
       bodyStyle={{ padding: '20px 24px 8px' }}
       footerClassName="justify-center border-t-0 bg-transparent px-4 pb-6 pt-2"
       footer={

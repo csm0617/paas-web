@@ -728,13 +728,13 @@ body {
   border-color: var(--color-line-strong);
 }
 .log-query .field {
-  background: #182445;
+  background: var(--color-paper-2);
   border-color: var(--color-line-strong);
   border-radius: 2px;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--color-ink);
 }
 .log-query .field:hover {
-  border-color: #3b6a94;
+  border-color: var(--color-signal);
 }
 .log-query .field:focus,
 .log-query .field:focus-within {
@@ -763,18 +763,18 @@ body {
 .log-query .btn-outline {
   background: transparent;
   border-color: var(--color-line-strong);
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--color-ink-2);
 }
 .log-query .btn-outline:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: #5a5a5a;
-  color: #ffffff;
+  background: var(--color-hover);
+  border-color: var(--color-signal);
+  color: var(--color-ink);
 }
 .log-query .btn-outline:disabled,
 .log-query .btn-outline:disabled:hover {
   background: transparent;
-  border-color: var(--color-line-strong);
-  color: rgba(255, 255, 255, 0.3);
+  border-color: var(--color-line);
+  color: var(--color-mute);
 }
 
 /* ------------------------------------------------------------------ */
@@ -785,10 +785,10 @@ body {
   font-family: "Microsoft YaHei", sans-serif;
 }
 .console-log .field {
-  background: #182445;
+  background: var(--color-paper-2);
   border-color: var(--color-line-strong);
   border-radius: 2px;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--color-ink);
 }
 .console-log .field:hover {
   border-color: #4b7aa5;
@@ -800,18 +800,18 @@ body {
 }
 .console-log .field input {
   font-size: 14px;
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--color-ink);
 }
 .console-log .field input::placeholder {
-  color: rgba(255, 255, 255, 0.35);
+  color: var(--color-mute);
 }
 .console-log .console-search {
-  background: #182445;
+  background: var(--color-paper-2);
   border-color: var(--color-line-strong);
-  color: rgba(255, 255, 255, 0.85);
+  color: var(--color-ink);
 }
 .console-log .console-search::placeholder {
-  color: rgba(255, 255, 255, 0.35);
+  color: var(--color-mute);
 }
 .console-log .console-search:focus {
   border-color: var(--color-signal);

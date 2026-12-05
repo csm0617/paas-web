@@ -43,7 +43,7 @@ export function LogExpiryModal() {
       title="提示"
       titleAlign="center"
       width={420}
-      headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+      headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
       footer={
         <div className="flex w-full justify-center">
           <Button size="sm" variant="primary" onClick={() => setDay(null)}>

@@ -1452,7 +1452,7 @@ export default function SoftwareListPage() {
                                 event.stopPropagation()
                                 openSeats(item)
                               }}
-                              className="inline-flex items-center gap-0.5 border border-[#2f6fa8] bg-[#12314c] px-1.5 py-0.5 text-[12px] text-[#4aa3f0] transition-colors hover:border-signal hover:text-[#7cc4ff]"
+                              className="inline-flex items-center gap-0.5 border border-signal bg-info-bg px-1.5 py-0.5 text-[12px] text-signal transition-colors hover:border-signal hover:text-signal"
                             >
                               <Plus size={9} /> 添加席位
                             </button>
@@ -1926,7 +1926,7 @@ export default function SoftwareListPage() {
         title="新增应用"
         width={520}
         titleAlign="center"
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyStyle={{ padding: 20 }}
         footerClassName="border-t-0 bg-transparent"
         footer={
@@ -2474,7 +2474,7 @@ export default function SoftwareListPage() {
         title="选择关联服务"
         width={360}
         titleAlign="center"
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyStyle={{ padding: 20 }}
         footerClassName="border-t-0 bg-transparent"
         footer={
@@ -2555,7 +2555,7 @@ export default function SoftwareListPage() {
         title="服务端口映射路径"
         width={300}
         titleAlign="center"
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyStyle={{ padding: 20 }}
         footerClassName="border-t-0 bg-transparent"
         footer={
@@ -2628,7 +2628,7 @@ export default function SoftwareListPage() {
         title="新增关联席位"
         width={450}
         titleAlign="center"
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyStyle={{ padding: 20 }}
         footerClassName="border-t-0 bg-transparent"
         footer={
@@ -2662,7 +2662,7 @@ export default function SoftwareListPage() {
         title="导入应用"
         width={520}
         titleAlign="center"
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyStyle={{ padding: 20 }}
         footerClassName="border-t-0 bg-transparent"
         footer={
@@ -2743,7 +2743,7 @@ export default function SoftwareListPage() {
         title="选择应用"
         width={560}
         titleAlign="center"
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyStyle={{ padding: 20 }}
         footerClassName="border-t-0 bg-transparent"
         footer={
@@ -3106,7 +3106,7 @@ export default function SoftwareListPage() {
         title="版本切换"
         titleAlign="center"
         width={620}
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         footerClassName="border-t-0 bg-transparent"
         footer={
           <div className="flex w-full items-center justify-center gap-3">

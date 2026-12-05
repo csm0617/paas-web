@@ -618,7 +618,7 @@ export default function UsersPage() {
         title={editing ? '编辑用户' : '新增用户'}
         titleAlign="center"
         width={550}
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyStyle={{ padding: 20 }}
       >
         <div className="mb-4 flex justify-center">
@@ -719,7 +719,7 @@ export default function UsersPage() {
         title="新增关联席位"
         titleAlign="center"
         width={550}
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyStyle={{ padding: 20 }}
       >
         <FormRow label="关联席位">
@@ -762,7 +762,7 @@ export default function UsersPage() {
         title="新增关联子角色"
         titleAlign="center"
         width={520}
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyStyle={{ padding: 20 }}
       >
         <FormRow label="关联子角色">
@@ -808,7 +808,7 @@ export default function UsersPage() {
         title="导入用户"
         titleAlign="center"
         width={520}
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         footer={
           <>
             <Button size="sm" onClick={() => setImportOpen(false)}>

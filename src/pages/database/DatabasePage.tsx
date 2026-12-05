@@ -931,7 +931,7 @@ export default function DatabasePage() {
             title="新建数据库"
             titleAlign="center"
             width={530}
-            headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+            headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
             bodyStyle={{ padding: 20 }}
             footer={
               <>
@@ -1276,7 +1276,7 @@ export default function DatabasePage() {
           title="新增数据库用户"
           titleAlign="center"
           width={400}
-          headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+          headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
           bodyStyle={{ padding: 20 }}
           footer={
             <>
@@ -1329,7 +1329,7 @@ export default function DatabasePage() {
           title="编辑数据库用户"
           titleAlign="center"
           width={400}
-          headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+          headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
           bodyStyle={{ padding: 20 }}
           footer={
             <>

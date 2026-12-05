@@ -119,7 +119,7 @@ function TimeColumn({
         ref={listRef}
         className={cn(
           'overflow-y-auto border',
-          dark ? 'h-[224px] border-transparent' : 'h-[156px] border-line bg-[#0f2131]',
+          dark ? 'h-[224px] border-transparent' : 'h-[156px] border-line bg-paper-2',
         )}
       >
         {Array.from({ length: max + 1 }, (_, index) => (
@@ -133,11 +133,11 @@ function TimeColumn({
               dark ? 'h-7 text-[13px]' : 'h-6 text-[13px]',
               index === value
                 ? dark
-                  ? 'bg-[#111b26] text-white/85'
-                  : 'bg-[#1670c2] text-white'
+                  ? 'bg-fill text-ink/85'
+                  : 'bg-signal text-white'
                 : dark
-                  ? 'text-white/85 hover:bg-white/5'
-                  : 'text-ink-3 hover:bg-[#16304a] hover:text-white',
+                  ? 'text-ink/85 hover:bg-white/5'
+                  : 'text-ink-3 hover:bg-hover hover:text-ink',
             )}
           >
             {pad(index)}
@@ -181,14 +181,14 @@ function MonthPanel({
 }) {
   const navClass = cn(
     'flex h-6 w-6 items-center justify-center transition-colors',
-    dark ? 'text-white/45 hover:text-white' : 'text-ink-3 hover:text-ink',
+    dark ? 'text-ink/45 hover:text-ink' : 'text-ink-3 hover:text-ink',
   )
   return (
     <div className={cn('flex-none', dark ? 'w-[252px]' : 'w-[248px]')}>
       <div
         className={cn(
           'flex items-center justify-between px-0.5',
-          dark ? 'mb-1 h-10 border-b border-[#303030]' : 'mb-2 h-7',
+          dark ? 'mb-1 h-10 border-b border-line' : 'mb-2 h-7',
         )}
       >
         <div className="flex items-center">
@@ -199,7 +199,7 @@ function MonthPanel({
             <ChevronLeft size={14} />
           </button>
         </div>
-        <span className={cn(dark ? 'text-[13px] text-white/85' : 'text-[14px] text-ink')}>
+        <span className={cn(dark ? 'text-[13px] text-ink/85' : 'text-[14px] text-ink')}>
           {month.getFullYear()} 年 {month.getMonth() + 1} 月
         </span>
         <div className="flex items-center">
@@ -211,7 +211,7 @@ function MonthPanel({
           </button>
         </div>
       </div>
-      <div className={cn('grid grid-cols-7 text-center text-[12px]', dark ? 'text-white/45' : 'text-mute')}>
+      <div className={cn('grid grid-cols-7 text-center text-[12px]', dark ? 'text-ink/45' : 'text-mute')}>
         {WEEK.map((day) => (
           <span key={day} className="py-1">
             {day}
@@ -235,19 +235,19 @@ function MonthPanel({
                 'h-7 text-[13px] transition-colors',
                 dark
                   ? cn(
-                      inRange && 'bg-[#303030] text-white/85',
-                      (isStart || isEnd) && 'bg-[#3a3a3a] text-white',
+                      inRange && 'bg-fill text-ink/85',
+                      (isStart || isEnd) && 'bg-line-strong text-ink',
                       !inRange &&
                         !isStart &&
                         !isEnd &&
-                        (inMonth ? 'text-white/85 hover:bg-white/5' : 'text-white/45 hover:bg-white/5'),
+                        (inMonth ? 'text-ink/85 hover:bg-white/5' : 'text-ink/45 hover:bg-white/5'),
                       isToday && !isStart && !isEnd && 'ring-1 ring-inset ring-white/30',
                     )
                   : cn(
                       inRange && 'bg-signal/15 text-ink',
-                      (isStart || isEnd) && 'bg-[#1670c2] text-white',
-                      !inRange && !isStart && !isEnd && 'text-ink-3 hover:bg-[#16304a] hover:text-white',
-                      active === 'start' && !isStart && !isEnd && !inRange && 'hover:bg-[#16304a]',
+                      (isStart || isEnd) && 'bg-signal text-white',
+                      !inRange && !isStart && !isEnd && 'text-ink-3 hover:bg-hover hover:text-ink',
+                      active === 'start' && !isStart && !isEnd && !inRange && 'hover:bg-hover',
                       isToday && !isStart && !isEnd && 'ring-1 ring-inset ring-signal/60',
                     ),
               )}
@@ -487,7 +487,7 @@ export function DateTimeRangePicker({
       <div
         ref={triggerRef}
         className={cn('field flex h-8 items-center gap-2 text-[14px]', className)}
-        style={dark ? { borderColor: '#3a6288', background: '#182445', borderRadius: 2 } : undefined}
+        style={dark ? { borderColor: 'var(--color-line-strong)', background: 'var(--color-paper-2)', borderRadius: 2 } : undefined}
       >
         <span
           className={cn(
@@ -495,7 +495,7 @@ export function DateTimeRangePicker({
             active === 'start'
               ? dark
                 ? open
-                  ? 'border-[#177ddc]'
+                  ? 'border-signal'
                   : 'border-transparent'
                 : 'border-signal'
               : 'border-transparent',
@@ -511,7 +511,7 @@ export function DateTimeRangePicker({
             onKeyDown={handleTypingKey('start')}
             className={cn(
               'w-full border-0 bg-transparent p-0 text-[14px] outline-none',
-              dark ? 'text-white/85 placeholder:text-[#5d7892]' : 'text-ink placeholder:text-mute',
+              dark ? 'text-ink/85 placeholder:text-ink-3' : 'text-ink placeholder:text-mute',
             )}
           />
         </span>
@@ -522,7 +522,7 @@ export function DateTimeRangePicker({
             active === 'end'
               ? dark
                 ? open
-                  ? 'border-[#177ddc]'
+                  ? 'border-signal'
                   : 'border-transparent'
                 : 'border-signal'
               : 'border-transparent',
@@ -538,7 +538,7 @@ export function DateTimeRangePicker({
             onKeyDown={handleTypingKey('end')}
             className={cn(
               'w-full border-0 bg-transparent p-0 text-[14px] outline-none',
-              dark ? 'text-white/85 placeholder:text-[#5d7892]' : 'text-ink placeholder:text-mute',
+              dark ? 'text-ink/85 placeholder:text-ink-3' : 'text-ink placeholder:text-mute',
             )}
           />
         </span>
@@ -548,7 +548,7 @@ export function DateTimeRangePicker({
           onClick={() => (open ? setOpen(false) : openPanelFor())}
           className={cn(
             'flex flex-none items-center transition-colors',
-            dark ? 'text-white/45 hover:text-white' : 'text-mute hover:text-ink',
+            dark ? 'text-ink/45 hover:text-ink' : 'text-mute hover:text-ink',
           )}
         >
           <CalendarDays size={13} />
@@ -567,7 +567,7 @@ export function DateTimeRangePicker({
             }}
             className={cn(
               'pointer-events-auto border shadow-[0_18px_48px_rgba(0,0,0,0.55)]',
-              dark ? 'w-[451px] rounded-none border-[#3a6288] bg-[#1f1f1f]' : 'w-[444px] rounded border-line-strong bg-paper-2',
+              dark ? 'w-[451px] rounded-none border-line-strong bg-paper-2' : 'w-[444px] rounded border-line-strong bg-paper-2',
             )}
           >
             <div className={cn('flex items-start', dark ? 'gap-1.5 px-2 py-2' : 'gap-3 p-3')}>
@@ -590,14 +590,14 @@ export function DateTimeRangePicker({
               <div
                 className={cn(
                   'flex flex-none flex-col',
-                  dark ? 'w-[168px] border-l border-[#303030] pl-2' : 'w-[156px]',
+                  dark ? 'w-[168px] border-l border-line pl-2' : 'w-[156px]',
                 )}
               >
                 <div
                   className={cn(
                     'truncate font-mono',
                     dark
-                      ? 'h-10 text-left text-[13px] leading-10 text-white/85'
+                      ? 'h-10 text-left text-[13px] leading-10 text-ink/85'
                       : 'h-[26px] text-center text-[12px] leading-[26px] text-mute',
                   )}
                 >
@@ -638,8 +638,8 @@ export function DateTimeRangePicker({
                       className={cn(
                         'h-6 px-3 text-[12px] transition-colors',
                         canConfirm
-                          ? 'bg-[#177ddc] text-white hover:bg-[#2a8ae0]'
-                          : 'bg-white/[0.08] text-white/30',
+                          ? 'bg-signal text-white hover:bg-signal-deep'
+                          : 'bg-white/[0.08] text-ink/30',
                       )}
                     >
                       确 定

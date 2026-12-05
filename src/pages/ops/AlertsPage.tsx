@@ -652,7 +652,7 @@ export default function AlertsPage() {
         }
         titleAlign="center"
         width={650}
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyStyle={{ padding: 20 }}
         footer={
           <div className="flex w-full justify-center gap-2">

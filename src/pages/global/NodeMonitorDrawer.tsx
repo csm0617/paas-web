@@ -175,7 +175,7 @@ export function NodeMonitorDrawer({
       title={nodeName ? `监控：${nodeName}` : '监控'}
       titleAlign="center"
       width={800}
-      headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+      headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
       bodyStyle={{ padding: 20 }}
     >
       <div className="space-y-4">

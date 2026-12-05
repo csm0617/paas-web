@@ -1,5 +1,6 @@
 import { useQuery } from '@tanstack/react-query'
 import { useEffect, useId, useRef } from 'react'
+import { useTheme } from '@/stores/theme'
 import type { ReactNode } from 'react'
 import { api } from '@/lib/api'
 import { nodeCapacityMemMiB, nodeReady, parseCpu, parseMemoryMiB } from '@/lib/format'
@@ -72,22 +73,22 @@ function RibbonTitle({ title }: { title: string }) {
       <span
         className="h-5 w-5 flex-none"
         style={{
-          borderTop: '10px solid #28538f',
-          borderRight: '10px solid #28538f',
-          borderLeft: '10px solid #182445',
-          borderBottom: '10px solid #182445',
+          borderTop: '10px solid var(--color-line-strong)',
+          borderRight: '10px solid var(--color-line-strong)',
+          borderLeft: '10px solid var(--color-paper-2)',
+          borderBottom: '10px solid var(--color-paper-2)',
         }}
       />
-      <span className="flex h-5 flex-none items-center whitespace-nowrap bg-[#28538f] text-[12px] leading-5 text-white/85">
+      <span className="flex h-5 flex-none items-center whitespace-nowrap bg-head text-[12px] leading-5 text-ink/85">
         {title}
       </span>
       <span
         className="h-5 w-5 flex-none"
         style={{
-          borderTop: '10px solid #28538f',
-          borderLeft: '10px solid #28538f',
-          borderRight: '10px solid #182445',
-          borderBottom: '10px solid #182445',
+          borderTop: '10px solid var(--color-line-strong)',
+          borderLeft: '10px solid var(--color-line-strong)',
+          borderRight: '10px solid var(--color-paper-2)',
+          borderBottom: '10px solid var(--color-paper-2)',
         }}
       />
     </div>
@@ -106,7 +107,7 @@ function Card({
   children: ReactNode
 }) {
   return (
-    <section className={cn('flex min-h-0 min-w-0 flex-col overflow-hidden rounded-[4px] bg-[#182445]', className)}>
+    <section className={cn('flex min-h-0 min-w-0 flex-col overflow-hidden rounded-[4px] bg-paper-2', className)}>
       {title ? <RibbonTitle title={title} /> : null}
       <div className={cn('min-h-0 flex-1', bodyClassName)}>{children}</div>
     </section>
@@ -128,7 +129,7 @@ function RankCard({ title, rows, className }: { title: string; rows: RankRow[]; 
         {rows.map((row, index) => (
           <div
             key={`${row.label}-${index}`}
-            className="flex h-[22px] items-center text-[14px] leading-[22px] text-white/85"
+            className="flex h-[22px] items-center text-[14px] leading-[22px] text-ink/85"
           >
             <span className="w-1/2 truncate pr-1" title={row.label}>
               {row.label}
@@ -159,6 +160,7 @@ function LineChart({
   fixedMax?: number
 }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
+  const { mode } = useTheme()
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -174,7 +176,11 @@ function LineChart({
       if (!ctx) return
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
       ctx.clearRect(0, 0, width, height)
-      ctx.fillStyle = '#182445'
+      const styles = getComputedStyle(document.documentElement)
+      const panelColor = styles.getPropertyValue('--color-paper-2').trim() || '#182445'
+      const gridColor = styles.getPropertyValue('--color-line').trim() || 'rgba(255, 255, 255, 0.22)'
+      const labelColor = styles.getPropertyValue('--color-mute').trim() || 'rgba(255, 255, 255, 0.5)'
+      ctx.fillStyle = panelColor
       ctx.fillRect(0, 0, width, height)
 
       const padX = Math.max(16, Math.min(32, width * 0.1))
@@ -184,7 +190,7 @@ function LineChart({
       const plotHeight = Math.max(1, height - padTop - padBottom)
       const baseY = padTop + plotHeight
 
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.22)'
+      ctx.strokeStyle = gridColor
       ctx.lineWidth = 1
       ctx.setLineDash([4, 4])
       for (let index = 0; index < 4; index += 1) {
@@ -195,7 +201,7 @@ function LineChart({
         ctx.stroke()
       }
       ctx.setLineDash([])
-      ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)'
+      ctx.strokeStyle = gridColor
       ctx.beginPath()
       ctx.moveTo(padX, baseY)
       ctx.lineTo(width - padX, baseY)
@@ -223,7 +229,7 @@ function LineChart({
       if (labels.length > 0) {
         const count = Math.max(3, Math.min(6, Math.round(width / 70)))
         ctx.font = '11px ui-sans-serif, system-ui, sans-serif'
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.5)'
+        ctx.fillStyle = labelColor
         ctx.textAlign = 'center'
         ctx.textBaseline = 'top'
         for (let index = 0; index < count; index += 1) {
@@ -245,7 +251,7 @@ function LineChart({
       observer.disconnect()
       window.removeEventListener('resize', draw)
     }
-  }, [series, labels, fixedMax])
+  }, [series, labels, fixedMax, mode])
 
   return <canvas ref={canvasRef} className="block h-full w-full" />
 }
@@ -262,7 +268,7 @@ interface RingItem {
 function StatRing({ label, items }: { label: string; items: RingItem[] }) {
   return (
     <div className="flex h-full min-w-0 flex-col">
-      <div className="flex h-[22px] flex-none items-center pl-4 text-[14px] text-white/65">{label}</div>
+      <div className="flex h-[22px] flex-none items-center pl-4 text-[14px] text-ink/65">{label}</div>
       <div className="relative min-h-0 flex-1">
         <DonutChart
           segments={items.map((item) => ({ label: item.name, value: item.value, color: item.color }))}
@@ -273,7 +279,7 @@ function StatRing({ label, items }: { label: string; items: RingItem[] }) {
         />
         <div className="absolute bottom-0 right-[15px] flex flex-col">
           {items.map((item) => (
-            <div key={item.name} className="flex h-[22px] items-center gap-1.5 text-[12px] text-white/65">
+            <div key={item.name} className="flex h-[22px] items-center gap-1.5 text-[12px] text-ink/65">
               <span className="h-2 w-[9px] flex-none rounded-[1px]" style={{ backgroundColor: item.color }} />
               <span className="whitespace-nowrap">
                 {item.name} {item.value} 个
@@ -529,7 +535,7 @@ function NodePie({ segments }: { segments: PieSegment[] }) {
       </div>
       <div className="absolute right-3 top-4 flex flex-col">
         {segments.map((segment) => (
-          <div key={segment.label} className="flex h-5 items-center gap-1.5 text-[14px] text-white/85">
+          <div key={segment.label} className="flex h-5 items-center gap-1.5 text-[14px] text-ink/85">
             <span className="h-3 w-3 flex-none rounded-[2px]" style={{ backgroundColor: segment.color }} />
             <span className="whitespace-nowrap">{segment.label}</span>
           </div>
@@ -652,7 +658,7 @@ export default function CockpitPage() {
   const containerRunning = podHealth?.running ?? 0
 
   return (
-    <div className="global-page flex flex-col gap-[6px] bg-[#0b1631] min-[1600px]:h-[calc(100vh-132px)]">
+    <div className="global-page flex flex-col gap-[6px] bg-paper min-[1600px]:h-[calc(100vh-132px)]">
       <div className="flex flex-col gap-[6px] min-[1600px]:min-h-0 min-[1600px]:flex-1 min-[1600px]:flex-row">
         {/* 左侧 2×2 排行 */}
         <div className="grid min-h-0 grid-cols-2 grid-rows-2 gap-[6px] min-[1600px]:w-[29%] min-[1600px]:flex-none">
@@ -781,14 +787,14 @@ export default function CockpitPage() {
             <div className="absolute left-1/2 top-[44%] aspect-square h-[51%] -translate-x-1/2 -translate-y-1/2">
               <LiquidCircle percent={harbor?.useRate ?? 0} textColor="#2f6b13" />
             </div>
-            <div className="absolute inset-x-0 top-[75%] text-center text-[14px] text-white/85">
+            <div className="absolute inset-x-0 top-[75%] text-center text-[14px] text-ink/85">
               存储容量（
               {harbor
                 ? `${Math.round((harbor.total - harbor.free) / 1024 ** 3)}G / ${Math.round(harbor.total / 1024 ** 3)}G`
                 : '--'}
               ）
             </div>
-            <div className="absolute inset-x-0 top-[84%] text-center text-[12px] text-white/45">
+            <div className="absolute inset-x-0 top-[84%] text-center text-[12px] text-ink/45">
               仓库组: {harbor?.projectNum ?? '--'}　镜像: {harbor?.imageNum ?? '--'}
             </div>
           </div>
@@ -798,14 +804,14 @@ export default function CockpitPage() {
           <div className="flex h-full flex-col">
             <div className="relative h-1/2 flex-none">
               <div className="absolute left-3 top-1 flex items-center gap-4">
-                <span className="flex items-center gap-1.5 text-[14px] text-white/75">
+                <span className="flex items-center gap-1.5 text-[14px] text-ink/75">
                   <span
                     className="h-3 w-[23px] flex-none rounded-[2px]"
                     style={{ backgroundColor: PALETTE.blue }}
                   />
                   运行中
                 </span>
-                <span className="flex items-center gap-1.5 text-[14px] text-white/75">
+                <span className="flex items-center gap-1.5 text-[14px] text-ink/75">
                   <span
                     className="h-3 w-[23px] flex-none rounded-[2px]"
                     style={{ backgroundColor: PALETTE.red }}
@@ -813,7 +819,7 @@ export default function CockpitPage() {
                   异常
                 </span>
               </div>
-              <div className="absolute right-3 top-1 text-[14px] text-white/85">
+              <div className="absolute right-3 top-1 text-[14px] text-ink/85">
                 服务 {systemNormal}/{systemTotal}
               </div>
               <div className="absolute left-1/2 top-[44%] aspect-square h-[70%] -translate-x-1/2 -translate-y-1/2">
@@ -833,10 +839,10 @@ export default function CockpitPage() {
                     key={`${item.namespace || ''}-${item.name}`}
                     className="flex h-[22px] items-center text-[14px]"
                   >
-                    <span className="min-w-0 flex-1 truncate pr-2 text-white/65" title={item.name}>
+                    <span className="min-w-0 flex-1 truncate pr-2 text-ink/65" title={item.name}>
                       {item.name || '--'}
                     </span>
-                    <span className="whitespace-nowrap text-white/85">
+                    <span className="whitespace-nowrap text-ink/85">
                       {item.normal ?? '--'} / {item.total ?? '--'}
                     </span>
                   </div>
@@ -859,13 +865,13 @@ export default function CockpitPage() {
               ) : (
                 (podHealth?.podHealthRateList ?? []).map((item) => (
                   <div key={item.nodeName} className="grid h-[22px] grid-cols-12 items-center text-[14px]">
-                    <span className="col-span-6 truncate pr-2 text-white/65" title={item.nodeName}>
+                    <span className="col-span-6 truncate pr-2 text-ink/65" title={item.nodeName}>
                       {item.nodeName || '--'}
                     </span>
-                    <span className="col-span-2 whitespace-nowrap text-white/85">
+                    <span className="col-span-2 whitespace-nowrap text-ink/85">
                       {item.health ?? '--'} / {item.total ?? '--'}
                     </span>
-                    <span className="col-span-4 whitespace-nowrap text-right text-white/85">
+                    <span className="col-span-4 whitespace-nowrap text-right text-ink/85">
                       {item.total ? `${Math.round(((item.health ?? 0) / item.total) * 100)} %` : '--'}
                     </span>
                   </div>

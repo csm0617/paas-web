@@ -494,7 +494,7 @@ export default function NetworkPage() {
           title="添加虚拟IP"
           width={520}
           titleAlign="center"
-          headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+          headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
           bodyStyle={{ padding: 20 }}
           footerClassName="border-t-0 bg-transparent"
           footer={
@@ -578,7 +578,7 @@ export default function NetworkPage() {
         title={yamlTarget ? `查看/编辑 Yaml · ${yamlTarget.name}` : '创建服务发现'}
         width={960}
         titleAlign="center"
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyStyle={{ padding: 20 }}
         footerClassName="border-t-0 bg-transparent"
         footer={

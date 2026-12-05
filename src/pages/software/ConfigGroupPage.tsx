@@ -478,7 +478,7 @@ export default function ConfigGroupPage() {
         title="创建配置组"
         titleAlign="center"
         width={400}
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyStyle={{ padding: 20 }}
         footer={
           <div className="flex w-full justify-center gap-2">
@@ -513,7 +513,7 @@ export default function ConfigGroupPage() {
         title="选择配置组"
         titleAlign="center"
         width={520}
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyStyle={{ padding: 20 }}
         footer={
           <div className="flex w-full justify-center gap-2">
@@ -578,7 +578,7 @@ export default function ConfigGroupPage() {
         title="导入配置组"
         titleAlign="center"
         width={520}
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyStyle={{ padding: 20 }}
         footer={
           <div className="flex w-full justify-center gap-2">

@@ -627,7 +627,7 @@ export default function OpsMonitorPage() {
         title="清理历史日志"
         titleAlign="center"
         width={440}
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         footer={
           <>
             <Button size="sm" variant="ghost" onClick={() => setDeleteOpen(false)}>

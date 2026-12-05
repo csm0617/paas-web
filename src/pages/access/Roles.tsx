@@ -489,7 +489,7 @@ export default function RolesPage() {
         title="新增席位"
         titleAlign="center"
         width={560}
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyStyle={{ padding: 20 }}
       >
         <div className="space-y-2.5">
@@ -791,7 +791,7 @@ export default function RolesPage() {
         title="新增关联用户"
         titleAlign="center"
         width={544}
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyStyle={{ padding: 20 }}
       >
         <FormRow label="关联用户">
@@ -833,7 +833,7 @@ export default function RolesPage() {
         title="新增应用关联"
         titleAlign="center"
         width={544}
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyStyle={{ padding: 20 }}
       >
         <FormRow label="关联应用" required>
@@ -876,7 +876,7 @@ export default function RolesPage() {
         title="新增关联子角色"
         titleAlign="center"
         width={520}
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyStyle={{ padding: 20 }}
       >
         <FormRow label="关联子角色">
@@ -917,7 +917,7 @@ export default function RolesPage() {
         title="导入席位"
         titleAlign="center"
         width={520}
-        headerStyle={{ background: '#28538f', borderBottomColor: '#28538f' }}
+        headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         footer={
           <>
             <Button size="sm" onClick={() => setImportOpen(false)}>
