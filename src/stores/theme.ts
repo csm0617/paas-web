@@ -16,9 +16,9 @@ function readInitial(): ThemeMode {
     const saved = localStorage.getItem(STORAGE_KEY)
     if (saved === 'light' || saved === 'dark') return saved
   } catch {
-    /* localStorage 不可用时按浅色处理 */
+    /* localStorage 不可用时按深色处理：复刻版的原版观感是深色控制台 */
   }
-  return 'light'
+  return 'dark'
 }
 
 /**
