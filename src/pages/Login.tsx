@@ -19,7 +19,7 @@ function LoginRow({
   children: ReactNode
 }) {
   return (
-    <div className="flex h-[34px] items-center border border-[#40627b] bg-paper/70">
+    <div className="flex h-[34px] items-center border border-line-strong bg-paper/70">
       <div className="flex w-[81px] flex-none items-center gap-1.5 pl-3 text-[14px] text-ink">
         {icon}
         <span>{label}</span>
@@ -117,14 +117,14 @@ export default function LoginPage() {
         <span className="flex h-12 w-12 items-center justify-center rounded bg-signal text-[22px] font-bold text-white shadow-[0_6px_20px_rgba(22,112,194,0.4)]">
           M
         </span>
-        <h1 className="mt-4 text-[22px] font-semibold tracking-[0.04em] text-[#eaf4ff]">微服务公共平台</h1>
+        <h1 className="mt-4 text-[22px] font-semibold tracking-[0.04em] text-ink">微服务公共平台</h1>
       </div>
 
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.24, ease: [0.2, 0.7, 0.2, 1] }}
-        className="relative w-[290px] border border-[#3b82c4] bg-paper/95 px-5 pb-[25px] pt-[45px] shadow-[0_0_18px_rgba(59,130,196,0.45)] backdrop-blur-sm"
+        className="relative w-[290px] border border-line-strong bg-paper/95 px-5 pb-[25px] pt-[45px] shadow-[0_0_18px_rgba(59,130,196,0.45)] backdrop-blur-sm"
       >
         <div className="mb-[30px] flex justify-center">
           <span className="flex h-20 w-20 items-center justify-center rounded-full bg-[#cccccc]">
@@ -136,7 +136,7 @@ export default function LoginPage() {
           <LoginRow icon={<UserRound size={13} />} label="账号">
             <div className="relative h-full">
               <input
-                className="h-full w-full bg-transparent px-1 text-[14px] text-ink outline-none placeholder:text-[#6f8ba3]"
+                className="h-full w-full bg-transparent px-1 text-[14px] text-ink outline-none placeholder:text-mute"
                 autoComplete="off"
                 placeholder="请输入账号"
                 value={username}
@@ -153,7 +153,7 @@ export default function LoginPage() {
                 }}
               />
               {accountOpen && users.length > 0 && (
-                <div className="absolute left-0 right-0 top-full z-30 max-h-[240px] overflow-auto border border-[#40627b] bg-paper shadow-[0_10px_24px_rgba(0,0,0,0.5)]">
+                <div className="absolute left-0 right-0 top-full z-30 max-h-[240px] overflow-auto border border-line-strong bg-paper shadow-[0_10px_24px_rgba(0,0,0,0.5)]">
                   {users.map((user) => (
                     <button
                       key={user.username}
@@ -177,7 +177,7 @@ export default function LoginPage() {
 
           <LoginRow icon={<Lock size={13} />} label="密码">
             <input
-              className="h-full w-full bg-transparent px-1 text-[14px] text-ink outline-none placeholder:text-[#6f8ba3]"
+              className="h-full w-full bg-transparent px-1 text-[14px] text-ink outline-none placeholder:text-mute"
               type="password"
               autoComplete="current-password"
               placeholder="请输入密码"
@@ -205,7 +205,7 @@ export default function LoginPage() {
             type="submit"
             variant="primary"
             loading={loading}
-            className="h-8 w-full justify-center !border-transparent !bg-[#2db7f5] text-[14px] text-ink hover:!bg-[#45c2f7]"
+            className="h-8 w-full justify-center text-[14px] text-white"
           >
             {loading ? '正在登录' : '登 录'}
           </Button>
