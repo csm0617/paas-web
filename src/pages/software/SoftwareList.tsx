@@ -1532,7 +1532,7 @@ export default function SoftwareListPage() {
                         <tr>
                           <td colSpan={10} className="bg-paper-3 p-0">
                             <div className="border-y border-line">
-                              <table className="data-table">
+                              <table className="data-table sub-table-center">
                                 <thead>
                                   <tr>
                                     <th style={{ width: 200 }}>服务名称</th>
