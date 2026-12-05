@@ -188,24 +188,24 @@ export function HistoryLogModal({
     <div className="fixed inset-0 z-[95] flex justify-center overflow-y-auto bg-[#090b0d]/70" role="dialog" aria-modal="true">
       <div
         className={cn(
-          'log-query flex flex-col overflow-hidden rounded-[2px] border-2 border-[#3a6288] bg-[#1f1f1f] shadow-[0_30px_80px_rgba(0,0,0,0.55)]',
+          'log-query flex flex-col overflow-hidden rounded-[2px] border-2 border-line-strong bg-[#1f1f1f] shadow-[0_30px_80px_rgba(0,0,0,0.55)]',
           fullscreen ? 'h-full w-full max-w-none' : 'mb-10 mt-[100px] w-[calc(100vw-32px)] max-w-[1400px]',
         )}
         style={fullscreen ? undefined : { height: isSystemVariant ? 556 : 656 }}
       >
-        <header className="relative flex h-[30px] flex-none items-center justify-center border-b border-[#1b3550] bg-[#0f2133]">
-          <span className="text-[14px] text-white">日志查询</span>
+        <header className="relative flex h-[30px] flex-none items-center justify-center border-b border-[#1b3550] bg-paper-2">
+          <span className="text-[14px] text-ink">日志查询</span>
           <button
             type="button"
             aria-label="关闭"
             onClick={onClose}
-            className="absolute right-0 top-0 flex h-[30px] w-8 items-center justify-center text-white/50 transition-colors hover:text-white"
+            className="absolute right-0 top-0 flex h-[30px] w-8 items-center justify-center text-ink/50 transition-colors hover:text-ink"
           >
             <X size={14} />
           </button>
         </header>
 
-        <div className="flex min-h-0 flex-1 flex-col bg-[#111930] p-5">
+        <div className="flex min-h-0 flex-1 flex-col bg-paper p-5">
           <div className="flex flex-none flex-wrap items-center gap-x-[18px] gap-y-2">
             {!isSystemVariant && (
               <div className="flex flex-none items-center gap-2">

@@ -231,9 +231,9 @@ function memValue(value?: string | null) {
 }
 
 const inputCls =
-  'field h-[32px] w-full rounded-none border border-[#3a6288] bg-[#252c44] px-[11px] text-[14px] text-[#c6dbef] outline-none transition-colors disabled:cursor-default disabled:text-[#aaaaaa] focus:border-[#177ddc]'
+  'field h-[32px] w-full rounded-none border border-line-strong bg-paper-3 px-[11px] text-[14px] text-ink-2 outline-none transition-colors disabled:cursor-default disabled:text-ink-3 focus:border-signal'
 
-const linkCls = 'text-[14px] text-[#177ddc] transition-colors hover:text-[#3c9ae8]'
+const linkCls = 'text-[14px] text-signal transition-colors hover:text-info'
 
 interface SelectOption {
   value: string
@@ -307,13 +307,13 @@ function SelectBox({
           inputCls,
           'flex items-center justify-between gap-1 text-left',
           disabled && 'cursor-default',
-          open && 'border-[#177ddc]',
+          open && 'border-signal',
         )}
       >
         {open && !disabled && searchable ? (
           <input
             autoFocus
-            className="h-full min-w-0 flex-1 bg-transparent text-[14px] text-[#c6dbef] outline-none placeholder:text-[#6f8aa5]"
+            className="h-full min-w-0 flex-1 bg-transparent text-[14px] text-ink-2 outline-none placeholder:text-ink-3"
             placeholder={current?.label || placeholder}
             value={keyword}
             onChange={(event) => setKeyword(event.target.value)}
@@ -323,25 +323,25 @@ function SelectBox({
           <span
             className={cn(
               'truncate',
-              disabled ? 'text-[#aaaaaa]' : current ? 'text-[#c6dbef]' : 'text-[#6f8aa5]',
+              disabled ? 'text-ink-3' : current ? 'text-ink-2' : 'text-ink-3',
             )}
           >
             {current?.label || placeholder}
           </span>
         )}
         {searchable ? (
-          <Search size={11} className="flex-none text-[#6f8aa5]" />
+          <Search size={11} className="flex-none text-ink-3" />
         ) : (
           <ChevronDown
             size={12}
-            className={cn('flex-none text-[#6f8aa5] transition-transform', open && 'rotate-180')}
+            className={cn('flex-none text-ink-3 transition-transform', open && 'rotate-180')}
           />
         )}
       </div>
       {open && (
         <div
           className={cn(
-            'select-popup absolute left-0 z-40 max-h-[220px] w-full overflow-auto border border-[#3a6288] bg-[#1f1f1f] shadow-[0_8px_20px_rgba(0,0,0,0.45)]',
+            'select-popup absolute left-0 z-40 max-h-[220px] w-full overflow-auto border border-line-strong bg-fill shadow-[0_8px_20px_rgba(0,0,0,0.45)]',
             dropUp ? 'bottom-full mb-1' : 'top-full mt-0.5',
           )}
         >
@@ -357,13 +357,13 @@ function SelectBox({
               }}
               className={cn(
                 'flex h-[30px] w-full items-center px-3 text-left text-[14px] transition-colors',
-                option.value === value ? 'bg-[#1e375c] text-white' : 'text-[#aaaaaa] hover:bg-[#1e375c]',
+                option.value === value ? 'bg-active text-ink' : 'text-ink-3 hover:bg-active',
               )}
             >
               <span className="truncate">{option.label}</span>
             </button>
           ))}
-          {list.length === 0 && <div className="px-3 py-1.5 text-[14px] text-[#6f8aa5]">无匹配项</div>}
+          {list.length === 0 && <div className="px-3 py-1.5 text-[14px] text-ink-3">无匹配项</div>}
         </div>
       )}
     </div>
@@ -402,15 +402,15 @@ function ServerKeysSelect({
 
   return (
     <div ref={rootRef} className="relative w-[250px]">
-      <div className="field flex min-h-[32px] flex-wrap items-center gap-1 border border-[#3a6288] bg-[#252c44] px-[7px] py-[3px]">
+      <div className="field flex min-h-[32px] flex-wrap items-center gap-1 border border-line-strong bg-paper-3 px-[7px] py-[3px]">
         {value.map((key) => (
           <span
             key={key}
-            className="flex h-[22px] items-center gap-1 bg-[#2b3752] px-1.5 text-[12px] text-white/85"
+            className="flex h-[22px] items-center gap-1 bg-fill px-1.5 text-[12px] text-ink/85"
           >
             {key}
             {editing && (
-              <button type="button" className="text-white/45 hover:text-white" onClick={() => toggle(key)}>
+              <button type="button" className="text-ink/45 hover:text-ink" onClick={() => toggle(key)}>
                 ×
               </button>
             )}
@@ -418,7 +418,7 @@ function ServerKeysSelect({
         ))}
         {editing && (
           <input
-            className="h-[22px] min-w-[40px] flex-1 bg-transparent text-[14px] text-[#c6dbef] outline-none placeholder:text-[#6f8aa5]"
+            className="h-[22px] min-w-[40px] flex-1 bg-transparent text-[14px] text-ink-2 outline-none placeholder:text-ink-3"
             placeholder={value.length ? '' : '请选择'}
             value={keyword}
             onFocus={() => setOpen(true)}
@@ -430,7 +430,7 @@ function ServerKeysSelect({
         )}
       </div>
       {editing && open && (
-        <div className="absolute left-0 top-full z-40 mt-0.5 max-h-[220px] w-full overflow-auto border border-[#2f4f6d] bg-[#1a2733] py-1 shadow-[0_8px_20px_rgba(0,0,0,0.45)]">
+        <div className="absolute left-0 top-full z-40 mt-0.5 max-h-[220px] w-full overflow-auto border border-line-strong bg-paper-3 py-1 shadow-[0_8px_20px_rgba(0,0,0,0.45)]">
           {list.map((key) => (
             <button
               key={key}
@@ -438,7 +438,7 @@ function ServerKeysSelect({
               onClick={() => toggle(key)}
               className={cn(
                 'flex w-full items-center gap-1.5 px-2 py-1.5 text-left text-[14px] transition-colors',
-                value.includes(key) ? 'text-[#2db7f5]' : 'text-[#c6dbef] hover:bg-[#15395c]',
+                value.includes(key) ? 'text-info' : 'text-ink-2 hover:bg-active',
               )}
             >
               <span className="flex w-3 flex-none justify-center">
@@ -447,7 +447,7 @@ function ServerKeysSelect({
               <span className="truncate">{key}</span>
             </button>
           ))}
-          {list.length === 0 && <div className="px-2 py-1.5 text-[14px] text-[#6f8aa5]">无匹配项</div>}
+          {list.length === 0 && <div className="px-2 py-1.5 text-[14px] text-ink-3">无匹配项</div>}
         </div>
       )}
     </div>
@@ -467,7 +467,7 @@ function FieldRow({
 }) {
   return (
     <div className="mb-[10px] flex items-start">
-      <span className="flex h-8 w-[151px] flex-none items-center text-[14px] text-white">{label}</span>
+      <span className="flex h-8 w-[151px] flex-none items-center text-[14px] text-ink">{label}</span>
       <div className={wide ? 'w-[758px] flex-none' : 'w-[250px] flex-none'}>{children}</div>
       <div className="ml-4 flex h-8 flex-none items-center gap-3 text-[14px]">{action}</div>
     </div>
@@ -495,12 +495,12 @@ function Radio({
       <span
         className={cn(
           'flex h-4 w-4 flex-none items-center justify-center rounded-full border',
-          checked ? 'radio-dot border-[#1f95ff]' : 'radio-dot-off border-[#434343]',
+          checked ? 'radio-dot border-info' : 'radio-dot-off border-line',
         )}
       >
-        {checked && <span className="h-2 w-2 rounded-full bg-[#1f95ff]" />}
+        {checked && <span className="h-2 w-2 rounded-full bg-info" />}
       </span>
-      <span className="pl-2.5 pr-1 text-white">{label}</span>
+      <span className="pl-2.5 pr-1 text-ink">{label}</span>
     </button>
   )
 }
@@ -525,9 +525,9 @@ function Section({
   extra?: React.ReactNode
 }) {
   return (
-    <section id={id} className="scroll-mt-2 rounded-[2px] bg-[#182445]">
-      <div className="section-head flex h-12 items-center border-b border-[#303030]">
-        <h3 className="section-title flex h-8 items-center border-l-[5px] border-[#2db7f5] pl-2.5 text-[16px] font-medium leading-8 text-white">
+    <section id={id} className="scroll-mt-2 rounded-[2px] bg-paper-3">
+      <div className="section-head flex h-12 items-center border-b border-line">
+        <h3 className="section-title flex h-8 items-center border-l-[5px] border-info pl-2.5 text-[16px] font-medium leading-8 text-ink">
           {title}
         </h3>
         <div className="ml-2.5 flex items-center gap-[22px] text-[14px]">
@@ -1490,7 +1490,7 @@ export default function ServiceConfigPage({
                     <td className="h-10 text-center text-ink-3">{index + 1}</td>
                     <td>{name}</td>
                     <td className="text-ink-3">{serviceKeyOf(service) || '—'}</td>
-                    <td className="text-right text-[#4aa3f0]">配置</td>
+                    <td className="text-right text-info">配置</td>
                   </tr>
                 )
               })}
@@ -1519,7 +1519,7 @@ export default function ServiceConfigPage({
   ) => (
     <div>
       <div className="flex h-8 items-center">
-        <span className="w-[98px] flex-none whitespace-nowrap text-[14px] text-white">{label}：</span>
+        <span className="w-[98px] flex-none whitespace-nowrap text-[14px] text-ink">{label}：</span>
         <div className="flex items-center gap-2">
           {[
             { value: 0, label: '无' },
@@ -1538,12 +1538,12 @@ export default function ServiceConfigPage({
       </div>
       {form.type !== 0 && (
         <>
-          <div className="-mx-3 flex h-8 items-center px-3 text-[13px] leading-[32px] text-[#ff0000]">
+          <div className="-mx-3 flex h-8 items-center px-3 text-[13px] leading-[32px] text-danger">
             {form.type === 1
               ? '通过 HTTP GET 请求进行健康检查。如果响应状态码小于 400，则认为容器健康'
               : '检测端口是否为打开状态，若端口为关闭或进程停止关闭状态，则健康检查不通过'}
           </div>
-          <div className="-mx-3 mt-3 grid grid-cols-4 text-[14px] leading-[32px] text-white/85">
+          <div className="-mx-3 mt-3 grid grid-cols-4 text-[14px] leading-[32px] text-ink/85">
             <span className="px-3">端口</span>
             <span className="px-3">首次检测延时（秒）</span>
             <span className="px-3">检测超时（秒）</span>
@@ -1560,7 +1560,7 @@ export default function ServiceConfigPage({
                   clearError('port')
                 }}
               />
-              {errors.port && <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{errors.port}</div>}
+              {errors.port && <div className="mt-1 text-[12px] leading-4 text-danger">{errors.port}</div>}
             </div>
             <div className="px-3">
               <input
@@ -1573,7 +1573,7 @@ export default function ServiceConfigPage({
                 }}
               />
               {errors.initialDelaySeconds && (
-                <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{errors.initialDelaySeconds}</div>
+                <div className="mt-1 text-[12px] leading-4 text-danger">{errors.initialDelaySeconds}</div>
               )}
             </div>
             <div className="px-3">
@@ -1587,7 +1587,7 @@ export default function ServiceConfigPage({
                 }}
               />
               {errors.timeoutSeconds && (
-                <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{errors.timeoutSeconds}</div>
+                <div className="mt-1 text-[12px] leading-4 text-danger">{errors.timeoutSeconds}</div>
               )}
             </div>
             <div className="px-3">
@@ -1601,13 +1601,13 @@ export default function ServiceConfigPage({
                 }}
               />
               {errors.periodSeconds && (
-                <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{errors.periodSeconds}</div>
+                <div className="mt-1 text-[12px] leading-4 text-danger">{errors.periodSeconds}</div>
               )}
             </div>
           </div>
           <div
             className={cn(
-              '-mx-3 mt-[11px] grid text-[14px] leading-[32px] text-white/85',
+              '-mx-3 mt-[11px] grid text-[14px] leading-[32px] text-ink/85',
               form.type === 1 ? 'grid-cols-4' : 'grid-cols-2',
             )}
           >
@@ -1627,7 +1627,7 @@ export default function ServiceConfigPage({
                     clearError('path')
                   }}
                 />
-                {errors.path && <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{errors.path}</div>}
+                {errors.path && <div className="mt-1 text-[12px] leading-4 text-danger">{errors.path}</div>}
               </div>
             )}
             <div className="px-3">
@@ -1641,7 +1641,7 @@ export default function ServiceConfigPage({
                 }}
               />
               {errors.successThreshold && (
-                <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{errors.successThreshold}</div>
+                <div className="mt-1 text-[12px] leading-4 text-danger">{errors.successThreshold}</div>
               )}
             </div>
             <div className="px-3">
@@ -1655,7 +1655,7 @@ export default function ServiceConfigPage({
                 }}
               />
               {errors.failureThreshold && (
-                <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{errors.failureThreshold}</div>
+                <div className="mt-1 text-[12px] leading-4 text-danger">{errors.failureThreshold}</div>
               )}
             </div>
           </div>
@@ -1666,22 +1666,22 @@ export default function ServiceConfigPage({
 
   return (
     <div className="fixed inset-0 z-[80] flex justify-end bg-[#04090f]/50" onClick={closePanel}>
-      <div className="service-config flex h-full w-full max-w-[1100px] flex-col bg-[#111930]" onClick={(event) => event.stopPropagation()}>
-      <header className="flex h-[53px] flex-none items-center gap-3 border-b border-[#1b3550] bg-[#0f2133] px-[10px]">
+      <div className="service-config flex h-full w-full max-w-[1100px] flex-col bg-paper" onClick={(event) => event.stopPropagation()}>
+      <header className="flex h-[53px] flex-none items-center gap-3 border-b border-line bg-paper-2 px-[10px]">
         <button
           type="button"
           onClick={closePanel}
-          className="flex h-[19px] w-7 items-center justify-center text-white transition-colors hover:text-white/80"
+          className="flex h-[19px] w-7 items-center justify-center text-ink transition-colors hover:text-ink/80"
           title="关闭"
         >
           <X size={16} />
         </button>
-        <span className="text-[16px] font-medium text-white/85">服务配置: {serviceLabel || selected}</span>
+        <span className="text-[16px] font-medium text-ink/85">服务配置: {serviceLabel || selected}</span>
         <div className="ml-auto">
           <button
             type="button"
             onClick={exportConfig}
-            className="export-btn inline-flex h-8 items-center gap-[6px] rounded-[2px] border border-[#177ddc] bg-[#177ddc] px-[15px] text-[14px] text-white transition-colors hover:border-[#1a8ce8] hover:bg-[#1a8ce8]"
+            className="export-btn inline-flex h-8 items-center gap-[6px] rounded-[2px] border border-signal bg-signal px-[15px] text-[14px] text-ink transition-colors hover:border-signal-deep hover:bg-signal-deep"
           >
             <Download size={13} /> 配置导出
           </button>
@@ -1700,7 +1700,7 @@ export default function ServiceConfigPage({
               }}
               className={cn(
                 'flex h-[46px] w-full items-center px-6 text-left text-[14px] transition-colors',
-                activeNav === item.id ? 'text-[#2db7f5]' : 'text-white/85 hover:text-white',
+                activeNav === item.id ? 'text-info' : 'text-ink/85 hover:text-ink',
               )}
             >
               {item.label}
@@ -1708,7 +1708,7 @@ export default function ServiceConfigPage({
           ))}
           {NAV.findIndex((item) => item.id === activeNav) >= 0 && (
             <span
-              className="pointer-events-none absolute right-0 w-[2px] bg-[#2db7f5]"
+              className="pointer-events-none absolute right-0 w-[2px] bg-info"
               style={{ top: NAV.findIndex((item) => item.id === activeNav) * 46, height: 46 }}
             />
           )}
@@ -1746,17 +1746,17 @@ export default function ServiceConfigPage({
                   />
                 </FieldRow>
                 <FieldRow label="服务上次状态" wide>
-                  <div className="flex h-8 items-center text-[14px] text-white/85">
+                  <div className="flex h-8 items-center text-[14px] text-ink/85">
                     {detail?.terminated ? 'Terminated' : '暂无记录'}
                   </div>
                 </FieldRow>
                 <FieldRow label="所属节点" wide>
-                  <div className="flex h-8 items-center text-[14px] text-white/85">
+                  <div className="flex h-8 items-center text-[14px] text-ink/85">
                     {detail?.belongNodeList?.join(', ') || detail?.hostIP || '—'}
                   </div>
                 </FieldRow>
                 <FieldRow label="服务地址" wide>
-                  <div className="flex h-8 items-center gap-2 text-[14px] text-white/85">
+                  <div className="flex h-8 items-center gap-2 text-[14px] text-ink/85">
                     <span>{addressText}</span>
                     <button
                       type="button"
@@ -1765,7 +1765,7 @@ export default function ServiceConfigPage({
                         navigator.clipboard?.writeText(addressText)
                         toast.success('已复制服务地址')
                       }}
-                      className="text-white/85 transition-colors hover:text-white"
+                      className="text-ink/85 transition-colors hover:text-ink"
                     >
                       <Copy size={13} />
                     </button>
@@ -1814,7 +1814,7 @@ export default function ServiceConfigPage({
                     }}
                   />
                   {replicasError && (
-                    <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{replicasError}</div>
+                    <div className="mt-1 text-[12px] leading-4 text-danger">{replicasError}</div>
                   )}
                 </FieldRow>
                 <FieldRow label="hostName" action={basicEditLink('hostName', () => hostNameMutation.mutate())}>
@@ -1860,7 +1860,7 @@ export default function ServiceConfigPage({
                   )
                 }}
               >
-                <div className="-mx-3 flex text-[14px] leading-[22px] text-white/85">
+                <div className="-mx-3 flex text-[14px] leading-[22px] text-ink/85">
                   <span className="w-1/4 px-3">变量名</span>
                   <span className="w-[16.6667%] px-3">类型</span>
                   <span className="w-[41.6667%] px-3">变量值</span>
@@ -1882,7 +1882,7 @@ export default function ServiceConfigPage({
                           }}
                         />
                         {envErrors[index]?.name && (
-                          <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{envErrors[index].name}</div>
+                          <div className="mt-1 text-[12px] leading-4 text-danger">{envErrors[index].name}</div>
                         )}
                       </div>
                       <div className="w-[16.6667%] px-3">
@@ -1902,7 +1902,7 @@ export default function ServiceConfigPage({
                             }
                           />
                         ) : (
-                          <span className="flex h-8 items-center text-[14px] text-white/85">
+                          <span className="flex h-8 items-center text-[14px] text-ink/85">
                             {row.type === 'podType' ? 'Pod类型' : '普通变量'}
                           </span>
                         )}
@@ -1931,13 +1931,13 @@ export default function ServiceConfigPage({
                           />
                         )}
                         {envErrors[index]?.value && (
-                          <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{envErrors[index].value}</div>
+                          <div className="mt-1 text-[12px] leading-4 text-danger">{envErrors[index].value}</div>
                         )}
                       </div>
                       <div className="w-[16.6667%] px-3">
                         <button
                           type="button"
-                          className="text-[14px] text-[#ff0000] hover:text-[#ff4d4d]"
+                          className="text-[14px] text-danger hover:text-danger"
                           onClick={() => {
                             setEnvEditing(true)
                             setEnvRows((rows) => rows.filter((_, i) => i !== index))
@@ -1985,7 +1985,7 @@ export default function ServiceConfigPage({
                 }}
               >
                 <div className="flex items-center">
-                  <span className="w-[70px] flex-none whitespace-nowrap text-[14px] text-white">选择配置：</span>
+                  <span className="w-[70px] flex-none whitespace-nowrap text-[14px] text-ink">选择配置：</span>
                   <div className="flex items-center gap-2">
                     <Radio
                       checked={resourceMode === '1'}
@@ -2001,9 +2001,9 @@ export default function ServiceConfigPage({
                     />
                   </div>
                   <div className="group relative ml-3 flex items-center gap-1">
-                    <CircleAlert size={14} className="text-[#ff0000]" />
-                    <span className="cursor-default text-[14px] text-[#ff0000]">剩余资源</span>
-                    <div className="pointer-events-none absolute bottom-full left-0 z-20 mb-1 hidden min-w-[260px] whitespace-nowrap border border-[#33506e] bg-[#0e2233] px-3 py-2 text-[12px] leading-[20px] text-[#c6dbef] shadow-lg group-hover:block">
+                    <CircleAlert size={14} className="text-danger" />
+                    <span className="cursor-default text-[14px] text-danger">剩余资源</span>
+                    <div className="pointer-events-none absolute bottom-full left-0 z-20 mb-1 hidden min-w-[260px] whitespace-nowrap border border-line-strong bg-paper-2 px-3 py-2 text-[12px] leading-[20px] text-ink-2 shadow-lg group-hover:block">
                       {nodeList.length === 0 && <div>暂无节点资源信息</div>}
                       {nodeList.map((node) => {
                         const name = node.objectMeta?.name || node.name || ''
@@ -2044,9 +2044,9 @@ export default function ServiceConfigPage({
                           setRamMax(preset.ramMax)
                         }}
                         className={cn(
-                          'preset-box h-[120px] flex-none whitespace-nowrap border border-[#434343] px-[7px] pt-[18px] text-left text-[14px] leading-[30px] transition-colors',
+                          'preset-box h-[120px] flex-none whitespace-nowrap border border-line px-[7px] pt-[18px] text-left text-[14px] leading-[30px] transition-colors',
                           resourcePreset === preset.key ? 'bg-white/20' : 'bg-white/[0.08]',
-                          resourceEditing ? 'text-white' : 'text-white/30',
+                          resourceEditing ? 'text-ink' : 'text-ink/30',
                         )}
                       >
                         <div className="h-[25px] leading-[25px]">{preset.title}</div>
@@ -2056,15 +2056,15 @@ export default function ServiceConfigPage({
                     ))}
                   <div
                     className={cn(
-                      'preset-box min-h-[120px] w-[300px] flex-none border border-[#434343] px-[7px] pt-[14px] text-[14px] leading-[30px] transition-colors',
+                      'preset-box min-h-[120px] w-[300px] flex-none border border-line px-[7px] pt-[14px] text-[14px] leading-[30px] transition-colors',
                       resourcePreset === '5' ? 'bg-white/20' : 'bg-white/[0.08]',
-                      resourceEditing ? 'text-white' : 'text-white/30',
+                      resourceEditing ? 'text-ink' : 'text-ink/30',
                     )}
                   >
                     <div className="flex h-[25px] items-center leading-[25px]">自定义</div>
                     <div className="flex items-center gap-[3px]">
                       <input
-                        className="field h-[30px] w-[78px] border border-[#3a6288] bg-[#182445] px-[11px] text-center text-[14px] text-white outline-none disabled:cursor-default disabled:text-[#aaaaaa] focus:border-[#177ddc]"
+                        className="field h-[30px] w-[78px] border border-line-strong bg-paper-3 px-[11px] text-center text-[14px] text-ink outline-none disabled:cursor-default disabled:text-ink-3 focus:border-signal"
                         disabled={!resourceEditing}
                         value={ramMin}
                         onChange={(event) => {
@@ -2072,9 +2072,9 @@ export default function ServiceConfigPage({
                           setResourcePreset('5')
                         }}
                       />
-                      <span className="text-white/85">~</span>
+                      <span className="text-ink/85">~</span>
                       <input
-                        className="field h-[30px] w-[78px] border border-[#3a6288] bg-[#182445] px-[11px] text-center text-[14px] text-white outline-none disabled:cursor-default disabled:text-[#aaaaaa] focus:border-[#177ddc]"
+                        className="field h-[30px] w-[78px] border border-line-strong bg-paper-3 px-[11px] text-center text-[14px] text-ink outline-none disabled:cursor-default disabled:text-ink-3 focus:border-signal"
                         disabled={!resourceEditing}
                         value={ramMax}
                         onChange={(event) => {
@@ -2086,7 +2086,7 @@ export default function ServiceConfigPage({
                     </div>
                     <div className="mt-[5px] flex items-center gap-[3px]">
                       <input
-                        className="field h-[30px] w-[78px] border border-[#3a6288] bg-[#182445] px-[11px] text-center text-[14px] text-white outline-none disabled:cursor-default disabled:text-[#aaaaaa] focus:border-[#177ddc]"
+                        className="field h-[30px] w-[78px] border border-line-strong bg-paper-3 px-[11px] text-center text-[14px] text-ink outline-none disabled:cursor-default disabled:text-ink-3 focus:border-signal"
                         disabled={!resourceEditing}
                         value={cpuMin}
                         onChange={(event) => {
@@ -2094,9 +2094,9 @@ export default function ServiceConfigPage({
                           setResourcePreset('5')
                         }}
                       />
-                      <span className="text-white/85">~</span>
+                      <span className="text-ink/85">~</span>
                       <input
-                        className="field h-[30px] w-[78px] border border-[#3a6288] bg-[#182445] px-[11px] text-center text-[14px] text-white outline-none disabled:cursor-default disabled:text-[#aaaaaa] focus:border-[#177ddc]"
+                        className="field h-[30px] w-[78px] border border-line-strong bg-paper-3 px-[11px] text-center text-[14px] text-ink outline-none disabled:cursor-default disabled:text-ink-3 focus:border-signal"
                         disabled={!resourceEditing}
                         value={cpuMax}
                         onChange={(event) => {
@@ -2109,7 +2109,7 @@ export default function ServiceConfigPage({
                     {resourceMode === '2' && (
                       <div className="mt-[5px] flex items-center gap-[3px]">
                         <input
-                          className="field h-[30px] w-[78px] border border-[#3a6288] bg-[#182445] px-[11px] text-center text-[14px] text-white outline-none disabled:cursor-default disabled:text-[#aaaaaa] focus:border-[#177ddc]"
+                          className="field h-[30px] w-[78px] border border-line-strong bg-paper-3 px-[11px] text-center text-[14px] text-ink outline-none disabled:cursor-default disabled:text-ink-3 focus:border-signal"
                           disabled={!resourceEditing}
                           value={gpuMax}
                           onChange={(event) => setGpuMax(event.target.value)}
@@ -2152,7 +2152,7 @@ export default function ServiceConfigPage({
                   )
                 }}
               >
-                <div className="-mx-3 flex text-[14px] leading-[22px] text-white/85">
+                <div className="-mx-3 flex text-[14px] leading-[22px] text-ink/85">
                   <span className="w-1/3 px-3">映射端口</span>
                   <span className="w-1/3 px-3">协议</span>
                   <span className="w-1/3 px-3">操作</span>
@@ -2173,7 +2173,7 @@ export default function ServiceConfigPage({
                           }}
                         />
                         {portErrors[index] && (
-                          <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{portErrors[index]}</div>
+                          <div className="mt-1 text-[12px] leading-4 text-danger">{portErrors[index]}</div>
                         )}
                       </div>
                       <div className="w-1/3 px-3">
@@ -2197,7 +2197,7 @@ export default function ServiceConfigPage({
                       <div className="w-1/3 px-3">
                         <button
                           type="button"
-                          className="text-[14px] text-[#ff0000] hover:text-[#ff4d4d]"
+                          className="text-[14px] text-danger hover:text-danger"
                           onClick={() => {
                             if (portRows.length <= 1) {
                               toast.warn('映射端口至少保留一个')
@@ -2260,7 +2260,7 @@ export default function ServiceConfigPage({
                 }}
               >
                 <div className="flex items-center">
-                  <span className="w-[73px] flex-none whitespace-nowrap text-[14px] text-white">NodePort:</span>
+                  <span className="w-[73px] flex-none whitespace-nowrap text-[14px] text-ink">NodePort:</span>
                   <div className="flex items-center gap-2">
                     <Radio
                       checked={!nodePortEnabled}
@@ -2288,7 +2288,7 @@ export default function ServiceConfigPage({
                 </div>
                 {nodePortEnabled && (
                   <>
-                    <div className="ml-[61px] -mr-3 mt-[12px] flex text-[14px] leading-[22px] text-white/85">
+                    <div className="ml-[61px] -mr-3 mt-[12px] flex text-[14px] leading-[22px] text-ink/85">
                       <span className="w-1/4 px-3">端口</span>
                       <span className="w-1/4 px-3">容器端口</span>
                       <span className="w-1/4 px-3">协议</span>
@@ -2313,7 +2313,7 @@ export default function ServiceConfigPage({
                               }}
                             />
                             {nodePortErrors[index] && (
-                              <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{nodePortErrors[index]}</div>
+                              <div className="mt-1 text-[12px] leading-4 text-danger">{nodePortErrors[index]}</div>
                             )}
                           </div>
                           <div className="w-1/4 px-3">
@@ -2334,7 +2334,7 @@ export default function ServiceConfigPage({
                           <div className="w-1/4 px-3">
                             <button
                               type="button"
-                              className="text-[14px] text-[#ff0000] hover:text-[#ff4d4d]"
+                              className="text-[14px] text-danger hover:text-danger"
                               onClick={() => {
                                 setDiscoveryEditing(true)
                                 setNodeRows((rows) => rows.filter((_, i) => i !== index))
@@ -2391,7 +2391,7 @@ export default function ServiceConfigPage({
               >
                 <div>
                   <div className="flex h-[22px] items-center">
-                    <span className="w-[151px] flex-none text-right text-[14px] text-white">进入点：</span>
+                    <span className="w-[151px] flex-none text-right text-[14px] text-ink">进入点：</span>
                     <div className="flex items-center gap-2">
                       <Radio
                         checked={entryMode === '1'}
@@ -2428,7 +2428,7 @@ export default function ServiceConfigPage({
                             {assistEditing && commands.length > 1 && (
                               <button
                                 type="button"
-                                className="text-[14px] text-[#ff0000] hover:text-[#ff4d4d]"
+                                className="text-[14px] text-danger hover:text-danger"
                                 onClick={() => setCommands((rows) => rows.filter((_, i) => i !== index))}
                               >
                                 删除
@@ -2453,7 +2453,7 @@ export default function ServiceConfigPage({
                 </div>
                 <div className="mt-3">
                   <div className="flex h-[22px] items-center">
-                    <span className="w-[151px] flex-none text-right text-[14px] text-white">启动命令：</span>
+                    <span className="w-[151px] flex-none text-right text-[14px] text-ink">启动命令：</span>
                     <div className="flex items-center gap-2">
                       <Radio
                         checked={commandMode === '1'}
@@ -2490,7 +2490,7 @@ export default function ServiceConfigPage({
                             {assistEditing && args.length > 1 && (
                               <button
                                 type="button"
-                                className="text-[14px] text-[#ff0000] hover:text-[#ff4d4d]"
+                                className="text-[14px] text-danger hover:text-danger"
                                 onClick={() => setArgs((rows) => rows.filter((_, i) => i !== index))}
                               >
                                 删除
@@ -2538,8 +2538,8 @@ export default function ServiceConfigPage({
                 }}
               >
                 <div className="flex h-8 items-center">
-                  <span className="w-[70px] flex-none whitespace-nowrap text-[14px] text-white">文件映射：</span>
-                  <div className="-mx-3 grid flex-1 grid-cols-[25%_25%_33.3333%_16.6667%] text-[14px] leading-[32px] text-white/85">
+                  <span className="w-[70px] flex-none whitespace-nowrap text-[14px] text-ink">文件映射：</span>
+                  <div className="-mx-3 grid flex-1 grid-cols-[25%_25%_33.3333%_16.6667%] text-[14px] leading-[32px] text-ink/85">
                     <span className="px-3">挂载目录</span>
                     <span className="px-3">配置组</span>
                     <span className="px-3">配置文件</span>
@@ -2575,7 +2575,7 @@ export default function ServiceConfigPage({
                           }}
                         />
                         {configErrors.dir[index] && (
-                          <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{configErrors.dir[index]}</div>
+                          <div className="mt-1 text-[12px] leading-4 text-danger">{configErrors.dir[index]}</div>
                         )}
                         </div>
                         <div className="px-3">
@@ -2597,22 +2597,22 @@ export default function ServiceConfigPage({
                           }}
                         />
                         {configErrors.group[index] && (
-                          <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{configErrors.group[index]}</div>
+                          <div className="mt-1 text-[12px] leading-4 text-danger">{configErrors.group[index]}</div>
                         )}
                         </div>
                         <div className="px-3">
                         <div className="relative">
-                          <div className="field flex min-h-[32px] flex-wrap items-center gap-1 border border-[#3a6288] bg-[#252c44] px-[7px] py-[3px]">
+                          <div className="field flex min-h-[32px] flex-wrap items-center gap-1 border border-line-strong bg-paper-3 px-[7px] py-[3px]">
                             {shownKeys.map((key) => (
                               <span
                                 key={key}
-                                className="flex h-[22px] items-center gap-1 bg-[#2b3752] px-1.5 text-[12px] text-white/85"
+                                className="flex h-[22px] items-center gap-1 bg-fill px-1.5 text-[12px] text-ink/85"
                               >
                                 {key}
                                 {configEditing && (
                                   <button
                                     type="button"
-                                    className="text-[#9db4ca] hover:text-white"
+                                    className="text-ink-3 hover:text-ink"
                                     onClick={() => {
                                       setConfigRows((rows) =>
                                         rows.map((item, i) =>
@@ -2629,13 +2629,13 @@ export default function ServiceConfigPage({
                               </span>
                             ))}
                             {row.keys.length > 1 && (
-                              <span className="flex h-[22px] items-center bg-[#2b3752] px-1.5 text-[12px] text-white/85">
+                              <span className="flex h-[22px] items-center bg-fill px-1.5 text-[12px] text-ink/85">
                                 + {row.keys.length - 1} ...
                               </span>
                             )}
                             {configEditing && (
                               <input
-                                className="min-w-[60px] flex-1 bg-transparent px-1 text-[14px] text-[#c6dbef] outline-none placeholder:text-[#6f8aa5]"
+                                className="min-w-[60px] flex-1 bg-transparent px-1 text-[14px] text-ink-2 outline-none placeholder:text-ink-3"
                                 value={fileSearch?.row === index ? fileSearch.value : ''}
                                 placeholder={row.keys.length ? '' : '请选择配置文件'}
                                 onFocus={() => setFileSearch({ row: index, value: '' })}
@@ -2650,12 +2650,12 @@ export default function ServiceConfigPage({
                             )}
                           </div>
                           {configEditing && fileSearch?.row === index && availableKeys.length > 0 && (
-                            <div className="absolute left-0 top-full z-30 mt-0.5 max-h-[180px] w-full overflow-auto border border-[#2f4f6d] bg-[#0e2233]">
+                            <div className="absolute left-0 top-full z-30 mt-0.5 max-h-[180px] w-full overflow-auto border border-line-strong bg-paper-2">
                               {availableKeys.map((key) => (
                                 <button
                                   key={key}
                                   type="button"
-                                  className="block w-full px-2 py-1.5 text-left text-[14px] text-[#c6dbef] hover:bg-[#15395c]"
+                                  className="block w-full px-2 py-1.5 text-left text-[14px] text-ink-2 hover:bg-active"
                                   onMouseDown={(event) => {
                                     event.preventDefault()
                                     setConfigRows((rows) =>
@@ -2674,13 +2674,13 @@ export default function ServiceConfigPage({
                           )}
                         </div>
                         {configErrors.files[index] && (
-                          <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{configErrors.files[index]}</div>
+                          <div className="mt-1 text-[12px] leading-4 text-danger">{configErrors.files[index]}</div>
                         )}
                         </div>
                         <div className="px-3">
                           <button
                             type="button"
-                            className="text-[14px] text-[#ff0000] hover:text-[#ff4d4d]"
+                            className="text-[14px] text-danger hover:text-danger"
                             onClick={() => {
                               setConfigEditing(true)
                               setConfigRows((rows) => rows.filter((_, i) => i !== index))
@@ -2714,8 +2714,8 @@ export default function ServiceConfigPage({
                   </button>
                 </div>
                 <div className="mt-[28px] flex h-8 items-center">
-                  <span className="w-[70px] flex-none whitespace-nowrap text-[14px] text-white">主机路径：</span>
-                  <div className="-mx-3 grid flex-1 grid-cols-[25%_25%_33.3333%_16.6667%] text-[14px] leading-[32px] text-white/85">
+                  <span className="w-[70px] flex-none whitespace-nowrap text-[14px] text-ink">主机路径：</span>
+                  <div className="-mx-3 grid flex-1 grid-cols-[25%_25%_33.3333%_16.6667%] text-[14px] leading-[32px] text-ink/85">
                     <span className="px-3">宿主目录</span>
                     <span className="px-3">容器目录</span>
                     <span className="px-3">读写权限</span>
@@ -2742,7 +2742,7 @@ export default function ServiceConfigPage({
                             }}
                           />
                           {configErrors.host[index] && (
-                            <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{configErrors.host[index]}</div>
+                            <div className="mt-1 text-[12px] leading-4 text-danger">{configErrors.host[index]}</div>
                           )}
                         </div>
                         <div className="px-3">
@@ -2758,7 +2758,7 @@ export default function ServiceConfigPage({
                             }}
                           />
                           {configErrors.pod[index] && (
-                            <div className="mt-1 text-[12px] leading-4 text-[#ff0000]">{configErrors.pod[index]}</div>
+                            <div className="mt-1 text-[12px] leading-4 text-danger">{configErrors.pod[index]}</div>
                           )}
                         </div>
                         <div className="px-3">
@@ -2777,7 +2777,7 @@ export default function ServiceConfigPage({
                               }
                             />
                           ) : (
-                            <span className="flex h-8 items-center text-[14px] text-white/85">
+                            <span className="flex h-8 items-center text-[14px] text-ink/85">
                               {row.readOnly ? '只读' : '可读可写'}
                             </span>
                           )}
@@ -2785,7 +2785,7 @@ export default function ServiceConfigPage({
                         <div className="px-3">
                           <button
                             type="button"
-                            className="text-[14px] text-[#ff0000] hover:text-[#ff4d4d]"
+                            className="text-[14px] text-danger hover:text-danger"
                             onClick={() => {
                               setConfigEditing(true)
                               setVolumeRows((rows) => rows.filter((_, i) => i !== index))
@@ -2863,8 +2863,8 @@ export default function ServiceConfigPage({
                 {!nodeEditing && (
                   <div className="-mx-3 flex">
                     <div className="w-1/2 px-3">
-                      <div className="h-[22px] text-[14px] leading-[22px] text-white/85">绑定方式</div>
-                      <div className="h-[19px] text-[14px] text-[#999999]">
+                      <div className="h-[22px] text-[14px] leading-[22px] text-ink/85">绑定方式</div>
+                      <div className="h-[19px] text-[14px] text-mute">
                         {nodeMode === '1'
                           ? '系统默认调度'
                           : nodeMode === '2'
@@ -2873,8 +2873,8 @@ export default function ServiceConfigPage({
                       </div>
                     </div>
                     <div className="w-1/2 px-3">
-                      <div className="h-[22px] text-[14px] leading-[22px] text-white/85">绑定对象</div>
-                      <div className="h-[19px] truncate text-[14px] text-[#999999]">
+                      <div className="h-[22px] text-[14px] leading-[22px] text-ink/85">绑定对象</div>
+                      <div className="h-[19px] truncate text-[14px] text-mute">
                         {nodeMode === '2'
                           ? advNode || '--'
                           : nodeMode === '3'
@@ -2918,10 +2918,10 @@ export default function ServiceConfigPage({
                 )}
                 {nodeEditing && nodeMode === '3' && (
                   <>
-                    <div className="mt-[17px] text-[14px] leading-[22px] text-white/85">服务与节点亲和性</div>
+                    <div className="mt-[17px] text-[14px] leading-[22px] text-ink/85">服务与节点亲和性</div>
                     {nodeAffinityRows.length > 0 && (
                       <>
-                    <div className="mb-1 grid grid-cols-[110px_1fr_160px_1fr_80px] gap-3 text-[14px] leading-[32px] text-white/85">
+                    <div className="mb-1 grid grid-cols-[110px_1fr_160px_1fr_80px] gap-3 text-[14px] leading-[32px] text-ink/85">
                       <span>方式</span>
                       <span>主机</span>
                       <span>操作符</span>
@@ -2992,7 +2992,7 @@ export default function ServiceConfigPage({
                           <span className="text-right">
                             <button
                               type="button"
-                              className="text-[14px] text-[#ff0000] hover:text-[#ff4d4d]"
+                              className="text-[14px] text-danger hover:text-danger"
                               onClick={() => {
                                 setNodeEditing(true)
                                 setNodeAffinityRows((rows) => rows.filter((_, i) => i !== index))
@@ -3008,7 +3008,7 @@ export default function ServiceConfigPage({
                     )}
                     <button
                       type="button"
-                      className="h-8 rounded-[2px] border border-[#177ddc] bg-[#177ddc] px-[15px] text-[14px] text-white transition-colors hover:border-[#1a8ce8] hover:bg-[#1a8ce8]"
+                      className="h-8 rounded-[2px] border border-signal bg-signal px-[15px] text-[14px] text-ink transition-colors hover:border-signal-deep hover:bg-signal-deep"
                       onClick={() => {
                         setNodeEditing(true)
                         setNodeAffinityRows((rows) => [
@@ -3020,10 +3020,10 @@ export default function ServiceConfigPage({
                       添 加
                     </button>
 
-                    <div className="mt-[10px] text-[14px] leading-[22px] text-white/85">服务与服务亲和性</div>
+                    <div className="mt-[10px] text-[14px] leading-[22px] text-ink/85">服务与服务亲和性</div>
                     {serviceAffinityRows.length > 0 && (
                       <>
-                    <div className="mb-1 grid grid-cols-[110px_1fr_160px_1fr_80px] gap-3 text-[14px] leading-[32px] text-white/85">
+                    <div className="mb-1 grid grid-cols-[110px_1fr_160px_1fr_80px] gap-3 text-[14px] leading-[32px] text-ink/85">
                       <span>方式</span>
                       <span>服务</span>
                       <span>操作符</span>
@@ -3090,7 +3090,7 @@ export default function ServiceConfigPage({
                           <span className="text-right">
                             <button
                               type="button"
-                              className="text-[14px] text-[#ff0000] hover:text-[#ff4d4d]"
+                              className="text-[14px] text-danger hover:text-danger"
                               onClick={() => {
                                 setNodeEditing(true)
                                 setServiceAffinityRows((rows) => rows.filter((_, i) => i !== index))
@@ -3106,7 +3106,7 @@ export default function ServiceConfigPage({
                     )}
                     <button
                       type="button"
-                      className="h-8 rounded-[2px] border border-[#177ddc] bg-[#177ddc] px-[15px] text-[14px] text-white transition-colors hover:border-[#1a8ce8] hover:bg-[#1a8ce8]"
+                      className="h-8 rounded-[2px] border border-signal bg-signal px-[15px] text-[14px] text-ink transition-colors hover:border-signal-deep hover:bg-signal-deep"
                       onClick={() => {
                         setNodeEditing(true)
                         setServiceAffinityRows((rows) => [

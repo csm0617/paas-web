@@ -725,11 +725,11 @@ body {
 /* 日志查询弹窗控件：与厂商 antd 深色配色一致（未分层，覆盖全局边框色）  */
 /* ------------------------------------------------------------------ */
 .log-query {
-  border-color: #3a6288;
+  border-color: var(--color-line-strong);
 }
 .log-query .field {
   background: #182445;
-  border-color: #3a6288;
+  border-color: var(--color-line-strong);
   border-radius: 2px;
   color: rgba(255, 255, 255, 0.85);
 }
@@ -738,7 +738,7 @@ body {
 }
 .log-query .field:focus,
 .log-query .field:focus-within {
-  border-color: #177ddc;
+  border-color: var(--color-signal);
   box-shadow: none;
 }
 .log-query .log-keyword {
@@ -753,7 +753,7 @@ body {
 }
 .log-query .btn-primary {
   background: #177ddc;
-  border-color: #177ddc;
+  border-color: var(--color-signal);
 }
 .log-query .btn-primary:hover {
   background: #2a8ae0;
@@ -762,7 +762,7 @@ body {
 }
 .log-query .btn-outline {
   background: transparent;
-  border-color: #434343;
+  border-color: var(--color-line-strong);
   color: rgba(255, 255, 255, 0.85);
 }
 .log-query .btn-outline:hover {
@@ -773,7 +773,7 @@ body {
 .log-query .btn-outline:disabled,
 .log-query .btn-outline:disabled:hover {
   background: transparent;
-  border-color: #434343;
+  border-color: var(--color-line-strong);
   color: rgba(255, 255, 255, 0.3);
 }
 
@@ -781,12 +781,12 @@ body {
 /* 实时日志 / 终端登录弹窗：与厂商 antd 深色弹窗一致（未分层，覆盖全局边框色） */
 /* ------------------------------------------------------------------ */
 .console-log {
-  border-color: #3a6288;
+  border-color: var(--color-line-strong);
   font-family: "Microsoft YaHei", sans-serif;
 }
 .console-log .field {
   background: #182445;
-  border-color: #3a6288;
+  border-color: var(--color-line-strong);
   border-radius: 2px;
   color: rgba(255, 255, 255, 0.85);
 }
@@ -795,7 +795,7 @@ body {
 }
 .console-log .field:focus,
 .console-log .field:focus-within {
-  border-color: #177ddc;
+  border-color: var(--color-signal);
   box-shadow: none;
 }
 .console-log .field input {
@@ -807,14 +807,14 @@ body {
 }
 .console-log .console-search {
   background: #182445;
-  border-color: #3a6288;
+  border-color: var(--color-line-strong);
   color: rgba(255, 255, 255, 0.85);
 }
 .console-log .console-search::placeholder {
   color: rgba(255, 255, 255, 0.35);
 }
 .console-log .console-search:focus {
-  border-color: #177ddc;
+  border-color: var(--color-signal);
 }
 .console-log .console-reconnect {
   background: #177ddc;
@@ -827,7 +827,7 @@ body {
 }
 .console-log .console-reconnect:disabled {
   background: rgba(255, 255, 255, 0.08);
-  border-color: #434343;
+  border-color: var(--color-line-strong);
   color: rgba(255, 255, 255, 0.3);
   cursor: not-allowed;
 }
@@ -868,7 +868,7 @@ body {
 .global-page .btn-primary,
 .global-page .btn-signal {
   background: #177ddc;
-  border-color: #177ddc;
+  border-color: var(--color-signal);
 }
 
 .global-page .btn-primary:hover,
@@ -1127,48 +1127,48 @@ body {
 /* 创建服务弹窗（与厂商一致：未分层，覆盖全局 * 默认边框色）              */
 /* ------------------------------------------------------------------ */
 .create-service .field {
-  border-color: #3a6288;
+  border-color: var(--color-line-strong);
 }
 .create-service .preset-card {
-  border-color: #434343;
+  border-color: var(--color-line-strong);
 }
 .create-service .preset-card[data-selected='true'] {
-  border-color: #177ddc;
+  border-color: var(--color-signal);
 }
 .create-service .radio-dot {
-  border-color: #1f95ff;
+  border-color: var(--color-info);
 }
 
 /* ------------------------------------------------------------------ */
 /* 服务配置抽屉（与厂商一致：覆盖全局 * 默认边框色）                    */
 /* ------------------------------------------------------------------ */
 .service-config .field {
-  border-color: #3a6288;
+  border-color: var(--color-line-strong);
 }
 .service-config .field:focus {
-  border-color: #177ddc;
+  border-color: var(--color-signal);
 }
 .service-config .field.field-error {
-  border-color: #ff4d4f;
+  border-color: var(--color-danger);
 }
 .service-config .radio-dot {
-  border-color: #1f95ff;
+  border-color: var(--color-info);
 }
 .service-config .radio-dot-off {
-  border-color: #434343;
+  border-color: var(--color-line-strong);
 }
 .service-config .preset-box {
-  border-color: #434343;
+  border-color: var(--color-line-strong);
 }
 .service-config .section-head {
-  border-color: #303030;
+  border-color: var(--color-line);
 }
 .service-config .section-title {
-  border-color: #2db7f5;
+  border-color: var(--color-info);
 }
 .service-config .export-btn {
-  border-color: #177ddc;
+  border-color: var(--color-signal);
 }
 .service-config .select-popup {
-  border-color: #3a6288;
+  border-color: var(--color-line-strong);
 }
