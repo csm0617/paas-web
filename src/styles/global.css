@@ -826,9 +826,9 @@ body {
   border-color: var(--color-signal-deep);
 }
 .console-log .console-reconnect:disabled {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: var(--color-line-strong);
-  color: rgba(255, 255, 255, 0.3);
+  background: var(--color-fill);
+  border-color: var(--color-line);
+  color: var(--color-mute);
   cursor: not-allowed;
 }
 .console-log .console-fullscreen {
@@ -841,10 +841,10 @@ body {
   border-color: var(--color-signal-deep);
 }
 .console-log .console-close {
-  color: rgba(255, 255, 255, 0.45);
+  color: var(--color-ink-3);
 }
 .console-log .console-close:hover {
-  color: #ffffff;
+  color: var(--color-ink);
 }
 
 /* ------------------------------------------------------------------ */
@@ -881,9 +881,9 @@ body {
 .global-page .btn:disabled,
 .global-page .btn:disabled:hover,
 .global-page .btn:disabled:active {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: transparent;
-  color: rgba(255, 255, 255, 0.3);
+  background: var(--color-fill);
+  border-color: var(--color-line);
+  color: var(--color-mute);
 }
 
 .global-page .data-table thead th {
