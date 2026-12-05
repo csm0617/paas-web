@@ -1087,7 +1087,7 @@ export function AppShell() {
       />
       <ModuleBar activeIndex={activeGroup.index} />
 
-      <div className="flex min-h-0 flex-1 gap-[10px] pt-[5px]">
+      <div className="flex min-h-0 flex-1 pt-[5px]">
         {showSidebar && (
           <aside className={cn('hidden flex-none transition-[width] lg:block', collapsed ? 'w-[64px]' : 'w-[200px]')}>
             <Sidebar
@@ -1114,7 +1114,7 @@ export function AppShell() {
           </div>
         )}
 
-        <main className="min-w-0 flex-1 overflow-y-auto">
+        <main className="min-w-0 flex-1 overflow-y-auto px-2">
           <motion.div
             key={location.pathname}
             initial={{ opacity: 0, y: 5 }}
