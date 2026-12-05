@@ -127,9 +127,9 @@ export default function ServiceStartupPage() {
           size="sm"
           disabled={selected.length === 0}
           className={cn(
-            'border-[#a01820] bg-[#a01820] text-ink hover:border-[#c03039] hover:bg-[#b8202a]',
+            'border-danger bg-danger text-white hover:border-danger hover:brightness-110',
             selected.length === 0 &&
-              'border-line bg-paper-3 text-[#4f6a82] hover:border-line hover:bg-paper-3',
+              'border-line bg-paper-3 text-mute hover:border-line hover:bg-paper-3',
           )}
           loading={cancelMutation.isPending}
           onClick={() => cancelMutation.mutate()}

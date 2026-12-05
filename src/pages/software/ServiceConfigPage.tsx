@@ -1681,7 +1681,7 @@ export default function ServiceConfigPage({
           <button
             type="button"
             onClick={exportConfig}
-            className="export-btn inline-flex h-8 items-center gap-[6px] rounded-[2px] border border-signal bg-signal px-[15px] text-[14px] text-ink transition-colors hover:border-signal-deep hover:bg-signal-deep"
+            className="export-btn inline-flex h-8 items-center gap-[6px] rounded-[2px] border border-signal bg-signal px-[15px] text-[14px] text-white transition-colors hover:border-signal-deep hover:bg-signal-deep"
           >
             <Download size={13} /> 配置导出
           </button>
@@ -3008,7 +3008,7 @@ export default function ServiceConfigPage({
                     )}
                     <button
                       type="button"
-                      className="h-8 rounded-[2px] border border-signal bg-signal px-[15px] text-[14px] text-ink transition-colors hover:border-signal-deep hover:bg-signal-deep"
+                      className="h-8 rounded-[2px] border border-signal bg-signal px-[15px] text-[14px] text-white transition-colors hover:border-signal-deep hover:bg-signal-deep"
                       onClick={() => {
                         setNodeEditing(true)
                         setNodeAffinityRows((rows) => [
@@ -3106,7 +3106,7 @@ export default function ServiceConfigPage({
                     )}
                     <button
                       type="button"
-                      className="h-8 rounded-[2px] border border-signal bg-signal px-[15px] text-[14px] text-ink transition-colors hover:border-signal-deep hover:bg-signal-deep"
+                      className="h-8 rounded-[2px] border border-signal bg-signal px-[15px] text-[14px] text-white transition-colors hover:border-signal-deep hover:bg-signal-deep"
                       onClick={() => {
                         setNodeEditing(true)
                         setServiceAffinityRows((rows) => [
