@@ -193,7 +193,7 @@ export function HistoryLogModal({
         )}
         style={fullscreen ? undefined : { height: isSystemVariant ? 556 : 656 }}
       >
-        <header className="relative flex h-[30px] flex-none items-center justify-center bg-[#28538f]">
+        <header className="relative flex h-[30px] flex-none items-center justify-center border-b border-[#1b3550] bg-[#0f2133]">
           <span className="text-[14px] text-white">日志查询</span>
           <button
             type="button"

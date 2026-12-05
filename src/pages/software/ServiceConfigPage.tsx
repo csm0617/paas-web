@@ -1667,7 +1667,7 @@ export default function ServiceConfigPage({
   return (
     <div className="fixed inset-0 z-[80] flex justify-end bg-[#04090f]/50" onClick={closePanel}>
       <div className="service-config flex h-full w-full max-w-[1100px] flex-col bg-[#111930]" onClick={(event) => event.stopPropagation()}>
-      <header className="flex h-[53px] flex-none items-center gap-3 bg-[#28538f] px-[10px]">
+      <header className="flex h-[53px] flex-none items-center gap-3 border-b border-[#1b3550] bg-[#0f2133] px-[10px]">
         <button
           type="button"
           onClick={closePanel}
