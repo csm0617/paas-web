@@ -1,7 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Trash2, Upload, UploadCloud } from 'lucide-react'
+import { ChevronLeft, Trash2, Upload, UploadCloud } from 'lucide-react'
 import { useEffect, useMemo, useState } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { api, API_BASE, errorMessage } from '@/lib/api'
 import type { ImageProject } from '@/types'
 import { DataTable, type Column } from '@/components/DataTable'
@@ -255,6 +255,7 @@ export function ImageDetailDrawer({
 export default function MirrorPage() {
   const params = useParams()
   const navigate = useNavigate()
+  const location = useLocation()
   const queryClient = useQueryClient()
   const confirm = useConfirm()
   const user = useAuthStore((state) => state.user)
@@ -470,6 +471,11 @@ export default function MirrorPage() {
           width: 280,
         }}
       >
+        {location.pathname.startsWith('/ops/base-service/images') && (
+          <Button size="sm" onClick={() => navigate('/ops/base-service')}>
+            <ChevronLeft size={11} /> 返回
+          </Button>
+        )}
         <Button size="sm" variant="signal" onClick={() => setUploadOpen(true)}>
           <Upload size={11} /> 上传镜像包
         </Button>

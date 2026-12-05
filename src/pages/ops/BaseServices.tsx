@@ -121,7 +121,13 @@ function k8sName(service: ServiceItem) {
 }
 
 function serviceLabel(service: ServiceItem) {
-  return service.deployment?.spec?.template?.metadata?.annotations?.['gaop/serviceLabel'] || '--'
+  return (
+    service.deployment?.spec?.template?.metadata?.annotations?.['gaop/serviceLabel'] ||
+    service.deployment?.spec?.template?.metadata?.annotations?.['lyra.cloud/display-name'] ||
+    service.nameFr ||
+    service.nameUs ||
+    '--'
+  )
 }
 
 function imageOf(service: ServiceItem) {
@@ -357,7 +363,7 @@ export default function BaseServicesPage({ type = 2 }: { type?: number }) {
     {
       key: 'label',
       header: '服务名称',
-      width: 120,
+      width: 200,
       align: 'center',
       fixed: 'left',
       tooltip: true,
@@ -366,7 +372,7 @@ export default function BaseServicesPage({ type = 2 }: { type?: number }) {
     {
       key: 'key',
       header: '服务标识',
-      width: type === 1 ? 164.1 : 177.3,
+      width: type === 1 ? 190 : 200,
       align: 'center',
       tooltip: true,
       cell: (row) => <span className="text-[14px] text-ink">{k8sName(row)}</span>,
@@ -486,15 +492,13 @@ export default function BaseServicesPage({ type = 2 }: { type?: number }) {
   return (
     <div>
       <PageToolbar>
-        {type === 1 && (
-          <Button
-            size="sm"
-            variant="primary"
-            onClick={() => navigate('/ops/base-service/images/system_containers')}
-          >
-            <FileArchive size={11} /> 系统镜像组
-          </Button>
-        )}
+        <Button
+          size="sm"
+          variant="primary"
+          onClick={() => navigate('/ops/base-service/images/system_containers')}
+        >
+          <FileArchive size={11} /> 系统镜像组
+        </Button>
       </PageToolbar>
 
       <Panel bodyClassName="p-0">
