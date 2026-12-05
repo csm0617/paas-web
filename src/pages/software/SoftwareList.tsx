@@ -171,7 +171,7 @@ function downloadJson(payload: unknown, filename: string) {
 function ProgressBar({ percent }: { percent: number }) {
   return (
     <div className="flex items-center gap-2.5">
-      <div className="h-2 flex-1 overflow-hidden rounded-full border border-line bg-[#0d1f2f]">
+      <div className="h-2 flex-1 overflow-hidden rounded-full border border-line bg-paper">
         <div
           className="h-full bg-signal transition-[width] duration-300"
           style={{ width: `${Math.max(0, Math.min(100, percent))}%` }}
@@ -1566,7 +1566,7 @@ export default function SoftwareListPage() {
                                               <DropdownMenu.Item
                                                 key={option.key}
                                                 onSelect={() => setAuthFilter(option.key)}
-                                                className="flex cursor-pointer items-center justify-between gap-3 px-3 py-1.5 text-[14px] text-ink-3 outline-none transition-colors data-[highlighted]:bg-[#16304a] data-[highlighted]:text-ink"
+                                                className="flex cursor-pointer items-center justify-between gap-3 px-3 py-1.5 text-[14px] text-ink-3 outline-none transition-colors data-[highlighted]:bg-paper-2 data-[highlighted]:text-ink"
                                               >
                                                 {option.label}
                                                 {authFilter === option.key && (
@@ -2264,7 +2264,7 @@ export default function SoftwareListPage() {
                   }
                   className={cn(
                     'relative h-[18px] w-[34px] rounded-full transition-colors disabled:opacity-50',
-                    appRunning ? 'bg-signal' : 'bg-[#2b4c6d]',
+                    appRunning ? 'bg-signal' : 'bg-paper-2',
                   )}
                 >
                   <span
@@ -2508,7 +2508,7 @@ export default function SoftwareListPage() {
             {relationSelection.map((name) => (
               <span
                 key={name}
-                className="inline-flex items-center gap-1 border border-line-strong bg-[#132c44] px-1.5 py-0.5 text-[12px] text-ink-3"
+                className="inline-flex items-center gap-1 border border-line-strong bg-paper-2 px-1.5 py-0.5 text-[12px] text-ink-3"
               >
                 {name}
                 <button
@@ -2534,7 +2534,7 @@ export default function SoftwareListPage() {
                   }
                   className={cn(
                     'flex w-full items-center gap-2 px-2.5 py-1.5 text-left text-[14px] transition-colors',
-                    checked ? 'bg-active text-ink' : 'text-ink-3 hover:bg-[#142a3e]',
+                    checked ? 'bg-active text-ink' : 'text-ink-3 hover:bg-paper-2',
                   )}
                 >
                   <span className="flex-1 truncate">{name}</span>
@@ -2810,7 +2810,7 @@ export default function SoftwareListPage() {
                   return (
                     <label
                       key={item.id}
-                      className="flex cursor-pointer items-center gap-2 px-2.5 py-1.5 text-[14px] text-ink-3 transition-colors hover:bg-[#142a3e] hover:text-ink"
+                      className="flex cursor-pointer items-center gap-2 px-2.5 py-1.5 text-[14px] text-ink-3 transition-colors hover:bg-paper-2 hover:text-ink"
                     >
                       <input
                         type="checkbox"

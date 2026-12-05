@@ -247,7 +247,7 @@ export default function FileManagerPage() {
       <div className="bg-paper-2">
         <table className="w-full table-fixed border-collapse text-[14px]">
           <thead>
-            <tr className="h-[30px] bg-[#1d335d] text-ink/85">
+            <tr className="h-[30px] bg-paper-2 text-ink/85">
               {inside && (
                 <th className="w-[40px] border-b border-line px-4">
                   <input
@@ -454,7 +454,7 @@ export default function FileManagerPage() {
         </label>
         {uploading && (
           <div className="mt-3 flex items-center gap-2.5">
-            <div className="h-2 flex-1 overflow-hidden rounded-full border border-line bg-[#0d1f2f]">
+            <div className="h-2 flex-1 overflow-hidden rounded-full border border-line bg-paper">
               <div className="h-full bg-signal transition-[width] duration-300" style={{ width: `${progress}%` }} />
             </div>
             <span className="w-9 flex-none text-right text-[12px] text-ink-3">{progress}%</span>

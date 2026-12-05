@@ -97,7 +97,7 @@ export default function AppPortalPage() {
             alt="用户头像"
             className="absolute left-5 top-[90px] z-[99] h-[105px] w-[105px] rounded-full bg-[#808080]/50 object-cover"
           />
-          <div className="absolute left-[88px] top-[105px] flex h-[78px] w-[177px] items-center rounded-[2px] border border-[#797979] bg-[#233855] pl-[46px]">
+          <div className="absolute left-[88px] top-[105px] flex h-[78px] w-[177px] items-center rounded-[2px] border border-[#797979] bg-paper-2 pl-[46px]">
             <span className="max-w-[124px] truncate text-[14px] font-bold leading-[34px] text-ink">
               {user?.username || user?.nickname || '—'}
             </span>

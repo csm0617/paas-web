@@ -550,7 +550,7 @@ export default function SystemOverviewPage() {
                   <tr key={index} style={{ height: 104 }}>
                     {Array.from({ length: 12 }).map((__, cell) => (
                       <td key={cell}>
-                        <div className="mx-auto h-3 animate-pulse bg-[#1c3a55]" style={{ width: `${40 + cell * 4}%` }} />
+                        <div className="mx-auto h-3 animate-pulse bg-fill" style={{ width: `${40 + cell * 4}%` }} />
                       </td>
                     ))}
                   </tr>
@@ -625,8 +625,8 @@ export default function SystemOverviewPage() {
                             </>
                           ) : (
                             <>
-                              <span className="h-1.5 w-1.5 flex-none rounded-full bg-[#f85a59]" />
-                              <span className="text-[#f85a59]">异常</span>
+                              <span className="h-1.5 w-1.5 flex-none rounded-full bg-danger" />
+                              <span className="text-danger">异常</span>
                             </>
                           )}
                         </span>
@@ -719,7 +719,7 @@ export default function SystemOverviewPage() {
                               <span
                                 className={cn(
                                   'mr-1 inline-block rounded-[2px] px-1 align-middle text-[12px] leading-[16px] text-ink',
-                                  diskAlert ? 'bg-[#f85a59]' : 'bg-[#33b867]',
+                                  diskAlert ? 'bg-danger' : 'bg-[#33b867]',
                                 )}
                               >
                                 {diskAlert ? '异常' : '健康'}
@@ -745,7 +745,7 @@ export default function SystemOverviewPage() {
                               <span
                                 className={cn(
                                   'mr-1 inline-block rounded-[2px] px-1 align-middle text-[12px] leading-[16px] text-ink',
-                                  fsOk ? 'bg-[#33b867]' : 'bg-[#f85a59]',
+                                  fsOk ? 'bg-[#33b867]' : 'bg-danger',
                                 )}
                               >
                                 {fsOk ? '正常' : '异常'}

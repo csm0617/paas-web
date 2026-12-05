@@ -1204,7 +1204,7 @@ export default function DatabasePage() {
                   <col style={{ width: 150 }} />
                 </colgroup>
                 <thead>
-                  <tr className="bg-[#14293e] text-ink-3">
+                  <tr className="bg-head text-ink-3">
                     <th className="h-8 px-2 text-center font-normal">
                       <input
                         type="checkbox"

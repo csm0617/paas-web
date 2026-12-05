@@ -605,7 +605,7 @@ export default function HostServicePage() {
                   <tr key={rowIndex} className="[&>td]:py-[14.4px]" style={{ height: 95.8 }}>
                     {columns.map((column) => (
                       <td key={column.key}>
-                        <div className="mx-auto h-3 animate-pulse bg-[#1c3a55]" style={{ width: '50%' }} />
+                        <div className="mx-auto h-3 animate-pulse bg-fill" style={{ width: '50%' }} />
                       </td>
                     ))}
                   </tr>

@@ -398,7 +398,7 @@ export function DataTable<T>({
                 style={column.fixed === 'left' ? { left: layout.offsetOf(column.key) } : undefined}
               >
                 <div
-                  className="h-3 animate-pulse bg-[#1c3a55]"
+                  className="h-3 animate-pulse bg-fill"
                   style={{ width: `${45 + ((index * 13 + column.key.length * 7) % 45)}%` }}
                 />
               </td>

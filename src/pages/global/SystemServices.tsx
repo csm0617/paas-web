@@ -377,7 +377,7 @@ export default function SystemServicesPage() {
           <div className="bg-paper-2">
             <table className="w-full table-fixed border-collapse text-[14px]">
               <thead>
-                <tr className="h-[30px] bg-[#1d335d] text-ink/85">
+                <tr className="h-[30px] bg-paper-2 text-ink/85">
                   {['服务实例', '状态', '所属节点', '重启次数', '操作'].map((header) => (
                     <th key={header} className="w-1/5 border-b border-line px-2 text-center font-semibold">
                       {header}
@@ -577,7 +577,7 @@ export default function SystemServicesPage() {
                           key={row.key}
                           type="button"
                           onClick={() => navigate(`/ops/status-monitor/sys-service-detail/${encodeURIComponent(row.name)}`)}
-                          className="flex h-[121px] w-[165px] flex-col items-start overflow-hidden rounded-[2px] border border-[#24405a] bg-paper-2/60 px-6 py-6 text-left transition-colors hover:border-signal hover:bg-[#1a2c4a]"
+                          className="flex h-[121px] w-[165px] flex-col items-start overflow-hidden rounded-[2px] border border-[#24405a] bg-paper-2/60 px-6 py-6 text-left transition-colors hover:border-signal hover:bg-paper-2"
                         >
                           <span className="w-full truncate text-[14px] leading-[22px] text-ink/85">{row.name}</span>
                           <span className="w-full truncate text-[12px] leading-[19px] text-[#808080]">

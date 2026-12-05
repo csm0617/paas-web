@@ -663,7 +663,7 @@ export default function RolesPage() {
                 <div className="border border-line">
                   <table className="w-full text-[14px]">
                     <thead>
-                      <tr className="border-b border-line bg-[#173653] text-ink-3">
+                      <tr className="border-b border-line bg-paper-2 text-ink-3">
                         <th className="px-4 py-2 text-center font-normal">用户名</th>
                         <th className="px-4 py-2 text-center font-normal">更新时间</th>
                         <th className="px-4 py-2 text-center font-normal">描述</th>
@@ -730,7 +730,7 @@ export default function RolesPage() {
                 <div className="border border-line">
                   <table className="w-full text-[14px]">
                     <thead>
-                      <tr className="border-b border-line bg-[#173653] text-ink-3">
+                      <tr className="border-b border-line bg-paper-2 text-ink-3">
                         <th className="px-4 py-2 text-center font-normal">应用名</th>
                         <th className="px-4 py-2 text-center font-normal">应用标识</th>
                         <th className="px-4 py-2 text-center font-normal">类型</th>

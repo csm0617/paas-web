@@ -124,9 +124,9 @@ function monitorTrend(list: MonitorSeries[] | undefined, factor = 1) {
 function YamlView({ text }: { text: string }) {
   const lines = text.split('\n')
   return (
-    <div className="h-full overflow-auto border border-line bg-[#0e2233]">
+    <div className="h-full overflow-auto border border-line bg-paper-2">
       <div className="flex min-w-max">
-        <div className="select-none bg-[#19476f] py-2 text-right font-mono text-[12px] leading-[18px] text-[#d7e6f5]">
+        <div className="select-none bg-paper-2 py-2 text-right font-mono text-[12px] leading-[18px] text-[#d7e6f5]">
           {lines.map((_, index) => (
             <div key={index} className="px-2">
               {index + 1}
@@ -744,7 +744,7 @@ export default function PodsPage() {
                 <div className="relative min-h-0 flex-1">
                   <div
                     ref={logBoxRef}
-                    className="h-full overflow-auto border border-line bg-[#0e2233] px-3 py-2 font-mono text-[12px] leading-[18px] text-ink-2"
+                    className="h-full overflow-auto border border-line bg-paper-2 px-3 py-2 font-mono text-[12px] leading-[18px] text-ink-2"
                   >
                     {logState === 'connecting' && !logText ? (
                       <div className="py-16 text-center font-sans text-[14px] text-mute">正在连接日志…</div>

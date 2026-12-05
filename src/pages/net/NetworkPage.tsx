@@ -152,7 +152,7 @@ function AddressPopover({ addresses }: { addresses: string[] }) {
           <div
             ref={panelRef}
             style={{ top: position.top, left: position.left }}
-            className="fixed z-[80] min-w-[180px] space-y-1 rounded border border-line-strong bg-[#0b1c2d] px-2.5 py-2 shadow-lg"
+            className="fixed z-[80] min-w-[180px] space-y-1 rounded border border-line-strong bg-paper px-2.5 py-2 shadow-lg"
           >
             {addresses.map((address) => (
               <div key={address} className="flex items-center gap-2">

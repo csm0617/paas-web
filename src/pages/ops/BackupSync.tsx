@@ -169,13 +169,13 @@ function LogViewer({ lines }: { lines: string[] }) {
   }, [lines.length])
 
   return (
-    <div ref={ref} className="h-[600px] overflow-auto bg-[#1e1e1e] font-mono text-[12px] leading-[18px]">
+    <div ref={ref} className="h-[600px] overflow-auto bg-paper font-mono text-[12px] leading-[18px]">
       {lines.length === 0 ? (
         <div className="flex h-full items-center justify-center text-[14px] text-mute">暂无日志</div>
       ) : (
         lines.map((line, index) => (
           <div key={index} className="flex min-w-max">
-            <span className="sticky left-0 w-[62px] flex-none select-none bg-[#1e1e1e] pr-3 text-right text-[#858585]">
+            <span className="sticky left-0 w-[62px] flex-none select-none bg-paper pr-3 text-right text-[#858585]">
               {index + 1}
             </span>
             <span className="whitespace-pre pr-4 text-[#d4d4d4]">{line}</span>
@@ -797,7 +797,7 @@ export default function BackupSyncPage() {
         </div>
 
         {isSyncing && (
-          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#0b1d2e]/60">
+          <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-paper/60">
             <Loader2 size={24} className="animate-spin text-signal" />
             <span className="text-[14px] text-ink">
               同步中，请稍候
@@ -962,7 +962,7 @@ export default function BackupSyncPage() {
           }}
           className={cn(
             'flex h-[320px] cursor-pointer flex-col items-center justify-center gap-4 border border-dashed px-6 text-center transition-colors',
-            restoreDragging ? 'border-signal bg-[#122f49]' : 'border-line-strong hover:border-signal',
+            restoreDragging ? 'border-signal bg-paper-2' : 'border-line-strong hover:border-signal',
           )}
         >
           <Inbox size={40} strokeWidth={1.1} className="text-mute" />

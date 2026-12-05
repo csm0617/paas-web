@@ -43,10 +43,10 @@ function CodeEditor({ value, onChange }: { value: string; onChange: (value: stri
   const gutterRef = useRef<HTMLDivElement | null>(null)
   const lines = Math.max(value.split('\n').length, 1)
   return (
-    <div className="flex h-[360px] overflow-hidden border border-[#33506e] bg-[#0e2233]">
+    <div className="flex h-[360px] overflow-hidden border border-line-strong bg-paper-2">
       <div
         ref={gutterRef}
-        className="w-[42px] flex-none overflow-hidden bg-[#19476f] py-2 text-right font-mono text-[12px] leading-[18px] text-[#d7e6f5]"
+        className="w-[42px] flex-none overflow-hidden bg-paper-2 py-2 text-right font-mono text-[12px] leading-[18px] text-[#d7e6f5]"
       >
         {Array.from({ length: lines }, (_, index) => (
           <div key={index} className="pr-2">
@@ -303,7 +303,7 @@ export default function ConfigGroupPage() {
           const checked = selected.includes(group.name)
           const expanded = expandedName === group.name
           return (
-            <div key={group.name} className="mb-3 border border-line bg-[#0f2133] last:mb-0">
+            <div key={group.name} className="mb-3 border border-line bg-paper last:mb-0">
               <div className="flex h-[42px] items-center px-4">
                 <div className="flex min-w-0 flex-1 items-center gap-2.5">
                   <input
@@ -381,7 +381,7 @@ export default function ConfigGroupPage() {
                           {/* 子级缩进：时间线竖线、圆点与横向连接线 */}
                           <span className="absolute bottom-0 left-[16px] top-0 border-l border-[#1f3b55]" />
                           <span className="absolute left-[12px] top-[40px] h-[9px] w-[9px] rounded-full border border-signal bg-paper-3" />
-                          <span className="absolute left-[21px] top-[44px] h-px w-[25px] bg-[#1f3b55]" />
+                          <span className="absolute left-[21px] top-[44px] h-px w-[25px] bg-paper-2" />
                           <table className="border-collapse">
                             <tbody>
                               <tr>
@@ -409,7 +409,7 @@ export default function ConfigGroupPage() {
                                       <Pencil size={11} />
                                     </button>
                                     <button
-                                      className="flex h-6 w-6 items-center justify-center bg-[#25384a] text-ink-3 transition-colors hover:text-ink"
+                                      className="flex h-6 w-6 items-center justify-center bg-paper-2 text-ink-3 transition-colors hover:text-ink"
                                       title="删除"
                                       onClick={async () => {
                                         const ok = await confirm({

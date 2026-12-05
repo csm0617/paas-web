@@ -65,7 +65,7 @@ export default function LicensePage() {
               <col style={{ width: '25%' }} />
             </colgroup>
             <thead>
-              <tr className="bg-[#14293e] text-ink-3">
+              <tr className="bg-head text-ink-3">
                 <th className="h-[30px] px-3 text-left font-normal">
                   <span className="inline-flex items-center gap-1.5">
                     <Tag size={13} className="text-mute" />
@@ -109,7 +109,7 @@ export default function LicensePage() {
               <col style={{ width: '25%' }} />
             </colgroup>
             <thead>
-              <tr className="bg-[#14293e] text-ink-3">
+              <tr className="bg-head text-ink-3">
                 <th className="h-[30px] px-3 text-left font-normal">
                   <span className="inline-flex items-center gap-1.5">
                     <Tag size={13} className="text-mute" />

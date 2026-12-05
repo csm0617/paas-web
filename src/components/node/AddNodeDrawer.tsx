@@ -22,7 +22,7 @@ function StepBar({ step }: { step: number }) {
                 className={cn(
                   'flex h-7 w-7 items-center justify-center rounded-full border text-[13px] leading-none',
                   active || done
-                    ? 'border-[#1a7ad1] bg-signal text-white'
+                    ? 'border-signal bg-signal text-white'
                     : 'border-line-strong bg-transparent text-mute',
                 )}
               >
@@ -148,7 +148,7 @@ export function AddNodeDrawer({
         <>
           <Button
             size="sm"
-            className="!h-8 min-w-[72px] !border-[#1a7ad1] !bg-transparent"
+            className="!h-8 min-w-[72px] !border-signal !bg-transparent"
             onClick={() => onOpenChange(false)}
           >
             取消

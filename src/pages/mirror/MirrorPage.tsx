@@ -50,7 +50,7 @@ export function ServiceTagList({ names }: { names: string[] }) {
       {names.slice(0, 2).map((name) => (
         <span
           key={name}
-          className="inline-flex h-[22px] max-w-[160px] items-center truncate rounded-[2px] border border-[#15395b] bg-[#111d2c] px-[7px] text-[12px] text-signal"
+          className="inline-flex h-[22px] max-w-[160px] items-center truncate rounded-[2px] border border-[#15395b] bg-paper px-[7px] text-[12px] text-signal"
         >
           {name}
         </span>
@@ -65,7 +65,7 @@ export function ServiceTagList({ names }: { names: string[] }) {
               {names.slice(2).map((name) => (
                 <span
                   key={name}
-                  className="mb-2 mr-2 block h-[22px] max-w-[220px] truncate rounded-[2px] border border-[#15395b] bg-[#111d2c] px-[7px] text-[12px] leading-5 text-signal last:mb-0"
+                  className="mb-2 mr-2 block h-[22px] max-w-[220px] truncate rounded-[2px] border border-[#15395b] bg-paper px-[7px] text-[12px] leading-5 text-signal last:mb-0"
                 >
                   {name}
                 </span>
@@ -73,7 +73,7 @@ export function ServiceTagList({ names }: { names: string[] }) {
             </div>
           }
         >
-          <span className="inline-flex h-[22px] cursor-default items-center rounded-[2px] border border-[#15395b] bg-[#111d2c] px-[7px] text-[12px] text-signal">
+          <span className="inline-flex h-[22px] cursor-default items-center rounded-[2px] border border-[#15395b] bg-paper px-[7px] text-[12px] text-signal">
             + {names.length - 2} ...
           </span>
         </Tip>
@@ -225,7 +225,7 @@ export function ImageDetailDrawer({
             value={keyword}
             onChange={(event) => setKeyword(event.target.value)}
           />
-          <span className="flex w-9 items-center justify-center rounded-r-[3px] border border-l-0 border-[#1a7ad1] bg-signal text-white">
+          <span className="flex w-9 items-center justify-center rounded-r-[3px] border border-l-0 border-signal bg-signal text-white">
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <circle cx="11" cy="11" r="7" />
               <path d="m20 20-3.5-3.5" />

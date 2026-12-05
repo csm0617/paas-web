@@ -396,7 +396,7 @@ export default function WorkloadsPage() {
           </>
         }
       >
-        <div className="h-[560px] overflow-hidden border border-[#33506e]">
+        <div className="h-[560px] overflow-hidden border border-line-strong">
           {yamlLoading ? (
             <div className="flex h-full items-center justify-center text-[14px] text-mute">
               正在读取 Deployment…
@@ -463,7 +463,7 @@ export default function WorkloadsPage() {
           </>
         }
       >
-        <div className="h-[560px] overflow-hidden border border-[#33506e]">
+        <div className="h-[560px] overflow-hidden border border-line-strong">
           <Suspense
             fallback={
               <div className="flex h-full items-center justify-center text-[14px] text-mute">

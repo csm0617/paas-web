@@ -372,7 +372,7 @@ export default function ContinuousIntegrationPage() {
           type="button"
           aria-label="刷新"
           onClick={() => listQuery.refetch()}
-          className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-[#1e3d5a] bg-[#10293f] text-ink-3 transition-colors hover:text-ink"
+          className="inline-flex h-8 w-8 items-center justify-center rounded-[3px] border border-[#1e3d5a] bg-paper-2 text-ink-3 transition-colors hover:text-ink"
         >
           <RefreshCw size={12} className={listQuery.isFetching ? 'animate-spin' : undefined} />
         </button>

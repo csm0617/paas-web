@@ -19,7 +19,7 @@ function LoginRow({
   children: ReactNode
 }) {
   return (
-    <div className="flex h-[34px] items-center border border-[#40627b] bg-[#0a1d2c]/70">
+    <div className="flex h-[34px] items-center border border-[#40627b] bg-paper/70">
       <div className="flex w-[81px] flex-none items-center gap-1.5 pl-3 text-[14px] text-ink">
         {icon}
         <span>{label}</span>
@@ -105,7 +105,7 @@ export default function LoginPage() {
 
   return (
     <div
-      className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-[#061321] px-4 py-10"
+      className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-paper px-4 py-10"
       style={{
         backgroundImage: 'radial-gradient(rgba(74, 163, 240, 0.14) 1px, transparent 1px)',
         backgroundSize: '22px 22px',
@@ -124,7 +124,7 @@ export default function LoginPage() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.24, ease: [0.2, 0.7, 0.2, 1] }}
-        className="relative w-[290px] border border-[#3b82c4] bg-[#071a2a]/95 px-5 pb-[25px] pt-[45px] shadow-[0_0_18px_rgba(59,130,196,0.45)] backdrop-blur-sm"
+        className="relative w-[290px] border border-[#3b82c4] bg-paper/95 px-5 pb-[25px] pt-[45px] shadow-[0_0_18px_rgba(59,130,196,0.45)] backdrop-blur-sm"
       >
         <div className="mb-[30px] flex justify-center">
           <span className="flex h-20 w-20 items-center justify-center rounded-full bg-[#cccccc]">
@@ -153,12 +153,12 @@ export default function LoginPage() {
                 }}
               />
               {accountOpen && users.length > 0 && (
-                <div className="absolute left-0 right-0 top-full z-30 max-h-[240px] overflow-auto border border-[#40627b] bg-[#0a1d2c] shadow-[0_10px_24px_rgba(0,0,0,0.5)]">
+                <div className="absolute left-0 right-0 top-full z-30 max-h-[240px] overflow-auto border border-[#40627b] bg-paper shadow-[0_10px_24px_rgba(0,0,0,0.5)]">
                   {users.map((user) => (
                     <button
                       key={user.username}
                       type="button"
-                      className="block h-8 w-full px-3 text-left text-[14px] text-ink transition-colors hover:bg-[#123a5a]"
+                      className="block h-8 w-full px-3 text-left text-[14px] text-ink transition-colors hover:bg-paper-2"
                       onMouseDown={(event) => {
                         event.preventDefault()
                         setUsername(user.username)

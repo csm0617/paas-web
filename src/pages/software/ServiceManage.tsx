@@ -445,8 +445,8 @@ function CreateField({ label, required, children }: { label: string; required?: 
 function RadioDot({ checked, onChange, children }: { checked: boolean; onChange: () => void; children: ReactNode }) {
   return (
     <button type="button" onClick={onChange} className="inline-flex items-center gap-2 text-[14px] text-ink/85">
-      <span className="radio-dot flex h-4 w-4 flex-none items-center justify-center rounded-full border border-[#1f95ff] transition-colors">
-        {checked && <span className="h-2 w-2 rounded-full bg-[#1f95ff]" />}
+      <span className="radio-dot flex h-4 w-4 flex-none items-center justify-center rounded-full border border-signal transition-colors">
+        {checked && <span className="h-2 w-2 rounded-full bg-signal" />}
       </span>
       {children}
     </button>
@@ -503,7 +503,7 @@ function MultiSelectBox({
         {value.map((item) => (
           <span
             key={item}
-            className="inline-flex items-center gap-1 border border-line-strong bg-[#223a5e] px-1.5 py-[1px] text-[12px] text-ink"
+            className="inline-flex items-center gap-1 border border-line-strong bg-paper-2 px-1.5 py-[1px] text-[12px] text-ink"
           >
             {item}
             <button
@@ -542,7 +542,7 @@ function MultiSelectBox({
         )}
       </div>
       {open && (
-        <div className="absolute left-0 right-0 top-full z-30 mt-0.5 max-h-[180px] overflow-auto border border-line-strong bg-[#16293c] py-1 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
+        <div className="absolute left-0 right-0 top-full z-30 mt-0.5 max-h-[180px] overflow-auto border border-line-strong bg-paper-2 py-1 shadow-[0_10px_30px_rgba(0,0,0,0.5)]">
           {list.length > 0 ? (
             list.map((option) => {
               const checked = value.includes(option)
@@ -1299,7 +1299,7 @@ export default function ServiceManagePage() {
             <DropdownMenu.Content
               align="start"
               sideOffset={8}
-              className="z-50 w-[120px] select-none rounded-[2px] bg-[#1f1f1f] shadow-[0_3px_6px_-4px_rgba(0,0,0,0.48),0_6px_16px_0_rgba(0,0,0,0.32),0_9px_28px_8px_rgba(0,0,0,0.2)]"
+              className="z-50 w-[120px] select-none rounded-[2px] bg-paper shadow-[0_3px_6px_-4px_rgba(0,0,0,0.48),0_6px_16px_0_rgba(0,0,0,0.32),0_9px_28px_8px_rgba(0,0,0,0.2)]"
             >
               <div className="py-1">
                 {AUTH_FILTER_OPTIONS.map((option) => {
@@ -1319,9 +1319,9 @@ export default function ServiceManagePage() {
                       <span
                         className={cn(
                           'flex h-4 w-4 flex-none items-center justify-center rounded-[2px] border',
-                          checked && 'bg-[#1f95ff]',
+                          checked && 'bg-signal',
                         )}
-                        style={{ borderColor: '#1f95ff' }}
+                        style={{ borderColor: 'var(--color-signal)' }}
                       >
                         {checked ? <Check size={12} strokeWidth={3} className="text-ink" /> : null}
                       </span>
@@ -1351,7 +1351,7 @@ export default function ServiceManagePage() {
                     setAuthFilter(authDraft)
                     setAuthFilterOpen(false)
                   }}
-                  className="h-6 rounded-[2px] bg-signal px-2 text-[12px] text-white transition-colors hover:bg-[#1f95ff]"
+                  className="h-6 rounded-[2px] bg-signal px-2 text-[12px] text-white transition-colors hover:bg-signal"
                 >
                   确定
                 </button>
@@ -1953,7 +1953,7 @@ export default function ServiceManagePage() {
                     }
                     className={cn(
                       'preset-card mr-2.5 flex h-[120px] flex-col justify-center rounded-[2px] border px-[7px] text-left transition-colors',
-                      selected ? 'border-signal' : 'border-[#434343] hover:border-[#5b8ab8]',
+                      selected ? 'border-signal' : 'border-line-strong hover:border-[#5b8ab8]',
                     )}
                   >
                     {[preset.key, preset.memory, preset.cpu].map((text) => (
@@ -1975,7 +1975,7 @@ export default function ServiceManagePage() {
                 data-selected={createForm.preset === 'custom'}
                 className={cn(
                   'preset-card flex h-[120px] w-[300px] flex-col justify-center rounded-[2px] border px-[7px]',
-                  createForm.preset === 'custom' ? 'border-signal' : 'border-[#434343]',
+                  createForm.preset === 'custom' ? 'border-signal' : 'border-line-strong',
                 )}
               >
                 <span
@@ -2024,7 +2024,7 @@ export default function ServiceManagePage() {
                 </div>
               </div>
             ) : (
-              <div className="preset-card flex h-[170px] w-[300px] flex-col justify-center rounded-[2px] border border-[#434343] px-[7px]">
+              <div className="preset-card flex h-[170px] w-[300px] flex-col justify-center rounded-[2px] border border-line-strong px-[7px]">
                 <span className="h-[30px] text-[14px] leading-[30px] text-ink/85">自定义</span>
                 <div className="flex items-center">
                   <input

@@ -233,7 +233,7 @@ export default function ServiceAuthPage() {
             <DropdownMenu.Item
               key={item.value || 'all'}
               onSelect={() => setAuthFilter(item.value)}
-              className="cursor-pointer px-3 py-1.5 text-[14px] text-ink-3 outline-none data-[highlighted]:bg-[#16304a] data-[highlighted]:text-ink"
+              className="cursor-pointer px-3 py-1.5 text-[14px] text-ink-3 outline-none data-[highlighted]:bg-paper-2 data-[highlighted]:text-ink"
             >
               {item.label}
             </DropdownMenu.Item>

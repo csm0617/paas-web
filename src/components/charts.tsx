@@ -360,7 +360,7 @@ export function AreaTrend({
           className={cn(
             'pointer-events-none absolute z-10 border px-2 py-1.5',
             dark
-              ? 'border-line bg-[#1b2740] shadow-[0_4px_16px_rgba(0,0,0,0.45)]'
+              ? 'border-line bg-paper-2 shadow-[0_4px_16px_rgba(0,0,0,0.45)]'
               : 'border-ink bg-paper shadow-[3px_3px_0_rgba(21,24,27,0.12)]',
           )}
           style={{
