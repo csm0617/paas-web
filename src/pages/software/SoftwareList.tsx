@@ -1358,7 +1358,7 @@ export default function SoftwareListPage() {
         <Panel bodyClassName="p-0">
           <div className="table-scroll" {...cellTipProps}>
             {cellTipLayer}
-            <table className="data-table is-fixed-layout" style={{ width: '100%', minWidth: 1538 }}>
+            <table className="data-table is-fixed-layout center-all" style={{ width: '100%', minWidth: 1538 }}>
               <thead>
                 <tr>
                   <th className="w-12" />

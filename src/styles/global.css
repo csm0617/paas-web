@@ -848,6 +848,12 @@ body {
 }
 
 /* ------------------------------------------------------------------ */
+/* 应用列表主表：表头与内容居中 */
+.data-table.center-all thead th,
+.data-table.center-all tbody td {
+  text-align: center;
+}
+
 /* 应用列表展开的服务子表：表头与内容居中 */
 .data-table.sub-table-center thead th,
 .data-table.sub-table-center tbody td {
