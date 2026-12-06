@@ -508,7 +508,11 @@ export function UnifiedAuthModal({ open, onOpenChange }: { open: boolean; onOpen
   const activeCode = settingsQuery.data?.find((item) => item.key === 'system.active.code')?.val || ''
   const valid = !!licenceQuery.data?.authStatus && !licenceQuery.data?.expired
   const expired = licenceQuery.data?.expired || licenceQuery.data?.state === 'EXPIRED'
-  const statusText = valid ? '已授权' : expired ? '授权失效' : '未授权'
+  const statusText = licenceQuery.data?.authStatus
+    ? expired
+      ? '授权失效'
+      : '已授权'
+    : '未授权'
   const deadline =
     (licenceQuery.data?.endIso8601 || '').replace('T', ' ').slice(0, 19) ||
     (licenceQuery.data?.end && licenceQuery.data.end > 0 ? formatDate(licenceQuery.data.end) : '--')
@@ -563,30 +567,37 @@ export function UnifiedAuthModal({ open, onOpenChange }: { open: boolean; onOpen
   }
 
   return (
-    <Modal open={open} onOpenChange={onOpenChange} title="统一授权" width={650}>
+    <Modal
+      open={open}
+      onOpenChange={onOpenChange}
+      title="统一授权"
+      width={650}
+      bodyClassName="px-6 py-4"
+      headerClassName="!border-signal !bg-signal !py-[7px] [&_h2]:!text-white [&_button]:!text-white/85 [&_button:hover]:!bg-white/10 [&_button:hover]:!text-white"
+    >
       <div className="space-y-3">
         <div className="flex items-start gap-3">
-          <span className="w-[104px] flex-none pt-0.5 text-[14px] text-ink-3">机器码</span>
+          <span className="w-[176px] flex-none pt-0.5 text-[14px] text-ink-3">机器码：</span>
           <div className="min-w-0 flex-1 break-all">
             <CopyText value={machineCode} />
           </div>
         </div>
         <div className="flex items-center gap-3">
-          <span className="w-[104px] flex-none text-[14px] text-ink-3">框架授权状态</span>
+          <span className="w-[176px] flex-none text-[14px] text-ink-3">框架授权状态：</span>
           <div className="flex items-center gap-1.5">
             <StatusDot tone={valid ? 'ok' : 'bad'} />
             <span className="text-[14px] text-ink">{statusText}</span>
           </div>
         </div>
         <div className="flex items-center gap-3">
-          <span className="w-[104px] flex-none text-[14px] text-ink-3">授权时限</span>
+          <span className="w-[176px] flex-none text-[14px] text-ink-3">授权时限：</span>
           <div className="flex items-center gap-1.5">
             <StatusDot tone={valid ? 'ok' : 'bad'} />
             <span className="text-[14px] text-ink">{deadline}</span>
           </div>
         </div>
         <div className="flex items-start gap-3">
-          <span className="w-[104px] flex-none pt-1.5 text-[14px] text-ink-3">授权码</span>
+          <span className="w-[176px] flex-none pt-1.5 text-[14px] text-ink-3">授权码：</span>
           <textarea
             rows={4}
             readOnly={!editing}
@@ -639,7 +650,7 @@ export function UnifiedAuthModal({ open, onOpenChange }: { open: boolean; onOpen
             <Button size="sm" variant="signal" onClick={() => setEditing(true)}>
               修改授权码
             </Button>
-            <Button size="sm" variant="danger" loading={clearMutation.isPending} onClick={clearLicence}>
+            <Button size="sm" disabled={expired} loading={clearMutation.isPending} onClick={clearLicence}>
               清除授权
             </Button>
           </>
