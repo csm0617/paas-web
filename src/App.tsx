@@ -21,6 +21,7 @@ const ServiceStartupPage = lazy(() => import('@/pages/software/ServiceStartup'))
 const DeploymentDetailPage = lazy(() => import('@/pages/software/DeploymentDetail'))
 const MirrorPage = lazy(() => import('@/pages/mirror/MirrorPage'))
 const ContinuousIntegrationPage = lazy(() => import('@/pages/mirror/ContinuousIntegration'))
+const MirrorRecordPage = lazy(() => import('@/pages/mirror/MirrorRecord'))
 const OpsMonitorPage = lazy(() => import('@/pages/ops/OpsMonitor'))
 const ResourcesOverviewPage = lazy(() => import('@/pages/ops/ResourcesOverview'))
 const BaseServicesPage = lazy(() => import('@/pages/ops/BaseServices'))
@@ -122,7 +123,7 @@ export default function App() {
                   <Route path="/mirror/group" element={<MirrorPage />} />
                   <Route path="/mirror/group/:name" element={<MirrorPage />} />
                   <Route path="/mirror/build" element={<ContinuousIntegrationPage />} />
-                  <Route path="/mirror/record" element={<ContinuousIntegrationPage />} />
+                  <Route path="/mirror/record" element={<MirrorRecordPage />} />
 
                   <Route path="/global/system-service" element={<SystemServicesPage />} />
                   <Route path="/ops/status-monitor" element={<OpsMonitorPage />} />

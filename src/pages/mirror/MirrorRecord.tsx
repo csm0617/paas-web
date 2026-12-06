@@ -32,7 +32,7 @@ export default function MirrorRecordPage() {
     {
       key: 'index',
       header: '序号',
-      width: 150,
+      width: 100,
       align: 'center',
       fixed: 'left',
       cell: (_row, index) => <span className="text-[14px] text-ink">{index + 1}</span>,
@@ -40,33 +40,34 @@ export default function MirrorRecordPage() {
     {
       key: 'file',
       header: '文件名',
-      width: 225,
+      width: 300,
       fixed: 'left',
-      cell: (row) => <span className="block max-w-[360px] break-all text-[14px] text-ink">{row.fileName || '--'}</span>,
+      tooltip: true,
+      cell: (row) => <span className="block truncate text-[14px] text-ink">{row.fileName || '--'}</span>,
     },
     {
       key: 'name',
       header: '镜像名称',
-      width: 225,
+      width: 240,
       cell: (row) => <span className="text-[14px] text-ink">{row.name || '--'}</span>,
     },
     {
       key: 'version',
       header: '版本',
-      width: 225,
+      width: 240,
       cell: (row) => <span className="text-[14px] text-ink">{row.version || '--'}</span>,
     },
     {
       key: 'user',
       header: '上传用户',
-      width: 225,
+      width: 160,
       align: 'center',
       cell: (row) => <span className="text-[14px] text-ink">{row.username || '--'}</span>,
     },
     {
       key: 'status',
       header: '状态',
-      width: 225,
+      width: 140,
       align: 'center',
       cell: (row) => (
         <span
@@ -81,7 +82,7 @@ export default function MirrorRecordPage() {
     {
       key: 'actions',
       header: '操作',
-      width: 225,
+      width: 160,
       align: 'center',
       fixed: 'right',
       cell: (row) => (
