@@ -469,8 +469,8 @@ export default function ResourcesOverviewPage() {
     apiTab === 'rate' ? [{ name: '请求速率', points: rateSeries, color: C.blue }] : delaySeries
   const dbSeries = toSeries(etcd?.db).map((point) => ({ ...point, value: point.value / 1024 / 1024 }))
   const networkSeries = [
-    { name: 'IN', points: toSeries(etcd?.clientNetwork?.networkIn), color: C.green },
-    { name: 'OUT', points: toSeries(etcd?.clientNetwork?.networkOut), color: C.red },
+    { name: '接收', points: toSeries(etcd?.clientNetwork?.networkIn), color: C.green },
+    { name: '发送', points: toSeries(etcd?.clientNetwork?.networkOut), color: C.red },
   ]
   const raftSeries = [
     { name: '应用', points: toSeries(etcd?.raft?.applied), color: C.blue },

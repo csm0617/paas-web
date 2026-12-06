@@ -855,8 +855,8 @@ export default function HostServicePage() {
                 <div className="label mb-2">网络吞吐（KB/s）</div>
                 <AreaTrend
                   series={[
-                    { name: 'IN', points: monitorNetworkIn, color: 'var(--color-ok)' },
-                    { name: 'OUT', points: monitorNetworkOut, color: 'var(--color-signal)' },
+                    { name: '接收', points: monitorNetworkIn, color: 'var(--color-ok)' },
+                    { name: '发送', points: monitorNetworkOut, color: 'var(--color-signal)' },
                   ]}
                   unit=" KB/s"
                   height={170}
