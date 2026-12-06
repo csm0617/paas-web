@@ -128,7 +128,7 @@ export default function GlobalSettingsPage() {
                 const ok = await confirm({
                   title: '重置全部全局配置？',
                   description: '所有参数将恢复为平台默认值，可能影响告警、备份与日志策略，请确认后继续。',
-                  confirmText: '确定',
+                  confirmText: '确认',
                   danger: true,
                 })
                 if (ok) resetMutation.mutate()

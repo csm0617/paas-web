@@ -1340,7 +1340,7 @@ export default function ServiceConfigPage({
     const ok = await confirm({
       title: '保存服务配置？',
       description: '保存后将以当前文件映射与主机路径覆盖服务存储配置。',
-      confirmText: '确定',
+      confirmText: '确认',
     })
     if (ok) volumeMutation.mutate()
   }

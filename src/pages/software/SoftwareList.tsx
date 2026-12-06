@@ -1278,8 +1278,8 @@ export default function SoftwareListPage() {
   async function remove(item: Software) {
     const ok = await confirm({
       title: '删除应用',
-      description: '删除后该应用将从应用门户中移除，关联的席位授权也将失效。此操作不可撤销。',
-      confirmText: '确定',
+      description: '确认删除该应用?删除之后应用关联的席位将看不到此应用。',
+      confirmText: '确认',
       danger: true,
     })
     if (ok) deleteMutation.mutate(item.id)
@@ -2347,7 +2347,7 @@ export default function SoftwareListPage() {
                 const ok = await confirm({
                   title: '删除关联服务',
                   description: `确认删除所选服务: ${relatedSelected.join('、')} ?`,
-                  confirmText: '确定',
+                  confirmText: '确认',
                   danger: true,
                 })
                 if (ok) relateMutation.mutate({ id: editing.id, remove: relatedSelected })
@@ -2439,8 +2439,8 @@ export default function SoftwareListPage() {
                             if (!editing) return
                             const ok = await confirm({
                               title: '删除服务',
-                              description: `确认删除所选服务: ${name} ?`,
-                              confirmText: '确定',
+                              description: '确认删除服务？若此服务已关联应用，删除服务后可能无法正常运行。此操作不可逆。',
+                              confirmText: '确认',
                               danger: true,
                             })
                             if (ok) relateMutation.mutate({ id: editing.id, remove: [name] })
@@ -3031,7 +3031,7 @@ export default function SoftwareListPage() {
                         const ok = await confirm({
                           title: '取消授权',
                           description: '您是否确认取消服务授权？取消授权后，会自动重启服务。',
-                          confirmText: '确定',
+                          confirmText: '确认',
                           danger: true,
                         })
                         if (ok) cancelAuthMutation.mutate(item.softWareKey || '')

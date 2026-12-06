@@ -276,7 +276,7 @@ export default function NetworkPage() {
       title: '删除虚拟IP',
       description: `将从网卡 ${item.netName} 上移除该地址，引用此地址的服务可能中断。`,
       danger: true,
-      confirmText: '确定',
+      confirmText: '确认',
     })
     if (ok) deleteVipMutation.mutate(item)
   }
@@ -354,7 +354,7 @@ export default function NetworkPage() {
     const ok = await confirm({
       title: '删除服务发现',
       description: '确认删除该服务发现？此操作不可逆。',
-      confirmText: '确定',
+      confirmText: '确认',
       danger: true,
     })
     if (ok) deleteServiceMutation.mutate(row)

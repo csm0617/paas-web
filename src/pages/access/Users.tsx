@@ -383,7 +383,7 @@ export default function UsersPage() {
       description:
         ids.length > 1 ? `确认删除所选用户？所选用户为：${names.join('、')}` : '确认该用户删除?',
       danger: true,
-      confirmText: '确定',
+      confirmText: '确认',
     })
     if (ok) deleteMutation.mutate(ids)
   }

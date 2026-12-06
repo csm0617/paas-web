@@ -177,7 +177,7 @@ export default function SubRolesPage() {
           ? `确认删除所选子角色？所选角色为：${names.join('、')}`
           : '确认该子角色删除?',
       danger: true,
-      confirmText: '确定',
+      confirmText: '确认',
     })
     if (ok) deleteMutation.mutate(targets)
   }

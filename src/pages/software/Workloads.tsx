@@ -218,7 +218,7 @@ export default function WorkloadsPage() {
       title: '删除部署文件',
       description:
         names.length > 1 ? '确认删除所选部署文件？此操作不可逆。' : '确认删除该部署文件？此操作不可逆。',
-      confirmText: '确定',
+      confirmText: '确认',
       danger: true,
     })
     if (ok) deleteMutation.mutate(names)

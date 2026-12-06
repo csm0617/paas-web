@@ -147,7 +147,7 @@ export default function FileManagerPage() {
       title: '删除文件',
       description: '确认删除该文件?',
       danger: true,
-      confirmText: '确定',
+      confirmText: '确认',
     })
     if (ok) deleteFiles.mutate(selected)
   }

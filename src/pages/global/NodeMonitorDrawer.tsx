@@ -401,7 +401,7 @@ export function NodeMonitorDrawer({
                 const ok = await confirm({
                   title: `统一 etcd 节点到 ${etcdChoice}？`,
                   description: '统一后集群 etcd 访问将指向该节点，请确认节点健康且网络可达。',
-                  confirmText: '确定',
+                  confirmText: '确认',
                   danger: true,
                 })
                 if (ok) unifyEtcdMutation.mutate(etcdChoice)

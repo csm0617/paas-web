@@ -247,7 +247,7 @@ export default function ContinuousIntegrationPage() {
       title: '删除任务',
       description: '您是否确定删除此任务？',
       danger: true,
-      confirmText: '确定',
+      confirmText: '确认',
     })
     if (ok) deleteMutation.mutate(task.id)
   }

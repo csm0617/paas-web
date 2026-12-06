@@ -316,7 +316,7 @@ export default function AlertsPage() {
       description:
         alertType === 1 ? '确认删除该日志告警策略？此操作不可逆。' : '确认删除该资源告警策略？此操作不可逆。',
       danger: true,
-      confirmText: '确定',
+      confirmText: '确认',
     })
     if (ok) deleteMutation.mutate(rule.id)
   }
@@ -532,7 +532,7 @@ export default function AlertsPage() {
       description:
         alertType === 1 ? '确认删除该日志告警记录？此操作不可逆。' : '确认删除该资源告警记录？此操作不可逆。',
       danger: true,
-      confirmText: '确定',
+      confirmText: '确认',
     })
     if (ok) deleteRecordsMutation.mutate(selectedRecords)
   }

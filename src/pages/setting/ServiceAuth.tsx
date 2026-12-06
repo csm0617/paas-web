@@ -174,7 +174,7 @@ export default function ServiceAuthPage() {
     const ok = await confirm({
       title: '服务授权',
       description: '您是否确认修改服务授权？修改授权后，会自动重启已授权服务。',
-      confirmText: '确定',
+      confirmText: '确认',
     })
     if (!ok) return
     updateMutation.mutate({
@@ -189,7 +189,7 @@ export default function ServiceAuthPage() {
     const ok = await confirm({
       title: '取消授权',
       description: '您是否确认取消服务授权？取消授权后，会自动重启服务。',
-      confirmText: '确定',
+      confirmText: '确认',
     })
     if (ok) cancelMutation.mutate()
   }

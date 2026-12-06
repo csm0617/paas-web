@@ -46,7 +46,7 @@ export default function WhitelistPage() {
       title: '删除白名单',
       description: `确认删除路径「${item.path}」？删除后该路径将重新经过网关鉴权。`,
       danger: true,
-      confirmText: '确定',
+      confirmText: '确认',
     })
     if (ok) deleteMutation.mutate(item.id)
   }

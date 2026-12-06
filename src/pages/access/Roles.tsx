@@ -228,7 +228,7 @@ export default function RolesPage() {
           ? `确认删除所选席位？所选席位为：${names.join('、')}`
           : '确认删除该席位?删除之后席位将与用户和应用等解绑，可能导致用户无法登录系统。',
       danger: true,
-      confirmText: '确定',
+      confirmText: '确认',
     })
     if (ok) deleteMutation.mutate(deletable)
   }
@@ -696,7 +696,7 @@ export default function RolesPage() {
                                     description:
                                       '确认解除关联该用户?解除关联之后该用户将与席位解绑，用户将无法登陆该席位。',
                                     danger: true,
-                                    confirmText: '确定',
+                                    confirmText: '确认',
                                   })
                                   if (ok) unbindUserMutation.mutate(userId)
                                 }}
@@ -765,7 +765,7 @@ export default function RolesPage() {
                                   description:
                                     '确认解除关联该应用?解除关联之后该应用将与席位解绑，席位下的用户将看不到该应用。',
                                   danger: true,
-                                  confirmText: '确定',
+                                  confirmText: '确认',
                                 })
                                 if (ok) unbindAppMutation.mutate(appId)
                               }}

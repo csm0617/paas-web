@@ -438,7 +438,7 @@ export default function DatabasePage() {
       title: '删除数据库',
       description: `确认删除所选数据库？所选数据库为${names.join('、')}`,
       danger: true,
-      confirmText: '确定',
+      confirmText: '确认',
     })
     if (ok) deleteDb.mutate(names)
   }
@@ -450,7 +450,7 @@ export default function DatabasePage() {
       title: '删除数据库用户',
       description: `确认删除所选用户？所选用户为${names.join('、')}`,
       danger: true,
-      confirmText: '确定',
+      confirmText: '确认',
     })
     if (ok) deleteUser.mutate(names)
   }
@@ -547,7 +547,7 @@ export default function DatabasePage() {
                   title: '删除数据库',
                   description: `确认删除数据库${name}?`,
                   danger: true,
-                  confirmText: '确定',
+                  confirmText: '确认',
                 })
                 if (ok) deleteDb.mutate([name])
               }}
@@ -620,7 +620,7 @@ export default function DatabasePage() {
                 title: '删除数据库用户',
                 description: `确认删除数据库用户${row.username}?`,
                 danger: true,
-                confirmText: '确定',
+                confirmText: '确认',
               })
               if (ok) deleteUser.mutate([row.username])
             }}

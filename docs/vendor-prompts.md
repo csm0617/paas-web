@@ -591,7 +591,7 @@ const message = hasErrorDetail ? item.description! : item.title
 
 ### 5.4 确认弹窗文案（全站 54 处按钮统一，38 处文案按厂商替换）
 
-确认框统一为厂商结构：**标题 + 一句正文 + 取消/确定**，按钮文案不再用「删除 / 退出登录 / 解除关联」等自定义词（全站 54 个确认框均已使用「取消 / 确定」）。
+确认框统一为厂商结构：**黄色警告图标 + 16px 标题 + 14px 正文 + 居中「取消 / 确认」**；取消为蓝色描边，确认为蓝色实心。按钮文案不再用「删除 / 退出登录 / 解除关联 / 确定」等自定义词（全站 54 个确认框均已使用「取消 / 确认」）。
 
 | 场景 | 对齐后的标题 | 对齐后的正文 |
 |---|---|---|
@@ -622,7 +622,7 @@ const message = hasErrorDetail ? item.description! : item.title
 | 修改服务授权 | 服务授权 | 您是否确认修改服务授权？修改授权后，会自动重启已授权服务。 |
 | 覆盖同步 | 覆盖同步 | 确认是否继续进行操作？若继续操作，服务器数据将会被源服务器数据覆盖 |
 
-> 说明：厂商没有对应文案的确认框（如「保存服务配置」「切换运行模式」「统一 etcd」）保留了原来的业务说明，只把按钮统一成「取消 / 确定」。
+> 说明：厂商没有对应文案的确认框（如「保存服务配置」「切换运行模式」「统一 etcd」）保留了原来的业务说明，只把按钮统一成「取消 / 确认」。
 
 ![删除用户确认（厂商文案）](vendor/evidence/confirm-delete-user.png)
 
@@ -667,7 +667,7 @@ const message = hasErrorDetail ? item.description! : item.title
 | 类别 | 数量 | 本轮状态 |
 |---|---:|---|
 | Toast 调用 | 346 | 124 个非错误标题中 114 个已归一化；10 个信息/警告保留原样 |
-| 确认框 | 54 | 按钮 54/54 统一为取消、确定；38 处标题/正文按厂商原文 |
+| 确认框 | 54 | 按钮 54/54 统一为取消、确认；38 处标题/正文按厂商原文 |
 | 前端校验字符串 | 108 | 5 处通用口径修正；其余多数本身就是厂商原文 |
 | 后端语言包 | 961 | 全量归档；6 条同义会话/IAM/数据库提示已对齐 |
 | 通知组件 | 1 | 位置、宽度、字号、圆角、阴影、时长、动画与厂商一致 |
@@ -678,8 +678,8 @@ const message = hasErrorDetail ? item.description! : item.title
 - 1440×900 实测登录成功提示：`x=1032, y=24, w=384, h=84`，与厂商 notification 的 `x=1032, y=24, w=384` 一致；
 - 浅色/深色两套主题截图：`docs/vendor/evidence/clone-notification-light.png`、`docs/vendor/evidence/clone-notification-dark.png`；
 - 错误提示截图：`docs/vendor/evidence/clone-notification-error.png`；
-- 确认弹窗实测：「注销登录」→ 标题「注销登录」/ 正文「确认注销登录？」/ 按钮「取消、确定」，见 `docs/vendor/evidence/confirm-logout.png`；「删除用户」见 `docs/vendor/evidence/confirm-delete-user.png`；
-- 全站 54 个确认框按钮均为「取消 / 确定」；
+- 确认弹窗实测：「注销登录」→ 标题「注销登录」/ 正文「确认注销登录？」/ 按钮「取消、确认」，见 `docs/vendor/evidence/confirm-logout.png`；「删除用户」见 `docs/vendor/evidence/confirm-delete-user.png`；
+- 全站 54 个确认框按钮均为「取消 / 确认」；
 - 11 个受影响页面 × 浅色/深色：`errors 0`；
 - 文案归一化覆盖率：114/124 个非错误标题（10 个保留原样）。
 
@@ -695,6 +695,6 @@ const message = hasErrorDetail ? item.description! : item.title
 
 ![错误通知](vendor/evidence/clone-notification-error.png)
 
-确认弹窗（标题 + 一句正文 + 取消/确定）：
+确认弹窗（标题 + 一句正文 + 取消/确认）：
 
 ![注销登录确认](vendor/evidence/confirm-logout.png)

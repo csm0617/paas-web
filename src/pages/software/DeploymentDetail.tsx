@@ -167,7 +167,7 @@ export default function DeploymentDetailPage() {
     const ok = await confirm({
       title: '重启服务',
       description: '您是否确定重启此服务？',
-      confirmText: '确定',
+      confirmText: '确认',
     })
     if (ok) actionMutation.mutate({ path: '/v1/service/reStart', body: [name] })
   }
@@ -177,7 +177,7 @@ export default function DeploymentDetailPage() {
       title: '删除容器',
       description: '确认删除？此操作不可逆。',
       danger: true,
-      confirmText: '确定',
+      confirmText: '确认',
     })
     if (ok) deletePodMutation.mutate(pod.podName)
   }

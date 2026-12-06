@@ -388,7 +388,7 @@ export default function PodsPage() {
     const ok = await confirm({
       title: force ? '删除容器' : '重新分配容器',
       description: force ? '确认删除？此操作不可逆。' : '确认重新分配？此操作不可逆。',
-      confirmText: '确定',
+      confirmText: '确认',
       danger: force,
     })
     if (ok) deleteMutation.mutate({ name, force })
@@ -399,7 +399,7 @@ export default function PodsPage() {
     const ok = await confirm({
       title: force ? '删除容器' : '重新分配容器',
       description: force ? '确认删除？此操作不可逆。' : '确认重新分配？此操作不可逆。',
-      confirmText: '确定',
+      confirmText: '确认',
       danger: force,
     })
     if (!ok) return

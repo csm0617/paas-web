@@ -243,7 +243,7 @@ function PlatformHeader({
     const ok = await confirm({
       title: '注销登录',
       description: '确认注销登录？',
-      confirmText: '确定',
+      confirmText: '确认',
       danger: true,
     })
     if (!ok) return
@@ -556,7 +556,7 @@ function Sidebar({
       title: '删除仓库组',
       description: '确认是否删除该仓库组？删除之后，某些服务可能将会无法重新启动！',
       danger: true,
-      confirmText: '确定',
+      confirmText: '确认',
     })
     if (ok) deleteProject.mutate(project.project_id)
   }

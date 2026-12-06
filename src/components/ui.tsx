@@ -1171,29 +1171,30 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
         <Dialog.Portal>
           <Dialog.Overlay className="dialog-overlay fixed inset-0 z-[80] bg-black/55" />
           <Dialog.Content className="dialog-content fixed left-1/2 top-1/2 z-[81] w-[calc(100vw-32px)] max-w-[420px] -translate-x-1/2 -translate-y-1/2 rounded border border-line bg-paper-2 p-0 shadow-[0_18px_48px_rgba(0,0,0,0.55)] outline-none">
-            <div className="px-5 pb-4 pt-5">
-              <div className="flex items-start gap-2.5">
-                <CircleAlert
-                  size={18}
-                  className={cn('mt-0.5 flex-none', options?.danger ? 'text-danger' : 'text-warn')}
-                />
+            <div className="px-6 pb-6 pt-6">
+              <div className="flex items-start gap-3">
+                <CircleAlert size={22} className="mt-0.5 flex-none text-warn" />
                 <div className="min-w-0">
-                  <Dialog.Title className="text-[14px] font-semibold leading-6 text-ink">
+                  <Dialog.Title className="text-[16px] font-semibold leading-6 text-ink">
                     {options?.title}
                   </Dialog.Title>
                   {options?.description && (
-                    <Dialog.Description className="mt-2 space-y-1 text-[13px] leading-relaxed text-ink-2">
+                    <Dialog.Description className="mt-3 space-y-1 text-[14px] leading-[22px] text-ink-2">
                       {options.description}
                     </Dialog.Description>
                   )}
                 </div>
               </div>
-              <div className="mt-5 flex items-center justify-end gap-2.5">
-                <Button size="sm" onClick={() => close(false)}>
+              <div className="mt-6 flex items-center justify-center gap-3">
+                <Button
+                  className="min-w-[72px] text-signal hover:text-info"
+                  style={{ borderColor: 'var(--color-signal)' }}
+                  onClick={() => close(false)}
+                >
                   {options?.cancelText || '取消'}
                 </Button>
-                <Button size="sm" variant="primary" onClick={() => close(true)} autoFocus>
-                  {options?.confirmText || '确定'}
+                <Button className="min-w-[72px]" variant="primary" onClick={() => close(true)} autoFocus>
+                  {options?.confirmText || '确认'}
                 </Button>
               </div>
             </div>

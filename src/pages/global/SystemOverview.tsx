@@ -261,7 +261,7 @@ export default function SystemOverviewPage() {
     const ok = await confirm({
       title: `您确定要重启节点${nodeIp(node)}？`,
       description: '重启节点组件期间，该节点上的服务可能短暂不可用。',
-      confirmText: '确定',
+      confirmText: '确认',
     })
     if (ok) restartNodeMutation.mutate(master)
   }
@@ -290,7 +290,7 @@ export default function SystemOverviewPage() {
       title: '删除节点',
       description: '确定要删除该主机节点？',
       danger: true,
-      confirmText: '确定',
+      confirmText: '确认',
     })
     if (ok) removeNodeMutation.mutate({ name: nodeName, ip: nodeIp(node) })
   }
@@ -304,7 +304,7 @@ export default function SystemOverviewPage() {
     const ok = await confirm({
       title: `重启节点${nodeIp(node)}的文件系统？`,
       description: '将重启该节点的文件存储服务，期间文件读写可能短暂中断。',
-      confirmText: '确定',
+      confirmText: '确认',
     })
     if (ok) restartFileSystemMutation.mutate(nodeIp(node))
   }

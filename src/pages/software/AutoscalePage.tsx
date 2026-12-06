@@ -225,7 +225,7 @@ export default function AutoscalePage() {
     const ok = await confirm({
       title: '删除自动伸缩策略',
       description: '确认删除该自动伸缩策略？此操作不可逆。',
-      confirmText: '确定',
+      confirmText: '确认',
       danger: true,
     })
     if (ok) deleteMutation.mutate(name)

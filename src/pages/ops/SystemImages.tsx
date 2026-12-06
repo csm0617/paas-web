@@ -85,7 +85,7 @@ export default function SystemImagesPage() {
           ? `确认删除所选镜像包？所选镜像包为：${names.join('、')}`
           : '确认是否删除该镜像？删除之后，某些服务可能将会无法重新启动！',
       danger: true,
-      confirmText: '确定',
+      confirmText: '确认',
     })
     if (ok) deleteMutation.mutate(names)
   }

@@ -337,7 +337,7 @@ export default function BackupSyncPage() {
           </div>
         </div>
       ),
-      confirmText: '确定',
+      confirmText: '确认',
     })
     if (!ok) return
     setExportRows(
@@ -781,7 +781,7 @@ export default function BackupSyncPage() {
                     confirm({
                       title: '覆盖同步',
                       description: '确认是否继续进行操作？若继续操作，服务器数据将会被源服务器数据覆盖',
-                      confirmText: '确定',
+                      confirmText: '确认',
                     }).then((ok) => {
                       if (ok) syncMutation.mutate()
                     })
