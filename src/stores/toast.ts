@@ -1,4 +1,5 @@
 import { create } from 'zustand'
+import { alignToastTitle } from '@/lib/vendor-messages'
 
 export type ToastKind = 'success' | 'error' | 'info' | 'warn'
 
@@ -21,10 +22,12 @@ export const useToastStore = create<ToastState>((set, get) => ({
   items: [],
   push: (toast) => {
     const id = ++seq
-    set({ items: [...get().items, { ...toast, id }].slice(-4) })
+    const item = { ...toast, id, title: alignToastTitle(toast.kind, toast.title) }
+    set({ items: [...get().items, item].slice(-4) })
+    // 厂商 antd notification 默认 4.5s
     window.setTimeout(() => {
-      set({ items: get().items.filter((item) => item.id !== id) })
-    }, 4200)
+      set({ items: get().items.filter((entry) => entry.id !== id) })
+    }, 4500)
   },
   dismiss: (id) => set({ items: get().items.filter((item) => item.id !== id) }),
 }))

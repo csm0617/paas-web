@@ -5,6 +5,7 @@ import {
   AlertTriangle,
   CircleAlert,
   Check,
+  CheckCircle2,
   ChevronDown,
   Info,
   Inbox,
@@ -1348,47 +1349,40 @@ export function ToastHost() {
   const items = useToastStore((state) => state.items)
   const dismiss = useToastStore((state) => state.dismiss)
   return (
-    <div className="pointer-events-none fixed left-1/2 top-11 z-[90] flex w-[420px] max-w-[calc(100vw-32px)] -translate-x-1/2 flex-col items-center gap-2">
+    <div className="pointer-events-none fixed right-6 top-6 z-[90] flex w-[384px] max-w-[calc(100vw-32px)] flex-col gap-4">
       {items.map((item) => {
-        const tone =
-          item.kind === 'success'
-            ? 'border-ok/40'
-            : item.kind === 'error'
-              ? 'border-danger/40'
-              : item.kind === 'warn'
-                ? 'border-warn/40'
-                : 'border-signal/40'
+        // 与厂商 notification 一致：错误只展示后端 msg，不再用「删除失败」当主标题。
+        const hasErrorDetail = item.kind === 'error' && !!item.description
+        const message = hasErrorDetail ? item.description! : item.title
+        const detail = hasErrorDetail ? undefined : item.description
         const Icon =
-          item.kind === 'success' ? Check : item.kind === 'error' ? XCircle : item.kind === 'warn' ? AlertTriangle : Info
+          item.kind === 'success' ? CheckCircle2 : item.kind === 'error' ? XCircle : item.kind === 'warn' ? AlertTriangle : Info
+        const iconTone =
+          item.kind === 'success'
+            ? 'text-ok'
+            : item.kind === 'error'
+              ? 'text-danger'
+              : item.kind === 'warn'
+                ? 'text-warn'
+                : 'text-info'
         return (
           <div
             key={item.id}
-            className={cn(
-              'toast-item pointer-events-auto flex max-w-full items-start gap-2.5 rounded border bg-paper-2 px-3.5 py-3 shadow-[0_10px_30px_rgba(0,0,0,0.5)]',
-              tone,
-            )}
+            className="toast-item pointer-events-auto relative flex w-full items-start gap-3 border border-transparent bg-paper-2 py-4 pl-6 pr-12 shadow-[0_3px_6px_-4px_rgba(0,0,0,0.12),0_6px_16px_rgba(0,0,0,0.08),0_9px_28px_8px_rgba(0,0,0,0.05)]"
           >
-            <Icon
-              size={15}
-              className={cn(
-                'mt-0.5 flex-none',
-                item.kind === 'success'
-                  ? 'text-ok'
-                  : item.kind === 'error'
-                    ? 'text-danger'
-                    : item.kind === 'warn'
-                      ? 'text-warn'
-                      : 'text-info',
-              )}
-            />
+            <Icon size={22} strokeWidth={1.8} className={cn('mt-0.5 flex-none', iconTone)} />
             <div className="min-w-0 flex-1">
-              <div className="text-[14px] font-medium leading-tight text-ink">{item.title}</div>
-              {item.description && (
-                <div className="mt-1 break-words text-[14px] leading-relaxed text-ink-3">{item.description}</div>
+              <div className="text-[16px] leading-6 text-ink">{message}</div>
+              {detail && (
+                <div className="mt-1 break-words text-[14px] leading-[22px] text-ink-3">{detail}</div>
               )}
             </div>
-            <button onClick={() => dismiss(item.id)} className="text-mute transition-colors hover:text-ink">
-              <X size={13} />
+            <button
+              onClick={() => dismiss(item.id)}
+              aria-label="关闭"
+              className="absolute right-3 top-2.5 inline-flex h-6 w-6 items-center justify-center text-ink-3 transition-colors hover:text-ink"
+            >
+              <X size={14} />
             </button>
           </div>
         )

@@ -1,0 +1,7696 @@
+{
+  "languageList": [
+    {
+      "id": null,
+      "description": null,
+      "textKey": "gaop.service.name.gaop-redis",
+      "module": "gaop",
+      "content": "框架 Redis",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "gaop.service.name.redis",
+      "module": "gaop",
+      "content": "Redis",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "configmap.get.list.failed",
+      "module": "gaop",
+      "content": "configmap列表查询失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.user.example.name",
+      "module": "gaop",
+      "content": "zhangsan",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.get.master.ip.failed",
+      "module": "gaop",
+      "content": "无法获取到主节点的ip",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.list.name.sub_role",
+      "module": "gaop",
+      "content": "子角色数据",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.get.service.history.log.exception",
+      "module": "gaop",
+      "content": "获取服务: {0}历史日志出现异常,请查看详细日志: {1}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.import.image.repository.group",
+      "module": "gaop",
+      "content": "导入服务配置中镜像对应仓库组{0}已存在或存在非法字符，支持小写英文字符与中划线，下划线命名,其他异常请查看日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "image.not.found.upload.first",
+      "module": "gaop",
+      "content": "该镜像不存在,请先上传镜像",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.delete.a.configuration.group",
+      "module": "gaop",
+      "content": "删除配置组",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.pod.port.invalid",
+      "module": "gaop",
+      "content": "无效端口号：{0}, 应位于10000和65536之间",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.download.storage.data.exception",
+      "module": "gaop",
+      "content": "在进行下载席位数据时出现异常，请查看详细错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.user.example.password",
+      "module": "gaop",
+      "content": "123456",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.yaml.create.failed",
+      "module": "gaop",
+      "content": "yaml创建错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "node.terminal.ssh.host.unreachable",
+      "module": "gaop",
+      "content": "无法访问SSH服务器 {0}:{1}，请检查网络和路由",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.service.not.auth",
+      "module": "gaop",
+      "content": "服务未授权，无法进行授权设置",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "database.user.not.access.authority",
+      "module": "gaop",
+      "content": "数据库用户 {0} 没有访问权限，无法撤销权限",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.user.type.admin",
+      "module": "gaop",
+      "content": "运维管理员",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "multiple.master.buckup.table.not.table.parameter",
+      "module": "gaop",
+      "content": "未选择需要备份库表",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "database.not.set.user.access.authority",
+      "module": "gaop",
+      "content": "数据库 {0} 没有设置用户访问权限,请先给与至少一个用户赋予权限",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "export.file.name.database.relate.user.export",
+      "module": "gaop",
+      "content": "数据库用户关联信息.json",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.log.type.WHITE",
+      "module": "gaop",
+      "content": "白名单",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.role.relate.user",
+      "module": "gaop",
+      "content": "关联用户",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.database.backup.error",
+      "module": "gaop",
+      "content": "数据库一键备份出现错误,请查看日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.call.api.failed.to.change.hostname",
+      "module": "gaop",
+      "content": "调用API失败，更新容器主机名称失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.get.node.info.exception",
+      "module": "gaop",
+      "content": "获取节点信息出现异常,无法获取网络监控信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.delete.tcp.failed",
+      "module": "gaop",
+      "content": "删除tcp监听出错，详细错误请查看日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.user.modify.the.associated.position.list",
+      "module": "gaop",
+      "content": "用户修改关联的席位列表",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "role.storage.existed",
+      "module": "gaop",
+      "content": "席位的唯一标识{0}或席位的名称{1}已存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.images.name.info",
+      "module": "gaop",
+      "content": "镜像名",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.not.exist",
+      "module": "gaop",
+      "content": "软件不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.sub.character.export",
+      "module": "gaop",
+      "content": "子角色导出",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "client.missing.cs.upload.record",
+      "module": "gaop",
+      "content": "找不到该CS上传文件记录!",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "language.import.duplicate.key",
+      "module": "gaop",
+      "content": "请处理对应模块下重复的key: {0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.summary.total_items",
+      "module": "gaop",
+      "content": "总共需要备份的数量",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "white.list.delete.path.not.exist",
+      "module": "gaop",
+      "content": "删除路径的id: {0} 不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.modify.tcp.or.udp.service.listener",
+      "module": "gaop",
+      "content": "修改tcp或udp服务监听",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sub.role.change.name.invalid",
+      "module": "gaop",
+      "content": "修改子角色名称不合法(长度范围在1~100个字符以内)",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.UPDATE",
+      "module": "gaop",
+      "content": "更新",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.delete.a.user",
+      "module": "gaop",
+      "content": "删除用户",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "database.restart.services.error",
+      "module": "gaop",
+      "content": "导入全部数据库后进行重启所有服务出现错误，请查看日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.create.udp.listen.failed",
+      "module": "gaop",
+      "content": "创建udp监听出错,填写暴露的端口可能已存在或其他错误，详细错误请查看日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.list.sub_role.update.error",
+      "module": "gaop",
+      "content": "更新备份子角色数据错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.data.identifier.not.found",
+      "module": "gaop",
+      "content": "未找到该标识的数据信息,请查看填写的标识是否正确",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.cancel.one.click.data.backup",
+      "module": "gaop",
+      "content": "取消一键备份数据",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.set.log.retain.max.day",
+      "module": "gaop",
+      "content": "设置日志保留最长天数",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.port.occupied",
+      "module": "gaop",
+      "content": "端口被占用",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.get.deployment.not.exist",
+      "module": "gaop",
+      "content": "deployment不存在，错误信息：{0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.create.a.database",
+      "module": "gaop",
+      "content": "创建数据库",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.username.not.empty",
+      "module": "gaop",
+      "content": "用户名不能为空",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.get.service.event.info.exception",
+      "module": "gaop",
+      "content": "获取服务事件信息出现异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.delete.a.path",
+      "module": "gaop",
+      "content": "删除路径",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.invalid.api.parameter",
+      "module": "gaop",
+      "content": "参数错误, {0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.download.user.data.exception",
+      "module": "gaop",
+      "content": "在进行下载用户数据时出现异常，请查看详细错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.update.service.env.failed",
+      "module": "gaop",
+      "content": "更新服务环境变量失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.delete.new.combat.positions",
+      "module": "gaop",
+      "content": "删除子角色",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.delete.tcp.udp.ports.in.load.balancing",
+      "module": "gaop",
+      "content": "删除负载均衡中TCP/UDP端口",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "image.delete.project.failed",
+      "module": "gaop",
+      "content": "删除失败,仓库组中还存在镜像资源",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.start.cs.timeout",
+      "module": "gaop",
+      "content": "CS软件启动超时，未确认程序进入运行状态",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "role.change.name.invalid",
+      "module": "gaop",
+      "content": "修改席位名称不合法(长度范围在1~100个字符以内)",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "image.project.exist.or.invalid.name",
+      "module": "gaop",
+      "content": "仓库组已存在或存在非法字符，支持小写英文字符与中划线，下划线命名",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "file.upload.record.not.found",
+      "module": "gaop",
+      "content": "该上传文件记录不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.error.remove.empty.app.service",
+      "module": "gaop",
+      "content": "移除空应用服务时出现错误，请查看日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "docker.pull.image.failed",
+      "module": "gaop",
+      "content": "下载镜像失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "node.terminal.password.required",
+      "module": "gaop",
+      "content": "SSH密码不能为空",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "file.not.found.exception",
+      "module": "gaop",
+      "content": "文件未找到异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.create.service",
+      "module": "gaop",
+      "content": "创建服务",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.upload.the.client.package",
+      "module": "gaop",
+      "content": "上传客户端包",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "auth.missing.software.key.signature",
+      "module": "gaop",
+      "content": "已签名识别码中未获取到软件的key",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "export.file.name.sub.role.import.template",
+      "module": "gaop",
+      "content": "子角色导入模板.xls",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.name.or.passwd.incorrect",
+      "module": "gaop",
+      "content": "用户名或密码不正确",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.associate.multiple.users.with.a.position",
+      "module": "gaop",
+      "content": "席位关联多个用户",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.fill.data.identifier.not.found",
+      "module": "gaop",
+      "content": "填写备份数据的标识未找到,请检查是否存在该标识",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "pub.http.service.failed.user.invalid.key.null",
+      "module": "gaop",
+      "content": "传入的创建者标识不是服务 {0} 的创建者，且传入的所属可操作服务标识为空，操作服务失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.delete.service.pod.container",
+      "module": "gaop",
+      "content": "删除服务的Pod容器",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "licence.invalid.args",
+      "module": "gaop",
+      "content": "非法参数： {0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "pub.http.get.node.failed",
+      "module": "gaop",
+      "content": "连接服务器失败,无法操作添加vip路由",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.get.container.event.info.failed",
+      "module": "gaop",
+      "content": "获取容器事件信息失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.log.type.BACKUP",
+      "module": "gaop",
+      "content": "备份还原",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.position.associated.applications.deleted",
+      "module": "gaop",
+      "content": "席位删除关联应用",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.cs.main.file.must.not.null",
+      "module": "gaop",
+      "content": "主程序文件名不能为空",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.get.container.pod.event.info.failed",
+      "module": "gaop",
+      "content": "获取容器pod事件信息失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "auth.no.service.authorization",
+      "module": "gaop",
+      "content": "没有服务获得授权，无法进行取消授权操作",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.role.name",
+      "module": "gaop",
+      "content": "席位名称",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.request.sync.db.failed",
+      "module": "gaop",
+      "content": "请求同步数据库失败，填写同步的地址错误或拉取的数据库文件在同步地址节点上不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.perform.authorization.operations.through.super.administrator.root",
+      "module": "gaop",
+      "content": "通过超级管理员root进行授权操作",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "image.get.envs.argument.is.null",
+      "module": "gaop",
+      "content": "docker镜像name或tag不能为空",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "ssh.run.command.error",
+      "module": "gaop",
+      "content": "执行命令出现异常: {0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.upload.sql.file.to.execute",
+      "module": "gaop",
+      "content": "上传sql文件执行",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.list.name.database",
+      "module": "gaop",
+      "content": "业务数据",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "licence.parse.authorization.info.failed",
+      "module": "gaop",
+      "content": "解析授权信息失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "pub.http.create.service.bind.master.failed",
+      "module": "gaop",
+      "content": "创建服务不能绑定到master节点上",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "fdfs.upload.software.not.exist",
+      "module": "gaop",
+      "content": "id指向的业务软件不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "ssh.remote.exception",
+      "module": "gaop",
+      "content": "服务异常:{0}, {1}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.username.invalid.length",
+      "module": "gaop",
+      "content": "新增的用户名不合法(长度范围在2~36个字符以内)",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "role.name.is.illegal",
+      "module": "gaop",
+      "content": "导入席位名称 {0} 不合法,长度应在1-100个字符以内",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.get.service.config.exception.set.delay",
+      "module": "gaop",
+      "content": "获取服务: {0} 配置信息出现异常，无法正常设置延时启动时间，请查看是否还存在该服务",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.modify.service.configuration.yaml",
+      "module": "gaop",
+      "content": "修改服务配置yaml",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.set.service.health.check",
+      "module": "gaop",
+      "content": "设置服务健康检查",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.update.nodeport.failed",
+      "module": "gaop",
+      "content": "更新NodePort失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.position.associated.applications",
+      "module": "gaop",
+      "content": "席位关联应用",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.change.tcp.port.illegal",
+      "module": "gaop",
+      "content": "tcp监听端口 {0} 必须在10000~65536之内",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "json.convert.failed",
+      "module": "gaop",
+      "content": "Json转换错误，msg：{0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.delete.uploaded.file.records",
+      "module": "gaop",
+      "content": "删除上传的文件记录",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "auth.convert.failed",
+      "module": "gaop",
+      "content": "转换公钥失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.action.role_data",
+      "module": "gaop",
+      "content": "备份席位数据信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "node.terminal.host.required",
+      "module": "gaop",
+      "content": "SSH主机不能为空",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.modify.the.order.of.associated.software.under.the.position",
+      "module": "gaop",
+      "content": "修改席位下关联软件的排序",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.get.service.name.list.error",
+      "module": "gaop",
+      "content": "获取服务名称列表出错",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "licence.get.private.key.failed",
+      "module": "gaop",
+      "content": "获取私钥失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.log.type.CONFIG_MAP",
+      "module": "gaop",
+      "content": "服务配置组",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.batch.cancel.software.authorization",
+      "module": "gaop",
+      "content": "批量取消软件授权",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "auth.get.auth.activate.public.key.failed",
+      "module": "gaop",
+      "content": "获取授权服务激活公钥失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.temp.dir.exists",
+      "module": "gaop",
+      "content": "存在旧临时文件目录，先删除在创建一个新的临时目录",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.get.lb.listening.list.failed.cannot.get.configmapName",
+      "module": "gaop",
+      "content": "获取监听列表失败,出现异常,不能获取ConfigmapName",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.id.not.found",
+      "module": "gaop",
+      "content": "查无此id的用户",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.database.save.snapshot",
+      "module": "gaop",
+      "content": "数据库保存快照",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.added.new.combat.positions",
+      "module": "gaop",
+      "content": "新增子角色",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.audit.export.user",
+      "module": "gaop",
+      "content": "登录用户",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.reset.service.configuration",
+      "module": "gaop",
+      "content": "重置服务配置",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "ssh.nic.no.route.address",
+      "module": "gaop",
+      "content": "网卡名称: {0}下没有任何网段的路由地址，无法设置该网卡名称",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.role.example.desc",
+      "module": "gaop",
+      "content": "席位描述",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "licence.new.public.key.empty",
+      "module": "gaop",
+      "content": "更换的公钥信息不能为空",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.not.found",
+      "module": "gaop",
+      "content": "用户不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.BACKUP",
+      "module": "gaop",
+      "content": "备份",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.list.software.update.error",
+      "module": "gaop",
+      "content": "更新备份子角色数据错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "auth.invalid.auth.code",
+      "module": "gaop",
+      "content": "授权码错误，无法激活服务",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.role.example.key",
+      "module": "gaop",
+      "content": "maintenance",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.business.software.id.not.found",
+      "module": "gaop",
+      "content": "该id指定的业务软件不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.request.ssh.get.nic.failed",
+      "module": "gaop",
+      "content": "请求ssh获取网卡失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.action.sub_role_data",
+      "module": "gaop",
+      "content": "备份子角色数据信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.configmap.data.error",
+      "module": "gaop",
+      "content": "获取服务配置组出现错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.mail.invalid",
+      "module": "gaop",
+      "content": "修改的文电链接不合法(长度范围在0~36个字符以内)",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.delete.service.failed",
+      "module": "gaop",
+      "content": "{0} 删除失败: {1}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.SOFTWARE_CANCEL_AUTH",
+      "module": "gaop",
+      "content": "软件取消授权",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "export.file.name.configmap.export",
+      "module": "gaop",
+      "content": "配置组列表.json",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.framework.collecting",
+      "module": "gaop",
+      "content": "将框架基础相关信息压缩到压缩包中",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.backup.a.position",
+      "module": "gaop",
+      "content": "席位备份",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "role.identifier.reserved.word",
+      "module": "gaop",
+      "content": "标识 {0} 是保留字，不能修改为该标识",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.get.lb.listening.list.failed.exception",
+      "module": "gaop",
+      "content": "获取监听列表失败,出现异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.add.node.update.fdfs.ping.failed",
+      "module": "gaop",
+      "content": "连接地址为: {0} 添加节点更新fdfs失败,请检查添加节点能否正常ping通",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "alert.delete.node.info.error",
+      "module": "gaop",
+      "content": "删除节点信息出错",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.unauthorized",
+      "module": "gaop",
+      "content": "未认证",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "node.terminal.ssh.protocol.error",
+      "module": "gaop",
+      "content": "与SSH服务器 {0}:{1} 协议协商失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.request.sync.lb.failed",
+      "module": "gaop",
+      "content": "请求同步负载均衡tcp与udp失败，同步地址错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "multiple.master.get.etcd.label.node.ip.fail",
+      "module": "gaop",
+      "content": "获取etcd标签所在的节点的ip异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "rsa.plaintext.corrupted",
+      "module": "gaop",
+      "content": "明文数据已损坏",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.user.position.configuration",
+      "module": "gaop",
+      "content": "用户席位配置",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.call.api.failed.to.change.image.version",
+      "module": "gaop",
+      "content": "调用API失败，更新服务镜像版本失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.add.a.new.path",
+      "module": "gaop",
+      "content": "新增路径",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "pub.http.empty.password.validation",
+      "module": "gaop",
+      "content": "校验失败,输入密码为空",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "role.can.not.edit.admin.key",
+      "module": "gaop",
+      "content": "不能修改运维管理员的标识",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.ingress.data.error",
+      "module": "gaop",
+      "content": "获取负载均衡数据出现错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.update.deployment.failed",
+      "module": "gaop",
+      "content": "更新deployment失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "dynamic.auth.missing.jar.info.load",
+      "module": "gaop",
+      "content": "找不到该上传的jar信息，无法加载该jar信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.modify.software.associated.position",
+      "module": "gaop",
+      "content": "修改软件关联席位",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.user_data.saved",
+      "module": "gaop",
+      "content": "保存一份用户数据到服务器上指定目录下，用于单独下载",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.log.type.DATABASE_USER",
+      "module": "gaop",
+      "content": "数据库用户",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.negative.startup.delay",
+      "module": "gaop",
+      "content": "延时启动时间不能为负数",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "configmap.request.api.error",
+      "module": "gaop",
+      "content": "接口调用失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "image-auto-build.cannot.get.build.info",
+      "module": "gaop",
+      "content": "无法获取到该条构建任务信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "auth.missing.machine.id.signature",
+      "module": "gaop",
+      "content": "已签名识别码中未获取到机器码",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.stop.schedule.failed",
+      "module": "gaop",
+      "content": "停止节点:{0} 的调度出现错误，请查看日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.import.username.must.not.null",
+      "module": "gaop",
+      "content": "row: {0} ， 用户名不能为空",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "fdfs.file.download.exception",
+      "module": "gaop",
+      "content": "文件下载异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "gaop.service.name.gateway",
+      "module": "gaop",
+      "content": "网关",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.find.nodeport.failed",
+      "module": "gaop",
+      "content": "查询失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.add.software",
+      "module": "gaop",
+      "content": "新增软件",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.backup.task.failed.file.is.null",
+      "module": "gaop",
+      "content": "备份文件为空",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "image-auto-build.delete.failed.not.exist",
+      "module": "gaop",
+      "content": "删除的构建任务不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "role.name.is.null.or.file.format.error",
+      "module": "gaop",
+      "content": "导入的席位名为空或导入文件格式错误: {0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "image-auto-build.create.dockerfile.dir.failed",
+      "module": "gaop",
+      "content": "创建Dockerfile目录失败：{0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "database.get.sql.error.log.exception",
+      "module": "gaop",
+      "content": "获取执行sql错误日志出现异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.role.example.app",
+      "module": "gaop",
+      "content": "[\"gx-006-wdfwrj-app\",\"gx-022-wlglrj-app\"]",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.ingress.host.illegal",
+      "module": "gaop",
+      "content": "host:不能由开头，由数字、字母、中划线、下划线组成",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "request.parameters.are.incorrect",
+      "module": "gaop",
+      "content": "请求参数不正确",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.list.name.user",
+      "module": "gaop",
+      "content": "用户数据",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "client.file.db.not.exist",
+      "module": "gaop",
+      "content": "下载的文件不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.list.name.ingress.update.success",
+      "module": "gaop",
+      "content": "更新备份列表负载均衡数据信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "licence.get.activate.public.key.failed",
+      "module": "gaop",
+      "content": "获取激活公钥失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.get.add.node.info.error",
+      "module": "gaop",
+      "content": "获取添加节点信息出错",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "client.parse.cs.import.file.error",
+      "module": "gaop",
+      "content": "解析cs程序包导入文件出错",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.delete.a.user.under.a.position",
+      "module": "gaop",
+      "content": "删除席位下的用户",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.get.lb.list.failed",
+      "module": "gaop",
+      "content": "获取负载均衡列表失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.import.database",
+      "module": "gaop",
+      "content": "导入数据库",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.image.fail",
+      "module": "gaop",
+      "content": "镜像备份失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.invalid.api.parameter",
+      "module": "gaop",
+      "content": "接口参数错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.username.already.exists",
+      "module": "gaop",
+      "content": "用户名已存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.add.node.third.cluster.set.ansible.config.failed",
+      "module": "gaop",
+      "content": "添加节点到集群时设置配置文件出错",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "database.not.found.cannot.delete",
+      "module": "gaop",
+      "content": "该数据库不存在,无法删除!",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "ssh.get.host.group.error",
+      "module": "gaop",
+      "content": "获取主机组列表出错,ssh连接服务器出现错误，请检查框架配置环境变量中相关用户与密码是否配置正确",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "tenx.value.from.parsed.failed",
+      "module": "gaop",
+      "content": "valueFrom无法解析 {0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.single.backup.file.data.export",
+      "module": "gaop",
+      "content": "单个备份文件数据导出",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "image.get.image.repo.storage.size.failed",
+      "module": "gaop",
+      "content": "获取镜像仓库存储大小失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "export.file.name.role.import.template",
+      "module": "gaop",
+      "content": "席位导入模板.xls",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.PLATFORM_ACTIVATE",
+      "module": "gaop",
+      "content": "平台授权",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "file.read.failed",
+      "module": "gaop",
+      "content": "读取文件信息失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.get.the.identification.code",
+      "module": "gaop",
+      "content": "获取识别码",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.add.a.new.database.user",
+      "module": "gaop",
+      "content": "新增数据库用户",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.log.type.USER",
+      "module": "gaop",
+      "content": "用户",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "role.change.desc.invalid",
+      "module": "gaop",
+      "content": "修改描述不合法(长度范围在0~255个字符以内)",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.software.restore",
+      "module": "gaop",
+      "content": "软件还原",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.not.exist.by.id",
+      "module": "gaop",
+      "content": "id指定软件不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.get.add.node.info.exception",
+      "module": "gaop",
+      "content": "获取添加节点信息出现异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.request.sync.software.info.failed",
+      "module": "gaop",
+      "content": "获取同步的软件信息失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.missing.user.info",
+      "module": "gaop",
+      "content": "找不到改用户信息，无法进行关联操作",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.modify.information.of.a.specified.user",
+      "module": "gaop",
+      "content": "修改指定用户的信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.get.software.service.info.failed",
+      "module": "gaop",
+      "content": "获取软件关联的服务信息失败，该软件不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.get.cluster.lb.info.failed",
+      "module": "gaop",
+      "content": "获取集群的负载均衡信息失败，请查看是否已创建负载均衡",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "compress.file.failed",
+      "module": "gaop",
+      "content": "压缩文件失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.import.tcp.udp.configuration",
+      "module": "gaop",
+      "content": "TCP/UDP配置导入",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.update.database.initialization.sql.file",
+      "module": "gaop",
+      "content": "更新数据库初始化sql文件",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.delete.tcp.port.failed",
+      "module": "gaop",
+      "content": "删除外部端口失败,请查看日志信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.activate.gis.test",
+      "module": "gaop",
+      "content": "激活gis测试",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "role.change.name.exist",
+      "module": "gaop",
+      "content": "修改的席位名称已存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "gaop.service.name.gaop-be",
+      "module": "gaop",
+      "content": "框架后端",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "ssh.connect.ip.failed",
+      "module": "gaop",
+      "content": "连接节点ip: {0} 失败,请查看发起ssh远程连接的的ip或密码是否正确",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "configmap.system.error",
+      "module": "gaop",
+      "content": "系统异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.action.database_data",
+      "module": "gaop",
+      "content": "备份业务数据库信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "subrole.key.not.found",
+      "module": "gaop",
+      "content": "找不到子角色",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.start.bs.timeout",
+      "module": "gaop",
+      "content": "BS软件启动超时，当前状态为 {0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.change.desc.invalid",
+      "module": "gaop",
+      "content": "修改的用户描述不合法(长度范围在0~255个字符以内)",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "configmap.name.not.invalid",
+      "module": "gaop",
+      "content": "配置名称不合法，需满足正则：^[a-z0-9-]+$",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.not.found.cannot.delete",
+      "module": "gaop",
+      "content": "该用户不存在无法删除!",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.audit.export.relate.user",
+      "module": "gaop",
+      "content": "关联角色",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "export.file.name.cs.relate.software.export",
+      "module": "gaop",
+      "content": "cs软件关联的程序列表.json",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "globalization.export.from.resource",
+      "module": "gaop",
+      "content": "读取resource目录下国际化文件错误; 语言: {0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.create.node.port.failed.not.in.range",
+      "module": "gaop",
+      "content": "创建外部端口失败,请查看该监听的外部是否已被其他服务所使用且端口必须在10000到65536之间",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.name.illegal",
+      "module": "gaop",
+      "content": "软件名称 {0} 不合法，软件名称长度应在2~100个字符之内",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.delete.failed",
+      "module": "gaop",
+      "content": "删除服务失败，请查看该服务是否存在或服务存在异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.auth.code.expired",
+      "module": "gaop",
+      "content": "服务授权码已过期",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.get.add.node.info.failed",
+      "module": "gaop",
+      "content": "获取添加节点信息失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.change.udp.port.failed",
+      "module": "gaop",
+      "content": "修改udp监听出错,详细错误请查看日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.set.service.pod.container",
+      "module": "gaop",
+      "content": "设置服务的Pod容器",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "role.empty.table.content.mismatch",
+      "module": "gaop",
+      "content": "表格无内容，或内容不匹配",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.service.name.not.found",
+      "module": "gaop",
+      "content": "服务{0}不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "ssh.cannot.get.gateway.ip.network.info.empty",
+      "module": "gaop",
+      "content": "无法获取网卡名称 {0} 下网关ip列表,该网卡下没有ip",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "compress.file.not.found",
+      "module": "gaop",
+      "content": "压缩文件时未找到名称为:{0} 的文件",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.set.software.service.entry",
+      "module": "gaop",
+      "content": "设置软件的服务入口",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "docker.push.image.failed",
+      "module": "gaop",
+      "content": "上传镜像出现异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.log.type.IMAGE",
+      "module": "gaop",
+      "content": "镜像",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "role.unique.identifier.invalid.length",
+      "module": "gaop",
+      "content": "新增席位唯一标识不合法(长度范围在0~36个字符以内)",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.md5.dir.not.exists",
+      "module": "gaop",
+      "content": "不存在获取md5目录下信息，进行创建md5目录",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.parse.activation.code.failed",
+      "module": "gaop",
+      "content": "解析激活码失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.software.reset",
+      "module": "gaop",
+      "content": "软件重置",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "subrole.key.is.null.or.format.error",
+      "module": "gaop",
+      "content": "导入的子角色标识为空或导入文件格式错误:{0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.list.name.sub_role.update.success",
+      "module": "gaop",
+      "content": "更新备份列表席位数据信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.wait.delete.time.error",
+      "module": "gaop",
+      "content": "等待删除时间出现错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "ssh.get.server.hostname.failed",
+      "module": "gaop",
+      "content": "无法获取到到服务器名称信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "export.file.name.software.import.template",
+      "module": "gaop",
+      "content": "软件数据模板.json",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sub.role.storage.existed",
+      "module": "gaop",
+      "content": "子角色的唯一标识{0}或名称{1}已存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "role.normal.user.cannot.user",
+      "module": "gaop",
+      "content": "席位操作员无法新增用户",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "fdfs.delete.file.failed",
+      "module": "gaop",
+      "content": "删除失败，找不到业务软件下的该文件",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.create.app.failed.with.error.message",
+      "module": "gaop",
+      "content": "创建app失败{0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.get.service.image.list.error",
+      "module": "gaop",
+      "content": "获取服务关联的镜像列表出错，请查看日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.cancel.authorization",
+      "module": "gaop",
+      "content": "取消授权",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.database.md5.file.txt",
+      "module": "gaop",
+      "content": "存放数据库的md5的txt信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.backup.lb.data.exception",
+      "module": "gaop",
+      "content": "在进行备份负载均衡数据时出现异常，请查看详细错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.node.name.error",
+      "module": "gaop",
+      "content": "节点名错误: {0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.get.lb.tcp.port.info.exception",
+      "module": "gaop",
+      "content": "获取负载均衡tcp端口信息出现异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.modify.a.position",
+      "module": "gaop",
+      "content": "修改席位",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.configmap.data.stream",
+      "module": "gaop",
+      "content": "获取服务配置组备份流",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.update.service.failed",
+      "module": "gaop",
+      "content": "更新服务{0} 失败，请查看错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.delete.a.position",
+      "module": "gaop",
+      "content": "删除席位",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.get.service.pod.container.info.failed",
+      "module": "gaop",
+      "content": "获取服务的pod容器信息失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.list.name.image",
+      "module": "gaop",
+      "content": "服务镜像",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.import.status.error",
+      "module": "gaop",
+      "content": "导入的{0}用户状态填写有误(请填写0或者1)",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.configure.access.permissions",
+      "module": "gaop",
+      "content": "配置访问权限",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.service.not.found.with.error",
+      "module": "gaop",
+      "content": "服务不存在，错误信息: {0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "image-auto-build.delete.failed",
+      "module": "gaop",
+      "content": "删除的构建任务失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.get.cluster.id.failed",
+      "module": "gaop",
+      "content": "无法获取集群ID",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.modify.service.discovery.configuration.information",
+      "module": "gaop",
+      "content": "修改服务发现的配置信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "dynamic.auth.external.jar.key.mismatch",
+      "module": "gaop",
+      "content": "校验外部加载jar包公私钥不匹配，请检查是否存在错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "export.file.name.cs.package.backup.suffix",
+      "module": "gaop",
+      "content": "_cs程序包备份.zip",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.change.config.failed",
+      "module": "gaop",
+      "content": "修改服务配置出现异常，详细错误请查看日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "configmap.existed",
+      "module": "gaop",
+      "content": "配置组已存在: {0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "dynamic.auth.load.jar.exception",
+      "module": "gaop",
+      "content": "加载jar包出现异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "fegin.api.error",
+      "module": "gaop",
+      "content": "接口错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.get.service.monitor.resource.failed",
+      "module": "gaop",
+      "content": "获取服务监控资源信息失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "fdfs.append.file.failed.uploaded",
+      "module": "gaop",
+      "content": "追加文件失败，文件已上传完成",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "prometheus.repair.running",
+      "module": "gaop",
+      "content": "Prometheus数据修复正在执行中",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.user.example.role.role",
+      "module": "gaop",
+      "content": "[\"subRole01\",\"subRole02\"]",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "language.import.content.must.not.null",
+      "module": "gaop",
+      "content": "row: {0} ，标识翻译内容不能为空",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.import.status.must.not.null",
+      "module": "gaop",
+      "content": "导入的{0}用户状态不能为空",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.IMPORT",
+      "module": "gaop",
+      "content": "导入",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.modify.name.failed",
+      "module": "gaop",
+      "content": "修改服务名称失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.get.service.failed.not.found",
+      "module": "gaop",
+      "content": "获取服务失败,找不到该服务信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "rsa.no.such.encryption.algorithm",
+      "module": "gaop",
+      "content": "无此加密算法",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.software.id.not.found",
+      "module": "gaop",
+      "content": "该id指定的业务软件不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.add.a.new.position",
+      "module": "gaop",
+      "content": "新增席位",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.get.sync.service.info.failed",
+      "module": "gaop",
+      "content": "获取同步的服务信息失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.role_data.saved",
+      "module": "gaop",
+      "content": "保存一份席位数据到服务器上指定目录下，用于单独下载",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.subrole.name",
+      "module": "gaop",
+      "content": "子角色名",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "role.cannot.delete.op.admin",
+      "module": "gaop",
+      "content": "普通运维管理员不能删除其他运维管理员用户，只能删除席位操作员",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "language.import.key.must.not.null",
+      "module": "gaop",
+      "content": "row: {0} ，标识key不能为空",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "rsa.invalid.private.key.decryption",
+      "module": "gaop",
+      "content": "解密私钥非法,请检查",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.list.ingress.update.error",
+      "module": "gaop",
+      "content": "备份负载均衡数据出现错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "database.connect.timeout",
+      "module": "gaop",
+      "content": "连接数据库超时",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "auth.parse.service.auth.public.key.error",
+      "module": "gaop",
+      "content": "解析用于授权服务的公钥出现错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.import.a.position",
+      "module": "gaop",
+      "content": "席位导入",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.role.example.role",
+      "module": "gaop",
+      "content": "[\"subRole01\",\"subRole02\"]",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.invalid.user.description.length",
+      "module": "gaop",
+      "content": "导入的用户描述不合法,长度范围应在0~255个字符之内",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.start.service.support.batch.start.service",
+      "module": "gaop",
+      "content": "启动服务(支持批量启动服务)",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.export.tcp.udp.configuration",
+      "module": "gaop",
+      "content": "TCP/UDP配置导出",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.yaml.to.deployment.failed",
+      "module": "gaop",
+      "content": "yaml转为deployment异常，msg:{0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "fdfs.no.restart.ip.specified",
+      "module": "gaop",
+      "content": "未填写需要重启的ip服务器，无法进行重启相关文件系统",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "gaop.service.name.gaop-gateway-auth",
+      "module": "gaop",
+      "content": "网关",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.user.relate.user",
+      "module": "gaop",
+      "content": "关联角色(admin运维管理员 user席位操作员)",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.name.existed",
+      "module": "gaop",
+      "content": "软件名称 {0} 已存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "fdfs.missing.file.fdfs.connection",
+      "module": "gaop",
+      "content": "找不到文件或无法连接到fdfs服务器",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.download.software.data.exception",
+      "module": "gaop",
+      "content": "在进行下载软件数据时出现异常，请查看详细错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.search.length.invalid",
+      "module": "gaop",
+      "content": "软件搜索长度不合法,搜索长度应在0~36个字符之内",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.request.sync.software.failed",
+      "module": "gaop",
+      "content": "请求同步软件失败，同步地址错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.log.type.SERVICE",
+      "module": "gaop",
+      "content": "服务",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "auth.parse.authorization.code.error",
+      "module": "gaop",
+      "content": "解析授权码出错",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "auth.missing.service.id.signature",
+      "module": "gaop",
+      "content": "已签名识别码中未获取到服务id",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.replace.service.failed",
+      "module": "gaop",
+      "content": "service替换失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.server.software.data.not.found",
+      "module": "gaop",
+      "content": "在服务器上未找到备份的软件数据文件,请查看是否备份过或文件已删除",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.delete.service",
+      "module": "gaop",
+      "content": "删除服务",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.failed.to.get.detail",
+      "module": "gaop",
+      "content": "获取服务详情异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.lifecycle.interrupted",
+      "module": "gaop",
+      "content": "软件生命周期操作被中断",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.update.service.config.error",
+      "module": "gaop",
+      "content": "更新服务配置出错，请查看日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.create.tcp.listen.failed",
+      "module": "gaop",
+      "content": "创建tcp监听出错,填写暴露的端口可能已存在或其他错误，详细错误请查看日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "client.invalid.search.length",
+      "module": "gaop",
+      "content": "搜索长度不合法,搜索长度应在0~36个字符之内",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "auth.missing.auth.public.key",
+      "module": "gaop",
+      "content": "找不到进行授权服务的公钥信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "fdfs.upload.file.crc.failed",
+      "module": "gaop",
+      "content": "上传的文件完整性存在异常，请删除上传的原文件进行重新上传",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "database.backup.error.name",
+      "module": "gaop",
+      "content": "数据库备份失败，当前出错的数据库名称为 {0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "role.cannot.modify.super.op.admin.storage",
+      "module": "gaop",
+      "content": "普通运维管理员席位无法修改admin超级运维管理员席位!",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.ingress.path.repeat",
+      "module": "gaop",
+      "content": "path已存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.one.click.data.backup",
+      "module": "gaop",
+      "content": "一键备份数据",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.parse.user.info.failed",
+      "module": "gaop",
+      "content": "解析用户信息失败，未找到该用户",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.get.data.info.identifier.error",
+      "module": "gaop",
+      "content": "获取数据信息的标识: {0} 错误,无法正确获取文件信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "image-auto-build.create.dockerfile.failed",
+      "module": "gaop",
+      "content": "创建Dockerfile失败：{0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backuping",
+      "module": "gaop",
+      "content": "备份中",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "alert.id.not.exist",
+      "module": "gaop",
+      "content": "id不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.images.download.start",
+      "module": "gaop",
+      "content": "开始进行镜像下载到服务器上",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.user.example.role.key",
+      "module": "gaop",
+      "content": "admin",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "role.no.permission.view",
+      "module": "gaop",
+      "content": "没有权限查看",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.database.backup.generate.error",
+      "module": "gaop",
+      "content": "数据库一键备份生成失败，请查看日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.audit.export.ip",
+      "module": "gaop",
+      "content": "IP",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "export.file.name.user.import.template",
+      "module": "gaop",
+      "content": "用户导入模板.xls",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.one.click.reset",
+      "module": "gaop",
+      "content": "一键重置",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.name.must.not.null",
+      "module": "gaop",
+      "content": "软件名称不能为空",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "ssh.delete.file.failed",
+      "module": "gaop",
+      "content": "删除文件异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.update.lb.service.discovery.error",
+      "module": "gaop",
+      "content": "更新负载均衡的服务发现出现错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.clear.software.authorization",
+      "module": "gaop",
+      "content": "清除软件授权",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "language.parse.language.package.exception",
+      "module": "gaop",
+      "content": "解析导入语言包出现异常,请查看错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.invalid.lb.name",
+      "module": "gaop",
+      "content": "当前输入的负载均衡的名称错误，无法找到该负载均衡",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.create.warehouse.group",
+      "module": "gaop",
+      "content": "创建仓库组",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.user.example.status",
+      "module": "gaop",
+      "content": "1",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "client.file.delete.failed",
+      "module": "gaop",
+      "content": "客户端文件表记录删除失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sub.role.change.desc.invalid",
+      "module": "gaop",
+      "content": "修改描述不合法(长度范围在0~255个字符以内)",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.clear.authorization.information",
+      "module": "gaop",
+      "content": "清空授权信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "fdfs.upload.file.failed.all.server",
+      "module": "gaop",
+      "content": "上传文件失败,所有fdfs服务连接出现异常无法进行上传文件操作",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "ssh.cannot.get.gateway.ip.network.info",
+      "module": "gaop",
+      "content": "无法获取网卡名称 {0} 下网关ip列表，出现异常请查看日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "subrole.import.key.not.valid",
+      "module": "gaop",
+      "content": "row: {0} ，请填写合法的唯一标识和子角色名",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "pub.http.service.start.not.exist",
+      "module": "gaop",
+      "content": "不存在 {0} 名称的服务，无法进行启动服务的操作",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "dynamic.auth.missing.jar.info.delete",
+      "module": "gaop",
+      "content": "找不到该上传的jar信息,无法删除",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.set.service.replica.number",
+      "module": "gaop",
+      "content": "设置服务副本数",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.database.not.exists.zip.file",
+      "module": "gaop",
+      "content": "未找到存在服务器上压缩的数据库包，跳过备份数据库与相关数据库用户信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.service.create.failed",
+      "module": "gaop",
+      "content": "创建服务发现失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.SERVICE_AUTH",
+      "module": "gaop",
+      "content": "服务授权",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.get.service.failed",
+      "module": "gaop",
+      "content": "获取service失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "pub.http.service.stop.not.exist",
+      "module": "gaop",
+      "content": "不存在 {0} 名称的服务，无法进行停止服务的操作",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.error.binding.node.name.validation",
+      "module": "gaop",
+      "content": "校验绑定节点名称出现错误，请查看错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.update.service.config.failed",
+      "module": "gaop",
+      "content": "更新配置失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "fdfs.connect.failed",
+      "module": "gaop",
+      "content": "连接fdfs文件服务器出现异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.call.api.failed",
+      "module": "gaop",
+      "content": "调用API失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.modify.software.screenshot",
+      "module": "gaop",
+      "content": "修改软件截图",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.delete.pod.failed.not.exist",
+      "module": "gaop",
+      "content": "删除失败,服务的Pod容器 {0} 不存在,请重新输入!",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.get.all.service.config.check.exception",
+      "module": "gaop",
+      "content": "获取所有服务的配置信息出现异常，检查配置组是否存在出错",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.images.start",
+      "module": "gaop",
+      "content": "开始进行镜像服务备份",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.desc.length.invalid",
+      "module": "gaop",
+      "content": "软件描述长度不合法,软件描述长度应在1~255个字符之内",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.backup.task.not.found",
+      "module": "gaop",
+      "content": "找不到备份任务",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.change.tcp.port.failed",
+      "module": "gaop",
+      "content": "修改tcp监听出错，详细错误请查看日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.get.config.group.data.exception",
+      "module": "gaop",
+      "content": "在进行获取配置组数据时出现异常，请查看详细错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.list.role.update.error",
+      "module": "gaop",
+      "content": "更新备份列表席位数据错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.subrole.relate.user",
+      "module": "gaop",
+      "content": "关联用户",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.restart.name.failed",
+      "module": "gaop",
+      "content": "重启服务:{0} 失败，请查看详细日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.ingress.path.illegal",
+      "module": "gaop",
+      "content": "path:只能由/开头，由数字、字母、中划线、下划线组成",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.images.info",
+      "module": "gaop",
+      "content": "镜像数据信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "auth.invalid.public.key.auth.code",
+      "module": "gaop",
+      "content": "未找到解析授权码的公钥信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.backup.image.data.exception",
+      "module": "gaop",
+      "content": "在进行备份镜像包数据{0}时出现异常，请查看详细错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.get.service.info.not.found",
+      "module": "gaop",
+      "content": "获取服务信息失败，该服务不存在,无法获取到该服务的详细信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "role.key.exist",
+      "module": "gaop",
+      "content": "修改的席位标识已存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.no.port.selected.delete",
+      "module": "gaop",
+      "content": "未选中需要删除的端口列表，无法进行批量删除",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.delete.a.database.user",
+      "module": "gaop",
+      "content": "删除数据库用户",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.create.app.failed",
+      "module": "gaop",
+      "content": "创建应用失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.UPLOAD",
+      "module": "gaop",
+      "content": "上传",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.exposed.port.range.invalid",
+      "module": "gaop",
+      "content": "暴露的端口必须在10000~65535之间",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.delete.software",
+      "module": "gaop",
+      "content": "删除软件",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "database.no.db.snapshot.backup",
+      "module": "gaop",
+      "content": "未进行保存数据库快照备份,无法进行导出数据库信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sub.role.desc.invalid.length",
+      "module": "gaop",
+      "content": "新增描述不合法(长度范围在0~255个字符以内)",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.user.data.error",
+      "module": "gaop",
+      "content": "获取用户数据出现错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.update.new.combat.positions",
+      "module": "gaop",
+      "content": "修改子角色",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "alert.delete.listen.info.not.null",
+      "module": "gaop",
+      "content": "删除监听信息不能为空",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "pub.http.service.failed.user.is.null",
+      "module": "gaop",
+      "content": "传入的创建者标识为空，且该服务没有所属可操作服务标识列表，操作服务失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.update.env.failed",
+      "module": "gaop",
+      "content": "在更新{0}服务的环境变量时出错,查看详细错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "global.upload.supported.file.type",
+      "module": "gaop",
+      "content": "只支持zip文件的上传",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.missing.user",
+      "module": "gaop",
+      "content": "找不到该用户",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.subrole.key",
+      "module": "gaop",
+      "content": "唯一标识",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "subrole.name.is.null.or.file.format.error",
+      "module": "gaop",
+      "content": "导入的子角色名为空或导入文件格式错误: {0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.user.account.reset",
+      "module": "gaop",
+      "content": "用户账号重置",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.get.lb.listen.list.failed.error",
+      "module": "gaop",
+      "content": "获取http/https监听列表失败,出现异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "database.not.found",
+      "module": "gaop",
+      "content": "未找到数据库 {0} ,请检查数据库是否存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.empty.service.name.create.nodeport",
+      "module": "gaop",
+      "content": "填写的服务名为空，无法进行创建对应的nodeport端口信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.software.associated.services",
+      "module": "gaop",
+      "content": "软件关联服务",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.user.desc",
+      "module": "gaop",
+      "content": "描述",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "role.desc.invalid.length",
+      "module": "gaop",
+      "content": "新增描述不合法(长度范围在0~255个字符以内)",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.add.node.new.node-name.null",
+      "module": "gaop",
+      "content": "请输入节点名称",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "export.file.name.audit.export",
+      "module": "gaop",
+      "content": "用户审计.xlsx",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.get.db.service.container.exception",
+      "module": "gaop",
+      "content": "获取数据库服务容器异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.not.logged.in.or.expired",
+      "module": "gaop",
+      "content": "没有登录或登录过期，请重新登录",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.database.user.association.information",
+      "module": "gaop",
+      "content": "数据库用户关联信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.batch.activate.software",
+      "module": "gaop",
+      "content": "批量激活软件",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.list.name.database.update.success",
+      "module": "gaop",
+      "content": "更新备份列表业务数据库数据信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.key.identifier.illegal.not.number.start",
+      "module": "gaop",
+      "content": "软件标识 {0} 不合法，不能以数字开头",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "auth.auth.private.key.missing",
+      "module": "gaop",
+      "content": "授权失败，授权私钥未找到",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "client.download.client.error",
+      "module": "gaop",
+      "content": "下载客户端软件包错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.request.sync.cs.client.failed",
+      "module": "gaop",
+      "content": "请求同步CS客户端软件包失败，同步地址错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "database.duplicate.database",
+      "module": "gaop",
+      "content": "已存在同名数据库！",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.import.service.service.error",
+      "module": "gaop",
+      "content": "导入服务service失败,请查看错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.change.priority.failed",
+      "module": "gaop",
+      "content": "修改服务优先级失败，无法读取到该服务的配置信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sub.role.change.name.exist",
+      "module": "gaop",
+      "content": "修改的子角色名称已存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.import.a.configuration.group",
+      "module": "gaop",
+      "content": "配置组导入",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.server.image.not.found",
+      "module": "gaop",
+      "content": "在服务器上未找到备份的{0}镜像文件,请查看是否备份过或文件已删除",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.creator.service.identifier.empty",
+      "module": "gaop",
+      "content": "获取到创建者与所属可操作服务标识为空，操作服务失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.get.service.config.identifier.exception",
+      "module": "gaop",
+      "content": "获取服务标识{0}的配置信息出现异常，导出配置组出错",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.sub.character.import",
+      "module": "gaop",
+      "content": "子角色导入",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "global.execution.interruption.exception",
+      "module": "gaop",
+      "content": "执行出现中断异常 {0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.sub_role_data.saved",
+      "module": "gaop",
+      "content": "保存一份子角色数据到服务器上指定目录下，用于单独下载",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "role.missing.storage",
+      "module": "gaop",
+      "content": "找不到该席位",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.c/s.version.rollback",
+      "module": "gaop",
+      "content": "C/S版本回滚",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "auth.get.software.activate.public.key.failed",
+      "module": "gaop",
+      "content": "获取授权软件激活公钥失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "image-auto-build.build.task.not.found",
+      "module": "gaop",
+      "content": "该构建任务不存在，无法执行构建操作",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.modify.cpu.and.memory.resource.alarm.thresholds",
+      "module": "gaop",
+      "content": "修改cpu与内存资源告警阈值",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.create.app.failed.with.name",
+      "module": "gaop",
+      "content": "创建app失败：{0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.CANCEL_SERVICE_AUTH",
+      "module": "gaop",
+      "content": "取消服务授权",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "configmap.name.must.not.empty",
+      "module": "gaop",
+      "content": "名称不能为空",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "fdfs.append.file.failed",
+      "module": "gaop",
+      "content": "追加文件错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.user.example.desc",
+      "module": "gaop",
+      "content": "维护人员",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.not.found.update.image.version",
+      "module": "gaop",
+      "content": "未找到该服务{0}, 更新镜像版本失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.get.node.resource.by.metrics-server.failed",
+      "module": "gaop",
+      "content": "无法通过metrics-server获取node资源",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.update.service.discovery.failed",
+      "module": "gaop",
+      "content": "更新服务发现失败,请查看错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.RESET",
+      "module": "gaop",
+      "content": "重置",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.list.name.role.update.success",
+      "module": "gaop",
+      "content": "更新备份列表席位数据信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "prometheus.health.check.failed",
+      "module": "gaop",
+      "content": "Prometheus健康检查失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.log.type.APPLICATION",
+      "module": "gaop",
+      "content": "应用",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "node.terminal.ssh.connection.refused",
+      "module": "gaop",
+      "content": "SSH服务器 {0}:{1} 拒绝连接，请检查SSH服务和端口",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.start.bs.service.failed",
+      "module": "gaop",
+      "content": "启动bs服务失败，请查看该服务是否存在或服务存在异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.create.service.no.port.info",
+      "module": "gaop",
+      "content": "创建服务所使用的镜像包无法获取到端口号与协议信息，请检查上传镜像包是否正确",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.reset.configuration",
+      "module": "gaop",
+      "content": "重置配置",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.create.pod.failed",
+      "module": "gaop",
+      "content": "创建Pod失败务失败,请查看错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.user.status",
+      "module": "gaop",
+      "content": "禁用/启用(启用：1，停用：0)",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "client.missing.cs.upload.file",
+      "module": "gaop",
+      "content": "找不到当前的cs程序上传文件",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "licence.invalid.key.signature",
+      "module": "gaop",
+      "content": "签名不合法,用于签名的公私钥在解析时无法匹配",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.delete.udp.failed",
+      "module": "gaop",
+      "content": "删除udp监听出错，详细错误请查看日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "ssh.connect.node.ip.failed",
+      "module": "gaop",
+      "content": "连接nodeIp: {0} 失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.STOP",
+      "module": "gaop",
+      "content": "停止",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.audit.export.behavior",
+      "module": "gaop",
+      "content": "行为",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.backup.task.file.not.found",
+      "module": "gaop",
+      "content": "备份文件不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.add.node.third.cluster.ansible.failed",
+      "module": "gaop",
+      "content": "添加节点到集群时出现异常, 请查看详细错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.modify.start.command",
+      "module": "gaop",
+      "content": "更新失败，请查看日志: {0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.role.relate.subRole",
+      "module": "gaop",
+      "content": "关联子角色",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.download.lb.data.exception",
+      "module": "gaop",
+      "content": "在进行下载负载均衡数据时出现异常，请查看详细错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.request.db.association.list.failed",
+      "module": "gaop",
+      "content": "请求数据库关联列表失败，同步地址错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.find.pod.resource.usage.rank.failed",
+      "module": "gaop",
+      "content": "查询Pod资源使用率排行失败，无法连接{0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "gaop.service.name.gaop-radondb-mysql-leader",
+      "module": "gaop",
+      "content": "业务数据库",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.log.type.DATABASE",
+      "module": "gaop",
+      "content": "数据库",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "globalization.module.not.have.version",
+      "module": "gaop",
+      "content": "暂时还没有 {0} 模块下的语言包",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.get.cluster.monitor.resource.type.illegal",
+      "module": "gaop",
+      "content": "type参数传入错误，type为cpu/usage_rate或memery/usage_rate",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.list.name.configmap.update.success",
+      "module": "gaop",
+      "content": "更新备份列表配置组数据信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.remove.unused.image",
+      "module": "gaop",
+      "content": "移除未使用的备份镜像文件",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "role.invalid.storage.description.length",
+      "module": "gaop",
+      "content": "导入席位描述不合法,描述长度应在0-255个字符以内",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "fdfs.download.file.failed",
+      "module": "gaop",
+      "content": "下载备份文件出现异常，无法连接到节点或无法获取到文件",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "rsa.invalid.plaintext.length",
+      "module": "gaop",
+      "content": "明文长度非法",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "node.terminal.ssh.timeout",
+      "module": "gaop",
+      "content": "连接SSH服务器 {0}:{1} 请求超时",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.one.key.url",
+      "module": "gaop",
+      "content": "一键备份从harbor仓库拉取下载镜像请求的url",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "dynamic.auth.parse.external.jar.public.key.failed",
+      "module": "gaop",
+      "content": "解析加载外部jar的公钥信息失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.modify.image.description",
+      "module": "gaop",
+      "content": "修改镜像描述",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.invalid.external.port.type",
+      "module": "gaop",
+      "content": "请输入正确的创建外部端口类型，例如tcp,udp",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.start.schedule.failed",
+      "module": "gaop",
+      "content": "启动节点:{0} 的调度出现错误，请查看日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.delete.failed.not.exist",
+      "module": "gaop",
+      "content": "删除的业务软件名称不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.invalid.service.name.length",
+      "module": "gaop",
+      "content": "搜索服务名称不合法，字符长度应在0~45个字符以内",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.service.not.found",
+      "module": "gaop",
+      "content": "服务不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sub.role.unique.identifier.invalid.length",
+      "module": "gaop",
+      "content": "新增子角色唯一标识不合法(长度范围在0~36个字符以内)",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "role.storage.not.found",
+      "module": "gaop",
+      "content": "席位不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.uninstall.node.ansible.failed",
+      "module": "gaop",
+      "content": "执行卸载节点脚本出现异常,查看详细错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "globalization.file.delete.failed",
+      "module": "gaop",
+      "content": "国际化文件删除失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.not.found.modify.failed",
+      "module": "gaop",
+      "content": "该用户不存在，修改失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "role.cannot.delete.storage",
+      "module": "gaop",
+      "content": "无法删除该席位",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "database.backup.name.error",
+      "module": "gaop",
+      "content": "数据库在备份数据库名称 {0} 时生成失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.framework.lb.not.found",
+      "module": "gaop",
+      "content": "未获取到框架平台的负载均衡",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "ssh.remote.connect.node.exception",
+      "module": "gaop",
+      "content": "发起远程连接节点ip: {0} 时打开连接通道出现异常，请查看错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.yaml.to.v1-deployment.error",
+      "module": "gaop",
+      "content": "yaml转V1Deployment错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.get.database_data",
+      "module": "gaop",
+      "content": "获取业务数据库信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "gaop.service.name.gaop-mysql",
+      "module": "gaop",
+      "content": "框架数据库",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "gaop.service.name.mysql",
+      "module": "gaop",
+      "content": "业务数据库",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "auth.parse.authorization.code.character.error",
+      "module": "gaop",
+      "content": "解析授权码转换字符格式错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.upload.c/s.program.zip.package",
+      "module": "gaop",
+      "content": "上传C/S程序zip包",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "ssh.fetch.net.failed",
+      "module": "gaop",
+      "content": "ssh连接服务器失败，获取网卡名称信息失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.create.tcp.failed",
+      "module": "gaop",
+      "content": "创建tcp失败：{0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.delete.image.specified.tag",
+      "module": "gaop",
+      "content": "删除镜像指定tag",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "fdfs.file.download.range.format.error",
+      "module": "gaop",
+      "content": "Range的格式 {0} 不正确,应该为bytes=n-n格式",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.server.lb.data.not.found",
+      "module": "gaop",
+      "content": "在服务器上未找到备份的负载均衡数据文件,请查看是否备份过或文件已删除",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.get.service.info.update.resource.failed",
+      "module": "gaop",
+      "content": "获取服务的信息失败，更新服务资源失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.export.a.configuration.group",
+      "module": "gaop",
+      "content": "配置组导出",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.image.error",
+      "module": "gaop",
+      "content": "不一致标识备份出现异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.c/s.software.package.export",
+      "module": "gaop",
+      "content": "C/S软件包导出",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.yaml.character.convert.error",
+      "module": "gaop",
+      "content": "字符转换错误,msg: {0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.batch.delete.service.pod.container",
+      "module": "gaop",
+      "content": "批量删除服务的Pod容器",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.create.edit.a.configuration.in.a.configuration.group",
+      "module": "gaop",
+      "content": "创建/编辑配置组中的配置",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.SOFTWARE_AUTH",
+      "module": "gaop",
+      "content": "软件授权",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.role.data.stream",
+      "module": "gaop",
+      "content": "获取席位数据流",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.request.upload.image.error",
+      "module": "gaop",
+      "content": "请求上传镜像出错",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.patch.deployment.yaml.error",
+      "module": "gaop",
+      "content": "patch异常，msg:{0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.relate.software.not.exist",
+      "module": "gaop",
+      "content": "关联软件的程序不存在，请删除该条文件记录",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "rsa.invalid.ciphertext.length",
+      "module": "gaop",
+      "content": "密文长度非法",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "global.save.file.failed",
+      "module": "gaop",
+      "content": "保存文件失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.reset.a.position",
+      "module": "gaop",
+      "content": "席位重置",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "json.identifier.to.json.failed",
+      "module": "gaop",
+      "content": "识别码对象转换为json失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.role.desc",
+      "module": "gaop",
+      "content": "席位描述",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.replace.framework.public.key",
+      "module": "gaop",
+      "content": "更换框架公钥",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.modify.configuration",
+      "module": "gaop",
+      "content": "修改配置",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sub.role.key.exist",
+      "module": "gaop",
+      "content": "子角色key 已存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.backup.user.data.exception",
+      "module": "gaop",
+      "content": "在进行备份用户数据时出现异常，请查看详细错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.role.data.error",
+      "module": "gaop",
+      "content": "获取席位数据出现异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.action.ingress_data",
+      "module": "gaop",
+      "content": "备份负载均衡数据信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.dataKey.error",
+      "module": "gaop",
+      "content": "dataKey不正确",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.get.service.list.exception",
+      "module": "gaop",
+      "content": "获取服务列表出现异常,请查看详细日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.start.service.failed.stop.log",
+      "module": "gaop",
+      "content": "启动服务失败，请查看停止失败日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.log.type.CLIENT",
+      "module": "gaop",
+      "content": "框架客户端",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.user.export",
+      "module": "gaop",
+      "content": "用户导出",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "licence.invalid.signature",
+      "module": "gaop",
+      "content": "签名不合法",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.services.operation.error",
+      "module": "gaop",
+      "content": "操作服务失败，请查看该服务是否存在或服务存在异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.logging.absence.role",
+      "module": "gaop",
+      "content": "不在席位内: {0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.batch.start.service",
+      "module": "gaop",
+      "content": "批量启动服务",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.create.node.port.failed",
+      "module": "gaop",
+      "content": "创建nodePort服务失败,请查看错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.disabled",
+      "module": "gaop",
+      "content": "用户已禁用",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "licence.activation.code.expired",
+      "module": "gaop",
+      "content": "激活码已过期",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.delete.logs",
+      "module": "gaop",
+      "content": "删除日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.key.identifier.illegal.length",
+      "module": "gaop",
+      "content": "软件标识 {0} 不合法，软件标识长度应在2~36个字符之内",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "role.storage.not.found.specified",
+      "module": "gaop",
+      "content": "席位不存在 {0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.get.node.failed",
+      "module": "gaop",
+      "content": "无法获取节点",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "pub.http.service.failed.user.no.permission",
+      "module": "gaop",
+      "content": "传入的所属可操作服务标识没有权限操作该服务，操作服务失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.set.gateway.to.open.or.not",
+      "module": "gaop",
+      "content": "设置网关是否放通",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.not.exist.check.error",
+      "module": "gaop",
+      "content": "{0}该服务可能不存在，检查服务名是否出错: {1}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.image.success",
+      "module": "gaop",
+      "content": "镜像备份完成，已推送镜像备份完成信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.user.nickname",
+      "module": "gaop",
+      "content": "用户昵称",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.creator.info.not.found",
+      "module": "gaop",
+      "content": "该服务没有创建者信息,且传入的所属可操作服务标识没有权限操作该服务，操作服务失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "licence.inconsistent.machine.ids",
+      "module": "gaop",
+      "content": "当前集群动态获取到框架平台生成的机器码与授权码中机器码不一致",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "image.description.illegal",
+      "module": "gaop",
+      "content": "镜像描述 {0} 的长度不合法,长度应在0~36个字符以内",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "auth.jwt.no.match",
+      "module": "gaop",
+      "content": "使用的jwt算法与验证公钥信息无法匹配",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.create.tcp.listen.port.existed",
+      "module": "gaop",
+      "content": "创建tcp监听失败,该监听端口已存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.service.not.found",
+      "module": "gaop",
+      "content": "Service不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "file.not.found",
+      "module": "gaop",
+      "content": "文件不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "database.parse.sql.file.exception",
+      "module": "gaop",
+      "content": "解析sql文件: {0} 出现异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "strategy.id.not.exist",
+      "module": "gaop",
+      "content": "策略id {0} 不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.get.init.first.control.plane.ip.failed",
+      "module": "gaop",
+      "content": "获取集群初始化时第一个Control Plane 节点的ip失败, 查看是否存在Label 是control-plane=first的节点",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "ssh.delete.base.service.pod.failed",
+      "module": "gaop",
+      "content": "删除基础服务: {0} 出现错误，请查看日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.id.not.found",
+      "module": "gaop",
+      "content": "置顶错误,找不到软件id为 {0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "subrole.key.is.illegal",
+      "module": "gaop",
+      "content": "导入的子角色唯一标识 {0} 不合法,长度应在1-36字符以内",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.get.node.resource.availability.memory.status",
+      "module": "gaop",
+      "content": "获取内存状态失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.stop.cs.timeout",
+      "module": "gaop",
+      "content": "CS软件停止超时，未确认程序进入停止状态",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.update.service.permissions.to.associate.other.service.identifiers",
+      "module": "gaop",
+      "content": "更新服务关联其他服务标识的权限",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "compress.file.exception",
+      "module": "gaop",
+      "content": "压缩文件时出现异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "file.download.failed",
+      "module": "gaop",
+      "content": "下载文件失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.build.compression.error",
+      "module": "gaop",
+      "content": "构建成压缩包出错",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.update.service.name",
+      "module": "gaop",
+      "content": "更新服务名称",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "file.create.failed",
+      "module": "gaop",
+      "content": "创建文件失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.export.a.position",
+      "module": "gaop",
+      "content": "席位导出",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "node.terminal.ssh.connection.failed",
+      "module": "gaop",
+      "content": "连接SSH服务器 {0}:{1} 失败，请检查主机、端口和SSH服务",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.key.identifier.illegal.format",
+      "module": "gaop",
+      "content": "软件标识 {0} 不合法，只能输入小写字母,数字,中划线",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "gaop.service.name.gaop-image-uploader",
+      "module": "gaop",
+      "content": "镜像服务",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "auth.parse.update.auth.public.key.error",
+      "module": "gaop",
+      "content": "解析用于更新授权服务的公钥出现错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.associate.a.user.with.a.role",
+      "module": "gaop",
+      "content": "角色关联用户",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.invalid.backup.identifier",
+      "module": "gaop",
+      "content": "填写的标识不合法,无法进行备份处理",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "dashboard.type.not.supported",
+      "module": "gaop",
+      "content": "类型 {0} 不支持",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.port.not.found",
+      "module": "gaop",
+      "content": "端口不存在: {0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.reset.failed",
+      "module": "gaop",
+      "content": "重置服务时出现了异常，请查看详细日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "configmap.create.failed",
+      "module": "gaop",
+      "content": "创建configmap失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.update.service.node.port",
+      "module": "gaop",
+      "content": "更新服务的NodePort",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.server.user.data.not.found",
+      "module": "gaop",
+      "content": "在服务器上未找到备份的用户数据文件,请查看是否备份过或文件已删除",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.set.business.database.backup.structure",
+      "module": "gaop",
+      "content": "设置业务数据库备份结构",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "database.name.not.found",
+      "module": "gaop",
+      "content": "没有找到数据库名称为:{0}的信息,请查看该数据库是否已被删除或不存在该数据库",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.set.clock.sync.failed",
+      "module": "gaop",
+      "content": "时钟同步失败，无法获取节点信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "export.file.name.software.backup",
+      "module": "gaop",
+      "content": "软件名单.json",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.get.node.info.failed",
+      "module": "gaop",
+      "content": "获取节点信息失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.get.service.container.info.failed",
+      "module": "gaop",
+      "content": "获取服务容器信息失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.duplicate.service.name",
+      "module": "gaop",
+      "content": "已存在 {0} 名称的服务，无法创建相同的服务",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.start.md5.file",
+      "module": "gaop",
+      "content": "开始存放md5文件",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.vip.ip.not.found",
+      "module": "gaop",
+      "content": "填写的vip的IP: {0}在网卡名称: {1} 中未找到匹配网段的地址，请检查ip填写是否正确",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.path.must.in.char",
+      "module": "gaop",
+      "content": "路径只能包含 小写字母、数字和 -",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "dynamic.auth.missing.jar.info.cancel.load",
+      "module": "gaop",
+      "content": "找不到该上传的jar信息,取消加载失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.user.example.role",
+      "module": "gaop",
+      "content": "[\"role01\",\"role02\"]",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.id.query.not.found",
+      "module": "gaop",
+      "content": "查询无此用户ID",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.software.backup",
+      "module": "gaop",
+      "content": "软件备份",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "auth.parse.public.key.exception",
+      "module": "gaop",
+      "content": "获取授权信息失败，解析公钥出现异常，请检查传入公钥是否完整",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "gaop.service.name.gaop-fdfs",
+      "module": "gaop",
+      "content": "文件服务",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.import.framework.illegal",
+      "module": "gaop",
+      "content": "导入配置中软件 {0} 软件框架不合法，软件框架应为CS或BS架构",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.call.api.failed.to.change.deploy",
+      "module": "gaop",
+      "content": "调用API失败，更新服务资源失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.import.task.failed",
+      "module": "gaop",
+      "content": "导入失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.software_data.saved",
+      "module": "gaop",
+      "content": "保存一份软件数据到服务器上指定目录下，用于单独下载",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.get.service.config.exception.cancel.delay",
+      "module": "gaop",
+      "content": "获取服务: {0}配置信息出现异常，无法正常取消延时启动时间",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.server.storage.data.not.found",
+      "module": "gaop",
+      "content": "在服务器上未找到备份的席位数据文件,请查看是否备份过或文件已删除",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.audit.export.time",
+      "module": "gaop",
+      "content": "行为时间",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "pub.http.create.service.image.version.not.found",
+      "module": "gaop",
+      "content": "创建服务使用的镜像版本 {0} 不存在,请检查上传镜像的版本是否正确",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.list.name.image.update.success",
+      "module": "gaop",
+      "content": "更新备份列表服务镜像数据信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.restart.failed",
+      "module": "gaop",
+      "content": "重启服务失败，请查看启动失败日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "role.name.invalid.length",
+      "module": "gaop",
+      "content": "新增席位名称不合法(长度范围在1~100个字符以内)",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.get.kube-system.pod.failed",
+      "module": "gaop",
+      "content": "获取失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.status.interrupted",
+      "module": "gaop",
+      "content": "备份中断",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "export.file.name.database.snapshot.backup.suffix",
+      "module": "gaop",
+      "content": "_数据库快照备份.zip",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.backup.storage.data.exception",
+      "module": "gaop",
+      "content": "在进行备份席位数据时出现异常，请查看详细错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.update.service.port.in.software.configuration",
+      "module": "gaop",
+      "content": "更新软件配置中的服务端口",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.node.name.not.found",
+      "module": "gaop",
+      "content": "节点名称: {0}未找到，无法进行节点调度操作",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "global.sql.file.required",
+      "module": "gaop",
+      "content": "应上传sql文件",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.upload.client.packages",
+      "module": "gaop",
+      "content": "上传客户端包",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.start.service.failed.start.log",
+      "module": "gaop",
+      "content": "启动服务失败，请查看启动失败日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.download.config.group.data.exception",
+      "module": "gaop",
+      "content": "在进行下载配置组数据时出现异常，请查看详细错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.user.relate.subrole",
+      "module": "gaop",
+      "content": "关联席位",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.backup.framework.basic.data.separately",
+      "module": "gaop",
+      "content": "单独备份框架基础数据",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "auth.updatea.auth.info.failed",
+      "module": "gaop",
+      "content": "更新失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "database.error",
+      "module": "gaop",
+      "content": "数据库错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.not.found",
+      "module": "gaop",
+      "content": "该软件不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.request.sync.storage.failed",
+      "module": "gaop",
+      "content": "请求同步席位失败，同步地址错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "database.insert.failed",
+      "module": "gaop",
+      "content": "数据库插入失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.bs.status.query.failed",
+      "module": "gaop",
+      "content": "查询BS软件状态失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "database.backup.file.generate.failed",
+      "module": "gaop",
+      "content": "数据库备份文件生成失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.PLATFORM_DEACTIVATE",
+      "module": "gaop",
+      "content": "平台取消授权",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.stop.bs.service.failed",
+      "module": "gaop",
+      "content": "停止bs服务失败，请查看该服务是否存在或服务存在异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "role.empty.storage.table",
+      "module": "gaop",
+      "content": "席位表格无内容，或内容不匹配",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.get.lb.listening.list.failed",
+      "module": "gaop",
+      "content": "获取监听列表失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.subrole.nameUs",
+      "module": "gaop",
+      "content": "子角色名英文",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "node.terminal.username.required",
+      "module": "gaop",
+      "content": "SSH用户名不能为空",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.sub_role.data.stream",
+      "module": "gaop",
+      "content": "获取子席位数据流",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.lb.service.update.failed",
+      "module": "gaop",
+      "content": "负载均衡service更新失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.role.nameUs",
+      "module": "gaop",
+      "content": "席位名称英文",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.path.already.exists",
+      "module": "gaop",
+      "content": "添加的路径已存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.get.node-port.service.info.failed",
+      "module": "gaop",
+      "content": "获取同步的nodePort服务信息失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "database.import.file.parse.exception",
+      "module": "gaop",
+      "content": "导入失败，在解析文件时出现异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.images.status.interrupted",
+      "module": "gaop",
+      "content": "镜像备份中断",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.switch.service.image.version",
+      "module": "gaop",
+      "content": "切换服务的镜像版本",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.user.type.dev",
+      "module": "gaop",
+      "content": "开发管理员",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.LOGIN",
+      "module": "gaop",
+      "content": "登录",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "configmap.info.error",
+      "module": "gaop",
+      "content": "配置组信息异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.ingress.update.http.listen.error",
+      "module": "gaop",
+      "content": "异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "fdfs.restart.fs.get.file.info.failed",
+      "module": "gaop",
+      "content": "可能因为重启文件系统导致获取文件信息状态失败,请查看详细错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "rsa.encryption.public.key.null",
+      "module": "gaop",
+      "content": "加密公钥为空",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "export.file.name.subrole.export",
+      "module": "gaop",
+      "content": "子角色名单.xls",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.role.example.name",
+      "module": "gaop",
+      "content": "maintenance",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.success.md5.file",
+      "module": "gaop",
+      "content": "存放md5信息完成",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.update.service.nodeport.failed",
+      "module": "gaop",
+      "content": "更新服务: {0}的nodeport失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.sub_role.data.error",
+      "module": "gaop",
+      "content": "获取子席位数据出现异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.key.identifier.illegal.not.dash.start",
+      "module": "gaop",
+      "content": "软件标识 {0} 不合法，不能以中划线开头",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.backup.task.processing",
+      "module": "gaop",
+      "content": "备份任务处理中",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.remove.database.user.privileges",
+      "module": "gaop",
+      "content": "取消数据库用户赋权",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.empty.service.name.delete.nodeport",
+      "module": "gaop",
+      "content": "填写的服务名为空，无法进行删除对应的nodeport端口信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "rsa.ciphertext.corrupted",
+      "module": "gaop",
+      "content": "密文数据已损坏",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.restore.a.position",
+      "module": "gaop",
+      "content": "席位还原",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "query.time.range.must.between.720",
+      "module": "gaop",
+      "content": "查询时间范围必须小于720小时(30天)",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.path.can.not.start.by.num",
+      "module": "gaop",
+      "content": "路径不能以数字开头作为路径的名称",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.get.pod.ip.failed",
+      "module": "gaop",
+      "content": "无法获取到Pod IP: {0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "role.can.not.delete.admin.key",
+      "module": "gaop",
+      "content": "无法删除超级管理员admin用户",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "node.terminal.ssh.authentication.failed",
+      "module": "gaop",
+      "content": "SSH用户名或密码错误，或服务器不允许该账号登录 {0}:{1}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.preparing",
+      "module": "gaop",
+      "content": "正在统计备份项",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user-login.info.parsing.error",
+      "module": "gaop",
+      "content": "登录失败，解析用户登录信息出现错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "role.can.not.edit.dev.key",
+      "module": "gaop",
+      "content": "不能修改开发管理员的标识",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.service.name.not.found.re.input",
+      "module": "gaop",
+      "content": "服务{0}不存在, 请重新输入",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.list.user.update.error",
+      "module": "gaop",
+      "content": "更新备份列表用户数据错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.generate.a.digital.signature.through.a.private.key",
+      "module": "gaop",
+      "content": "通过私钥生成数字签名",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.log.type.SUB_ROLE",
+      "module": "gaop",
+      "content": "子角色",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "client.import.cs.file.parse.exception",
+      "module": "gaop",
+      "content": "导入失败，在解析cs程序包文件时出现异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.backup.framework.business.database.or.mirror.separately",
+      "module": "gaop",
+      "content": "单独备份框架业务数据库或镜像服务",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.START",
+      "module": "gaop",
+      "content": "启动",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.config.not.found",
+      "module": "gaop",
+      "content": "未获取到服务: {0} 的配置信息，请检查该服务是否存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.get.basic.service.container.info.failed",
+      "module": "gaop",
+      "content": "获取基础服务容器信息失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.role.example.user",
+      "module": "gaop",
+      "content": "[\"user1\",\"user2\"]",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.end",
+      "module": "gaop",
+      "content": "备份完成",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "rsa.encryption.algorithm.not.found",
+      "module": "gaop",
+      "content": "没找到加密算法填充",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sub.role.storage.not.found",
+      "module": "gaop",
+      "content": "子角色不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.activate",
+      "module": "gaop",
+      "content": "激活",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "export.file.name.user.export",
+      "module": "gaop",
+      "content": "用户名单.xls",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.change.listen.must.not.null",
+      "module": "gaop",
+      "content": "修改监听信息不能为空",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "dynamic.auth.invalid.classname.or.jar.error",
+      "module": "gaop",
+      "content": "填写的clasName或解析jar包文件出现错误，无法正常加载",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.restore.failed.by.database.file.no.sql.file",
+      "module": "gaop",
+      "content": "备份文件损坏：缺少sql文件",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.not.found.update.host.pod",
+      "module": "gaop",
+      "content": "未找到该服务{0}, 更新容器主机名称失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "alert.delete.port.update.failed",
+      "module": "gaop",
+      "content": "删除端口时更新信息失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.delete.port.type.failed",
+      "module": "gaop",
+      "content": "删除外部端口失败,请输入正确的端口类型，例如:tcp udp",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.create/edit.service.file.mapping.and.file.mount",
+      "module": "gaop",
+      "content": "创建/编辑服务的文件映射和文件挂载",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.action.software_data",
+      "module": "gaop",
+      "content": "备份软件数据信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "global.avatar.size.limit",
+      "module": "gaop",
+      "content": "头像不能大于200KiB",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "global.image.format.error",
+      "module": "gaop",
+      "content": "请上传格式为图片类型的文件",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.list.name.ingress",
+      "module": "gaop",
+      "content": "负载均衡",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "image.invalid.image.name.length",
+      "module": "gaop",
+      "content": "搜索镜像包名称长度不合法,字符长度应在0~36个字符以内",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "node.terminal.ssh.unknown.host",
+      "module": "gaop",
+      "content": "无法解析SSH主机 {0}，请检查主机地址",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "role.normal.user.cannot.modify.other.user",
+      "module": "gaop",
+      "content": "席位操作员不能修改其他用户信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.request.sync.software.service.info.failed",
+      "module": "gaop",
+      "content": "请求获取同步软件关联服务入口信息失败，同步地址错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.not.connect.prometheus.find.status.pod.failed",
+      "module": "gaop",
+      "content": "无法连接Prometheus，查询{0}状态的容器数量失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.get.service.info.exception",
+      "module": "gaop",
+      "content": "获取服务信息出现异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.get.deployment.failed",
+      "module": "gaop",
+      "content": "获取deployment失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.invalid.username.characters",
+      "module": "gaop",
+      "content": "用户名不合法，无法以空格或特殊字符字符作为用户名(用户名取值范围为A-Z,a-z,0-9,中文用户名)",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "reset.is.unknown.key",
+      "module": "gaop",
+      "content": "未知标识",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.list.configmap.update.error",
+      "module": "gaop",
+      "content": "备份配置组数据出现错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "global.copy.upload.file.failed",
+      "module": "gaop",
+      "content": "复制上传文件异常{0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.deployment.stoppped",
+      "module": "gaop",
+      "content": "deployment原本已经停止",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "tenx.get.code.failed",
+      "module": "gaop",
+      "content": "云组件出现异常，请联系管理员",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.associate.multiple.sub.roles.with.a.position",
+      "module": "gaop",
+      "content": "席位关联多个子角色",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "database.parse.db.import.file.error",
+      "module": "gaop",
+      "content": "解析数据库导入文件出错",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "auth.no.service.selected.authorize",
+      "module": "gaop",
+      "content": "未选中服务，无法进行授权操作",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "database.import.sql.record.error",
+      "module": "gaop",
+      "content": "导入sql文件: {0} 成功，在保存数据库记录时出现错误，请查看日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "gaop.service.name.gaop-auth",
+      "module": "gaop",
+      "content": "框架授权",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.subrole.desc",
+      "module": "gaop",
+      "content": "描述",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.relate.role.not.exist",
+      "module": "gaop",
+      "content": "关联用户失败，找不到该角色，请检查该角色是否被删除",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "ssh.connect.node.server.failed",
+      "module": "gaop",
+      "content": "连接节点服务器失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.modify.database.description",
+      "module": "gaop",
+      "content": "修改数据库描述",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.stop.bs.timeout",
+      "module": "gaop",
+      "content": "BS软件停止超时，当前状态为 {0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.description.invalid.length",
+      "module": "gaop",
+      "content": "新增的用户描述不合法(长度范围在0~255个字符以内)",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "configmap.not.exist",
+      "module": "gaop",
+      "content": "配置组不存在: {0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "database.init.file.not.found",
+      "module": "gaop",
+      "content": "未获取到数据库 {0} 的初始化文件,检查该文件是否存在或重新上传",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.not.exist.or.deleted",
+      "module": "gaop",
+      "content": "软件不存在或被删除无法进行取消授权",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.position.associated.software",
+      "module": "gaop",
+      "content": "席位关联软件",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "fegin.request.parameter.with.existing.profile.conflict",
+      "module": "gaop",
+      "content": "请求参数中与已有配置存在冲突，请查看错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.add.node.first.prepare.ansible.failed",
+      "module": "gaop",
+      "content": "节点初始化出现异常, 请查看详细错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.get.service.info.error",
+      "module": "gaop",
+      "content": "获取服务信息异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.get.pod.by.node.failed",
+      "module": "gaop",
+      "content": "未获取到节点:{0}下的pod信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "image-auto-build.dockerfile.must.not.empty",
+      "module": "gaop",
+      "content": "Dockerfile内容不能为空！",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.duplicate.port.type.error",
+      "module": "gaop",
+      "content": "填写的port端口 {0} 与type类型 {1} 存在重复，无法正常创建服务的nodeport端口",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.get.pod.instance.failed",
+      "module": "gaop",
+      "content": "获取pod实例失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.operation.failed",
+      "module": "gaop",
+      "content": "{0}, 服务时出现异常，请查看详细日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "auth.machine.code.mismatch",
+      "module": "gaop",
+      "content": "机器码跟本机不一致",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.add.node.second.docker.set.ansible.config.failed",
+      "module": "gaop",
+      "content": "安装docker时设置配置文件出错",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.config.not.null",
+      "module": "gaop",
+      "content": "服务配置不能为null",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.cannot.remove.ofc.admin",
+      "module": "gaop",
+      "content": "无法解除运维管理员的席位",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "alert.delete.lb.tcp.port.exception",
+      "module": "gaop",
+      "content": "删除负载均衡tcp端口异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "fdfs.stop.upload.failed.id.not.exist",
+      "module": "gaop",
+      "content": "停止的上传文件的id不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.list.name.configmap",
+      "module": "gaop",
+      "content": "服务配置",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.CREATE",
+      "module": "gaop",
+      "content": "创建",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "ssh.cannot.get.ip.addresses",
+      "module": "gaop",
+      "content": "无法从服务器上获取到网卡ip地址列表",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.batch.restart.service",
+      "module": "gaop",
+      "content": "批量重启服务",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "fdfs.connect.storage.failed",
+      "module": "gaop",
+      "content": "连接fastdfs服务器storage失败，请查看详细错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sub.role.name.invalid.length",
+      "module": "gaop",
+      "content": "新增子角色名称不合法(长度范围在1~100个字符以内)",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.list.name.role",
+      "module": "gaop",
+      "content": "席位数据",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.software.import",
+      "module": "gaop",
+      "content": "软件导入",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "subrole.name.is.illegal",
+      "module": "gaop",
+      "content": "导入子角色名 {0} 不合法,长度应在1-128个字符以内",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "pub.http.change.vip.failed",
+      "module": "gaop",
+      "content": "修改vip信息失败，ssh连接服务器出现错误，请检查框架配置环境变量中相关用户与密码是否配置正确",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "fdfs.no.file.with.id",
+      "module": "gaop",
+      "content": "没有该文件记录: id= {0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.list.name.software",
+      "module": "gaop",
+      "content": "软件数据",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.create.failed",
+      "module": "gaop",
+      "content": "创建服务失败, 请查看错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.ingress.data.stream",
+      "module": "gaop",
+      "content": "获取负载均衡数据流",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.import.service.deployment.error",
+      "module": "gaop",
+      "content": "导入服务Deployment失败,请查看错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.role.relate.software",
+      "module": "gaop",
+      "content": "关联应用",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.not.logged.tip",
+      "module": "gaop",
+      "content": "请先登录!",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.not.found.update.taint",
+      "module": "gaop",
+      "content": "未找到服务: {0} 的服务，无法开启master节点污点容忍",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.request.db.user.failed",
+      "module": "gaop",
+      "content": "请求数据库用户失败，同步地址错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.batch.delete.client.packages",
+      "module": "gaop",
+      "content": "批量删除客户端包",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.user.backup",
+      "module": "gaop",
+      "content": "用户备份",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "node.terminal.ssh.permission.denied",
+      "module": "gaop",
+      "content": "SSH账号权限不足或服务器不允许该账号登录 {0}:{1}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.create.listen.form.must.not.null",
+      "module": "gaop",
+      "content": "创建监听信息不能为空",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.missing.service",
+      "module": "gaop",
+      "content": "找不到该服务！",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.upload.c/s.program.zip.package.to.remote.server",
+      "module": "gaop",
+      "content": "上传C/S程序zip包到远程服务器",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.delete.node",
+      "module": "gaop",
+      "content": "删除节点",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.log.type.ROLE",
+      "module": "gaop",
+      "content": "席位",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.add.node.first.prepare.set.ansible.config.failed",
+      "module": "gaop",
+      "content": "初始化配置时设置配置文件出错",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "auth.invalid.auth.machine.id",
+      "module": "gaop",
+      "content": "授权码错误,授权码中的框架机器码与当前集群框架机器码不一致",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "prometheus.workload.not.found",
+      "module": "gaop",
+      "content": "未找到Prometheus工作负载",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.document.link.invalid.length",
+      "module": "gaop",
+      "content": "新增的文电链接不合法(长度范围在0~36个字符以内)",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.get.all.deployment.info.exception",
+      "module": "gaop",
+      "content": "获取所有服务deployment信息出现异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.log.type.CS_SOFTWARE",
+      "module": "gaop",
+      "content": "应用客户端",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.add.node.fourth.fdfs.set.ansible.config.failed",
+      "module": "gaop",
+      "content": "安装框架文件系统时设置配件文件出错",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "configmap.get.config.error",
+      "module": "gaop",
+      "content": "读取配置异常: {0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.delete.associated.services",
+      "module": "gaop",
+      "content": "删除关联的服务",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.pin.software",
+      "module": "gaop",
+      "content": "置顶软件",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.path.exist.in.service",
+      "module": "gaop",
+      "content": "路径在服务{0}下已存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.backup.software.data.exception",
+      "module": "gaop",
+      "content": "在进行备份软件数据时出现异常，请查看详细错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.change.password.invalid",
+      "module": "gaop",
+      "content": "修改的密码不合法(长度范围在6~36个字符以内)",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.log.type.AUTH",
+      "module": "gaop",
+      "content": "服务授权",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.path.must.not.null",
+      "module": "gaop",
+      "content": "路径不能为空",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "ssh.cannot.get.network.info",
+      "module": "gaop",
+      "content": "无法从服务器上获取到网卡信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "auth.jwt.content.invalid",
+      "module": "gaop",
+      "content": "使用的jwt算法解析时没有包含特定声明值信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.delete.pod.failed",
+      "module": "gaop",
+      "content": "pod {0} 删除失败: {1}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "configmap.change.vip.failed",
+      "module": "gaop",
+      "content": "修改映射访问入口失败信息失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.get.cluster.resource.info.failed",
+      "module": "gaop",
+      "content": "获取集群资源信息失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.list.name.software.update.success",
+      "module": "gaop",
+      "content": "更新备份列表软件数据信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "multiple.master.multiple.etcd.label.node",
+      "module": "gaop",
+      "content": "集群状态故障，存在多个Etcd Labels",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "global.import.supported.file.type",
+      "module": "gaop",
+      "content": "只支持xls,xlsx文件的导入",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.add.node.set.ansible.config.failed",
+      "module": "gaop",
+      "content": "添加节点时设置配置信息时出现异常,请查看详细日志错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.add.node.fourth.fdfs.ansible.failed",
+      "module": "gaop",
+      "content": "安装框架文件系统时出现异常, 请查看详细错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.invalid.search.keyword.length",
+      "module": "gaop",
+      "content": "搜索长度不合法，搜索关键字(用户名)的长度应在0~36个字符之内",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.change.username.invalid",
+      "module": "gaop",
+      "content": "修改的用户名不合法(长度范围在2~36个字符以内)",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "ssh.connect.failed.no.arg",
+      "module": "gaop",
+      "content": "ssh连接服务器出现错误，请检查平台配置环境变量中相关用户与密码是否配置正确",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.list.name.user.update.success",
+      "module": "gaop",
+      "content": "更新备份列表用户数据信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.set.service.port.mapping.path",
+      "module": "gaop",
+      "content": "设置服务端口映射路径",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "licence.activation.code.error",
+      "module": "gaop",
+      "content": "授权码错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.user.password",
+      "module": "gaop",
+      "content": "密码",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "prometheus.repair.failed",
+      "module": "gaop",
+      "content": "Prometheus数据修复失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.modify.a.database.user",
+      "module": "gaop",
+      "content": "修改数据库用户",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.get.error",
+      "module": "gaop",
+      "content": "获取服务错误: {0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "fdfs.upload.file.failed",
+      "module": "gaop",
+      "content": "上传文件出现异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.delete.database",
+      "module": "gaop",
+      "content": "删除数据库",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.set.container.host.name",
+      "module": "gaop",
+      "content": "设置容器的主机名称",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.add.node.ip.error",
+      "module": "gaop",
+      "content": "请检查ip是否符合规范",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.get.lb.data.exception",
+      "module": "gaop",
+      "content": "在进行获取负载均衡数据时出现异常，请查看详细错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.backup.business.db.exception",
+      "module": "gaop",
+      "content": "在进行备份业务数据库数据时出现异常，请查看详细错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.delete.node.failed",
+      "module": "gaop",
+      "content": "{0}删除失败: {1}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "ssh.node.not.found.query.pod.info",
+      "module": "gaop",
+      "content": "查询的节点不存在，无法获取pod资源信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.passwd.bcrypt.abnormal",
+      "module": "gaop",
+      "content": "用户密码异常，请联系管理员重置密码",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.list.name.image.service.relation.info",
+      "module": "gaop",
+      "content": "获取所有服务关联的镜像信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.server.business.db.not.found",
+      "module": "gaop",
+      "content": "在服务器上未找到备份的业务数据库文件,请查看是否备份过或文件已删除",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.rollback.cs.program.failed",
+      "module": "gaop",
+      "content": "回滚CS程序失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "client.no.cs.package.found",
+      "module": "gaop",
+      "content": "没有找到上传的CS程序包",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "image-auto-build.empty.dockerfile.data",
+      "module": "gaop",
+      "content": "构建的dockerFile数据为空，请输入构建的dockerFile信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.database.backup.compress.exception",
+      "module": "gaop",
+      "content": "备份数据库在进行压缩时出现异常，请查看日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "ssh.connect.failed",
+      "module": "gaop",
+      "content": "ssh连接服务器{0}出现错误，请检查平台配置环境变量中相关用户与密码是否配置正确",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "image-auto-build.upload.dockerfile.faled",
+      "module": "gaop",
+      "content": "上传Dockerfile文件出错",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.audit.export.behavior.type",
+      "module": "gaop",
+      "content": "行为类型",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.user.type.seat",
+      "module": "gaop",
+      "content": "席位操作员",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "global.add.failed",
+      "module": "gaop",
+      "content": "新增失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.perform.authorization",
+      "module": "gaop",
+      "content": "进行授权",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.DELETE",
+      "module": "gaop",
+      "content": "删除",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "export.file.name.role.export",
+      "module": "gaop",
+      "content": "席位名单.xls",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.invalid.username.length",
+      "module": "gaop",
+      "content": "导入的用户名不合法,用户名应在2~36个字符内",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.get.deployment.failed.with.error.msg",
+      "module": "gaop",
+      "content": "获取deployment失败：{0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.modify.software",
+      "module": "gaop",
+      "content": "修改软件",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.delete.image.warehouse.group",
+      "module": "gaop",
+      "content": "删除镜像仓库组",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.get.software.data.exception",
+      "module": "gaop",
+      "content": "在进行获取软件数据时出现异常，请查看详细错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "role.change.key.name.invalid",
+      "module": "gaop",
+      "content": "修改席位唯一标识不合法(长度范围在1~36个字符以内)",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.rest.separately",
+      "module": "gaop",
+      "content": "单独重置",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "client.delete.file.not.exist",
+      "module": "gaop",
+      "content": "删除的文件不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.create.tcp.or.udp.service.listener",
+      "module": "gaop",
+      "content": "创建tcp或udp服务监听",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "client.type.invalid",
+      "module": "gaop",
+      "content": "输入有误，type的输入必须为arm64或者amd64",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.log.type.GLOBALSETTING",
+      "module": "gaop",
+      "content": "全局参数",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.modify.software.icon",
+      "module": "gaop",
+      "content": "修改软件图标",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.get.storage.data.exception",
+      "module": "gaop",
+      "content": "在进行获取席位数据时出现异常，请查看详细错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.invalid.search.keyword.length.range",
+      "module": "gaop",
+      "content": "搜索长度不合法，搜索关键字(用户名)的长度应在2~36个字符之内",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.invalid.node.name",
+      "module": "gaop",
+      "content": "填写绑定的节点名称有误，集群中未找到名称为 {0} 节点",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "rsa.no.such.decryption.algorithm",
+      "module": "gaop",
+      "content": "无此解密算法",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.key.identifier.reserved.word",
+      "module": "gaop",
+      "content": "软件标识 {0} 是保留字，请修改软件标识",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.user.relate.sub.subrole",
+      "module": "gaop",
+      "content": "关联子角色",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.service.pod.name.not.valid",
+      "module": "gaop",
+      "content": "Pod标识名称不合法",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.create.a.configuration.group",
+      "module": "gaop",
+      "content": "创建配置组",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.batch.stop.service",
+      "module": "gaop",
+      "content": "批量停止服务",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "configmap.create.config.failed",
+      "module": "gaop",
+      "content": "创建配置异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.id.list.must.not.empty",
+      "module": "gaop",
+      "content": "软件id列表不能为空",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.EXPORT",
+      "module": "gaop",
+      "content": "导出",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "configmap.name.not.exist",
+      "module": "gaop",
+      "content": "配置名不存在: {0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.LOGOUT",
+      "module": "gaop",
+      "content": "注销",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.software.data.error",
+      "module": "gaop",
+      "content": "获取软件数据出现错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.modify.the.avatar.of.a.specified.user",
+      "module": "gaop",
+      "content": "修改指定用户的头像",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.DOWNLOAD",
+      "module": "gaop",
+      "content": "下载",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.turn.on.or.off.master.taint.tolerance",
+      "module": "gaop",
+      "content": "开启或关闭master污点容忍",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.user.example.nickname",
+      "module": "gaop",
+      "content": "张三",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.list.name.image.service.relation.start",
+      "module": "gaop",
+      "content": "开始获取所有服务关联的镜像信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.update.authorization.information",
+      "module": "gaop",
+      "content": "更新授权信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "auth.cancel.failed",
+      "module": "gaop",
+      "content": "还未获得授权，无法进行取消授权操作",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "export.file.name.listen.export",
+      "module": "gaop",
+      "content": "tcp与udp配置组.json",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.stop.failed",
+      "module": "gaop",
+      "content": "停止服务失败，请查看停止失败日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "vip.delete.protected.ip",
+      "module": "gaop",
+      "content": "VIP地址 {0} 为受保护地址，不允许删除",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.software.association.c/s.program(including.software.rollback)",
+      "module": "gaop",
+      "content": "软件关联C/S程序(包含软件回滚)",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.name.not.null",
+      "module": "gaop",
+      "content": "服务名不能为null",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.get.user.data.exception",
+      "module": "gaop",
+      "content": "在进行获取用户数据时出现异常，请查看详细错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sub.role.change.key.name.invalid",
+      "module": "gaop",
+      "content": "修改子角色唯一标识不合法(长度范围在1~36个字符以内)",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.INSTALL",
+      "module": "gaop",
+      "content": "安装",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.user.restore",
+      "module": "gaop",
+      "content": "用户还原",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.get.container.admin.info.failed",
+      "module": "gaop",
+      "content": "获取容器后台管理或流水线用户信息失败,查看详细错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.add.a.user",
+      "module": "gaop",
+      "content": "用户新增",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.restart.kube.system.basic.service.components",
+      "module": "gaop",
+      "content": "重启kube-system基础服务组件",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.key.must.not.null",
+      "module": "gaop",
+      "content": "软件标识不能为空",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.password.invalid.length",
+      "module": "gaop",
+      "content": "新增的用户密码不合法(长度范围在6~36个字符以内)",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.port.occupied.error",
+      "module": "gaop",
+      "content": "端口已被占用或其他错误，请查看日志详情",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "gaop.service.name.gaop-login",
+      "module": "gaop",
+      "content": "平台",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.update.service.authorization.information",
+      "module": "gaop",
+      "content": "更新服务授权信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.restart.bs.failed",
+      "module": "gaop",
+      "content": "重启bs服务出错",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.nickname.empty",
+      "module": "gaop",
+      "content": "昵称不能为空",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "rsa.algorithm.exception",
+      "module": "gaop",
+      "content": "算法异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "role.key.is.illegal",
+      "module": "gaop",
+      "content": "导入的席位标识 {0} 不合法,长度应在1-36字符以内",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "fdfs.append.file.size.failed",
+      "module": "gaop",
+      "content": "追加文件后当前文件数据大小已超出原文件总数据大小，请重新上传",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "ssh.cannot.get.ip.addresses.network.info",
+      "module": "gaop",
+      "content": "无法从服务器上获取到网卡信息下的ip列表",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.configmap_data.saved",
+      "module": "gaop",
+      "content": "保存一份服务配置组数据到服务器上指定目录下 用于单独下载",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "database.execution.sql.log.id.not.found",
+      "module": "gaop",
+      "content": "查询的执行日志id不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.batch.delete.users",
+      "module": "gaop",
+      "content": "批量删除用户",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "language.import.module.must.not.null",
+      "module": "gaop",
+      "content": "row: {0} ，模块标识不能为空",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.update.service.details.failed",
+      "module": "gaop",
+      "content": "更新服务详情失败,请查看错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.create.deployment.by.yaml.failed",
+      "module": "gaop",
+      "content": "创建失败: {0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "database.import.sql.file.error",
+      "module": "gaop",
+      "content": "在导入sql文件: {0} 出现了错误，请查看日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.file.mapping.or.mount.failed",
+      "module": "gaop",
+      "content": "设置文件映射和文件挂载数据异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "configmap.find.configmap.api.failed",
+      "module": "gaop",
+      "content": "调用接口异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.change.username.exist",
+      "module": "gaop",
+      "content": "修改的用户名已存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.server.config.group.data.not.found",
+      "module": "gaop",
+      "content": "在服务器上未找到备份的配置组数据文件,请查看是否备份过或文件已删除",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.batch.delete.c/s.program.zip.package",
+      "module": "gaop",
+      "content": "批量删除C/S程序zip包",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.list.name.database.update.error",
+      "module": "gaop",
+      "content": "在进行备份业务数据库数据时出现异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.path.length.invalid",
+      "module": "gaop",
+      "content": "路径长度不合法,长度应在3~45个字符以内",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.ingress_data.saved",
+      "module": "gaop",
+      "content": "保存一份负载均衡数据到服务器上指定目录下 用于单独下载",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "client.client.not.exist",
+      "module": "gaop",
+      "content": "下载的客户端文件不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.password.empty",
+      "module": "gaop",
+      "content": "密码不能为空",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "fdfs.upload.file.id.not.found",
+      "module": "gaop",
+      "content": "查询的上传文件的id不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.RESTART",
+      "module": "gaop",
+      "content": "重启",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.empty.user.table",
+      "module": "gaop",
+      "content": "用户表格无内容，或内容不匹配",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "gaop.service.name.gaop-web",
+      "module": "gaop",
+      "content": "框架前端",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.release.software",
+      "module": "gaop",
+      "content": "放行软件",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "rsa.encryption.public.key.invalid",
+      "module": "gaop",
+      "content": "加密公钥非法,请检查",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.c/s.software.package.import",
+      "module": "gaop",
+      "content": "C/S软件包导入",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.delete.a.configuration.in.a.configuration.group",
+      "module": "gaop",
+      "content": "删除配置组中的配置",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.port.occupied.framework.error",
+      "module": "gaop",
+      "content": "端口已被占用或其他错误，请查看框架后端日志详情",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "auth.parse.authorization.code.exception",
+      "module": "gaop",
+      "content": "解析授权码出现异常",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.set.log.max.memory",
+      "module": "gaop",
+      "content": "设置日志容量告警值",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.count.cluster.healthy.node.resource.failed",
+      "module": "gaop",
+      "content": "统计健康节点的cpu和memory资源总量错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.request.sync.configmap.failed",
+      "module": "gaop",
+      "content": "请求同步配置组失败，同步地址错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "file.not.exist",
+      "module": "gaop",
+      "content": "文件不存在：{0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.delete.tcp.or.udp.service.listener",
+      "module": "gaop",
+      "content": "删除tcp或udp服务监听",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.gateway.id.not.exist",
+      "module": "gaop",
+      "content": "不存在网关id",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user.data.limit.exceeded",
+      "module": "gaop",
+      "content": "用户数据已达到上限，最高为256位用户，请移除不需要的用户",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.not.authorized",
+      "module": "gaop",
+      "content": "该服务未被授权",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.backup.config.group.data.exception",
+      "module": "gaop",
+      "content": "在进行备份配置组数据时出现异常，请查看详细错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.action.configmap_data",
+      "module": "gaop",
+      "content": "备份服务配置数据信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.get.cluster.system.service.failed",
+      "module": "gaop",
+      "content": "无法获取集群系统服务:{0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "fdfs.file.integrity.check.error",
+      "module": "gaop",
+      "content": "校验文件完整性时出现异常,请查看详细日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "auth.invalid.signature",
+      "module": "gaop",
+      "content": "授权码的生成签名与当前公钥解析的签名不一致,授权码为非法签名生成",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.user.import",
+      "module": "gaop",
+      "content": "用户导入",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "auth.get.authorization.info.error",
+      "module": "gaop",
+      "content": "获取授权信息失败，生成授权码出现错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.user.data.stream",
+      "module": "gaop",
+      "content": "获取用户数据流",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.user.name",
+      "module": "gaop",
+      "content": "用户名",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "pub.http.service.failed.user.invalid.no.service",
+      "module": "gaop",
+      "content": "传入的创建者标识不是服务 {0} 的创建者，且该服务没有所属可操作服务标识列表，操作服务失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "system.exception",
+      "module": "gaop",
+      "content": "系统错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.batch.delete.images",
+      "module": "gaop",
+      "content": "批量删除镜像",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.list.name.gaop",
+      "module": "gaop",
+      "content": "平台",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "ssh.download.file.failed",
+      "module": "gaop",
+      "content": "下载文件失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "image-auto-build.create.failed",
+      "module": "gaop",
+      "content": "创建任务失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.subrole.nameFr",
+      "module": "gaop",
+      "content": "子角色名法文",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "fdfs.upload.file.stopped",
+      "module": "gaop",
+      "content": "已停止上传当前文件,请重新上传",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.role.nameFr",
+      "module": "gaop",
+      "content": "席位名称法文",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.node.scheduling",
+      "module": "gaop",
+      "content": "节点调度",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "ssh.clock.sync.failed",
+      "module": "gaop",
+      "content": "设置时钟同步失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.key.identifier.existed",
+      "module": "gaop",
+      "content": "软件标识 {0} 已存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "role.key.is.null.or.format.error",
+      "module": "gaop",
+      "content": "导入的席位标识为空或导入文件格式错误:{0}",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.get.lb.listen.list.failed",
+      "module": "gaop",
+      "content": "获取http/https监听列表失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "role.import.role.key.not.valid",
+      "module": "gaop",
+      "content": "row: {0} ，请填写合法的席位标识和席位名称",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "file.path.not.found",
+      "module": "gaop",
+      "content": "文件路径不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "image.duplicate.repository.group",
+      "module": "gaop",
+      "content": "已经存在仓库组 {0} 无法重复创建",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.subrole.relate.role",
+      "module": "gaop",
+      "content": "关联席位",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "gaop.service.name.gaop-startup",
+      "module": "gaop",
+      "content": "框架分批启动控制",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.delete.lb.tcp.listening.failed",
+      "module": "gaop",
+      "content": "删除失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "auth.no.software.authorization",
+      "module": "gaop",
+      "content": "没有软件获得授权，无法进行取消授权操作",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "image.group.not.found",
+      "module": "gaop",
+      "content": "该镜像仓库不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "user-login.error.exceeded.attempts",
+      "module": "gaop",
+      "content": "登录错误已超过 {0} 次，请 {1} 秒以后再次登录！",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.software.data.stream",
+      "module": "gaop",
+      "content": "获取软件数据流",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.log.type.PLATFORM_AUTH",
+      "module": "gaop",
+      "content": "平台授权",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.request.sync.image.failed",
+      "module": "gaop",
+      "content": "请求同步镜像包失败，同步地址错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "sync.request.sync.user.failed",
+      "module": "gaop",
+      "content": "请求同步用户失败，同步地址错误",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "file.upload.version.record.not.found",
+      "module": "gaop",
+      "content": "该上传版本文件记录不存在",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.get.all.service.config.exception",
+      "module": "gaop",
+      "content": "获取所有服务的配置信息出现异常，导出配置组出错",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.current.progress",
+      "module": "gaop",
+      "content": "当前进度",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "k8s.add.node.second.docker.ansible.failed",
+      "module": "gaop",
+      "content": "安装docker时出现异常, 请查看详细错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "software.backup.task.failed",
+      "module": "gaop",
+      "content": "备份任务失败",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "image-auto-build.duplicate.image.name",
+      "module": "gaop",
+      "content": "存在相同镜像名称的构建任务，请输入其他镜像名称(推荐使用英文镜像名称)",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "template.role.key",
+      "module": "gaop",
+      "content": "唯一标识",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.modify.service.priority",
+      "module": "gaop",
+      "content": "修改服务的优先级",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.one.click.basic.framework.data.backup",
+      "module": "gaop",
+      "content": "一键备份基础框架数据",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "backup.action.user_data",
+      "module": "gaop",
+      "content": "备份用户数据信息",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "service.start.service.error",
+      "module": "gaop",
+      "content": "启动服务出错,请查看错误日志",
+      "abbr": null
+    },
+    {
+      "id": null,
+      "description": null,
+      "textKey": "audit.export.behavior.type.delete.a.sub.role.under.a.seat",
+      "module": "gaop",
+      "content": "删除席位下的子角色",
+      "abbr": null
+    }
+  ],
+  "total": 961,
+  "module": "gaop",
+  "lang": "zh_CN",
+  "langVersion": "default"
+}
