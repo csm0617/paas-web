@@ -297,13 +297,13 @@ export default function ConfigGroupPage() {
         </Button>
       </PageToolbar>
 
-      <Panel bodyClassName="bg-paper p-2">
+      <Panel bodyClassName="bg-paper-2 p-2">
         {groups.map((group) => {
           const files = Object.entries(group.data)
           const checked = selected.includes(group.name)
           const expanded = expandedName === group.name
           return (
-            <div key={group.name} className="mb-3 border border-line bg-paper last:mb-0">
+            <div key={group.name} className="mb-3 border border-line bg-paper-2 last:mb-0">
               <div className="flex h-[42px] items-center px-4">
                 <div className="flex min-w-0 flex-1 items-center gap-2.5">
                   <input
@@ -379,7 +379,7 @@ export default function ConfigGroupPage() {
                       return (
                         <div key={name} className={cn('relative pl-[46px]', index < files.length - 1 && 'pb-5')}>
                           {/* 子级缩进：时间线竖线、圆点与横向连接线 */}
-                          <span className="absolute bottom-0 left-[16px] top-0 border-l border-[#1f3b55]" />
+                          <span className="absolute bottom-0 left-[16px] top-0 border-l border-line" />
                           <span className="absolute left-[12px] top-[40px] h-[9px] w-[9px] rounded-full border border-signal bg-paper-3" />
                           <span className="absolute left-[21px] top-[44px] h-px w-[25px] bg-paper-2" />
                           <table className="border-collapse">
@@ -396,7 +396,7 @@ export default function ConfigGroupPage() {
                                 <td className="w-[150px] border border-line-strong px-5 py-[15px] align-middle">
                                   <div className="flex items-center gap-2.5">
                                     <button
-                                      className="flex h-6 w-6 items-center justify-center bg-signal text-white transition-colors hover:bg-[#1a82dd]"
+                                      className="flex h-6 w-6 items-center justify-center bg-signal text-white transition-colors hover:bg-signal-deep"
                                       title="编辑"
                                       onClick={() => {
                                         setActive(group)
@@ -428,7 +428,7 @@ export default function ConfigGroupPage() {
                                 <td className="w-[150px] border border-line-strong align-middle">
                                   <div className="flex h-10 items-center gap-1.5 px-[15px] text-[14px] text-ink-3">
                                     关联服务
-                                    <span className="inline-flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-[#3fbf7f] px-1 text-[12px] text-[#0a1622]">
+                                    <span className="inline-flex h-[15px] min-w-[15px] items-center justify-center rounded-full bg-ok px-1 text-[12px] text-white">
                                       {related.length}
                                     </span>
                                   </div>
