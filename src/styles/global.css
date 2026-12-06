@@ -866,6 +866,12 @@ body {
   text-align: center;
 }
 
+/* 首列是复选框的表格：复选框列保持原样，其余列的表头与内容居中 */
+.data-table.center-text-check-left thead th:not(:first-child),
+.data-table.center-text-check-left tbody td:not(:first-child) {
+  text-align: center;
+}
+
 /* 应用列表展开的服务子表：表头与内容居中 */
 .data-table.sub-table-center thead th,
 .data-table.sub-table-center tbody td {

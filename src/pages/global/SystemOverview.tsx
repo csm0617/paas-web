@@ -499,7 +499,7 @@ export default function SystemOverviewPage() {
 
       <section className="panel mt-4">
         <div className="table-scroll">
-          <table className="data-table is-fixed-layout" style={{ width: '100%', minWidth: 1692 }}>
+          <table className="data-table is-fixed-layout center-text-check-left" style={{ width: '100%', minWidth: 1692 }}>
             <thead>
               <tr>
                 <th style={{ width: 32 }} className="pl-2 pr-0">
