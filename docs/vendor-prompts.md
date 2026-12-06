@@ -638,7 +638,7 @@ const message = hasErrorDetail ? item.description! : item.title
 | 备份未勾选 | 请选择需要备份的数据库 | 请先勾选要备份的数据 | `PLEASE_CHECK_THE_DATA_YOU_WANT_TO_BACK_UP_FIRST` |
 | 白名单路径 | 路径必须以 / 开头 | 以/开头，由数字、字母、中划线、下划线组成！ | `PATH_RULE1` |
 
-其余字段级提示（占位符、长度、端口范围等）已在上表「四」里与厂商原文逐条比对，后续按页面继续收口。
+其余字段级提示（占位符、长度、端口范围等）大部分本来就是厂商原文；剩余个别页面级提示后续按页面继续收口。
 
 - 后端 961 条错误：已归档到 `docs/vendor-backend-prompts.md`，服务端返回什么就展示什么。
 
