@@ -441,6 +441,8 @@ export default function BaseServicesPage({ type = 1 }: { type?: number }) {
       cell: (row) => {
         const status = statusOf(row)
         const running = status.label === '运行中' || status.label === '滚动发布中' || status.label === '启动中'
+        // 与厂商一致：仅基础服务可停止/启动，框架服务禁止停止
+        const canToggle = type === 2
         return (
           <div className="flex items-center justify-center gap-2.5 text-[14px]">
             <button
@@ -450,9 +452,15 @@ export default function BaseServicesPage({ type = 1 }: { type?: number }) {
               配置
             </button>
             <button
+              disabled={!canToggle}
+              title={!canToggle ? '框架服务禁止停止' : undefined}
               className={cn(
                 'transition-colors',
-                running ? 'text-danger hover:text-danger' : 'text-signal hover:text-info',
+                !canToggle
+                  ? 'cursor-not-allowed text-mute hover:text-mute'
+                  : running
+                    ? 'text-danger hover:text-danger'
+                    : 'text-signal hover:text-info',
               )}
               onClick={async () => {
                 const name = k8sName(row)
