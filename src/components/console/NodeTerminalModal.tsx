@@ -34,11 +34,10 @@ export function NodeTerminalModal({
   nodeName: string
   onClose: () => void
 }) {
-  const [username, setUsername] = useState('root')
+  const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
   const [hostInput, setHostInput] = useState(host)
-  const [port, setPort] = useState('22')
-  const [testing, setTesting] = useState(false)
+  const [port, setPort] = useState('')
   const [info, setInfo] = useState<NodeTerminalInfo | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -53,9 +52,9 @@ export function NodeTerminalModal({
     setError(null)
     setConn('idle')
     setPassword('')
-    setUsername('root')
+    setUsername('')
     setHostInput(host)
-    setPort('22')
+    setPort('')
     setAttempt(0)
   }, [open, host])
 
@@ -146,7 +145,7 @@ export function NodeTerminalModal({
       try {
         const separator = info.websocketPath.includes('?') ? '&' : '?'
         socket = new SockJS(
-          `${API_BASE}${info.websocketPath}${separator}host=${encodeURIComponent(hostInput)}&port=${encodeURIComponent(port)}&rows=${ROWS}&cols=${COLS}`,
+          `${API_BASE}${info.websocketPath}${separator}host=${encodeURIComponent(hostInput)}&port=${encodeURIComponent(port || '22')}&rows=${ROWS}&cols=${COLS}`,
         )
       } catch (err) {
         setConn('error')
@@ -189,32 +188,13 @@ export function NodeTerminalModal({
     }
   }, [open, info, attempt, hostInput, port, nodeName, username])
 
-  async function testConnection() {
-    setTesting(true)
-    try {
-      const result = await api.get<{ connect?: boolean; hostname?: string }>('/v1/pub/testConnect', {
-        ip: hostInput.trim(),
-        port: Number(port) || 22,
-      })
-      if (result?.connect) {
-        toast.success('连接成功', result.hostname ? `目标主机：${result.hostname}` : undefined)
-      } else {
-        toast.error('连接测试失败', '目标节点不可达，请检查 IP 与 SSH 服务')
-      }
-    } catch (err) {
-      toast.error('连接测试失败', errorMessage(err))
-    } finally {
-      setTesting(false)
-    }
-  }
-
   async function connect(reset = true) {
     if (!hostInput.trim()) {
       setError('请输入主机地址')
       return
     }
-    if (!username.trim() || !password) {
-      setError('请输入 SSH 用户名与密码')
+    if (!password) {
+      setError('请输入 SSH 密码')
       return
     }
     setLoading(true)
@@ -224,7 +204,7 @@ export function NodeTerminalModal({
       const result = await api.post<NodeTerminalInfo>('/v1/pub/node/terminal', {
         host: hostInput.trim(),
         port: Number(port) || 22,
-        username: username.trim(),
+        username: username.trim() || 'root',
         password,
       })
       if (reset) setAttempt(0)
@@ -251,7 +231,7 @@ export function NodeTerminalModal({
             <div className="font-mono text-[12px] tracking-[0.24em] text-mute">NODE SSH CONSOLE / SOCKJS</div>
             <div className="flex items-baseline gap-2">
               <span className="truncate text-[14px] font-medium text-ink">{nodeName}</span>
-              <span className="mono truncate text-[12px] text-ink-3">{hostInput || '手动连接'} / {username}</span>
+              <span className="mono truncate text-[12px] text-ink-3">{hostInput || '手动连接'} / {username || 'root'}</span>
             </div>
           </div>
           <div className="ml-auto flex items-center gap-2">
@@ -299,12 +279,35 @@ export function NodeTerminalModal({
               </div>
               <div className="space-y-3.5 px-7 py-6">
                 <div className="flex items-center gap-3">
+                  <label className="w-[76px] flex-none text-right text-[13px] text-ink-2">
+                    <span className="mr-0.5 text-danger">*</span>主机IP：
+                  </label>
+                  <input
+                    className="field flex-1 font-mono"
+                    value={hostInput}
+                    onChange={(event) => setHostInput(event.target.value)}
+                    placeholder="主机 IP 或域名"
+                    autoFocus
+                  />
+                </div>
+                <div className="flex items-center gap-3">
+                  <label className="w-[76px] flex-none text-right text-[13px] text-ink-2">SSH 端口：</label>
+                  <input
+                    className="field flex-1 font-mono"
+                    value={port}
+                    onChange={(event) => setPort(event.target.value.replace(/[^0-9]/g, ''))}
+                    onBlur={() => setPort((value) => (value.trim() ? value : '22'))}
+                    placeholder="22"
+                  />
+                </div>
+                <div className="flex items-center gap-3">
                   <label className="w-[76px] flex-none text-right text-[13px] text-ink-2">账号：</label>
                   <input
                     className="field flex-1 font-mono"
                     value={username}
+                    placeholder="root"
                     onChange={(event) => setUsername(event.target.value)}
-                    autoFocus
+                    onBlur={() => setUsername((value) => (value.trim() ? value : 'root'))}
                   />
                 </div>
                 <div className="flex items-center gap-3">
@@ -314,32 +317,13 @@ export function NodeTerminalModal({
                     type="password"
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}
+                    onFocus={() => {
+                      setUsername((value) => (value.trim() ? value : 'root'))
+                      setPort((value) => (value.trim() ? value : '22'))
+                    }}
                     onKeyDown={(event) => {
                       if (event.key === 'Enter') connect()
                     }}
-                  />
-                </div>
-                <div className="flex items-center gap-3">
-                  <label className="w-[76px] flex-none text-right text-[13px] text-ink-2">
-                    <span className="mr-0.5 text-danger">*</span>主机IP：
-                  </label>
-                  <input
-                    className="field flex-1 font-mono"
-                    value={hostInput}
-                    onChange={(event) => setHostInput(event.target.value)}
-                    placeholder="主机 IP 或域名"
-                  />
-                  <Button size="sm" className="flex-none" loading={testing} onClick={testConnection}>
-                    连接测试
-                  </Button>
-                </div>
-                <div className="flex items-center gap-3">
-                  <label className="w-[76px] flex-none text-right text-[13px] text-ink-2">SSH 端口</label>
-                  <input
-                    className="field w-[110px] flex-none font-mono"
-                    value={port}
-                    onChange={(event) => setPort(event.target.value.replace(/[^0-9]/g, ''))}
-                    placeholder="22"
                   />
                 </div>
                 {error && (
