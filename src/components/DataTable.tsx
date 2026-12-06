@@ -320,7 +320,7 @@ export function DataTable<T>({
     <tr>
       {selectable && (
         <th
-          className={cn('pl-3 pr-0', layout.enabled && 'is-sticky-left')}
+          className={cn(layout.enabled && 'is-sticky-left')}
           style={{ width: layout.selectWidth, left: layout.enabled ? 0 : undefined }}
         >
           <div className="flex items-center justify-center gap-2">
@@ -385,7 +385,7 @@ export function DataTable<T>({
           <tr key={`sk-${index}`}>
             {selectable && (
               <td
-                className={cn('pl-3 pr-0', layout.enabled && 'is-sticky-left')}
+                className={cn('text-center', layout.enabled && 'is-sticky-left')}
                 style={layout.enabled ? { left: 0 } : undefined}
               />
             )}
@@ -420,7 +420,7 @@ export function DataTable<T>({
             >
               {selectable && (
                 <td
-                  className={cn('pl-3 pr-0', layout.enabled && 'is-sticky-left')}
+                  className={cn('text-center', layout.enabled && 'is-sticky-left')}
                   style={layout.enabled ? { left: 0 } : undefined}
                   onClick={(event) => event.stopPropagation()}
                 >
