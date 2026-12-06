@@ -170,6 +170,9 @@ function TerminalPane({
       dataSub.dispose()
       observer.disconnect()
       try {
+        if (socket && socket.readyState === 1) {
+          socket.send(JSON.stringify({ type: 'close' }))
+        }
         socket?.close()
       } catch {
         /* ignore */
@@ -224,7 +227,7 @@ function TerminalPane({
   }
 
   return (
-    <div className={cn('min-h-0 flex-1 flex-col', active ? 'flex' : 'hidden')}>
+    <div className={cn('min-h-0 flex-1 flex-col overflow-hidden', active ? 'flex' : 'hidden')}>
       {!info ? (
         <div className="flex flex-1 items-center justify-center px-6">
           <div className="w-full max-w-[520px] border border-line-strong bg-paper-2 shadow-[0_18px_50px_rgba(0,0,0,0.35)]">
@@ -306,7 +309,7 @@ function TerminalPane({
         </div>
       ) : (
         <div className="relative min-h-0 flex-1">
-          <div ref={termHostRef} className="console-term h-full w-full" />
+          <div ref={termHostRef} className="console-term h-full w-full overflow-hidden" />
           {loading && (
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/50">
               <div className="flex items-center gap-2 border border-line bg-paper-2 px-3 py-2">
@@ -417,7 +420,7 @@ export function NodeTerminalModal({
 
   return (
     <div className="fixed inset-0 z-[95] flex items-center justify-center bg-black/55 p-0 backdrop-blur-[3px] lg:p-5">
-      <div className="flex h-full w-full max-w-[1180px] flex-col border border-line-strong bg-paper shadow-[0_30px_80px_rgba(0,0,0,0.45)] lg:h-[min(88vh,860px)]">
+      <div className="flex h-full w-full max-w-[1180px] flex-col overflow-hidden border border-line-strong bg-paper shadow-[0_30px_80px_rgba(0,0,0,0.45)] lg:h-[min(88vh,860px)]">
         <header className="grid h-12 flex-none grid-cols-[auto_1fr_auto] items-center gap-3 border-b border-line bg-paper-2 px-4">
           <div className="flex items-center gap-3">
             <div className="flex h-8 w-8 flex-none items-center justify-center border border-signal/50 text-signal">
