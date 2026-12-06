@@ -5,7 +5,8 @@ import SockJS from 'sockjs-client'
 import { useEffect, useRef, useState } from 'react'
 import { api, errorMessage } from '@/lib/api'
 import type { NodeTerminalInfo } from '@/types'
-import { Button, Field, Tip } from '@/components/ui'
+import { Button, Tip } from '@/components/ui'
+import { toast } from '@/stores/toast'
 import { cn } from '@/lib/utils'
 
 const API_BASE = (import.meta.env.VITE_API_BASE as string | undefined) || '/api/gaop'
@@ -35,6 +36,7 @@ export function NodeTerminalModal({
 }) {
   const [username, setUsername] = useState('root')
   const [password, setPassword] = useState('')
+  const [testing, setTesting] = useState(false)
   const [info, setInfo] = useState<NodeTerminalInfo | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -183,6 +185,22 @@ export function NodeTerminalModal({
     }
   }, [open, info, attempt, host, nodeName, username])
 
+  async function testConnection() {
+    setTesting(true)
+    try {
+      const result = await api.get<{ connect?: boolean; hostname?: string }>('/v1/pub/testConnect', { ip: host })
+      if (result?.connect) {
+        toast.success('连接成功', result.hostname ? `目标主机：${result.hostname}` : undefined)
+      } else {
+        toast.error('连接测试失败', '目标节点不可达，请检查 IP 与 SSH 服务')
+      }
+    } catch (err) {
+      toast.error('连接测试失败', errorMessage(err))
+    } finally {
+      setTesting(false)
+    }
+  }
+
   async function connect(reset = true) {
     if (!username.trim() || !password) {
       setError('请输入 SSH 用户名与密码')
@@ -255,26 +273,32 @@ export function NodeTerminalModal({
 
         {!info ? (
           <div className="flex flex-1 items-center justify-center px-6">
-            <div className="w-full max-w-[380px]">
-              <div className="mb-4 flex items-center gap-2 text-[#d9d5c9]">
-                <KeyRound size={14} className="text-signal" />
-                <span className="text-[14px]">SSH 凭据验证</span>
+            <div className="w-full max-w-[520px] border border-signal/40 bg-[#141a1e] shadow-[0_18px_50px_rgba(0,0,0,0.5)]">
+              <div className="flex h-9 items-center justify-between border-b border-signal/40 bg-[#1b2530] px-3">
+                <span className="w-6" />
+                <span className="text-[13px] tracking-[0.08em] text-ink">终端登录</span>
+                <button
+                  onClick={onClose}
+                  className="flex h-6 w-6 items-center justify-center text-ink-3 transition-colors hover:text-ink"
+                  aria-label="关闭"
+                >
+                  <X size={12} />
+                </button>
               </div>
-              <div className="space-y-3">
-                <Field label="主机地址">
-                  <input className="field border-[#3a4247] bg-[#1a1f23] font-mono text-ink-2" value={host} disabled />
-                </Field>
-                <Field label="SSH 用户名" required>
+              <div className="space-y-3.5 px-7 py-6">
+                <div className="flex items-center gap-3">
+                  <label className="w-[76px] flex-none text-right text-[13px] text-ink-2">账号</label>
                   <input
-                    className="field border-[#3a4247] bg-[#1a1f23] font-mono text-ink-2"
+                    className="field flex-1 border-line-strong bg-[#1a1f23] font-mono text-ink-2"
                     value={username}
                     onChange={(event) => setUsername(event.target.value)}
                     autoFocus
                   />
-                </Field>
-                <Field label="SSH 密码" required>
+                </div>
+                <div className="flex items-center gap-3">
+                  <label className="w-[76px] flex-none text-right text-[13px] text-ink-2">密码</label>
                   <input
-                    className="field border-[#3a4247] bg-[#1a1f23] text-ink-2"
+                    className="field flex-1 border-line-strong bg-[#1a1f23] text-ink-2"
                     type="password"
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}
@@ -282,24 +306,33 @@ export function NodeTerminalModal({
                       if (event.key === 'Enter') connect()
                     }}
                   />
-                </Field>
+                </div>
+                <div className="flex items-center gap-3">
+                  <label className="w-[76px] flex-none text-right text-[13px] text-ink-2">
+                    <span className="mr-0.5 text-danger">*</span>主机IP
+                  </label>
+                  <input
+                    className="field flex-1 border-line-strong bg-[#1a1f23] font-mono text-ink-2"
+                    value={host}
+                    disabled
+                  />
+                  <Button size="sm" className="flex-none" loading={testing} onClick={testConnection}>
+                    连接测试
+                  </Button>
+                </div>
                 {error && (
-                  <div className="border-l-2 border-signal bg-signal/[0.08] px-3 py-2 text-[12px] leading-relaxed text-[#e7b1a4]">
+                  <div className="border-l-2 border-danger bg-danger/10 px-3 py-2 text-[12px] leading-relaxed text-danger">
                     {error}
                   </div>
                 )}
-                <Button
-                  variant="signal"
-                  className="w-full justify-between"
-                  loading={loading}
-                  onClick={() => connect()}
-                >
-                  <span>验证并打开终端</span>
-                  <SquareTerminal size={13} />
-                </Button>
-                <p className="text-[12px] leading-relaxed text-[#68716f]">
-                  凭据仅用于本次 SSH 会话，ticket 由后端一次性签发，不写入浏览器存储。
-                </p>
+                <div className="flex justify-end gap-2 pt-1">
+                  <Button size="sm" onClick={onClose}>
+                    取消
+                  </Button>
+                  <Button size="sm" variant="signal" loading={loading} onClick={() => connect()}>
+                    确定
+                  </Button>
+                </div>
               </div>
             </div>
           </div>
