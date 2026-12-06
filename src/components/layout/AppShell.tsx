@@ -1004,10 +1004,58 @@ function QuickStartModal({ open, onOpenChange }: { open: boolean; onOpenChange: 
 }
 
 /* ------------------------------------------------------------------ */
+/* 授权试用提示                                                        */
+/* ------------------------------------------------------------------ */
+interface LicenceBannerData {
+  authStatus?: boolean
+  expired?: boolean
+  trialPeriod?: number
+  currentTime?: number
+  daysRemaining?: number
+}
+
+function LicenseBanner({ onAuthorize }: { onAuthorize: () => void }) {
+  const forced = useRef(false)
+  const licenceQuery = useQuery({
+    queryKey: ['licence-banner'],
+    queryFn: () => api.get<LicenceBannerData>('/v1/licence/info'),
+    refetchInterval: 30_000,
+    retry: false,
+  })
+  const data = licenceQuery.data
+  const trialDays =
+    data?.trialPeriod !== undefined && data?.currentTime !== undefined
+      ? Math.max(0, Math.ceil((data.trialPeriod - data.currentTime) / 86_400_000))
+      : Math.max(0, data?.daysRemaining ?? 0)
+
+  useEffect(() => {
+    if (!data || forced.current) return
+    // 与厂商一致：试用期结束且仍未授权时，清掉所有登录会话
+    if (trialDays === 0 && data.trialPeriod !== undefined && (!data.authStatus || data.expired)) {
+      forced.current = true
+      api.get('/v1/licence/loginOutAllUser').catch(() => undefined)
+    }
+  }, [data, trialDays])
+
+  if (!data) return null
+  if (!(!data.authStatus || data.expired) || trialDays <= 0) return null
+
+  return (
+    <div className="flex h-9 flex-none items-center justify-center gap-1 bg-[#f04438] text-[14px] text-white">
+      <span>框架试用还有{trialDays}天后到期，请进行</span>
+      <button type="button" className="underline underline-offset-2 hover:text-white/80" onClick={onAuthorize}>
+        授权
+      </button>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
 /* App shell                                                           */
 /* ------------------------------------------------------------------ */
 export function AppShell() {
   const [mobileOpen, setMobileOpen] = useState(false)
+  const [licenseOpen, setLicenseOpen] = useState(false)
   const [paletteOpen, setPaletteOpen] = useState(false)
   const [quickOpen, setQuickOpen] = useState(false)
   const [collapsed, setCollapsed] = useState(false)
@@ -1091,6 +1139,7 @@ export function AppShell() {
         onOpenQuickStart={() => setQuickOpen(true)}
       />
       <ModuleBar activeIndex={activeGroup.index} />
+      <LicenseBanner onAuthorize={() => setLicenseOpen(true)} />
 
       <div className="flex min-h-0 flex-1 pt-[5px]">
         {showSidebar && (
@@ -1133,6 +1182,7 @@ export function AppShell() {
 
       <CommandPalette open={paletteOpen} onOpenChange={setPaletteOpen} />
       <QuickStartModal open={quickOpen} onOpenChange={setQuickOpen} />
+      <UnifiedAuthModal open={licenseOpen} onOpenChange={setLicenseOpen} />
       <ToastHost />
     </div>
   )

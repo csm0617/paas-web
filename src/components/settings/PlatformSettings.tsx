@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import SparkMD5 from 'spark-md5'
 import { api, API_BASE, errorMessage } from '@/lib/api'
+import { formatDate } from '@/lib/format'
 import { useAuthStore } from '@/stores/auth'
 import { toast } from '@/stores/toast'
 import { Button, CopyText, Modal, Select, StatusDot, useConfirm } from '@/components/ui'
@@ -483,11 +484,18 @@ export function UnifiedAuthModal({ open, onOpenChange }: { open: boolean; onOpen
   const fileRef = useRef<HTMLInputElement | null>(null)
   const [editing, setEditing] = useState(false)
   const [file, setFile] = useState<File | null>(null)
+  const [codeInput, setCodeInput] = useState('')
 
   const licenceQuery = useQuery({
     queryKey: ['licence-info'],
     queryFn: () =>
-      api.get<{ authStatus?: boolean; expired?: boolean; endIso8601?: string }>('/v1/licence/info'),
+      api.get<{
+        authStatus?: boolean
+        expired?: boolean
+        end?: number
+        endIso8601?: string | null
+        state?: string
+      }>('/v1/licence/info'),
     enabled: open,
   })
   const machineQuery = useQuery({
@@ -499,22 +507,31 @@ export function UnifiedAuthModal({ open, onOpenChange }: { open: boolean; onOpen
 
   const activeCode = settingsQuery.data?.find((item) => item.key === 'system.active.code')?.val || ''
   const valid = !!licenceQuery.data?.authStatus && !licenceQuery.data?.expired
-  const deadline = (licenceQuery.data?.endIso8601 || '--').replace('T', ' ')
+  const expired = licenceQuery.data?.expired || licenceQuery.data?.state === 'EXPIRED'
+  const statusText = valid ? '已授权' : expired ? '授权失效' : '未授权'
+  const deadline =
+    (licenceQuery.data?.endIso8601 || '').replace('T', ' ').slice(0, 19) ||
+    (licenceQuery.data?.end && licenceQuery.data.end > 0 ? formatDate(licenceQuery.data.end) : '--')
   const machineCode = machineQuery.data?.code || '--'
 
+  useEffect(() => {
+    if (open && !editing) setCodeInput(activeCode)
+  }, [open, editing, activeCode])
+
   const activateMutation = useMutation({
-    mutationFn: async (target: File) => {
-      const text = (await target.text()).trim()
-      if (!text) throw new Error('授权码文件内容为空')
-      await api.post('/v1/licence', { activeCode: text })
+    mutationFn: async (text: string) => {
+      const value = text.trim()
+      if (!value) throw new Error('请输入授权码')
+      await api.post('/v1/licence', { activeCode: value })
     },
     onSuccess: () => {
-      toast.success('授权已更新')
+      toast.success('授权成功且将会在页面自动刷新后生效！')
       setEditing(false)
       setFile(null)
       queryClient.invalidateQueries({ queryKey: ['licence-info'] })
       queryClient.invalidateQueries({ queryKey: ['machine-code'] })
       queryClient.invalidateQueries({ queryKey: ['platform-settings'] })
+      setTimeout(() => window.location.reload(), 800)
     },
     onError: (error) => toast.error('授权失败', errorMessage(error)),
   })
@@ -546,7 +563,7 @@ export function UnifiedAuthModal({ open, onOpenChange }: { open: boolean; onOpen
   }
 
   return (
-    <Modal open={open} onOpenChange={onOpenChange} title="统一授权" width={640}>
+    <Modal open={open} onOpenChange={onOpenChange} title="统一授权" width={650}>
       <div className="space-y-3">
         <div className="flex items-start gap-3">
           <span className="w-[104px] flex-none pt-0.5 text-[14px] text-ink-3">机器码</span>
@@ -558,7 +575,7 @@ export function UnifiedAuthModal({ open, onOpenChange }: { open: boolean; onOpen
           <span className="w-[104px] flex-none text-[14px] text-ink-3">框架授权状态</span>
           <div className="flex items-center gap-1.5">
             <StatusDot tone={valid ? 'ok' : 'bad'} />
-            <span className="text-[14px] text-ink">{valid ? '已授权' : '未授权'}</span>
+            <span className="text-[14px] text-ink">{statusText}</span>
           </div>
         </div>
         <div className="flex items-center gap-3">
@@ -572,8 +589,9 @@ export function UnifiedAuthModal({ open, onOpenChange }: { open: boolean; onOpen
           <span className="w-[104px] flex-none pt-1.5 text-[14px] text-ink-3">授权码</span>
           <textarea
             rows={4}
-            readOnly
-            value={activeCode}
+            readOnly={!editing}
+            value={editing ? codeInput : activeCode}
+            onChange={(event) => setCodeInput(event.target.value)}
             className="field min-h-[88px] flex-1 resize-none font-mono text-[12px] leading-relaxed"
           />
         </div>
@@ -587,7 +605,12 @@ export function UnifiedAuthModal({ open, onOpenChange }: { open: boolean; onOpen
               type="file"
               accept=".lic,.txt"
               className="hidden"
-              onChange={(event) => setFile(event.target.files?.[0] ?? null)}
+              onChange={async (event) => {
+                const target = event.target.files?.[0]
+                if (!target) return
+                setFile(target)
+                setCodeInput((await target.text()).trim())
+              }}
             />
             <Button size="sm" onClick={() => fileRef.current?.click()}>
               {file ? file.name : '上传授权码文件'}
@@ -595,9 +618,9 @@ export function UnifiedAuthModal({ open, onOpenChange }: { open: boolean; onOpen
             <Button
               size="sm"
               variant="signal"
-              disabled={!file}
+              disabled={!codeInput.trim()}
               loading={activateMutation.isPending}
-              onClick={() => file && activateMutation.mutate(file)}
+              onClick={() => activateMutation.mutate(codeInput)}
             >
               保存
             </Button>
