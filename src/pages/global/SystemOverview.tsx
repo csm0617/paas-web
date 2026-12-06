@@ -1,5 +1,5 @@
 import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ChevronLeft, ChevronRight, Plus, RefreshCw, RotateCw, Scale, Settings, SquareTerminal } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Plus, RefreshCw, RotateCw, Scale, Settings, SquareTerminal, Inbox } from 'lucide-react'
 import { lazy, Suspense, useEffect, useState, type ReactNode } from 'react'
 import { api, errorMessage } from '@/lib/api'
 import {
@@ -125,6 +125,8 @@ function CheckCircleIcon() {
 }
 
 interface BalancePod {
+  createTime?: string
+  createdAt?: string
   namespace?: string
   serviceName?: string
   callServiceName?: string
@@ -156,7 +158,6 @@ export default function SystemOverviewPage() {
   const [selected, setSelected] = useState<string[]>([])
   const [page, setPage] = useState(1)
   const [balanceOpen, setBalanceOpen] = useState(false)
-  const [balanceNode, setBalanceNode] = useState('')
   const [balanceSelected, setBalanceSelected] = useState<string[]>([])
   const [monitorNode, setMonitorNode] = useState('')
   const [terminalNode, setTerminalNode] = useState<{ host: string; name: string } | null>(null)
@@ -216,15 +217,7 @@ export default function SystemOverviewPage() {
     refetchInterval: balanceOpen ? 10_000 : false,
   })
   const balanceMap = balanceQuery.data ?? {}
-  const balanceNodes = Object.keys(balanceMap)
-  const balancePods = balanceMap[balanceNode] ?? []
-  useEffect(() => {
-    if (!balanceNodes.length) return
-    if (!balanceNodes.includes(balanceNode)) {
-      setBalanceNode(balanceNodes[0])
-      setBalanceSelected([])
-    }
-  }, [balanceNodes, balanceNode])
+  const balancePods = Object.values(balanceMap).flat()
   const restartPodsMutation = useMutation({
     mutationFn: (podNames: string[]) =>
       api.del('/v1/service/servicePods', { namespace: 'gaop-namespace', force: false, podNames }),
@@ -855,58 +848,36 @@ export default function SystemOverviewPage() {
       <Modal
         open={balanceOpen}
         onOpenChange={setBalanceOpen}
-        kicker="NODE / RESOURCE BALANCE"
-        title="节点资源均衡"
-        description="平台按节点资源水位筛选需要迁移的 Pod；重启后工作负载会在其他节点重建，从而缓解资源倾斜。"
-        width={900}
-        footer={
-          <>
-            <Button size="sm" className="!h-8" onClick={() => setBalanceOpen(false)}>
-              关闭
-            </Button>
+        title="均衡节点资源"
+        titleAlign="center"
+        width={1000}
+      >
+        <div className="space-y-3 pb-2">
+          <div className="flex items-center justify-between">
             <Button
               size="sm"
-              variant="signal"
-              className="!h-8 !bg-signal !border-signal disabled:!bg-white/[0.08] disabled:!text-white/30"
-              disabled={balanceSelected.length === 0}
               loading={restartPodsMutation.isPending}
+              disabled={balanceSelected.length === 0}
               onClick={() => restartPodsMutation.mutate(balanceSelected)}
             >
-              <RotateCw size={10} /> 重启所选（{balanceSelected.length}）
+              <RotateCw size={10} /> 重新分配
             </Button>
-          </>
-        }
-      >
-        <div className="space-y-3">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <TabStrip
-              value={balanceNode}
-              onChange={(value) => {
-                setBalanceNode(value)
-                setBalanceSelected([])
-              }}
-              tabs={balanceNodes.map((name) => ({
-                value: name,
-                label: name,
-                count: balanceMap[name]?.length ?? 0,
-              }))}
-            />
-            <Button size="sm" loading={balanceQuery.isFetching} onClick={() => balanceQuery.refetch()}>
-              <RefreshCw size={10} /> 重新评估
-            </Button>
+            <span className="text-[12px] text-mute">
+              {balanceQuery.isLoading ? '正在评估节点资源…' : `待均衡容器 ${balancePods.length} 个`}
+            </span>
           </div>
-          {balanceNodes.length === 0 ? (
-            <div className="border border-line px-4 py-10 text-center">
-              <div className="text-[12px] text-ink-3">
-                {balanceQuery.isLoading ? '正在评估节点资源…' : '当前无需均衡：各节点资源分配处于合理区间。'}
-              </div>
+
+          {balancePods.length === 0 ? (
+            <div className="flex flex-col items-center justify-center gap-2 border border-line py-16 text-mute">
+              <Inbox size={28} className="text-mute" />
+              <span className="text-[14px]">{balanceQuery.isLoading ? '正在评估节点资源…' : '暂无数据'}</span>
             </div>
           ) : (
             <div className="table-scroll border border-line">
-              <table className="data-table min-w-max">
+              <table className="data-table">
                 <thead>
                   <tr>
-                    <th className="w-8">
+                    <th className="w-10">
                       <input
                         type="checkbox"
                         className="check"
@@ -920,14 +891,13 @@ export default function SystemOverviewPage() {
                         }
                       />
                     </th>
-                    <th>服务</th>
-                    <th>Pod</th>
-                    <th>节点</th>
-                    <th>CPU 请求</th>
-                    <th>内存请求</th>
-                    <th>重启</th>
+                    <th>容器名称</th>
+                    <th>所属服务</th>
                     <th>状态</th>
-                    <th />
+                    <th>创建时间</th>
+                    <th>CPU</th>
+                    <th>内存</th>
+                    <th>操作</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -950,31 +920,13 @@ export default function SystemOverviewPage() {
                           />
                         </td>
                         <td>
-                          <span className="font-mono text-[12px] text-ink">
-                            {pod.callServiceName || pod.serviceName || '—'}
-                          </span>
-                        </td>
-                        <td>
-                          <span className="mono block max-w-[220px] truncate text-[12px] text-mute">
+                          <span className="mono block max-w-[260px] truncate text-[14px] text-ink">
                             {podName || '—'}
                           </span>
                         </td>
                         <td>
-                          <span className="mono text-[12px] text-ink-3">{pod.nodeName || '—'}</span>
-                        </td>
-                        <td>
-                          <span className="mono text-[12px] text-ink-3">
-                            {formatNumber((pod.requestCpuSize ?? 0) / 1000, 2)} CORE
-                          </span>
-                        </td>
-                        <td>
-                          <span className="mono text-[12px] text-ink-3">
-                            {formatNumber((pod.requestMemorySize ?? 0) / 1024 / 1024, 2)} GiB
-                          </span>
-                        </td>
-                        <td>
-                          <span className={cn('mono text-[12px]', (pod.restartCount ?? 0) > 0 ? 'text-signal' : 'text-mute')}>
-                            {pod.restartCount ?? 0}
+                          <span className="text-[14px] text-ink">
+                            {pod.callServiceName || pod.serviceName || '—'}
                           </span>
                         </td>
                         <td>
@@ -982,14 +934,29 @@ export default function SystemOverviewPage() {
                             {pod.status || '—'}
                           </Badge>
                         </td>
-                        <td className="text-right">
-                          <Button
-                            size="sm"
-                            loading={restartPodsMutation.isPending}
+                        <td>
+                          <span className="whitespace-nowrap text-[14px] text-ink-3">
+                            {fullDate(pod.createTime || pod.createdAt)}
+                          </span>
+                        </td>
+                        <td>
+                          <span className="mono text-[14px] text-ink-3">
+                            {formatNumber((pod.requestCpuSize ?? 0) / 1000, 2)} CORE
+                          </span>
+                        </td>
+                        <td>
+                          <span className="mono text-[14px] text-ink-3">
+                            {formatNumber((pod.requestMemorySize ?? 0) / 1024 / 1024, 2)} GiB
+                          </span>
+                        </td>
+                        <td>
+                          <button
+                            type="button"
+                            className="text-[14px] text-signal transition-colors hover:text-info"
                             onClick={() => restartPodsMutation.mutate([podName])}
                           >
-                            <RotateCw size={10} /> 重启
-                          </Button>
+                            重启
+                          </button>
                         </td>
                       </tr>
                     )
@@ -998,12 +965,8 @@ export default function SystemOverviewPage() {
               </table>
             </div>
           )}
-          <div className="mono text-[12px] leading-relaxed tracking-wider text-mute">
-            数据每 10 秒重新评估；重启操作会删除所选 Pod，由控制器在可用节点重建。
-          </div>
         </div>
       </Modal>
-
       <NodeMonitorDrawer
         open={!!monitorNode}
         onOpenChange={(open) => {
