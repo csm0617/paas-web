@@ -1,9 +1,10 @@
 import { useQuery } from '@tanstack/react-query'
-import { useEffect, useId, useRef } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { useTheme } from '@/stores/theme'
-import type { ReactNode } from 'react'
+import type { MouseEvent, ReactNode } from 'react'
 import { api } from '@/lib/api'
-import { nodeCapacityMemMiB, nodeReady, parseCpu, parseMemoryMiB } from '@/lib/format'
+import { formatDate, nodeCapacityMemMiB, nodeReady, parseCpu, parseMemoryMiB } from '@/lib/format'
 import type { AlertRecord, CockpitData, NodesResponse, ServiceList, Software } from '@/types'
 import { DonutChart } from '@/components/DonutChart'
 import { cn } from '@/lib/utils'
@@ -45,6 +46,19 @@ function formatClock(value?: string) {
   if (Number.isNaN(date.getTime())) return ''
   const pad = (n: number) => String(n).padStart(2, '0')
   return `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`
+}
+
+/** 网络速率：与厂商 Tooltip 一致的 B/s、KB/s、MB/s 口径 */
+function formatRate(bytes: number) {
+  if (!Number.isFinite(bytes) || bytes < 0) return '—'
+  const units = ['B/s', 'KB/s', 'MB/s', 'GB/s']
+  let value = bytes
+  let unit = 0
+  while (value >= 1024 && unit < units.length - 1) {
+    value /= 1024
+    unit += 1
+  }
+  return `${value.toFixed(unit === 0 ? 0 : 2)} ${units[unit]}`
 }
 
 function recordContent(row: AlertRecord) {
@@ -148,6 +162,12 @@ function RankCard({ title, rows, className }: { title: string; rows: RankRow[]; 
 interface LineSeries {
   color: string
   points: number[]
+  /** Tooltip 里的系列名，如 k8s-master / k8s-master-入站 */
+  name?: string
+  /** Tooltip 使用的原始值（曲线本身可能是百分比/换算后的值） */
+  tipValues?: number[]
+  /** Tooltip 数值格式化；不提供时按两位小数显示 */
+  formatTip?: (value: number) => string
 }
 
 function LineChart({
@@ -161,6 +181,8 @@ function LineChart({
 }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null)
   const { mode } = useTheme()
+  const [hoverIndex, setHoverIndex] = useState<number | null>(null)
+  const [hoverPos, setHoverPos] = useState<{ x: number; y: number } | null>(null)
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -208,9 +230,9 @@ function LineChart({
       ctx.stroke()
 
       const allValues = series.flatMap((item) => item.points)
+      const pointCount = Math.max(...series.map((item) => item.points.length), 1)
+      const chartMax = fixedMax ?? Math.max(1, ...allValues) * 1.15
       if (allValues.length > 0 && allValues.some((value) => value > 0)) {
-        const max = fixedMax ?? Math.max(1, ...allValues) * 1.15
-        const pointCount = Math.max(...series.map((item) => item.points.length))
         series.forEach((item) => {
           if (item.points.length === 0) return
           ctx.strokeStyle = item.color
@@ -218,7 +240,7 @@ function LineChart({
           ctx.beginPath()
           item.points.forEach((value, index) => {
             const x = padX + (plotWidth * index) / Math.max(1, pointCount - 1)
-            const y = padTop + plotHeight - (plotHeight * Math.min(value, max)) / max
+            const y = padTop + plotHeight - (plotHeight * Math.min(value, chartMax)) / chartMax
             if (index === 0) ctx.moveTo(x, y)
             else ctx.lineTo(x, y)
           })
@@ -242,6 +264,34 @@ function LineChart({
           ctx.fillText(text, clamped, baseY + 8)
         }
       }
+
+      if (hoverIndex !== null) {
+        const index = Math.min(hoverIndex, pointCount - 1)
+        const x = padX + (plotWidth * index) / Math.max(1, pointCount - 1)
+        const inkColor = styles.getPropertyValue('--color-ink').trim() || '#ffffff'
+        ctx.save()
+        ctx.strokeStyle = inkColor
+        ctx.globalAlpha = 0.45
+        ctx.lineWidth = 1
+        ctx.setLineDash([2, 3])
+        ctx.beginPath()
+        ctx.moveTo(x, padTop)
+        ctx.lineTo(x, padTop + plotHeight)
+        ctx.stroke()
+        ctx.restore()
+        series.forEach((item) => {
+          const value = item.points[index]
+          if (value === undefined || !Number.isFinite(value)) return
+          const y = padTop + plotHeight - (plotHeight * Math.min(value, chartMax)) / chartMax
+          ctx.beginPath()
+          ctx.arc(x, y, 3, 0, Math.PI * 2)
+          ctx.fillStyle = panelColor
+          ctx.fill()
+          ctx.strokeStyle = item.color
+          ctx.lineWidth = 1.6
+          ctx.stroke()
+        })
+      }
     }
     draw()
     const observer = new ResizeObserver(draw)
@@ -251,9 +301,69 @@ function LineChart({
       observer.disconnect()
       window.removeEventListener('resize', draw)
     }
-  }, [series, labels, fixedMax, mode])
+  }, [series, labels, fixedMax, mode, hoverIndex])
 
-  return <canvas ref={canvasRef} className="block h-full w-full" />
+  function handleMouseMove(event: MouseEvent<HTMLCanvasElement>) {
+    const canvas = event.currentTarget
+    const rect = canvas.getBoundingClientRect()
+    const width = rect.width
+    const padX = Math.max(16, Math.min(32, width * 0.1))
+    const plotWidth = Math.max(1, width - padX * 2)
+    const count = Math.max(...series.map((item) => item.points.length), 1)
+    const ratio = (event.clientX - rect.left - padX) / plotWidth
+    const index = Math.round(ratio * (count - 1))
+    if (index < 0 || index >= count) {
+      setHoverIndex(null)
+      setHoverPos(null)
+      return
+    }
+    setHoverIndex(index)
+    setHoverPos({ x: event.clientX, y: event.clientY })
+  }
+
+  const tipWidth = 210
+  const tipHeight = 34 + series.length * 20
+  const tipLeft = hoverPos ? Math.min(Math.max(hoverPos.x + 14, 8), window.innerWidth - tipWidth - 8) : 0
+  const tipTop = hoverPos ? Math.min(Math.max(hoverPos.y + 14, 8), window.innerHeight - tipHeight - 8) : 0
+
+  return (
+    <div className="relative h-full w-full">
+      <canvas
+        ref={canvasRef}
+        className="block h-full w-full"
+        onMouseMove={handleMouseMove}
+        onMouseLeave={() => {
+          setHoverIndex(null)
+          setHoverPos(null)
+        }}
+      />
+      {hoverIndex !== null &&
+        hoverPos &&
+        createPortal(
+          <div
+            className="pointer-events-none fixed z-[95] min-w-[180px] border border-[#e5e7eb] bg-white px-2.5 py-1.5 shadow-[0_6px_16px_rgba(0,0,0,0.18)]"
+            style={{ left: tipLeft, top: tipTop, width: tipWidth }}
+          >
+            <div className="text-[12px] text-[#8c8c8c]">{formatDate(labels[hoverIndex])}</div>
+            {series.map((item, si) => {
+              const raw = item.tipValues?.[hoverIndex] ?? item.points[hoverIndex] ?? 0
+              const text = item.formatTip ? item.formatTip(raw) : raw.toFixed(2)
+              return (
+                <div
+                  key={`${item.name ?? 'series'}-${si}`}
+                  className="mt-0.5 flex items-center gap-1.5 whitespace-nowrap text-[12px]"
+                >
+                  <span className="h-1.5 w-1.5 flex-none rounded-full" style={{ background: item.color }} />
+                  <span className="text-[#595959]">{item.name ?? ''}</span>
+                  <span className="ml-auto pl-3 text-[12px] font-medium text-[#262626]">{text}</span>
+                </div>
+              )
+            })}
+          </div>,
+          document.body,
+        )}
+    </div>
+  )
 }
 
 /* ------------------------------------------------------------------ */
@@ -632,6 +742,10 @@ export default function CockpitPage() {
   const netOutPoints = primaryNode?.nodeNetWorkOut ?? []
   const netInSeries = netInPoints.map((point) => Number(point.floatValue ?? point.value) / 1024 / 1024)
   const netOutSeries = netOutPoints.map((point) => Number(point.floatValue ?? point.value) / 1024 / 1024)
+  const nodeLabel = primaryNode?.name ?? 'k8s-master'
+  const memTipValues = memPoints.map((point) => Number(point.floatValue ?? point.value))
+  const netInTipValues = netInPoints.map((point) => Number(point.floatValue ?? point.value))
+  const netOutTipValues = netOutPoints.map((point) => Number(point.floatValue ?? point.value))
 
   const cpuRows: RankRow[] = (cockpit?.serviceCpuLimit ?? []).map((item) => {
     const cores = parseCpu(item.value)
@@ -672,16 +786,52 @@ export default function CockpitPage() {
         <div className="flex min-h-0 min-w-0 flex-1 flex-col gap-[6px]">
           <div className="grid h-[200px] flex-none grid-cols-3 gap-[6px] min-[1600px]:h-[25%]">
             <Card title="CPU">
-              <LineChart series={[{ color: PALETTE.blue, points: cpuSeries }]} labels={cpuLabels} fixedMax={100} />
+              <LineChart
+                series={[
+                  {
+                    color: PALETTE.blue,
+                    points: cpuSeries,
+                    name: nodeLabel,
+                    tipValues: cpuSeries,
+                    formatTip: (value) => `${value.toFixed(2)} %`,
+                  },
+                ]}
+                labels={cpuLabels}
+                fixedMax={100}
+              />
             </Card>
             <Card title="内存">
-              <LineChart series={[{ color: PALETTE.blue, points: memSeries }]} labels={memLabels} fixedMax={100} />
+              <LineChart
+                series={[
+                  {
+                    color: PALETTE.blue,
+                    points: memSeries,
+                    name: nodeLabel,
+                    tipValues: memTipValues,
+                    formatTip: (value) => `${(value / 1024 / 1024).toFixed(2)} MiB`,
+                  },
+                ]}
+                labels={memLabels}
+                fixedMax={100}
+              />
             </Card>
             <Card title="网络">
               <LineChart
                 series={[
-                  { color: PALETTE.green, points: netInSeries },
-                  { color: PALETTE.blue, points: netOutSeries },
+                  {
+                    color: PALETTE.green,
+                    points: netInSeries,
+                    name: `${nodeLabel}-入站`,
+                    tipValues: netInTipValues,
+                    formatTip: formatRate,
+                  },
+                  {
+                    color: PALETTE.blue,
+                    points: netOutSeries,
+                    name: `${nodeLabel}-出站`,
+                    tipValues: netOutTipValues,
+                    formatTip: formatRate,
+                  },
                 ]}
                 labels={netInPoints.map((point) => point.timestamp)}
               />
