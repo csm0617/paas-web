@@ -460,13 +460,7 @@ export default function SystemOverviewPage() {
           <Button
             size="sm"
             variant="primary"
-            onClick={() => {
-              if (!selectedName) {
-                toast.info('请先选择节点', '在表格中勾选目标节点后再打开终端')
-                return
-              }
-              openTerminal(selectedName)
-            }}
+            onClick={() => setTerminalNode({ host: '', name: '' })}
           >
             <SquareTerminal size={11} /> 终端登录
           </Button>
@@ -786,6 +780,10 @@ export default function SystemOverviewPage() {
                             <ActionMenu
                               triggerText="更多"
                               items={[
+                                {
+                                  label: '终端登录',
+                                  onSelect: () => openTerminal(name),
+                                },
                                 {
                                   label: '删除',
                                   onSelect: () => removeNode(name),

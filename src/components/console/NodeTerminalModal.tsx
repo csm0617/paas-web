@@ -36,6 +36,8 @@ export function NodeTerminalModal({
 }) {
   const [username, setUsername] = useState('root')
   const [password, setPassword] = useState('')
+  const [hostInput, setHostInput] = useState(host)
+  const [port, setPort] = useState('22')
   const [testing, setTesting] = useState(false)
   const [info, setInfo] = useState<NodeTerminalInfo | null>(null)
   const [loading, setLoading] = useState(false)
@@ -52,6 +54,8 @@ export function NodeTerminalModal({
     setConn('idle')
     setPassword('')
     setUsername('root')
+    setHostInput(host)
+    setPort('22')
     setAttempt(0)
   }, [open, host])
 
@@ -114,7 +118,7 @@ export function NodeTerminalModal({
     }
     termRef.current = term
     term.writeln('\x1b[38;5;241mMSOP NODE SSH CONSOLE\x1b[0m')
-    term.writeln(`\x1b[38;5;241mnode=${nodeName}  host=${host}  user=${username}\x1b[0m`)
+    term.writeln(`\x1b[38;5;241mnode=${nodeName}  host=${hostInput}:${port}  user=${username}\x1b[0m`)
     term.writeln('')
 
     let socket: InstanceType<typeof SockJS> | null = null
@@ -142,7 +146,7 @@ export function NodeTerminalModal({
       try {
         const separator = info.websocketPath.includes('?') ? '&' : '?'
         socket = new SockJS(
-          `${API_BASE}${info.websocketPath}${separator}host=${encodeURIComponent(host)}&rows=${ROWS}&cols=${COLS}`,
+          `${API_BASE}${info.websocketPath}${separator}host=${encodeURIComponent(hostInput)}&port=${encodeURIComponent(port)}&rows=${ROWS}&cols=${COLS}`,
         )
       } catch (err) {
         setConn('error')
@@ -183,12 +187,15 @@ export function NodeTerminalModal({
       term.dispose()
       termRef.current = null
     }
-  }, [open, info, attempt, host, nodeName, username])
+  }, [open, info, attempt, hostInput, port, nodeName, username])
 
   async function testConnection() {
     setTesting(true)
     try {
-      const result = await api.get<{ connect?: boolean; hostname?: string }>('/v1/pub/testConnect', { ip: host })
+      const result = await api.get<{ connect?: boolean; hostname?: string }>('/v1/pub/testConnect', {
+        ip: hostInput.trim(),
+        port: Number(port) || 22,
+      })
       if (result?.connect) {
         toast.success('连接成功', result.hostname ? `目标主机：${result.hostname}` : undefined)
       } else {
@@ -202,6 +209,10 @@ export function NodeTerminalModal({
   }
 
   async function connect(reset = true) {
+    if (!hostInput.trim()) {
+      setError('请输入主机地址')
+      return
+    }
     if (!username.trim() || !password) {
       setError('请输入 SSH 用户名与密码')
       return
@@ -211,7 +222,8 @@ export function NodeTerminalModal({
     setConn('connecting')
     try {
       const result = await api.post<NodeTerminalInfo>('/v1/pub/node/terminal', {
-        host,
+        host: hostInput.trim(),
+        port: Number(port) || 22,
         username: username.trim(),
         password,
       })
@@ -239,7 +251,7 @@ export function NodeTerminalModal({
             <div className="font-mono text-[12px] tracking-[0.24em] text-mute">NODE SSH CONSOLE / SOCKJS</div>
             <div className="flex items-baseline gap-2">
               <span className="truncate text-[14px] font-medium text-ink">{nodeName}</span>
-              <span className="mono truncate text-[12px] text-ink-3">{host} / {username}</span>
+              <span className="mono truncate text-[12px] text-ink-3">{hostInput || '手动连接'} / {username}</span>
             </div>
           </div>
           <div className="ml-auto flex items-center gap-2">
@@ -313,12 +325,22 @@ export function NodeTerminalModal({
                   </label>
                   <input
                     className="field flex-1 font-mono"
-                    value={host}
-                    disabled
+                    value={hostInput}
+                    onChange={(event) => setHostInput(event.target.value)}
+                    placeholder="主机 IP 或域名"
                   />
                   <Button size="sm" className="flex-none" loading={testing} onClick={testConnection}>
                     连接测试
                   </Button>
+                </div>
+                <div className="flex items-center gap-3">
+                  <label className="w-[76px] flex-none text-right text-[13px] text-ink-2">SSH 端口</label>
+                  <input
+                    className="field w-[110px] flex-none font-mono"
+                    value={port}
+                    onChange={(event) => setPort(event.target.value.replace(/[^0-9]/g, ''))}
+                    placeholder="22"
+                  />
                 </div>
                 {error && (
                   <div className="border-l-2 border-danger bg-danger/10 px-3 py-2 text-[12px] leading-relaxed text-danger">
@@ -371,7 +393,7 @@ export function NodeTerminalModal({
             <span className="h-1 w-1 bg-signal" />
             SOCKJS /node/exec
           </span>
-          <span className="hidden sm:inline">HOST / {host}</span>
+          <span className="hidden sm:inline">HOST / {hostInput ? hostInput + ':' + port : '手动连接'}</span>
           <span className="hidden sm:inline">TTY / {COLS}×{ROWS}</span>
           <span className="ml-auto">ESC 关闭</span>
         </footer>
