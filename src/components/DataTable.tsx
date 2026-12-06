@@ -323,9 +323,13 @@ export function DataTable<T>({
           className={cn(layout.enabled && 'is-sticky-left')}
           style={{ width: layout.selectWidth, left: layout.enabled ? 0 : undefined }}
         >
-          <div className="flex items-center justify-center gap-2">
+          <div className="relative flex items-center justify-center">
             <input type="checkbox" className="check" checked={allSelected} onChange={toggleAll} aria-label="全选" />
-            {selectionHeader ? <span className="whitespace-nowrap">{selectionHeader}</span> : null}
+            {selectionHeader ? (
+              <span className="absolute left-1/2 top-1/2 ml-2.5 -translate-y-1/2 whitespace-nowrap">
+                {selectionHeader}
+              </span>
+            ) : null}
           </div>
         </th>
       )}
