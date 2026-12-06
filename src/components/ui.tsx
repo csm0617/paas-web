@@ -3,6 +3,7 @@ import * as DropdownMenu from '@radix-ui/react-dropdown-menu'
 import * as Tooltip from '@radix-ui/react-tooltip'
 import {
   AlertTriangle,
+  CircleAlert,
   Check,
   ChevronDown,
   Info,
@@ -958,7 +959,7 @@ export function Modal({
   children,
   footer,
   width = 520,
-  titleAlign = 'left',
+  titleAlign = 'center',
   headerClassName,
   headerStyle,
   bodyClassName,
@@ -995,7 +996,7 @@ export function Modal({
           <div
             className={cn(
               'sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-line bg-paper-2 px-4 py-3',
-              titleAlign === 'center' && 'items-center justify-center gap-0 px-2.5 py-0',
+              titleAlign === 'center' && 'items-center justify-center gap-0 px-2.5 py-1.5',
               headerClassName,
             )}
             style={headerStyle}
@@ -1003,9 +1004,15 @@ export function Modal({
             {titleAlign === 'center' ? (
               <>
                 <span className="h-8 w-8 flex-none" />
-                <Dialog.Title className="flex-1 text-center text-[14px] font-medium leading-[30px] text-ink">
-                  {title}
-                </Dialog.Title>
+                <div className="min-w-0 flex-1 text-center">
+                  {kicker && <div className="label mb-0.5">{kicker}</div>}
+                  <Dialog.Title className="text-[14px] font-medium leading-[22px] text-ink">{title}</Dialog.Title>
+                  {description && (
+                    <Dialog.Description className="mt-0.5 text-[12px] leading-relaxed text-ink-3">
+                      {description}
+                    </Dialog.Description>
+                  )}
+                </div>
                 <Dialog.Close className="inline-flex h-8 w-8 flex-none items-center justify-center rounded text-ink-3 outline-none transition-colors hover:bg-hover hover:text-ink">
                   <X size={14} />
                 </Dialog.Close>
@@ -1030,7 +1037,7 @@ export function Modal({
           )}
           <div className={cn('px-4 py-3.5', bodyClassName)} style={bodyStyle}>{children}</div>
           {footer && (
-            <div className={cn('flex items-center justify-end gap-2 border-t border-line bg-paper-3 px-4 py-2.5', footerClassName)}>
+            <div className={cn('flex items-center justify-center gap-2 border-t border-line bg-paper-3 px-4 py-2.5', footerClassName)}>
               {footer}
             </div>
           )}
@@ -1154,27 +1161,31 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
         <Dialog.Portal>
           <Dialog.Overlay className="dialog-overlay fixed inset-0 z-[80] bg-black/55" />
           <Dialog.Content className="dialog-content fixed left-1/2 top-1/2 z-[81] w-[calc(100vw-32px)] max-w-[420px] -translate-x-1/2 -translate-y-1/2 rounded border border-line bg-paper-2 p-0 shadow-[0_18px_48px_rgba(0,0,0,0.55)] outline-none">
-            <div className="flex h-9 items-center justify-center border-b border-line bg-head px-3">
-              <Dialog.Title className="text-[14px] font-medium text-ink">{options?.title}</Dialog.Title>
-            </div>
-            <div className="px-5 py-4">
+            <div className="px-5 pb-4 pt-5">
               <div className="flex items-start gap-2.5">
-                <AlertTriangle
+                <CircleAlert
                   size={18}
                   className={cn('mt-0.5 flex-none', options?.danger ? 'text-danger' : 'text-warn')}
                 />
-                <Dialog.Description className="min-w-0 text-[14px] leading-relaxed text-ink-2">
-                  {options?.description}
-                </Dialog.Description>
+                <div className="min-w-0">
+                  <Dialog.Title className="text-[14px] font-semibold leading-6 text-ink">
+                    {options?.title}
+                  </Dialog.Title>
+                  {options?.description && (
+                    <Dialog.Description className="mt-2 space-y-1 text-[13px] leading-relaxed text-ink-2">
+                      {options.description}
+                    </Dialog.Description>
+                  )}
+                </div>
               </div>
-            </div>
-            <div className="flex items-center justify-end gap-2 border-t border-line px-5 py-3">
-              <Button size="sm" onClick={() => close(false)}>
-                {options?.cancelText || '取消'}
-              </Button>
-              <Button size="sm" variant="primary" onClick={() => close(true)} autoFocus>
-                {options?.confirmText || '确定'}
-              </Button>
+              <div className="mt-5 flex items-center justify-end gap-2.5">
+                <Button size="sm" onClick={() => close(false)}>
+                  {options?.cancelText || '取消'}
+                </Button>
+                <Button size="sm" variant="primary" onClick={() => close(true)} autoFocus>
+                  {options?.confirmText || '确定'}
+                </Button>
+              </div>
             </div>
           </Dialog.Content>
         </Dialog.Portal>

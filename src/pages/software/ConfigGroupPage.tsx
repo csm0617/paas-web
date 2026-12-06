@@ -196,10 +196,15 @@ export default function ConfigGroupPage() {
 
   async function removeGroup(group: GroupRow) {
     const ok = await confirm({
-      title: `删除配置组「${group.name}」？`,
-      description: `该配置组包含 ${Object.keys(group.data).length} 个配置文件，删除后挂载它的服务将失去配置。`,
+      title: '删除配置组',
+      description: (
+        <>
+          确认是否删除配置组{group.name}
+          <br />
+          注意：批量删除不会检查配置组是否已经关联服务，会强制删除配置组！
+        </>
+      ),
       danger: true,
-      confirmText: '删除配置组',
     })
     if (ok) deleteGroups.mutate([group.name])
   }
@@ -207,10 +212,15 @@ export default function ConfigGroupPage() {
   async function removeSelected() {
     if (selected.length === 0) return
     const ok = await confirm({
-      title: `删除 ${selected.length} 个配置组？`,
-      description: '删除后不可恢复，请确认已导出备份。',
+      title: '删除配置组',
+      description: (
+        <>
+          确认是否删除配置组{selected.join('、')}
+          <br />
+          注意：批量删除不会检查配置组是否已经关联服务，会强制删除配置组！
+        </>
+      ),
       danger: true,
-      confirmText: '批量删除',
     })
     if (ok) deleteGroups.mutate(selected)
   }
