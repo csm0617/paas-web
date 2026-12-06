@@ -147,26 +147,28 @@ export default function WhitelistPage() {
           </div>
         }
       >
-        <FormRow label="路径" required>
-          <input
-            className="field"
-            placeholder="以 / 开头，由数字、字母和中划线组成"
-            value={path}
-            onChange={(event) => {
-              setPath(event.target.value)
-              setError(null)
-            }}
-            onKeyDown={(event) => {
-              if (event.key === 'Enter') submit()
-            }}
-          />
-        </FormRow>
-        <div className="mt-1 pl-[92px] text-[14px] leading-[22px] text-ink-3">
-          <div className="text-danger">例如：</div>
-          <div>/xx/**，表示网关对xx应用下,所有服务放行</div>
-          <div>/xx/yy/**，表示网关对xx应用下的yy服务的所有路径放行</div>
+        <div className="mx-auto w-[300px] max-w-full">
+          <FormRow label="路径" required labelWidth="auto">
+            <input
+              className="field"
+              placeholder="以 / 开头，由数字、字母和中划线组成"
+              value={path}
+              onChange={(event) => {
+                setPath(event.target.value)
+                setError(null)
+              }}
+              onKeyDown={(event) => {
+                if (event.key === 'Enter') submit()
+              }}
+            />
+            <div className="mt-1 text-[14px] leading-[22px] text-ink-3">
+              <div className="text-danger">例如：</div>
+              <div>/xx/**，表示网关对xx应用下,所有服务放行</div>
+              <div>/xx/yy/**，表示网关对xx应用下的yy服务的所有路径放行</div>
+            </div>
+            {error && <div className="mt-2 text-[14px] text-danger">{error}</div>}
+          </FormRow>
         </div>
-        {error && <div className="mt-2 pl-[92px] text-[14px] text-danger">{error}</div>}
       </Modal>
     </div>
   )
