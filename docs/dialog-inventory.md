@@ -9,8 +9,8 @@
 | 日志到期提示 | components/LogExpiryModal.tsx | 提示型 | 已对齐（无标题栏、图标+提示+居中蓝按钮，黑白主题） |
 | 终端登录 | components/console/NodeTerminalModal.tsx | 终端窗口 | 已对齐（多页签、登录表单、黑白主题） |
 | 均衡节点资源 | pages/global/SystemOverview.tsx | 表格型 | 已对齐（居中标题、重新分配、容器/服务/状态/时间/CPU/内存/操作） |
-| 批量操作确认 | components/ui.tsx useConfirm | 确认型 | 待对齐（确认框标题栏/按钮布局） |
-| 删除确认 | 各列表 delete | 确认型 | 待对齐 |
+| 批量操作确认 | components/ui.tsx useConfirm | 确认型 | 已对齐（居中标题栏、图标+说明、取消+蓝底确定） |
+| 删除确认 | 各列表 delete | 确认型 | 已对齐（同 useConfirm，一处改动覆盖全部） |
 | 添加主机节点 | components/node/AddNodeDrawer.tsx | 表单抽屉 | 待核对 |
 | 节点告警设置 | components/node/NodeAlertSettingModal.tsx | 表单弹窗 | 待核对 |
 | 服务配置 | pages/software/ServiceConfigPage.tsx | 抽屉 | 已主题化，结构待核对 |
