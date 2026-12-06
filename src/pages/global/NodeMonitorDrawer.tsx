@@ -5,7 +5,7 @@ import { api, errorMessage } from '@/lib/api'
 import { formatNumber, nodeCapacityCpu, nodeCapacityMemMiB } from '@/lib/format'
 import type { NodesResponse } from '@/types'
 import { toast } from '@/stores/toast'
-import { Button, Modal, useConfirm } from '@/components/ui'
+import { Button, Drawer, useConfirm } from '@/components/ui'
 import { AreaTrend } from '@/components/charts'
 import { DateTimeRangePicker } from '@/components/DateTimeRangePicker'
 import { cn } from '@/lib/utils'
@@ -169,14 +169,13 @@ export function NodeMonitorDrawer({
   const memoryCapacity = nodeCapacityMemMiB(node)
 
   return (
-    <Modal
+    <Drawer
       open={open}
       onOpenChange={onOpenChange}
-      title={nodeName ? `监控：${nodeName}` : '监控'}
-      titleAlign="center"
-      width={800}
-      headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
-      bodyStyle={{ padding: 20 }}
+      title={nodeName ? `监控: ${nodeName}` : '监控'}
+      width={820}
+      closeSide="right"
+      bodyClassName="px-6 py-4"
     >
       <div className="space-y-4">
         <div className="flex flex-wrap items-center">
@@ -227,7 +226,7 @@ export function NodeMonitorDrawer({
         ) : (
         <div className="space-y-4">
           <div className="border border-line p-3">
-            <div className="label mb-2">CPU 使用率</div>
+            <div className="label mb-2">CPU 使用量</div>
             <AreaTrend
               series={[
                 {
@@ -242,7 +241,7 @@ export function NodeMonitorDrawer({
             />
           </div>
           <div className="border border-line p-3">
-            <div className="label mb-2">内存使用</div>
+            <div className="label mb-2">内存使用量</div>
             <AreaTrend
               series={[
                 {
@@ -257,7 +256,7 @@ export function NodeMonitorDrawer({
             />
           </div>
           <div className="border border-line p-3">
-            <div className="label mb-2">网络吞吐</div>
+            <div className="label mb-2">网络</div>
             <AreaTrend
               series={[
                 {
@@ -276,7 +275,7 @@ export function NodeMonitorDrawer({
             />
           </div>
           <div className="border border-line p-3">
-            <div className="label mb-2">磁盘 IO</div>
+            <div className="label mb-2">磁盘</div>
             <AreaTrend
               series={[
                 {
@@ -295,7 +294,7 @@ export function NodeMonitorDrawer({
             />
           </div>
           <div className="border border-line p-3">
-            <div className="label mb-2">TCP 连接</div>
+            <div className="label mb-2">TCP</div>
             <AreaTrend
               series={[
                 {
@@ -414,6 +413,6 @@ export function NodeMonitorDrawer({
         </div>
         {nodeMonitorQuery.isLoading && <div className="text-center text-[12px] text-mute">正在读取监控数据…</div>}
       </div>
-    </Modal>
+    </Drawer>
   )
 }

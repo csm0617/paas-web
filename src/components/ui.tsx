@@ -1060,6 +1060,7 @@ export function Drawer({
   width = 760,
   headerTone = 'default',
   bodyClassName,
+  closeSide = 'left',
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
@@ -1073,8 +1074,22 @@ export function Drawer({
   /** primary：厂商同款蓝色标题栏 */
   headerTone?: 'default' | 'primary'
   bodyClassName?: string
+  /** 关闭按钮位置；厂商监控抽屉为右上角 */
+  closeSide?: 'left' | 'right'
 }) {
   const primary = headerTone === 'primary'
+  const closeButton = (
+    <Dialog.Close
+      className={cn(
+        'inline-flex h-7 w-7 flex-none items-center justify-center rounded outline-none transition-colors',
+        primary
+          ? 'text-ink/85 hover:bg-white/10 hover:text-ink'
+          : 'text-ink-3 hover:bg-hover hover:text-ink',
+      )}
+    >
+      <X size={16} />
+    </Dialog.Close>
+  )
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
@@ -1090,16 +1105,7 @@ export function Drawer({
             )}
           >
             <div className="flex min-w-0 items-center gap-2.5">
-              <Dialog.Close
-                className={cn(
-                  'inline-flex h-7 w-7 flex-none items-center justify-center rounded outline-none transition-colors',
-                  primary
-                    ? 'text-ink/85 hover:bg-white/10 hover:text-ink'
-                    : 'text-ink-3 hover:bg-hover hover:text-ink',
-                )}
-              >
-                <X size={16} />
-              </Dialog.Close>
+              {closeSide === 'left' && closeButton}
               <div className="min-w-0">
                 {kicker && <div className="label mb-1">{kicker}</div>}
                 <Dialog.Title
@@ -1117,7 +1123,10 @@ export function Drawer({
                 )}
               </div>
             </div>
-            <div className="flex flex-none items-center gap-2">{actions}</div>
+            <div className="flex flex-none items-center gap-2">
+              {actions}
+              {closeSide === 'right' && closeButton}
+            </div>
           </div>
           <div className={cn('min-h-0 flex-1 overflow-y-auto px-4 py-3.5', bodyClassName)}>{children}</div>
           {footer && (
