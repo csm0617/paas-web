@@ -100,11 +100,11 @@ export async function request<T = unknown>(path: string, options: RequestOptions
   const code = payload && typeof payload === 'object' && 'code' in payload ? Number(payload.code) : undefined
   const message =
     (payload && typeof payload === 'object' && ('msg' in payload ? String(payload.msg) : '')) ||
-    (response.status === 401 ? '登录状态已失效，请重新登录' : `请求失败 (${response.status})`)
+    (response.status === 401 ? '没有登录或登录过期，请重新登录' : `请求失败 (${response.status})`)
 
   if (response.status === 401 || code === 401) {
     handleUnauthorized()
-    throw new ApiError('登录状态已失效，请重新登录', 401, payload)
+    throw new ApiError('没有登录或登录过期，请重新登录', 401, payload)
   }
   if (!response.ok) throw new ApiError(message, response.status, payload)
   if (code !== undefined && code !== 0) throw new ApiError(message, code, payload)

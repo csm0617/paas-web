@@ -642,6 +642,21 @@ const message = hasErrorDetail ? item.description! : item.title
 
 - 后端 961 条错误：已归档到 `docs/vendor-backend-prompts.md`，服务端返回什么就展示什么。
 
+### 5.6 自研后端返回文案（本轮同步）
+
+自研后端（5176 / 8080）里与厂商同义的校验和会话提示也按厂商原文改了：
+
+| 位置 | 旧文案 | 对齐后 | 厂商依据 |
+|---|---|---|---|
+| 前端 401 拦截 / `AuthCaseImpl` / `JwtTokenIssuer` | 登录状态已失效，请重新登录 / 登录状态无效或已过期 | 没有登录或登录过期，请重新登录 | `user.not.logged.in.or.expired` |
+| IAM 用户密码校验 | 密码长度需在 6-64 之间 | 密码长度须在6-36字符之间 | `PASSWORD_RULE_ERROR_MESSAGE` |
+| 席位名称校验 | 角色名称不能为空 | 席位名称不能为空 | `ROLE_NAME_NOT_EMPTY` |
+| 子角色名称校验 | 子角色名称不能为空 | 子角色名不能为空 | `SUB_ROLE_NAME_NOT_EMPTY` |
+| 删除数据库（不存在） | 数据库不存在 | 该数据库不存在,无法删除! | `database.not.found.cannot.delete` |
+| 查询数据库（不存在） | 数据库不存在: {name} | 未找到数据库 {name} ,请检查数据库是否存在 | `database.not.found` |
+
+> 后端其余提示里有很多是自研能力说明（如「当前后端未提供镜像构建能力」），厂商没有对应 key，保留原样。
+
 ## 六、验证
 
 - `npx tsc -b --noEmit` 通过；
