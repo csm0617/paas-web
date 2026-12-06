@@ -795,19 +795,31 @@ interface MonitorData {
 }
 
 function trendSeries(list: MonitorSeries[] | undefined, factor = 1) {
-  return (list ?? []).map((series) => ({
-    name: series.podName || '容器',
-    points: (series.metrics ?? []).map((point) => {
+  // 厂商「合并显示」：同一容器/实例的多个采集序列按时间点求和，避免图例和 Tooltip 重复几十行
+  const grouped = new Map<string, Map<string, { label: string; tip?: string; value: number; time: number }>>()
+  ;(list ?? []).forEach((series) => {
+    const name = series.podName || '容器'
+    const bucket = grouped.get(name) ?? new Map()
+    ;(series.metrics ?? []).forEach((point, index) => {
       const date = point.timestamp ? new Date(point.timestamp) : null
       const valid = date && !Number.isNaN(date.getTime())
-      return {
-        label: valid
-          ? `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`
-          : '',
-        value: Number(point.value ?? 0) * factor,
-        tip: valid ? date.toLocaleString() : undefined,
-      }
-    }),
+      const key = point.timestamp || `${name}-${index}`
+      const label = valid
+        ? `${String(date.getHours()).padStart(2, '0')}:${String(date.getMinutes()).padStart(2, '0')}`
+        : ''
+      const tip = valid ? date.toLocaleString() : undefined
+      const value = Number(point.value ?? 0) * factor
+      const current = bucket.get(key)
+      if (current) current.value += value
+      else bucket.set(key, { label, tip, value, time: valid ? date.getTime() : index })
+    })
+    grouped.set(name, bucket)
+  })
+  return Array.from(grouped, ([name, bucket]) => ({
+    name,
+    points: Array.from(bucket.values())
+      .sort((a, b) => a.time - b.time)
+      .map(({ label, tip, value }) => ({ label, tip, value })),
   }))
 }
 
