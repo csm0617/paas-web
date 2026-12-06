@@ -302,7 +302,7 @@ function ConfigRow({
 }) {
   return (
     <div className="flex items-start gap-2">
-      <span className="w-[68px] flex-none pt-[7px] text-right text-[14px] text-ink-3">{label}：</span>
+      <span className="w-20 flex-none whitespace-nowrap pt-[7px] text-right text-[14px] text-ink-3">{label}：</span>
       <div className="min-w-0 flex-1">{children}</div>
       {editing ? (
         <div className="flex flex-none items-start gap-2 pt-[7px] text-[14px]">
