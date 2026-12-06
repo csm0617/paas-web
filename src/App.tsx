@@ -107,7 +107,7 @@ export default function App() {
                   <Route path="/software/application/service" element={<ServiceManagePage />} />
                   <Route path="/software/application/service-pod" element={<PodsPage />} />
                   <Route path="/software/application/config" element={<SoftwareListPage />} />
-                  <Route path="/software/application/base-service" element={<BaseServicesPage />} />
+                  <Route path="/software/application/base-service" element={<BaseServicesPage type={2} />} />
                   <Route path="/software/application/service-config" element={<ConfigGroupPage />} />
                   <Route path="/software/application/service-params" element={<ServiceConfigPage />} />
                   <Route path="/software/application/service-startup" element={<ServiceStartupPage />} />

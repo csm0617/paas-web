@@ -164,7 +164,7 @@ function statusOf(service: ServiceItem) {
   return { label: '已停止', tone: 'text-mute', ready, desired }
 }
 
-export default function BaseServicesPage({ type = 2 }: { type?: number }) {
+export default function BaseServicesPage({ type = 1 }: { type?: number }) {
   const queryClient = useQueryClient()
   const confirm = useConfirm()
   const navigate = useNavigate()
