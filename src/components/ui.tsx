@@ -964,6 +964,7 @@ export function Modal({
   bodyClassName,
   bodyStyle,
   footerClassName,
+  hideHeader = false,
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
@@ -979,6 +980,8 @@ export function Modal({
   bodyClassName?: string
   bodyStyle?: CSSProperties
   footerClassName?: string
+  /** 厂商式提示框：不渲染标题栏，标题/图标由内容区自绘 */
+  hideHeader?: boolean
 }) {
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
@@ -988,6 +991,7 @@ export function Modal({
           className="dialog-content fixed left-1/2 top-[100px] z-[71] max-h-[calc(100vh_-_140px)] w-[calc(100vw-32px)] -translate-x-1/2 overflow-auto rounded border border-line bg-paper-2 shadow-[0_18px_48px_rgba(0,0,0,0.55)] outline-none"
           style={{ maxWidth: width }}
         >
+          {!hideHeader && (
           <div
             className={cn(
               'sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-line bg-paper-2 px-4 py-3',
@@ -1023,6 +1027,7 @@ export function Modal({
               </>
             )}
           </div>
+          )}
           <div className={cn('px-4 py-3.5', bodyClassName)} style={bodyStyle}>{children}</div>
           {footer && (
             <div className={cn('flex items-center justify-end gap-2 border-t border-line bg-paper-3 px-4 py-2.5', footerClassName)}>
