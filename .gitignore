@@ -5,3 +5,6 @@ dist
 *.log
 .screenshots
 .trae-html-share-packages
+
+# Vite 预构建缓存（不应入库）
+.vite-cache/
