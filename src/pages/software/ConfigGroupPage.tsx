@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { ChevronDown, Download, FileText, Folder, FolderPlus, Pencil, Plus, Trash2, Upload, X } from 'lucide-react'
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight, Download, FileText, Folder, FolderPlus, Pencil, Plus, Trash2, Upload, X } from 'lucide-react'
 import { useMemo, useRef, useState } from 'react'
 import { api, API_BASE, errorMessage } from '@/lib/api'
 import { formatDate } from '@/lib/format'
@@ -72,6 +72,8 @@ export default function ConfigGroupPage() {
   const confirm = useConfirm()
   const importRef = useRef<HTMLInputElement | null>(null)
   const [keyword, setKeyword] = useState('')
+  const [page, setPage] = useState(1)
+  const pageSize = 10
   const [selected, setSelected] = useState<string[]>([])
   const [expandedName, setExpandedName] = useState<string | null>(null)
   const [groupOpen, setGroupOpen] = useState(false)
@@ -274,6 +276,10 @@ export default function ConfigGroupPage() {
     onError: (error) => toast.error('导入失败', errorMessage(error)),
   })
 
+  const totalPages = Math.max(1, Math.ceil(groups.length / pageSize))
+  const current = Math.min(page, totalPages)
+  const pageGroups = groups.slice((current - 1) * pageSize, current * pageSize)
+
   return (
     <div>
       <PageToolbar search={{ value: keyword, onChange: setKeyword, placeholder: '请输入配置组名搜索' }}>
@@ -298,13 +304,13 @@ export default function ConfigGroupPage() {
       </PageToolbar>
 
       <Panel bodyClassName="bg-paper-2 p-2">
-        {groups.map((group) => {
+        {pageGroups.map((group) => {
           const files = Object.entries(group.data)
           const checked = selected.includes(group.name)
           const expanded = expandedName === group.name
           return (
             <div key={group.name} className="mb-3 border border-line bg-paper-2 last:mb-0">
-              <div className="flex h-[42px] items-center px-4">
+              <div className="flex h-[75px] items-center px-4">
                 <div className="flex min-w-0 flex-1 items-center gap-2.5">
                   <input
                     type="checkbox"
@@ -456,6 +462,56 @@ export default function ConfigGroupPage() {
             </div>
           )
         })}
+        {groups.length > 0 && (
+          <div className="flex items-center justify-end gap-4 border-t border-line px-4 py-3">
+            <div className="flex flex-none items-center gap-2">
+              {totalPages > 1 && (
+                <div className="flex items-center gap-0.5">
+                  <button
+                    className="inline-flex h-6 w-6 items-center justify-center text-ink-3 transition-colors hover:text-ink disabled:opacity-30 disabled:hover:text-ink-3"
+                    disabled={current <= 1}
+                    onClick={() => setPage(1)}
+                    aria-label="首页"
+                  >
+                    <ChevronsLeft size={14} />
+                  </button>
+                  <button
+                    className="inline-flex h-6 w-6 items-center justify-center text-ink-3 transition-colors hover:text-ink disabled:opacity-30 disabled:hover:text-ink-3"
+                    disabled={current <= 1}
+                    onClick={() => setPage(current - 1)}
+                    aria-label="上一页"
+                  >
+                    <ChevronLeft size={14} />
+                  </button>
+                </div>
+              )}
+              <span className="text-[14px] text-ink-3">
+                当前第 {current} / {totalPages} 页
+                {selected.length > 0 && ` · 已选 ${selected.length}`}
+              </span>
+              {totalPages > 1 && (
+                <div className="flex items-center gap-0.5">
+                  <button
+                    className="inline-flex h-6 w-6 items-center justify-center text-ink-3 transition-colors hover:text-ink disabled:opacity-30 disabled:hover:text-ink-3"
+                    disabled={current >= totalPages}
+                    onClick={() => setPage(current + 1)}
+                    aria-label="下一页"
+                  >
+                    <ChevronRight size={14} />
+                  </button>
+                  <button
+                    className="inline-flex h-6 w-6 items-center justify-center text-ink-3 transition-colors hover:text-ink disabled:opacity-30 disabled:hover:text-ink-3"
+                    disabled={current >= totalPages}
+                    onClick={() => setPage(totalPages)}
+                    aria-label="末页"
+                  >
+                    <ChevronsRight size={14} />
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        )}
         {groups.length === 0 && !query.isLoading && (
           <div className="p-4">
             <EmptyState
