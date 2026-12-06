@@ -229,17 +229,17 @@ export function NodeTerminalModal({
   if (!open) return null
 
   return (
-    <div className="fixed inset-0 z-[95] flex items-center justify-center bg-[#090b0d]/85 p-0 backdrop-blur-[3px] lg:p-5">
-      <div className="flex h-full w-full max-w-[1180px] flex-col border border-[#2b3236] bg-[#101417] shadow-[0_30px_80px_rgba(0,0,0,0.55)] lg:h-[min(88vh,860px)]">
-        <header className="flex h-14 flex-none items-center gap-3 border-b border-[#2b3236] bg-[#171b1f] px-4">
+    <div className="fixed inset-0 z-[95] flex items-center justify-center bg-black/55 p-0 backdrop-blur-[3px] lg:p-5">
+      <div className="flex h-full w-full max-w-[1180px] flex-col border border-line-strong bg-paper shadow-[0_30px_80px_rgba(0,0,0,0.45)] lg:h-[min(88vh,860px)]">
+        <header className="flex h-14 flex-none items-center gap-3 border-b border-line bg-paper-2 px-4">
           <div className="flex h-8 w-8 items-center justify-center border border-signal/50 text-signal">
             <Server size={15} />
           </div>
           <div className="min-w-0">
-            <div className="font-mono text-[12px] tracking-[0.24em] text-[#68716f]">NODE SSH CONSOLE / SOCKJS</div>
+            <div className="font-mono text-[12px] tracking-[0.24em] text-mute">NODE SSH CONSOLE / SOCKJS</div>
             <div className="flex items-baseline gap-2">
-              <span className="truncate text-[14px] font-medium text-[#ece7db]">{nodeName}</span>
-              <span className="mono truncate text-[12px] text-[#7f8987]">{host} / {username}</span>
+              <span className="truncate text-[14px] font-medium text-ink">{nodeName}</span>
+              <span className="mono truncate text-[12px] text-ink-3">{host} / {username}</span>
             </div>
           </div>
           <div className="ml-auto flex items-center gap-2">
@@ -256,14 +256,14 @@ export function NodeTerminalModal({
               <button
                 onClick={() => connect(false)}
                 disabled={loading || !info}
-                className="flex h-8 w-8 items-center justify-center border border-line text-[#8b9492] transition-colors hover:border-[#59656b] hover:text-[#e7e2d5] disabled:opacity-40"
+                className="flex h-8 w-8 items-center justify-center border border-line text-ink-3 transition-colors hover:border-signal hover:text-signal disabled:opacity-40"
               >
                 <RotateCw size={13} />
               </button>
             </Tip>
             <button
               onClick={onClose}
-              className="flex h-8 w-8 items-center justify-center border border-line text-[#8b9492] transition-colors hover:border-signal hover:bg-signal hover:text-[#fff8ef]"
+              className="flex h-8 w-8 items-center justify-center border border-line text-ink-3 transition-colors hover:border-signal hover:bg-signal hover:text-white"
               title="关闭"
             >
               <X size={14} />
@@ -273,8 +273,8 @@ export function NodeTerminalModal({
 
         {!info ? (
           <div className="flex flex-1 items-center justify-center px-6">
-            <div className="w-full max-w-[520px] border border-signal/40 bg-[#141a1e] shadow-[0_18px_50px_rgba(0,0,0,0.5)]">
-              <div className="flex h-9 items-center justify-between border-b border-signal/40 bg-[#1b2530] px-3">
+            <div className="w-full max-w-[520px] border border-line-strong bg-paper-2 shadow-[0_18px_50px_rgba(0,0,0,0.35)]">
+              <div className="flex h-9 items-center justify-between border-b border-line bg-head px-3">
                 <span className="w-6" />
                 <span className="text-[13px] tracking-[0.08em] text-ink">终端登录</span>
                 <button
@@ -287,18 +287,18 @@ export function NodeTerminalModal({
               </div>
               <div className="space-y-3.5 px-7 py-6">
                 <div className="flex items-center gap-3">
-                  <label className="w-[76px] flex-none text-right text-[13px] text-ink-2">账号</label>
+                  <label className="w-[76px] flex-none text-right text-[13px] text-ink-2">账号：</label>
                   <input
-                    className="field flex-1 border-line-strong bg-[#1a1f23] font-mono text-ink-2"
+                    className="field flex-1 font-mono"
                     value={username}
                     onChange={(event) => setUsername(event.target.value)}
                     autoFocus
                   />
                 </div>
                 <div className="flex items-center gap-3">
-                  <label className="w-[76px] flex-none text-right text-[13px] text-ink-2">密码</label>
+                  <label className="w-[76px] flex-none text-right text-[13px] text-ink-2">密码：</label>
                   <input
-                    className="field flex-1 border-line-strong bg-[#1a1f23] text-ink-2"
+                    className="field flex-1"
                     type="password"
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}
@@ -309,10 +309,10 @@ export function NodeTerminalModal({
                 </div>
                 <div className="flex items-center gap-3">
                   <label className="w-[76px] flex-none text-right text-[13px] text-ink-2">
-                    <span className="mr-0.5 text-danger">*</span>主机IP
+                    <span className="mr-0.5 text-danger">*</span>主机IP：
                   </label>
                   <input
-                    className="field flex-1 border-line-strong bg-[#1a1f23] font-mono text-ink-2"
+                    className="field flex-1 font-mono"
                     value={host}
                     disabled
                   />
@@ -340,16 +340,16 @@ export function NodeTerminalModal({
           <div className="relative min-h-0 flex-1">
             <div ref={termHostRef} className="console-term h-full w-full" />
             {loading && (
-              <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-[#0d1012]/70">
-                <div className="flex items-center gap-2 border border-line bg-[#14181b] px-3 py-2">
+              <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/50">
+                <div className="flex items-center gap-2 border border-line bg-paper-2 px-3 py-2">
                   <Loader2 size={12} className="animate-spin text-[#d29a1c]" />
                   <span className="font-mono text-[12px] tracking-[0.16em] text-ink-2">REQUESTING TICKET…</span>
                 </div>
               </div>
             )}
             {conn === 'closed' && !loading && (
-              <div className="absolute inset-0 flex items-center justify-center bg-[#0d1012]/60">
-                <div className="flex items-center gap-2 border border-line bg-[#14181b] px-3 py-2">
+              <div className="absolute inset-0 flex items-center justify-center bg-black/50">
+                <div className="flex items-center gap-2 border border-line bg-paper-2 px-3 py-2">
                   <span className="h-1.5 w-1.5 bg-signal" />
                   <span className="font-mono text-[12px] tracking-[0.16em] text-ink-2">SSH SESSION CLOSED</span>
                   <button onClick={() => connect(false)} className="mono ml-2 text-[12px] tracking-widest text-signal hover:underline">
@@ -359,14 +359,14 @@ export function NodeTerminalModal({
               </div>
             )}
             {conn === 'error' && error && (
-              <div className="absolute bottom-2 left-2 right-2 border border-signal/40 bg-signal/[0.08] px-3 py-2 text-[12px] text-[#e7b1a4]">
+              <div className="absolute bottom-2 left-2 right-2 border border-danger/40 bg-danger/10 px-3 py-2 text-[12px] text-danger">
                 {error}
               </div>
             )}
           </div>
         )}
 
-        <footer className="flex h-7 flex-none items-center gap-3 border-t border-[#262d31] bg-[#14181b] px-4 font-mono text-[12px] tracking-[0.14em] text-[#5f6967]">
+        <footer className="flex h-7 flex-none items-center gap-3 border-t border-line bg-paper-2 px-4 font-mono text-[12px] tracking-[0.14em] text-mute">
           <span className="flex items-center gap-1.5">
             <span className="h-1 w-1 bg-signal" />
             SOCKJS /node/exec
