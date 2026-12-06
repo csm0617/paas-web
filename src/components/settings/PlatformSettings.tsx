@@ -405,7 +405,7 @@ export function SettingsModal({ open, onOpenChange }: { open: boolean; onOpenCha
                 editing={editing === 'system.backup.password'}
                 onConfirm={() => {
                   if (!draft.trim()) {
-                    toast.error('请输入重置密码')
+                    toast.error('密码不能为空')
                     return
                   }
                   commit('system.backup.password', SparkMD5.hash(draft.trim()))

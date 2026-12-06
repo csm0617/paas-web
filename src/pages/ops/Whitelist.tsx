@@ -54,7 +54,7 @@ export default function WhitelistPage() {
   function submit() {
     const value = path.trim()
     if (!value) {
-      setError('请输入路径')
+      setError('路径不能为空')
       return
     }
     if (!value.startsWith('/')) {

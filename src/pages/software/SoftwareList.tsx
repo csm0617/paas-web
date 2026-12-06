@@ -497,7 +497,7 @@ export default function SoftwareListPage() {
   })
   const activateMutation = useMutation({
     mutationFn: () => {
-      if (!authCode.trim()) throw new Error('请输入激活码')
+      if (!authCode.trim()) throw new Error('请输入授权码!')
       return api.post('/v1/software/software/active', { authToken: authCode.trim() })
     },
     onSuccess: () => {
