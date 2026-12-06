@@ -641,6 +641,11 @@ function Sidebar({
                 <div key={item.label}>
                   <button
                     onClick={() => {
+                      // 分类节点（如「状态监控」）只展开/收起，不导航，避免进入没有内容的父级路由
+                      if (item.category) {
+                        setClosedGroups((prev) => ({ ...prev, [item.label]: open }))
+                        return
+                      }
                       setClosedGroups((prev) => ({ ...prev, [item.label]: false }))
                       navigate(item.path)
                       onNavigate?.()
@@ -649,7 +654,7 @@ function Sidebar({
                     onMouseLeave={scheduleFlyoutClose}
                     className={cn(
                       'flex h-10 w-full items-center gap-2 px-5 text-left text-[14px] transition-colors',
-                      item.path === activeNav?.path ? 'bg-active text-signal' : 'text-ink-3 hover:text-ink',
+                      !item.category && item.path === activeNav?.path ? 'bg-active text-signal' : 'text-ink-3 hover:text-ink',
                     )}
                   >
                     {Icon && <Icon size={14} className="flex-none text-signal" />}
@@ -933,7 +938,7 @@ const quickStartSteps = [
   { code: '01', title: '准备镜像', desc: '在镜像构建中上传或构建业务镜像，并推送到镜像仓库。', path: '/mirror/list' },
   { code: '02', title: '登记应用', desc: '在应用管理中新建应用，绑定镜像、端口与访问入口。', path: '/software/application' },
   { code: '03', title: '配置服务', desc: '调整环境变量、健康检查、存储挂载与节点调度策略。', path: '/software/application/service-params' },
-  { code: '04', title: '观察运行', desc: '在状态监控与容器页面确认副本、日志与资源水位。', path: '/ops/status-monitor' },
+  { code: '04', title: '观察运行', desc: '在资源概览与容器页面确认副本、日志与资源水位。', path: '/ops/status-monitor/resources' },
 ]
 
 function QuickStartModal({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {

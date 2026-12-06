@@ -5,6 +5,8 @@ export interface NavItem {
   code: string
   children?: NavItem[]
   hidden?: boolean
+  /** 仅作分类，不承载页面：点击只展开/收起子项，不导航 */
+  category?: boolean
   /** 额外的路径前缀（如详情页），用于导航分组与高亮归属 */
   aliases?: string[]
 }
@@ -117,6 +119,7 @@ export const navigation: NavGroup[] = [
         en: 'MONITORING',
         path: '/ops/status-monitor',
         code: 'MON',
+        category: true,
         children: [
           { label: '资源概览', en: 'RESOURCE OVERVIEW', path: '/ops/status-monitor/resources', code: 'RES' },
           { label: '标签管理', en: 'NODE LABELS', path: '/ops/status-monitor/labels', code: 'LBL' },
@@ -186,7 +189,7 @@ export function findNav(pathname: string) {
     .filter((item) => hits(item))
     .sort((a, b) => b.path.length - a.path.length)
   if (matches[0]) return matches[0]
-  // 带子项的父级自身也是页面（如「状态监控」）：子项未命中时回退到父级
+  // 带子项且自身也是页面的父级：子项未命中时回退到父级
   const parents = navigation
     .flatMap((group) => group.items.map((item) => ({ ...item, group })))
     .filter((item) => item.children?.length && pathname === item.path)
