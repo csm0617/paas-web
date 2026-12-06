@@ -413,24 +413,15 @@ export function NodeTerminalModal({
   }
 
   const activeConn = status[activeId] ?? 'idle'
-  const activeTab = tabs.find((tab) => tab.id === activeId)
-  const activeLabel = activeTab?.nodeName || (activeTab?.host ? activeTab.host : '新终端页')
 
   if (!open) return null
 
   return (
     <div className="fixed inset-0 z-[95] flex items-center justify-center bg-black/55 p-0 backdrop-blur-[3px] lg:p-5">
       <div className="flex h-full w-full max-w-[1180px] flex-col border border-line-strong bg-paper shadow-[0_30px_80px_rgba(0,0,0,0.45)] lg:h-[min(88vh,860px)]">
-        <header className="flex h-14 flex-none items-center gap-3 border-b border-line bg-paper-2 px-4">
+        <header className="flex h-11 flex-none items-center gap-3 border-b border-line bg-paper-2 px-4">
           <div className="flex h-8 w-8 items-center justify-center border border-signal/50 text-signal">
             <Server size={15} />
-          </div>
-          <div className="min-w-0">
-            <div className="font-mono text-[12px] tracking-[0.24em] text-mute">NODE SSH CONSOLE / SOCKJS</div>
-            <div className="flex items-baseline gap-2">
-              <span className="truncate text-[14px] font-medium text-ink">{activeLabel}</span>
-              <span className="mono truncate text-[12px] text-ink-3">共 {tabs.length} 个终端</span>
-            </div>
           </div>
           <div className="ml-auto flex items-center gap-2">
             <div className="flex h-8 items-center gap-2 border border-line px-2.5">
@@ -472,9 +463,9 @@ export function NodeTerminalModal({
                 <button
                   className="flex items-center gap-1"
                   onClick={() => setActiveId(tab.id)}
-                  title={tab.host || '新终端页'}
+                  title={tab.host || '终端登录'}
                 >
-                  {tab.nodeName || tab.host || '新终端页'}
+                  {tab.nodeName || tab.host || '终端登录'}
                 </button>
                 {tabs.length > 1 && (
                   <button
@@ -491,8 +482,8 @@ export function NodeTerminalModal({
           <button
             onClick={addTab}
             className="flex h-7 w-7 items-center justify-center border border-line text-ink-3 transition-colors hover:border-signal hover:text-signal"
-            aria-label="新建终端"
-            title="新建终端"
+            aria-label="终端登录"
+            title="终端登录"
           >
             <Plus size={12} />
           </button>
