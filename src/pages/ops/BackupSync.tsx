@@ -811,7 +811,7 @@ export default function BackupSyncPage() {
 
   return (
     <div>
-      <div className="mb-2.5 flex flex-wrap items-center gap-2 [&_.btn]:h-8">
+      <div className="mb-2.5 flex flex-wrap items-center gap-2 [&_.btn]:h-[30px]">
         <Button variant="primary" loading={backupAllMutation.isPending} onClick={oneKeyBackup}>
           <CloudUpload size={11} /> 一键备份
         </Button>
@@ -870,7 +870,7 @@ export default function BackupSyncPage() {
         headerStyle={{ background: 'var(--color-head)', borderBottomColor: 'var(--color-line)' }}
         bodyStyle={{ height: 600, padding: '10px 20px' }}
       >
-        <div className="mb-2.5 flex flex-wrap items-center gap-2 [&_.btn]:h-8">
+        <div className="mb-2.5 flex flex-wrap items-center gap-2 [&_.btn]:h-[30px]">
           <Button variant="primary" loading={exporting} onClick={startExport}>
             <Download size={11} /> 开始导出
           </Button>
@@ -1020,7 +1020,7 @@ export default function BackupSyncPage() {
           }}
         />
         <div className="mb-2 text-[14px] text-ink">备份文件</div>
-        <div className="mb-2.5 flex flex-wrap items-center gap-2 [&_.btn]:h-8">
+        <div className="mb-2.5 flex flex-wrap items-center gap-2 [&_.btn]:h-[30px]">
           <Button variant="primary" onClick={() => queueRef.current?.click()}>
             <Upload size={11} /> 选择文件
           </Button>

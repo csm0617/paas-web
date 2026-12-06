@@ -181,7 +181,7 @@ export function PageHeader({
   }
 }) {
   return (
-    <div className="mb-2.5 flex flex-wrap items-center gap-2 [&_.btn]:h-8 [&_.btn]:px-[15px]">
+    <div className="mb-2.5 flex flex-wrap items-center gap-2 [&_.btn]:h-[30px] [&_.btn]:px-[15px]">
       <h1 className="flex-none text-[16px] font-semibold text-ink">{title}</h1>
       {meta && <div className="hidden flex-wrap items-center gap-x-3 gap-y-1 lg:flex">{meta}</div>}
       {description && (
@@ -234,7 +234,7 @@ export function PageToolbar({
   className?: string
 }) {
   return (
-    <div className={cn('mb-[5px] flex flex-wrap items-center gap-2 [&_.btn]:h-8 [&_.btn]:px-[15px]', className)}>
+    <div className={cn('mb-[5px] flex flex-wrap items-center gap-2 [&_.btn]:h-[30px] [&_.btn]:px-[15px]', className)}>
       {children}
       <div className="ml-auto flex flex-wrap items-center gap-2">
         {extra}

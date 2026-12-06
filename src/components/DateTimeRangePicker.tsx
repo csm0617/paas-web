@@ -639,7 +639,7 @@ export function DateTimeRangePicker({
                         'h-6 px-3 text-[12px] transition-colors',
                         canConfirm
                           ? 'bg-signal text-white hover:bg-signal-deep'
-                          : 'bg-white/[0.08] text-ink/30',
+                          : 'bg-signal/50 text-white',
                       )}
                     >
                       确 定

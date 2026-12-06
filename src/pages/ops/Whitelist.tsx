@@ -104,7 +104,7 @@ export default function WhitelistPage() {
 
   return (
     <div>
-      <div className="mb-2.5 flex flex-wrap items-center gap-2 [&_.btn]:h-8">
+      <div className="mb-2.5 flex flex-wrap items-center gap-2 [&_.btn]:h-[30px]">
         <Button size="sm" variant="primary" onClick={() => setOpen(true)}>
           <PlusSquare size={11} /> 新增白名单
         </Button>

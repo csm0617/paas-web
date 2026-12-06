@@ -443,7 +443,7 @@ export default function SystemOverviewPage() {
   return (
     <div className="global-page flex min-h-[calc(100vh-120px)] flex-col" {...cellTipProps}>
       {cellTipLayer}
-      <div className="mb-[5px] flex flex-wrap items-center gap-x-5 gap-y-2 py-1 [&_.btn]:h-8 [&_.btn]:px-[15px]">
+      <div className="mb-[5px] flex flex-wrap items-center gap-x-5 gap-y-2 py-1 [&_.btn]:h-[30px] [&_.btn]:px-[15px]">
         <span className="text-[14px] text-ink-3">
           节点数量：<span className="text-ink">{nodeTotal}</span>
         </span>
