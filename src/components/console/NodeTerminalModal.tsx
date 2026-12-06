@@ -334,15 +334,6 @@ function TerminalPane({
         </div>
       )}
 
-      <footer className="flex h-7 flex-none items-center gap-3 border-t border-line bg-paper-2 px-4 font-mono text-[12px] tracking-[0.14em] text-mute">
-        <span className="flex items-center gap-1.5">
-          <span className="h-1 w-1 bg-signal" />
-          SOCKJS /node/exec
-        </span>
-        <span className="hidden sm:inline">HOST / {hostInput ? hostInput + ':' + (port || '22') : '手动连接'}</span>
-        <span className="hidden sm:inline">TTY / {COLS}×{ROWS}</span>
-        <span className="ml-auto">ESC 关闭</span>
-      </footer>
     </div>
   )
 }
