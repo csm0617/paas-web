@@ -474,7 +474,7 @@ export default function OpsMonitorPage() {
                       const ok = await confirm({
                         title: `切换到「${mode.modeName}」模式？`,
                         description: '运行模式切换可能影响平台内服务的调度与资源分配，请确认当前无正在执行的关键任务。',
-                        confirmText: '切换模式',
+                        confirmText: '确定',
                       })
                       if (ok) modeMutation.mutate(mode.id)
                     }}
@@ -522,7 +522,7 @@ export default function OpsMonitorPage() {
                 const ok = await confirm({
                   title: '修复 Prometheus 时间跳变数据？',
                   description: '平台将清理因系统时钟跳变产生的异常采样点，修复期间监控曲线可能短暂断点。',
-                  confirmText: '开始修复',
+                  confirmText: '确定',
                 })
                 if (ok) promRepairMutation.mutate()
               }}

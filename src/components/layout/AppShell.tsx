@@ -241,9 +241,9 @@ function PlatformHeader({
 
   async function logout() {
     const ok = await confirm({
-      title: '退出当前会话？',
-      description: '退出后需要重新验证身份才能访问平台。',
-      confirmText: '退出登录',
+      title: '注销登录',
+      description: '确认注销登录？',
+      confirmText: '确定',
       danger: true,
     })
     if (!ok) return
@@ -553,10 +553,10 @@ function Sidebar({
 
   async function removeProject(project: ImageProject) {
     const ok = await confirm({
-      title: `删除仓库组「${project.name}」？`,
-      description: '删除前请确认组内镜像已迁移或不再使用，该操作不可恢复。',
+      title: '删除仓库组',
+      description: '确认是否删除该仓库组？删除之后，某些服务可能将会无法重新启动！',
       danger: true,
-      confirmText: '删除',
+      confirmText: '确定',
     })
     if (ok) deleteProject.mutate(project.project_id)
   }

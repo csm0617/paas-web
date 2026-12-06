@@ -136,10 +136,10 @@ export function ImageDetailDrawer({
 
   async function removeTags(tagNames: string[]) {
     const ok = await confirm({
-      title: tagNames.length > 1 ? `删除 ${tagNames.length} 个镜像版本？` : `删除版本「${tagNames[0]}」？`,
-      description: '删除后使用该版本的服务将无法再次拉取，操作不可恢复。',
+      title: '删除镜像标签',
+      description: `确认删除所选镜像标签？所选镜像标签为：${tagNames.join('、')}`,
       danger: true,
-      confirmText: '删除',
+      confirmText: '确定',
     })
     if (ok) deleteMutation.mutate(tagNames)
   }
@@ -329,10 +329,13 @@ export default function MirrorPage() {
   async function removeImages(names: string[]) {
     if (names.length === 0) return
     const ok = await confirm({
-      title: names.length > 1 ? `删除 ${names.length} 个镜像？` : `删除镜像「${names[0]}」？`,
-      description: '删除后使用该镜像的服务将无法再次拉取，操作不可恢复。',
+      title: names.length > 1 ? '删除镜像包' : '删除镜像',
+      description:
+        names.length > 1
+          ? `确认删除所选镜像包？所选镜像包为：${names.join('、')}`
+          : '确认是否删除该镜像？删除之后，某些服务可能将会无法重新启动！',
       danger: true,
-      confirmText: '删除',
+      confirmText: '确定',
     })
     if (ok) deleteMutation.mutate(names)
   }

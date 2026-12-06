@@ -46,7 +46,7 @@ function stripNulls(value: unknown): unknown {
 
 /** 校验 Deployment YAML：先做语法解析，再用 kubernetes-models 的 Deployment schema 校验 */
 export function validateDeploymentYaml(text: string): string[] {
-  if (!text.trim()) return ['YAML 内容不能为空']
+  if (!text.trim()) return ['内容不能为空']
   let parsed: unknown
   try {
     parsed = load(text)

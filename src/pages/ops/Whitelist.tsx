@@ -46,7 +46,7 @@ export default function WhitelistPage() {
       title: '删除白名单',
       description: `确认删除路径「${item.path}」？删除后该路径将重新经过网关鉴权。`,
       danger: true,
-      confirmText: '删除',
+      confirmText: '确定',
     })
     if (ok) deleteMutation.mutate(item.id)
   }
@@ -58,7 +58,7 @@ export default function WhitelistPage() {
       return
     }
     if (!value.startsWith('/')) {
-      setError('路径必须以 / 开头')
+      setError('以/开头，由数字、字母、中划线、下划线组成！')
       return
     }
     if (!/^\/[a-zA-Z0-9\-/*]*$/.test(value)) {

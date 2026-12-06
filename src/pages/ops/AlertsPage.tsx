@@ -312,10 +312,11 @@ export default function AlertsPage() {
 
   async function removeRule(rule: AlertRule) {
     const ok = await confirm({
-      title: '删除策略',
-      description: `确认删除告警策略「${rule.strategyName}」？删除后不再产生新的告警记录。`,
+      title: alertType === 1 ? '删除日志告警策略' : '删除资源告警策略',
+      description:
+        alertType === 1 ? '确认删除该日志告警策略？此操作不可逆。' : '确认删除该资源告警策略？此操作不可逆。',
       danger: true,
-      confirmText: '删除',
+      confirmText: '确定',
     })
     if (ok) deleteMutation.mutate(rule.id)
   }
@@ -527,10 +528,11 @@ export default function AlertsPage() {
   async function removeRecords() {
     if (selectedRecords.length === 0) return
     const ok = await confirm({
-      title: '删除记录',
-      description: `确认删除选中的 ${selectedRecords.length} 条告警记录？该操作不可恢复。`,
+      title: alertType === 1 ? '删除日志告警记录' : '删除资源告警记录',
+      description:
+        alertType === 1 ? '确认删除该日志告警记录？此操作不可逆。' : '确认删除该资源告警记录？此操作不可逆。',
       danger: true,
-      confirmText: '删除',
+      confirmText: '确定',
     })
     if (ok) deleteRecordsMutation.mutate(selectedRecords)
   }

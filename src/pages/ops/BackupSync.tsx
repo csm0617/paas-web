@@ -780,8 +780,8 @@ export default function BackupSyncPage() {
                   if (syncMode === 1) {
                     confirm({
                       title: '覆盖同步',
-                      description: '覆盖同步会以源服务器数据覆盖本服务器对应数据，请确认后继续。',
-                      confirmText: '继续',
+                      description: '确认是否继续进行操作？若继续操作，服务器数据将会被源服务器数据覆盖',
+                      confirmText: '确定',
                     }).then((ok) => {
                       if (ok) syncMutation.mutate()
                     })

@@ -273,10 +273,10 @@ export default function NetworkPage() {
 
   async function removeVip(item: VipItem) {
     const ok = await confirm({
-      title: `删除虚拟 IP ${item.ip}？`,
+      title: '删除虚拟IP',
       description: `将从网卡 ${item.netName} 上移除该地址，引用此地址的服务可能中断。`,
       danger: true,
-      confirmText: '删除地址',
+      confirmText: '确定',
     })
     if (ok) deleteVipMutation.mutate(item)
   }
@@ -309,7 +309,7 @@ export default function NetworkPage() {
 
   const saveYamlMutation = useMutation({
     mutationFn: () => {
-      if (!yamlText.trim()) throw new Error('YAML 内容不能为空')
+      if (!yamlText.trim()) throw new Error('内容不能为空')
       let manifest: Record<string, unknown>
       try {
         manifest = load(yamlText) as Record<string, unknown>
@@ -352,9 +352,9 @@ export default function NetworkPage() {
 
   async function removeService(row: ServiceRow) {
     const ok = await confirm({
-      title: `删除服务发现「${row.name}」？`,
-      description: '删除后该服务的集群内访问地址将立即失效，依赖它的应用可能中断。',
-      confirmText: '删除',
+      title: '删除服务发现',
+      description: '确认删除该服务发现？此操作不可逆。',
+      confirmText: '确定',
       danger: true,
     })
     if (ok) deleteServiceMutation.mutate(row)

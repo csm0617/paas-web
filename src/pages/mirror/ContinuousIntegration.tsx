@@ -244,10 +244,10 @@ export default function ContinuousIntegrationPage() {
 
   async function remove(task: BuildTask) {
     const ok = await confirm({
-      title: `删除任务「${task.imageName || '--'}」？`,
-      description: '仅删除构建任务记录，不会删除已推送的镜像。',
+      title: '删除任务',
+      description: '您是否确定删除此任务？',
       danger: true,
-      confirmText: '删除',
+      confirmText: '确定',
     })
     if (ok) deleteMutation.mutate(task.id)
   }

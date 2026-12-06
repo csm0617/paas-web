@@ -265,7 +265,7 @@ export default function HostServicePage() {
       title: `${running ? '停止' : '启动'}服务 ${serviceTitle(service)}？`,
       description: '操作将立即下发至 Kubernetes 集群，请确认当前业务可接受短暂波动。',
       danger: running,
-      confirmText: running ? '停止' : '启动',
+      confirmText: '确定',
     })
     if (ok) serviceActionMutation.mutate({ path: running ? '/v1/service/stop' : '/v1/service/start', key })
   }
@@ -274,7 +274,7 @@ export default function HostServicePage() {
     const ok = await confirm({
       title: `重启服务 ${serviceTitle(service)}？`,
       description: '将对服务发起滚动重启，期间副本会短暂不可用。',
-      confirmText: '重启',
+      confirmText: '确定',
     })
     if (ok) serviceActionMutation.mutate({ path: '/v1/service/reStart', key: serviceKey(service) })
   }
@@ -687,7 +687,7 @@ export default function HostServicePage() {
                     title: `卸载节点 ${node?.objectMeta.name ?? ''}？`,
                     description: '卸载会移除该节点上的平台组件并从集群中删除节点，操作不可撤销。',
                     danger: true,
-                    confirmText: '卸载',
+                    confirmText: '确定',
                   })
                   if (ok) uninstallNodeMutation.mutate()
                   return

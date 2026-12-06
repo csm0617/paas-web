@@ -1118,15 +1118,21 @@ export default function ServiceManagePage() {
 
   async function batch(path: string, names: string[], label: string, danger?: boolean) {
     if (names.length === 0) return
-    const ok = await confirm({
-      title: `${label} ${names.length} 个服务？`,
-      description:
-        path === '/v1/service'
-          ? '删除服务将从集群移除对应的工作负载与 Service 对象，此操作不可恢复。'
-          : '操作将立即下发至 Kubernetes 集群，请确认当前业务可接受短暂波动。',
-      confirmText: label,
-      danger,
-    })
+    const isDelete = path === '/v1/service'
+    const isStop = path === '/v1/service/stop'
+    const isStart = path === '/v1/service/start'
+    const isRestart = path === '/v1/service/reStart'
+    const title = isDelete ? '删除服务' : isStop ? '停止服务' : isStart ? '启动服务' : isRestart ? '重启服务' : label
+    const description = isDelete
+      ? `确认删除所选服务: ${names.join('、')} ?`
+      : isStop
+        ? '确认停止服务？若此服务已关联应用，停止服务后可能无法正常运行。'
+        : isStart
+          ? '您是否确定启动此服务？'
+          : isRestart
+            ? '您是否确定重启此服务？'
+            : '操作将立即下发至 Kubernetes 集群，请确认当前业务可接受短暂波动。'
+    const ok = await confirm({ title, description, confirmText: '确定', danger })
     if (ok) actionMutation.mutate({ path, names })
   }
 

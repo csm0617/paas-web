@@ -165,19 +165,19 @@ export default function DeploymentDetailPage() {
 
   async function restart() {
     const ok = await confirm({
-      title: `滚动重启「${name}」？`,
-      description: '将逐个替换 Pod，期间服务可能出现短暂延迟抖动。',
-      confirmText: '开始重启',
+      title: '重启服务',
+      description: '您是否确定重启此服务？',
+      confirmText: '确定',
     })
     if (ok) actionMutation.mutate({ path: '/v1/service/reStart', body: [name] })
   }
 
   async function removePod(pod: PodInfoItem) {
     const ok = await confirm({
-      title: `删除 Pod「${pod.podName}」？`,
-      description: '删除后 Deployment 会自动创建新的 Pod，用于验证调度与镜像拉取。',
+      title: '删除容器',
+      description: '确认删除？此操作不可逆。',
       danger: true,
-      confirmText: '删除 Pod',
+      confirmText: '确定',
     })
     if (ok) deletePodMutation.mutate(pod.podName)
   }

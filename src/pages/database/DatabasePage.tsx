@@ -252,7 +252,7 @@ export default function DatabasePage() {
 
   const backupDataMutation = useMutation({
     mutationFn: () => {
-      if (backupSel.length === 0) throw new Error('请选择需要备份的数据库')
+      if (backupSel.length === 0) throw new Error('请先勾选要备份的数据')
       const body = backupSel.map((name) => ({
         databaseName: name,
         tableNames: (backupTableQuery.data ?? []).find((item) => item.name === name)?.children?.map((child) => child.name) ?? [],
@@ -435,10 +435,10 @@ export default function DatabasePage() {
     const names = databases.filter((row) => dbSelected.includes(dbKey(row))).map(dbName).filter(Boolean)
     if (names.length === 0) return
     const ok = await confirm({
-      title: `删除所选 ${names.length} 个数据库？`,
-      description: '数据库删除后无法恢复，请提前完成数据备份。',
+      title: '删除数据库',
+      description: `确认删除所选数据库？所选数据库为${names.join('、')}`,
       danger: true,
-      confirmText: '删除数据库',
+      confirmText: '确定',
     })
     if (ok) deleteDb.mutate(names)
   }
@@ -447,10 +447,10 @@ export default function DatabasePage() {
     const names = dbUsers.filter((row) => userSelected.includes(String(row.id ?? row.username))).map((row) => row.username)
     if (names.length === 0) return
     const ok = await confirm({
-      title: `删除所选 ${names.length} 个数据库用户？`,
-      description: '删除后使用这些账户的数据库连接将失效。',
+      title: '删除数据库用户',
+      description: `确认删除所选用户？所选用户为${names.join('、')}`,
       danger: true,
-      confirmText: '删除用户',
+      confirmText: '确定',
     })
     if (ok) deleteUser.mutate(names)
   }
@@ -544,10 +544,10 @@ export default function DatabasePage() {
               variant="danger"
               onClick={async () => {
                 const ok = await confirm({
-                  title: `删除数据库「${name}」？`,
-                  description: '数据库删除后无法恢复，请提前完成数据备份。',
+                  title: '删除数据库',
+                  description: `确认删除数据库${name}?`,
                   danger: true,
-                  confirmText: '删除数据库',
+                  confirmText: '确定',
                 })
                 if (ok) deleteDb.mutate([name])
               }}
@@ -617,10 +617,10 @@ export default function DatabasePage() {
             className="text-danger transition-colors hover:text-danger"
             onClick={async () => {
               const ok = await confirm({
-                title: `删除数据库用户「${row.username}」？`,
-                description: '删除后使用该账户的数据库连接将失效。',
+                title: '删除数据库用户',
+                description: `确认删除数据库用户${row.username}?`,
                 danger: true,
-                confirmText: '删除用户',
+                confirmText: '确定',
               })
               if (ok) deleteUser.mutate([row.username])
             }}

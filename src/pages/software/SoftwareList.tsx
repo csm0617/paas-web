@@ -1277,9 +1277,9 @@ export default function SoftwareListPage() {
 
   async function remove(item: Software) {
     const ok = await confirm({
-      title: `删除软件「${item.name}」？`,
-      description: '删除后该软件将从应用门户中移除，关联的席位授权也将失效。此操作不可撤销。',
-      confirmText: '删除',
+      title: '删除应用',
+      description: '删除后该应用将从应用门户中移除，关联的席位授权也将失效。此操作不可撤销。',
+      confirmText: '确定',
       danger: true,
     })
     if (ok) deleteMutation.mutate(item.id)
@@ -3029,9 +3029,9 @@ export default function SoftwareListPage() {
                       loading={cancelAuthMutation.isPending}
                       onClick={async () => {
                         const ok = await confirm({
-                          title: `取消「${item.softWareName || item.softWareKey}」授权？`,
-                          description: '取消后该应用将回到未授权状态，可能影响其功能可用性。',
-                          confirmText: '取消授权',
+                          title: '取消授权',
+                          description: '您是否确认取消服务授权？取消授权后，会自动重启服务。',
+                          confirmText: '确定',
                           danger: true,
                         })
                         if (ok) cancelAuthMutation.mutate(item.softWareKey || '')

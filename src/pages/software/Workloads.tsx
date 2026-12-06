@@ -116,7 +116,7 @@ spec:
 `
 
 function validateCreateYaml(text: string): string[] {
-  if (!text.trim()) return ['YAML 内容不能为空']
+  if (!text.trim()) return ['内容不能为空']
   try {
     const body = load(text) as Record<string, unknown> | undefined
     if (!body) return ['YAML 内容不是合法的对象']
@@ -215,9 +215,10 @@ export default function WorkloadsPage() {
   async function remove(names: string[]) {
     if (names.length === 0) return
     const ok = await confirm({
-      title: names.length > 1 ? `删除 ${names.length} 个工作负载？` : `删除工作负载「${names[0]}」？`,
-      description: '删除后对应 Deployment 将被移除，服务将停止运行。',
-      confirmText: '删除',
+      title: '删除部署文件',
+      description:
+        names.length > 1 ? '确认删除所选部署文件？此操作不可逆。' : '确认删除该部署文件？此操作不可逆。',
+      confirmText: '确定',
       danger: true,
     })
     if (ok) deleteMutation.mutate(names)

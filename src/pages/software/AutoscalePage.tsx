@@ -223,9 +223,9 @@ export default function AutoscalePage() {
     const name = item.metadata?.name
     if (!name) return
     const ok = await confirm({
-      title: `删除 ${name} 的伸缩策略？`,
-      description: '删除后该服务将不再自动伸缩，当前副本数保持不变。',
-      confirmText: '删除',
+      title: '删除自动伸缩策略',
+      description: '确认删除该自动伸缩策略？此操作不可逆。',
+      confirmText: '确定',
       danger: true,
     })
     if (ok) deleteMutation.mutate(name)

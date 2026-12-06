@@ -169,11 +169,15 @@ export default function SubRolesPage() {
       toast.warn('内置子角色不可删除')
       return
     }
+    const names = roles.filter((role) => targets.includes(role.id)).map((role) => role.name)
     const ok = await confirm({
-      title: targets.length > 1 ? `删除 ${targets.length} 个子角色？` : '删除该子角色？',
-      description: '删除后绑定该子角色的用户将失去对应权限，需重新分配。',
+      title: '删除角色',
+      description:
+        targets.length > 1
+          ? `确认删除所选子角色？所选角色为：${names.join('、')}`
+          : '确认该子角色删除?',
       danger: true,
-      confirmText: '删除',
+      confirmText: '确定',
     })
     if (ok) deleteMutation.mutate(targets)
   }

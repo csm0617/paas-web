@@ -220,11 +220,15 @@ export default function RolesPage() {
       toast.warn('内置席位不可删除')
       return
     }
+    const names = roles.filter((role) => deletable.includes(role.id)).map((role) => role.name)
     const ok = await confirm({
-      title: deletable.length > 1 ? `删除 ${deletable.length} 个席位？` : '删除该席位？',
-      description: '删除后绑定该席位的用户将失去对应权限，需重新分配席位。',
+      title: '删除席位',
+      description:
+        deletable.length > 1
+          ? `确认删除所选席位？所选席位为：${names.join('、')}`
+          : '确认删除该席位?删除之后席位将与用户和应用等解绑，可能导致用户无法登录系统。',
       danger: true,
-      confirmText: '删除',
+      confirmText: '确定',
     })
     if (ok) deleteMutation.mutate(deletable)
   }
@@ -690,9 +694,9 @@ export default function RolesPage() {
                                   const ok = await confirm({
                                     title: '解除关联用户',
                                     description:
-                                      '解除关联之后该用户将与席位解绑，用户将无法登陆该席位。',
+                                      '确认解除关联该用户?解除关联之后该用户将与席位解绑，用户将无法登陆该席位。',
                                     danger: true,
-                                    confirmText: '解除关联',
+                                    confirmText: '确定',
                                   })
                                   if (ok) unbindUserMutation.mutate(userId)
                                 }}
@@ -758,9 +762,10 @@ export default function RolesPage() {
                                 if (!appId) return
                                 const ok = await confirm({
                                   title: '解除关联应用',
-                                  description: '解除关联之后该应用将与席位解绑。',
+                                  description:
+                                    '确认解除关联该应用?解除关联之后该应用将与席位解绑，席位下的用户将看不到该应用。',
                                   danger: true,
-                                  confirmText: '解除关联',
+                                  confirmText: '确定',
                                 })
                                 if (ok) unbindAppMutation.mutate(appId)
                               }}

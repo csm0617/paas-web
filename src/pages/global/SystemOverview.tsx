@@ -287,10 +287,10 @@ export default function SystemOverviewPage() {
     const node = nodes.find((item) => item.objectMeta.name === nodeName)
     if (!node) return
     const ok = await confirm({
-      title: `删除节点 ${nodeName}？`,
-      description: '删除会移除该节点上的平台组件并从集群中删除节点，操作不可撤销。',
+      title: '删除节点',
+      description: '确定要删除该主机节点？',
       danger: true,
-      confirmText: '删除',
+      confirmText: '确定',
     })
     if (ok) removeNodeMutation.mutate({ name: nodeName, ip: nodeIp(node) })
   }
@@ -304,7 +304,7 @@ export default function SystemOverviewPage() {
     const ok = await confirm({
       title: `重启节点${nodeIp(node)}的文件系统？`,
       description: '将重启该节点的文件存储服务，期间文件读写可能短暂中断。',
-      confirmText: '重启',
+      confirmText: '确定',
     })
     if (ok) restartFileSystemMutation.mutate(nodeIp(node))
   }

@@ -251,13 +251,13 @@ export default function UsersPage() {
       const role = roles.find((item) => item.key === form.roleKey)
       if (!editing) {
         if (!form.username.trim()) throw new Error('请输入用户名')
-        if (!/^[A-Za-z0-9]+$/.test(form.username.trim())) throw new Error('用户名不允许包含特殊字符')
+        if (!/^[A-Za-z0-9]+$/.test(form.username.trim())) throw new Error('不允许包含特殊字符')
         if (!form.nickname.trim()) throw new Error('请输入用户昵称')
         if (!form.password) throw new Error('请输入密码')
-        if (form.password.length < 6) throw new Error('密码长度不能小于 6 位')
+        if (form.password.length < 6 || form.password.length > 36) throw new Error('密码长度须在6-36字符之间')
         if (!role) throw new Error('请选择关联角色')
       }
-      if (form.password && form.password.length < 6) throw new Error('密码长度不能小于 6 位')
+      if (form.password && (form.password.length < 6 || form.password.length > 36)) throw new Error('密码长度须在6-36字符之间')
       if (!form.nickname.trim()) throw new Error('请输入用户昵称')
       const avatar = form.avatar.startsWith('data:')
         ? form.avatar.replace(/^data:image\/\w+;base64,/, '')
@@ -377,11 +377,13 @@ export default function UsersPage() {
 
   async function remove(ids: string[]) {
     if (ids.length === 0) return
+    const names = users.filter((user) => ids.includes(user.id)).map((user) => user.username)
     const ok = await confirm({
-      title: ids.length > 1 ? `删除 ${ids.length} 个用户？` : '删除该用户？',
-      description: '删除后该账户将无法登录，相关审计记录仍会保留。',
+      title: ids.length > 1 ? '删除所选用户' : '删除用户',
+      description:
+        ids.length > 1 ? `确认删除所选用户？所选用户为：${names.join('、')}` : '确认该用户删除?',
       danger: true,
-      confirmText: '删除',
+      confirmText: '确定',
     })
     if (ok) deleteMutation.mutate(ids)
   }

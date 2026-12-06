@@ -459,7 +459,7 @@ export default function BaseServicesPage({ type = 2 }: { type?: number }) {
                 const ok = await confirm({
                   title: `${running ? '停止' : '启动'} ${name}？`,
                   description: '框架服务为平台运行的基础组件，操作后可能短暂影响对应功能。',
-                  confirmText: running ? '停止' : '启动',
+                  confirmText: '确定',
                   danger: running,
                 })
                 if (ok) {

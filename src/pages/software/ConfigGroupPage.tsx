@@ -429,10 +429,10 @@ export default function ConfigGroupPage() {
                                       title="删除"
                                       onClick={async () => {
                                         const ok = await confirm({
-                                          title: `删除配置文件「${name}」？`,
-                                          description: '挂载该配置组的服务将无法读取此文件。',
+                                          title: '删除配置文件',
+                                          description: `确认是否删除配置文件${name}?`,
                                           danger: true,
-                                          confirmText: '删除文件',
+                                          confirmText: '确定',
                                         })
                                         if (ok) deleteFile.mutate({ group: group.name, file: name })
                                       }}

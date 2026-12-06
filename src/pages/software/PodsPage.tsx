@@ -386,11 +386,9 @@ export default function PodsPage() {
     const name = pod.metadata?.name
     if (!name) return
     const ok = await confirm({
-      title: `${force ? '删除' : '重启'}容器 ${name}？`,
-      description: force
-        ? '删除后，所属 Deployment 会按副本数自动重建容器。'
-        : '重启将删除当前容器并由调度器重新创建。',
-      confirmText: force ? '删除' : '重启',
+      title: force ? '删除容器' : '重新分配容器',
+      description: force ? '确认删除？此操作不可逆。' : '确认重新分配？此操作不可逆。',
+      confirmText: '确定',
       danger: force,
     })
     if (ok) deleteMutation.mutate({ name, force })
@@ -399,9 +397,9 @@ export default function PodsPage() {
   async function batch(force: boolean) {
     if (selected.length === 0) return
     const ok = await confirm({
-      title: `${force ? '删除' : '重启'} ${selected.length} 个容器？`,
-      description: '操作将对所选容器逐一执行，所属工作负载会自动重建。',
-      confirmText: force ? '删除' : '重启',
+      title: force ? '删除容器' : '重新分配容器',
+      description: force ? '确认删除？此操作不可逆。' : '确认重新分配？此操作不可逆。',
+      confirmText: '确定',
       danger: force,
     })
     if (!ok) return

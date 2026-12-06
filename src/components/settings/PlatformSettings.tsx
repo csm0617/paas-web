@@ -152,7 +152,7 @@ export function SettingsModal({ open, onOpenChange }: { open: boolean; onOpenCha
       title: '清除所有登录状态？',
       description: '所有在线会话将立即失效，用户需要重新登录。',
       danger: true,
-      confirmText: '清除',
+      confirmText: '确定',
     })
     if (ok) logoutAllMutation.mutate()
   }
@@ -537,10 +537,10 @@ export function UnifiedAuthModal({ open, onOpenChange }: { open: boolean; onOpen
 
   async function clearLicence() {
     const ok = await confirm({
-      title: '清除平台授权？',
-      description: '清除后平台功能将受限，且所有在线用户会被登出。',
+      title: '清除授权',
+      description: '确认清除授权？',
       danger: true,
-      confirmText: '清除授权',
+      confirmText: '确定',
     })
     if (ok) clearMutation.mutate()
   }
@@ -830,10 +830,10 @@ export function LanguageModal({ open, onOpenChange }: { open: boolean; onOpenCha
 
   async function removePack() {
     const ok = await confirm({
-      title: `删除 ${lang}-${version} 语言包？`,
-      description: '删除后对应语言版本将不可用，操作不可恢复。',
+      title: '删除语言版本',
+      description: '确认是否删除该语言版本？',
       danger: true,
-      confirmText: '删除',
+      confirmText: '确定',
     })
     if (ok) removeMutation.mutate()
   }
