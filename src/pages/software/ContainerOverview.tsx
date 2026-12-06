@@ -136,7 +136,7 @@ export default function ContainerOverviewPage() {
         bodyClassName="p-0"
       >
         <div className="table-scroll">
-          <table className="data-table is-fixed-layout" style={{ width: '100%' }}>
+          <table className="data-table is-fixed-layout center-all" style={{ width: '100%' }}>
             <thead>
               <tr>
                 <th style={{ width: 175 }}>Top5 容器实例</th>
