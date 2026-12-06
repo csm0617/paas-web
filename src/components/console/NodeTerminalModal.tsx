@@ -419,21 +419,21 @@ export function NodeTerminalModal({
     <div className="fixed inset-0 z-[95] flex items-center justify-center bg-black/55 p-0 backdrop-blur-[3px] lg:p-5">
       <div className="flex h-full w-full max-w-[1180px] flex-col border border-line-strong bg-paper shadow-[0_30px_80px_rgba(0,0,0,0.45)] lg:h-[min(88vh,860px)]">
         <header className="grid h-12 flex-none grid-cols-[auto_1fr_auto] items-center gap-3 border-b border-line bg-paper-2 px-4">
-          <div className="flex h-8 w-8 flex-none items-center justify-center border border-signal/50 text-signal">
-            <Server size={15} />
-          </div>
-          <div className="min-w-0 text-center">
-            <div className="flex items-baseline justify-center gap-2">
+          <div className="flex items-center gap-3">
+            <div className="flex h-8 w-8 flex-none items-center justify-center border border-signal/50 text-signal">
+              <Server size={15} />
+            </div>
+            <div className="flex items-baseline gap-2 whitespace-nowrap">
               <span className="text-[13px] font-medium text-ink">终端登录</span>
               <span className="text-[12px] text-ink-3">连接个数 {readyCount}</span>
             </div>
-            <div className="mono flex items-center justify-center gap-1.5 truncate text-[12px] text-ink-3">
-              <span className="max-w-[320px] truncate">
-                {activeHost}:{activePort}
-              </span>
-              <span className="text-line-strong">/</span>
-              <span className="truncate">{activeUser}</span>
-            </div>
+          </div>
+          <div className="mono flex min-w-0 items-center justify-center gap-1.5 truncate text-[12px] text-ink-3">
+            <span className="max-w-[320px] truncate">
+              {activeHost}:{activePort}
+            </span>
+            <span className="text-line-strong">/</span>
+            <span className="truncate">{activeUser}</span>
           </div>
           <div className="ml-auto flex flex-none items-center gap-3">
             <div className="flex items-center gap-2">
