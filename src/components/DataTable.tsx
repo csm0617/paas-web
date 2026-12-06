@@ -339,6 +339,7 @@ export function DataTable<T>({
           className={cn(
             (column.headerAlign ?? column.align) === 'right' && 'text-right',
             (column.headerAlign ?? column.align) === 'center' && 'text-center',
+            !column.headerAlign && !column.align && 'text-center',
             column.fixed === 'right' && 'is-sticky-right',
             column.fixed === 'right' && column.key === layout.firstRightKey && 'is-sticky-right-first',
             column.fixed === 'left' && 'is-sticky-left',
@@ -442,6 +443,7 @@ export function DataTable<T>({
                     className={cn(
                       column.align === 'right' && 'text-right',
                       column.align === 'center' && 'text-center',
+                      !column.align && 'text-center',
                       dense && 'py-2',
                       column.fixed === 'right' && 'is-sticky-right',
                       column.fixed === 'right' && column.key === layout.firstRightKey && 'is-sticky-right-first',
