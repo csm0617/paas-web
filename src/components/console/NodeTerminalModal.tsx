@@ -42,7 +42,7 @@ function TerminalPane({
   host: string
   nodeName: string
   active: boolean
-  onMeta: (meta: { host: string; port: string; username: string; conn: ConnState }) => void
+  onMeta: (meta: { host: string; port: string; username: string; conn: ConnState; ready: boolean }) => void
   onCloseTab: () => void
 }) {
   const [username, setUsername] = useState('')
@@ -59,8 +59,8 @@ function TerminalPane({
   const fitRef = useRef<FitAddon | null>(null)
 
   useEffect(() => {
-    onMeta({ host: hostInput, port: port || '22', username: username || 'root', conn })
-  }, [hostInput, port, username, conn, onMeta])
+    onMeta({ host: hostInput, port: port || '22', username: username || 'root', conn, ready: info !== null })
+  }, [hostInput, port, username, conn, info, onMeta])
 
   useEffect(() => {
     if (!info || !termHostRef.current) return
@@ -357,7 +357,7 @@ export function NodeTerminalModal({
   ])
   const [activeId, setActiveId] = useState(() => tabs[0]?.id ?? '')
   const [metas, setMetas] = useState<
-    Record<string, { host: string; port: string; username: string; conn: ConnState }>
+    Record<string, { host: string; port: string; username: string; conn: ConnState; ready: boolean }>
   >({})
 
   useEffect(() => {
@@ -405,6 +405,8 @@ export function NodeTerminalModal({
     })
   }
 
+  const visibleTabs = tabs.filter((tab) => metas[tab.id]?.ready)
+  const readyCount = visibleTabs.length
   const activeMeta = metas[activeId]
   const activeConn: ConnState = activeMeta?.conn ?? 'idle'
   const activeHost = activeMeta?.host?.trim() || '未填写主机'
@@ -416,24 +418,28 @@ export function NodeTerminalModal({
   return (
     <div className="fixed inset-0 z-[95] flex items-center justify-center bg-black/55 p-0 backdrop-blur-[3px] lg:p-5">
       <div className="flex h-full w-full max-w-[1180px] flex-col border border-line-strong bg-paper shadow-[0_30px_80px_rgba(0,0,0,0.45)] lg:h-[min(88vh,860px)]">
-        <header className="flex h-12 flex-none items-center gap-3 border-b border-line bg-paper-2 px-4">
+        <header className="grid h-12 flex-none grid-cols-[auto_1fr_auto] items-center gap-3 border-b border-line bg-paper-2 px-4">
           <div className="flex h-8 w-8 flex-none items-center justify-center border border-signal/50 text-signal">
             <Server size={15} />
           </div>
-          <div className="min-w-0">
-            <div className="flex items-baseline gap-2">
+          <div className="min-w-0 text-center">
+            <div className="flex items-baseline justify-center gap-2">
               <span className="text-[13px] font-medium text-ink">终端登录</span>
-              <span className="text-[12px] text-ink-3">连接个数 {tabs.length}</span>
+              <span className="text-[12px] text-ink-3">连接个数 {readyCount}</span>
             </div>
-            <div className="flex items-center gap-1.5 text-[12px] text-ink-3">
-              <span className="mono max-w-[260px] truncate">
+            <div className="mono flex items-center justify-center gap-1.5 truncate text-[12px] text-ink-3">
+              <span className="max-w-[320px] truncate">
                 {activeHost}:{activePort}
               </span>
               <span className="text-line-strong">/</span>
               <span className="truncate">{activeUser}</span>
+            </div>
+          </div>
+          <div className="ml-auto flex flex-none items-center gap-3">
+            <div className="flex items-center gap-2">
               <span
                 className={cn(
-                  'ml-1 h-2 w-2 flex-none rounded-full',
+                  'h-2 w-2 flex-none rounded-full',
                   activeConn === 'open' && 'animate-pulse bg-ok shadow-[0_0_6px_var(--color-ok)]',
                   activeConn === 'connecting' && 'animate-pulse bg-warn shadow-[0_0_6px_var(--color-warn)]',
                   (activeConn === 'closed' || activeConn === 'error') &&
@@ -441,10 +447,8 @@ export function NodeTerminalModal({
                   activeConn === 'idle' && 'bg-mute',
                 )}
               />
-              <span className="truncate">{stateLabel[activeConn]}</span>
+              <span className="text-[12px] text-ink-2">{stateLabel[activeConn]}</span>
             </div>
-          </div>
-          <div className="ml-auto flex items-center gap-2">
             <button
               onClick={onClose}
               className="flex h-8 w-8 items-center justify-center border border-line text-ink-3 transition-colors hover:border-signal hover:bg-signal hover:text-white"
@@ -455,25 +459,25 @@ export function NodeTerminalModal({
           </div>
         </header>
 
-        <div className="flex h-9 flex-none items-center gap-1.5 border-b border-line bg-paper px-3">
-          {tabs.map((tab) => {
-            const active = tab.id === activeId
-            return (
-              <div
-                key={tab.id}
-                className={cn(
-                  'group flex h-7 items-center border px-2 text-[12px] transition-colors',
-                  active ? 'border-signal bg-info-bg text-signal' : 'border-line bg-paper-2 text-ink-3 hover:text-ink',
-                )}
-              >
-                <button
-                  className="flex items-center gap-1"
-                  onClick={() => setActiveId(tab.id)}
-                  title={tab.nodeName || metas[tab.id]?.host || '终端登录'}
+        {readyCount > 0 && (
+          <div className="flex h-9 flex-none items-center gap-1.5 border-b border-line bg-paper px-3">
+            {visibleTabs.map((tab) => {
+              const active = tab.id === activeId
+              return (
+                <div
+                  key={tab.id}
+                  className={cn(
+                    'group flex h-7 items-center border px-2 text-[12px] transition-colors',
+                    active ? 'border-signal bg-info-bg text-signal' : 'border-line bg-paper-2 text-ink-3 hover:text-ink',
+                  )}
                 >
-                  {tab.nodeName || metas[tab.id]?.host || '终端登录'}
-                </button>
-                {tabs.length > 1 && (
+                  <button
+                    className="flex items-center gap-1"
+                    onClick={() => setActiveId(tab.id)}
+                    title={metas[tab.id]?.host || tab.nodeName || '终端登录'}
+                  >
+                    {tab.nodeName || metas[tab.id]?.host || '终端登录'}
+                  </button>
                   <button
                     className="ml-1.5 text-ink-3 transition-colors hover:text-danger"
                     onClick={() => closeTab(tab.id)}
@@ -481,19 +485,19 @@ export function NodeTerminalModal({
                   >
                     <X size={10} />
                   </button>
-                )}
-              </div>
-            )
-          })}
-          <button
-            onClick={addTab}
-            className="ml-1 inline-flex h-7 items-center gap-1 bg-signal px-2.5 text-[12px] text-white transition-colors hover:bg-signal-deep"
-            aria-label="新建终端"
-            title="新建终端"
-          >
-            <Plus size={12} /> 新建终端
-          </button>
-        </div>
+                </div>
+              )
+            })}
+            <button
+              onClick={addTab}
+              className="ml-1 inline-flex h-7 items-center gap-1 bg-signal px-2.5 text-[12px] text-white transition-colors hover:bg-signal-deep"
+              aria-label="新建终端"
+              title="新建终端"
+            >
+              <Plus size={12} /> 新建终端
+            </button>
+          </div>
+        )}
 
         {tabs.map((tab) => (
           <TerminalPane
