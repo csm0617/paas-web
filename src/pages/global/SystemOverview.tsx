@@ -572,16 +572,26 @@ export default function SystemOverviewPage() {
                   const diskSizeGb = typeof diskEntry?.size === 'number' ? diskEntry.size / 1024 ** 3 : null
                   const unschedulable = node.spec?.unschedulable === true || node.schedulable === false
                   const schedulingOk = !unschedulable
+                  // 厂商约定：status=99 表示「无状态」；无有效文件系统数据时展示无状态而不是「异常」
+                  const fsStatus = typeof storage?.status === 'number' ? storage.status : 99
+                  const fsNoStatus = fsStatus === 99
+                  const fsOk = fsStatus === 7
                   const fsPercent =
-                    typeof storage?.percentMemoryLeft === 'number'
+                    typeof storage?.percentMemoryLeft === 'number' && Number.isFinite(storage.percentMemoryLeft)
                       ? (1 - storage.percentMemoryLeft) * 100
                       : null
                   const fsUsedGb =
-                    typeof storage?.totalSize === 'number' && typeof storage.freeSize === 'number'
+                    typeof storage?.totalSize === 'number' &&
+                    Number.isFinite(storage.totalSize) &&
+                    typeof storage.freeSize === 'number' &&
+                    Number.isFinite(storage.freeSize)
                       ? Math.ceil((storage.totalSize - storage.freeSize) / 1024)
                       : null
-                  const fsTotalGb = typeof storage?.totalSize === 'number' ? Math.ceil(storage.totalSize / 1024) : null
-                  const fsOk = storage?.status === 7
+                  const fsTotalGb =
+                    typeof storage?.totalSize === 'number' && Number.isFinite(storage.totalSize)
+                      ? Math.ceil(storage.totalSize / 1024)
+                      : null
+                  const fsGroup = storage?.group && storage.group !== 'undefined' ? storage.group : null
                   const checked = selected.includes(name)
                   return (
                     <tr key={name} style={{ height: 104 }} className={checked ? 'bg-active' : undefined}>
@@ -724,38 +734,36 @@ export default function SystemOverviewPage() {
                         )}
                       </td>
                       <td className="text-[12px] leading-[1.6]">
-                        {!storage ? (
-                          '--'
-                        ) : (
-                          <>
-                            <div className="whitespace-nowrap">
-                              <span
-                                className={cn(
-                                  'mr-1 inline-block rounded-[2px] px-1 align-middle text-[12px] leading-[16px] text-ink',
-                                  fsOk ? 'bg-[#33b867]' : 'bg-danger',
-                                )}
-                              >
-                                {fsOk ? '正常' : '异常'}
-                              </span>
-                              <span className="text-ink">
-                                {fsPercent === null ? '--' : `${formatNumber(fsPercent, 2)} %`}
-                              </span>
-                              <QuestionIcon tip="存储利用率" />
-                            </div>
-                            <div className="whitespace-nowrap">
-                              <span className="text-ink-3">所属组：</span>
-                              <span className="text-ink">{storage.group || '--'}</span>
-                            </div>
-                            <div className="whitespace-nowrap">
-                              <span className="text-ink-3">容量：</span>
-                              <span className="text-ink">
-                                {fsUsedGb === null || fsTotalGb === null
-                                  ? '--'
-                                  : `${fsUsedGb} GB / ${fsTotalGb} GB`}
-                              </span>
-                            </div>
-                          </>
-                        )}
+                        <div className="whitespace-nowrap">
+                          <span
+                            className={cn(
+                              'mr-1 inline-block rounded-[2px] px-1 align-middle text-[12px] leading-[16px]',
+                              fsNoStatus
+                                ? 'bg-mute text-white'
+                                : fsOk
+                                  ? 'bg-[#33b867] text-ink'
+                                  : 'bg-danger text-ink',
+                            )}
+                          >
+                            {fsNoStatus ? '无状态' : fsOk ? '正常' : '异常'}
+                          </span>
+                          <span className="text-ink">
+                            {fsNoStatus || fsPercent === null ? '0 %' : `${formatNumber(fsPercent, 2)} %`}
+                          </span>
+                          <QuestionIcon tip="存储利用率" />
+                        </div>
+                        <div className="whitespace-nowrap">
+                          <span className="text-ink-3">所属组：</span>
+                          <span className="text-ink">{fsGroup ?? '--'}</span>
+                        </div>
+                        <div className="whitespace-nowrap">
+                          <span className="text-ink-3">容量：</span>
+                          <span className="text-ink">
+                            {fsUsedGb === null || fsTotalGb === null
+                              ? '--'
+                              : `${fsUsedGb} GB / ${fsTotalGb} GB`}
+                          </span>
+                        </div>
                       </td>
                       <td className="whitespace-nowrap text-[14px]" data-cell-tip="">
                         {fullDate(node.objectMeta.creationTimestamp)}
