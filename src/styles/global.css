@@ -23,6 +23,7 @@
   --color-warn: #C97A0A;
   --color-info: #1668DC;
   --color-deck: #F7F8FA;
+  --color-term-bg: #ffffff;
   --color-deck-2: #FAFBFC;
 
   /* 交互态与容器，深色下会被覆盖 */
@@ -68,6 +69,7 @@
   --color-hover: #16304a;
   --color-active: #16395a;
   --color-nav: #0a1928;
+  --color-term-bg: #0d1012;
   --color-head: #14293e;
   --color-fill: #16324b;
 
@@ -224,7 +226,7 @@ body {
 
   .console-term {
     padding: 10px 6px 0 12px;
-    background: #06101a;
+    background: var(--color-term-bg);
   }
   .console-term .xterm {
     height: 100%;

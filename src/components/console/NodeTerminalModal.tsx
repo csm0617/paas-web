@@ -7,12 +7,61 @@ import { api, errorMessage } from '@/lib/api'
 import type { NodeTerminalInfo } from '@/types'
 import { Button } from '@/components/ui'
 import { cn } from '@/lib/utils'
+import { useTheme } from '@/stores/theme'
 
 const API_BASE = (import.meta.env.VITE_API_BASE as string | undefined) || '/api/gaop'
 const ROWS = 30
 const COLS = 80
 
 type ConnState = 'idle' | 'connecting' | 'open' | 'closed' | 'error'
+
+const DARK_TERM_THEME = {
+  background: '#0d1012',
+  foreground: '#d9d5c9',
+  cursor: '#d8401d',
+  cursorAccent: '#0d1012',
+  selectionBackground: 'rgba(216,64,29,0.35)',
+  black: '#14171a',
+  red: '#e2481e',
+  green: '#4aa880',
+  yellow: '#d0a033',
+  blue: '#6b93b3',
+  magenta: '#b07aa1',
+  cyan: '#5aa9a3',
+  white: '#e6e1d5',
+  brightBlack: '#6b7275',
+  brightRed: '#ff6b45',
+  brightGreen: '#6fc79c',
+  brightYellow: '#e7bd5f',
+  brightBlue: '#8db4d2',
+  brightMagenta: '#c99bb9',
+  brightCyan: '#7fc7c1',
+  brightWhite: '#fffaf0',
+}
+
+const LIGHT_TERM_THEME = {
+  background: '#ffffff',
+  foreground: '#1f2328',
+  cursor: '#0b62c4',
+  cursorAccent: '#ffffff',
+  selectionBackground: 'rgba(11,98,196,0.18)',
+  black: '#24292f',
+  red: '#cf222e',
+  green: '#1a7f37',
+  yellow: '#9a6700',
+  blue: '#0969da',
+  magenta: '#8250df',
+  cyan: '#1b7c83',
+  white: '#6e7781',
+  brightBlack: '#57606a',
+  brightRed: '#d1242f',
+  brightGreen: '#116329',
+  brightYellow: '#7d4e00',
+  brightBlue: '#0550ae',
+  brightMagenta: '#6639ba',
+  brightCyan: '#0f6f75',
+  brightWhite: '#24292f',
+}
 
 const stateLabel: Record<ConnState, string> = {
   idle: '等待凭据',
@@ -54,6 +103,7 @@ function TerminalPane({
   const [error, setError] = useState<string | null>(null)
   const [conn, setConn] = useState<ConnState>('idle')
   const [attempt, setAttempt] = useState(0)
+  const { mode } = useTheme()
   const termHostRef = useRef<HTMLDivElement | null>(null)
   const termRef = useRef<Terminal | null>(null)
   const fitRef = useRef<FitAddon | null>(null)
@@ -73,29 +123,7 @@ function TerminalPane({
       convertEol: true,
       cursorBlink: true,
       cursorStyle: 'underline',
-      theme: {
-        background: '#0d1012',
-        foreground: '#d9d5c9',
-        cursor: '#d8401d',
-        cursorAccent: '#0d1012',
-        selectionBackground: 'rgba(216,64,29,0.35)',
-        black: '#14171a',
-        red: '#e2481e',
-        green: '#4aa880',
-        yellow: '#d0a033',
-        blue: '#6b93b3',
-        magenta: '#b07aa1',
-        cyan: '#5aa9a3',
-        white: '#e6e1d5',
-        brightBlack: '#6b7275',
-        brightRed: '#ff6b45',
-        brightGreen: '#6fc79c',
-        brightYellow: '#e7bd5f',
-        brightBlue: '#8db4d2',
-        brightMagenta: '#c99bb9',
-        brightCyan: '#7fc7c1',
-        brightWhite: '#fffaf0',
-      },
+      theme: mode === 'dark' ? DARK_TERM_THEME : LIGHT_TERM_THEME,
     })
     const fit = new FitAddon()
     term.loadAddon(fit)
@@ -181,7 +209,7 @@ function TerminalPane({
       termRef.current = null
       fitRef.current = null
     }
-  }, [info, attempt, hostInput, port, nodeName, username])
+  }, [info, attempt, hostInput, port, nodeName, username, mode])
 
   useEffect(() => {
     if (!active) return
