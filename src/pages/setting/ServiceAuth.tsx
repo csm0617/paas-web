@@ -384,7 +384,6 @@ export default function ServiceAuthPage() {
           scrollBodyHeight="auto"
           selectable
           selectionWidth={80}
-          selectionHeader="全选"
           selectedKeys={selected}
           onSelectionChange={setSelected}
           emptyTitle="暂无数据"
