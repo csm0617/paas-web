@@ -1,6 +1,7 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import SparkMD5 from 'spark-md5'
+import { Check, Copy } from 'lucide-react'
 import { api, API_BASE, errorMessage } from '@/lib/api'
 import { formatDate } from '@/lib/format'
 import { useAuthStore } from '@/stores/auth'
@@ -485,6 +486,7 @@ export function UnifiedAuthModal({ open, onOpenChange }: { open: boolean; onOpen
   const [editing, setEditing] = useState(false)
   const [file, setFile] = useState<File | null>(null)
   const [codeInput, setCodeInput] = useState('')
+  const [copied, setCopied] = useState(false)
 
   const licenceQuery = useQuery({
     queryKey: ['licence-info'],
@@ -573,26 +575,41 @@ export function UnifiedAuthModal({ open, onOpenChange }: { open: boolean; onOpen
       title="统一授权"
       width={650}
       bodyClassName="px-6 py-4"
-      headerClassName="!border-signal !bg-signal !py-[7px] [&_h2]:!text-white [&_button]:!text-white/85 [&_button:hover]:!bg-white/10 [&_button:hover]:!text-white"
     >
       <div className="space-y-3">
         <div className="flex items-start gap-3">
           <span className="w-[176px] flex-none pt-0.5 text-[14px] text-ink-3">机器码：</span>
-          <div className="min-w-0 flex-1 break-all">
-            <CopyText value={machineCode} />
+          <div className="flex min-w-0 flex-1 items-start gap-2">
+            <span className="min-w-0 break-all text-left font-mono text-[12px] text-ink-3">{machineCode}</span>
+            <button
+              type="button"
+              title="复制机器码"
+              className="mt-0.5 flex-none text-signal transition-colors hover:text-info"
+              onClick={async () => {
+                try {
+                  await navigator.clipboard.writeText(machineCode)
+                  setCopied(true)
+                  setTimeout(() => setCopied(false), 1200)
+                } catch {
+                  /* ignore */
+                }
+              }}
+            >
+              {copied ? <Check size={13} /> : <Copy size={13} />}
+            </button>
           </div>
         </div>
         <div className="flex items-center gap-3">
           <span className="w-[176px] flex-none text-[14px] text-ink-3">框架授权状态：</span>
           <div className="flex items-center gap-1.5">
-            <StatusDot tone={valid ? 'ok' : 'bad'} />
+            <span className={cn('inline-block h-2 w-2 flex-none rounded-full', valid ? 'bg-ok' : 'bg-danger')} />
             <span className="text-[14px] text-ink">{statusText}</span>
           </div>
         </div>
         <div className="flex items-center gap-3">
           <span className="w-[176px] flex-none text-[14px] text-ink-3">授权时限：</span>
           <div className="flex items-center gap-1.5">
-            <StatusDot tone={valid ? 'ok' : 'bad'} />
+            <span className={cn('inline-block h-2 w-2 flex-none rounded-full', valid ? 'bg-ok' : 'bg-danger')} />
             <span className="text-[14px] text-ink">{deadline}</span>
           </div>
         </div>
