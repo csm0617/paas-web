@@ -79,8 +79,12 @@ export default function LoginPage() {
 
   async function submit(event: React.FormEvent) {
     event.preventDefault()
-    if (!username.trim() || !password) {
-      setError('请输入用户名与密码')
+    if (!username.trim()) {
+      setError('账号不能为空')
+      return
+    }
+    if (!password) {
+      setError('密码不能为空')
       return
     }
     setLoading(true)

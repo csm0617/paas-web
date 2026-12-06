@@ -187,7 +187,7 @@ function TerminalPane({
       }
       socket.onerror = () => {
         setConn('error')
-        setError('SSH 终端连接失败，请检查凭据或网络。')
+        setError(`无法访问SSH服务器 ${hostInput}:${port}，请检查网络和路由`)
         term.write('\r\n\x1b[31m[ssh connection failed]\x1b[0m\r\n')
       }
     }, 300)
@@ -226,11 +226,11 @@ function TerminalPane({
 
   async function connect(reset = true) {
     if (!hostInput.trim()) {
-      setError('请输入主机地址')
+      setError('SSH主机不能为空')
       return
     }
     if (!password) {
-      setError('请输入 SSH 密码')
+      setError('SSH密码不能为空')
       return
     }
     setLoading(true)

@@ -637,6 +637,11 @@ const message = hasErrorDetail ? item.description! : item.title
 | YAML/内容为空 | YAML 内容不能为空 | 内容不能为空 | `CONTENT_NOT_EMPTY` |
 | 备份未勾选 | 请选择需要备份的数据库 | 请先勾选要备份的数据 | `PLEASE_CHECK_THE_DATA_YOU_WANT_TO_BACK_UP_FIRST` |
 | 白名单路径 | 路径必须以 / 开头 | 以/开头，由数字、字母、中划线、下划线组成！ | `PATH_RULE1` |
+| 登录空值 | 请输入用户名与密码 | 账号不能为空 / 密码不能为空 | `ACCOUNT_NOT_EMPTY_TIP` / `VALIDATE_PASSWORD_NOT_EMPTY` |
+| 终端表单 | 请输入主机地址 / 请输入 SSH 密码 | SSH主机不能为空 / SSH密码不能为空 | `node.terminal.host.required` / `node.terminal.password.required` |
+| 终端连接失败 | SSH 终端连接失败，请检查凭据或网络。 | 无法访问SSH服务器 {host}:{port}，请检查网络和路由 | `node.terminal.ssh.host.unreachable` |
+| 实时日志连接 | 实时日志连接失败，请确认 Pod 处于运行状态且网关支持 SockJS。 | 实时日志连接失败 | `REAL_TIME_LOG_CONNECT_FAILED` |
+| 容器终端连接 | 容器终端连接失败，请确认 Pod 处于运行状态。 | 连接终端异常,请尝试重新连接 | `CONNECT_TERMINAL_ERROR_TRY_RECONNECT` |
 
 其余字段级提示（占位符、长度、端口范围等）大部分本来就是厂商原文；剩余个别页面级提示后续按页面继续收口。
 

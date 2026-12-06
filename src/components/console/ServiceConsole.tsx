@@ -200,7 +200,7 @@ export function ServiceConsole({
       socket.onclose = () => setConn((prev) => (prev === 'error' ? 'error' : 'closed'))
       socket.onerror = () => {
         setConn('error')
-        setError('实时日志连接失败，请确认 Pod 处于运行状态且网关支持 SockJS。')
+        setError('实时日志连接失败')
       }
     }, 500)
     return () => {
@@ -323,7 +323,7 @@ export function ServiceConsole({
       }
       socket.onerror = () => {
         setConn('error')
-        setError('容器终端连接失败，请确认 Pod 处于运行状态。')
+        setError('连接终端异常,请尝试重新连接')
         term.write('\r\n\x1b[31m[connection failed]\x1b[0m\r\n')
       }
     }, 700)
