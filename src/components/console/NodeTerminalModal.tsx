@@ -1,12 +1,11 @@
 import { FitAddon } from '@xterm/addon-fit'
 import { Terminal } from '@xterm/xterm'
-import { KeyRound, Loader2, RotateCw, Server, SquareTerminal, X } from 'lucide-react'
+import { Loader2, Plus, Server, X } from 'lucide-react'
 import SockJS from 'sockjs-client'
 import { useEffect, useRef, useState } from 'react'
 import { api, errorMessage } from '@/lib/api'
 import type { NodeTerminalInfo } from '@/types'
-import { Button, Tip } from '@/components/ui'
-import { toast } from '@/stores/toast'
+import { Button } from '@/components/ui'
 import { cn } from '@/lib/utils'
 
 const API_BASE = (import.meta.env.VITE_API_BASE as string | undefined) || '/api/gaop'
@@ -23,16 +22,28 @@ const stateLabel: Record<ConnState, string> = {
   error: '连接失败',
 }
 
-export function NodeTerminalModal({
-  open,
+let seq = 0
+
+function nextTabId() {
+  seq += 1
+  return 't-' + seq + '-' + Math.random().toString(36).slice(2, 6)
+}
+
+/* ------------------------------------------------------------------ */
+/* 单个终端页：未连接时显示登录表单，连接后展示 xterm                    */
+/* ------------------------------------------------------------------ */
+function TerminalPane({
   host,
   nodeName,
-  onClose,
+  active,
+  onStatus,
+  onCloseTab,
 }: {
-  open: boolean
   host: string
   nodeName: string
-  onClose: () => void
+  active: boolean
+  onStatus: (state: ConnState) => void
+  onCloseTab: () => void
 }) {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
@@ -45,35 +56,14 @@ export function NodeTerminalModal({
   const [attempt, setAttempt] = useState(0)
   const termHostRef = useRef<HTMLDivElement | null>(null)
   const termRef = useRef<Terminal | null>(null)
+  const fitRef = useRef<FitAddon | null>(null)
 
   useEffect(() => {
-    if (!open) return
-    setInfo(null)
-    setError(null)
-    setConn('idle')
-    setPassword('')
-    setUsername('')
-    setHostInput(host)
-    setPort('')
-    setAttempt(0)
-  }, [open, host])
+    onStatus(conn)
+  }, [conn, onStatus])
 
   useEffect(() => {
-    if (!open) return
-    const prev = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-    const onKey = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose()
-    }
-    window.addEventListener('keydown', onKey)
-    return () => {
-      document.body.style.overflow = prev
-      window.removeEventListener('keydown', onKey)
-    }
-  }, [open, onClose])
-
-  useEffect(() => {
-    if (!open || !info || !termHostRef.current) return
+    if (!info || !termHostRef.current) return
     const hostEl = termHostRef.current
     const term = new Terminal({
       fontSize: 12.5,
@@ -116,8 +106,9 @@ export function NodeTerminalModal({
       /* ignore */
     }
     termRef.current = term
+    fitRef.current = fit
     term.writeln('\x1b[38;5;241mMSOP NODE SSH CONSOLE\x1b[0m')
-    term.writeln(`\x1b[38;5;241mnode=${nodeName}  host=${hostInput}:${port}  user=${username}\x1b[0m`)
+    term.writeln(`\x1b[38;5;241mnode=${nodeName || '-'}  host=${hostInput}:${port || '22'}  user=${username || 'root'}\x1b[0m`)
     term.writeln('')
 
     let socket: InstanceType<typeof SockJS> | null = null
@@ -185,8 +176,22 @@ export function NodeTerminalModal({
       }
       term.dispose()
       termRef.current = null
+      fitRef.current = null
     }
-  }, [open, info, attempt, hostInput, port, nodeName, username])
+  }, [info, attempt, hostInput, port, nodeName, username])
+
+  useEffect(() => {
+    if (!active) return
+    const timer = window.setTimeout(() => {
+      try {
+        fitRef.current?.fit()
+        termRef.current?.focus()
+      } catch {
+        /* ignore */
+      }
+    }, 80)
+    return () => window.clearTimeout(timer)
+  }, [active, info])
 
   async function connect(reset = true) {
     if (!hostInput.trim()) {
@@ -218,6 +223,199 @@ export function NodeTerminalModal({
     }
   }
 
+  return (
+    <div className={cn('min-h-0 flex-1 flex-col', active ? 'flex' : 'hidden')}>
+      {!info ? (
+        <div className="flex flex-1 items-center justify-center px-6">
+          <div className="w-full max-w-[520px] border border-line-strong bg-paper-2 shadow-[0_18px_50px_rgba(0,0,0,0.35)]">
+            <div className="flex h-9 items-center justify-between border-b border-line bg-head px-3">
+              <span className="w-6" />
+              <span className="text-[13px] tracking-[0.08em] text-ink">终端登录</span>
+              <button
+                onClick={onCloseTab}
+                className="flex h-6 w-6 items-center justify-center text-ink-3 transition-colors hover:text-ink"
+                aria-label="关闭终端页"
+              >
+                <X size={12} />
+              </button>
+            </div>
+            <div className="space-y-3.5 px-7 py-6">
+              <div className="flex items-center gap-3">
+                <label className="w-[76px] flex-none text-right text-[13px] text-ink-2">
+                  <span className="mr-0.5 text-danger">*</span>主机IP：
+                </label>
+                <input
+                  className="field flex-1 font-mono"
+                  value={hostInput}
+                  onChange={(event) => setHostInput(event.target.value)}
+                  placeholder="主机 IP 或域名"
+                  autoFocus
+                />
+              </div>
+              <div className="flex items-center gap-3">
+                <label className="w-[76px] flex-none text-right text-[13px] text-ink-2">SSH 端口：</label>
+                <input
+                  className="field flex-1 font-mono"
+                  value={port}
+                  onChange={(event) => setPort(event.target.value.replace(/[^0-9]/g, ''))}
+                  onBlur={() => setPort((value) => (value.trim() ? value : '22'))}
+                  placeholder="22"
+                />
+              </div>
+              <div className="flex items-center gap-3">
+                <label className="w-[76px] flex-none text-right text-[13px] text-ink-2">账号：</label>
+                <input
+                  className="field flex-1 font-mono"
+                  value={username}
+                  placeholder="root"
+                  onChange={(event) => setUsername(event.target.value)}
+                  onBlur={() => setUsername((value) => (value.trim() ? value : 'root'))}
+                />
+              </div>
+              <div className="flex items-center gap-3">
+                <label className="w-[76px] flex-none text-right text-[13px] text-ink-2">密码：</label>
+                <input
+                  className="field flex-1"
+                  type="password"
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
+                  onFocus={() => {
+                    setUsername((value) => (value.trim() ? value : 'root'))
+                    setPort((value) => (value.trim() ? value : '22'))
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter') connect()
+                  }}
+                />
+              </div>
+              {error && (
+                <div className="border-l-2 border-danger bg-danger/10 px-3 py-2 text-[12px] leading-relaxed text-danger">
+                  {error}
+                </div>
+              )}
+              <div className="flex justify-end gap-2 pt-1">
+                <Button size="sm" onClick={onCloseTab}>
+                  取消
+                </Button>
+                <Button size="sm" variant="signal" loading={loading} onClick={() => connect()}>
+                  确定
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="relative min-h-0 flex-1">
+          <div ref={termHostRef} className="console-term h-full w-full" />
+          {loading && (
+            <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/50">
+              <div className="flex items-center gap-2 border border-line bg-paper-2 px-3 py-2">
+                <Loader2 size={12} className="animate-spin text-[#d29a1c]" />
+                <span className="font-mono text-[12px] tracking-[0.16em] text-ink-2">REQUESTING TICKET…</span>
+              </div>
+            </div>
+          )}
+          {conn === 'closed' && !loading && (
+            <div className="absolute inset-0 flex items-center justify-center bg-black/50">
+              <div className="flex items-center gap-2 border border-line bg-paper-2 px-3 py-2">
+                <span className="h-1.5 w-1.5 bg-signal" />
+                <span className="font-mono text-[12px] tracking-[0.16em] text-ink-2">SSH SESSION CLOSED</span>
+                <button onClick={() => connect(false)} className="mono ml-2 text-[12px] tracking-widest text-signal hover:underline">
+                  RECONNECT
+                </button>
+              </div>
+            </div>
+          )}
+          {conn === 'error' && error && (
+            <div className="absolute bottom-2 left-2 right-2 border border-danger/40 bg-danger/10 px-3 py-2 text-[12px] text-danger">
+              {error}
+            </div>
+          )}
+        </div>
+      )}
+
+      <footer className="flex h-7 flex-none items-center gap-3 border-t border-line bg-paper-2 px-4 font-mono text-[12px] tracking-[0.14em] text-mute">
+        <span className="flex items-center gap-1.5">
+          <span className="h-1 w-1 bg-signal" />
+          SOCKJS /node/exec
+        </span>
+        <span className="hidden sm:inline">HOST / {hostInput ? hostInput + ':' + (port || '22') : '手动连接'}</span>
+        <span className="hidden sm:inline">TTY / {COLS}×{ROWS}</span>
+        <span className="ml-auto">ESC 关闭</span>
+      </footer>
+    </div>
+  )
+}
+
+/* ------------------------------------------------------------------ */
+/* 窗口：标题栏 + 多终端页签                                              */
+/* ------------------------------------------------------------------ */
+export function NodeTerminalModal({
+  open,
+  host,
+  nodeName,
+  onClose,
+}: {
+  open: boolean
+  host: string
+  nodeName: string
+  onClose: () => void
+}) {
+  const [tabs, setTabs] = useState<Array<{ id: string; host: string; nodeName: string }>>(() => [
+    { id: nextTabId(), host, nodeName },
+  ])
+  const [activeId, setActiveId] = useState(() => tabs[0]?.id ?? '')
+  const [status, setStatus] = useState<Record<string, ConnState>>({})
+
+  useEffect(() => {
+    if (!open) return
+    const id = nextTabId()
+    setTabs([{ id, host, nodeName }])
+    setActiveId(id)
+    setStatus({})
+  }, [open, host, nodeName])
+
+  useEffect(() => {
+    if (!open) return
+    const prev = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => {
+      document.body.style.overflow = prev
+      window.removeEventListener('keydown', onKey)
+    }
+  }, [open, onClose])
+
+  function addTab() {
+    const id = nextTabId()
+    setTabs((prev) => [...prev, { id, host: '', nodeName: '' }])
+    setActiveId(id)
+  }
+
+  function closeTab(id: string) {
+    if (tabs.length <= 1) {
+      onClose()
+      return
+    }
+    const next = tabs.filter((tab) => tab.id !== id)
+    setTabs(next)
+    if (id === activeId) {
+      setActiveId(next[0].id)
+    }
+    setStatus((prev) => {
+      const copy = { ...prev }
+      delete copy[id]
+      return copy
+    })
+  }
+
+  const activeConn = status[activeId] ?? 'idle'
+  const activeTab = tabs.find((tab) => tab.id === activeId)
+  const activeLabel = activeTab?.nodeName || (activeTab?.host ? activeTab.host : '新终端页')
+
   if (!open) return null
 
   return (
@@ -230,8 +428,8 @@ export function NodeTerminalModal({
           <div className="min-w-0">
             <div className="font-mono text-[12px] tracking-[0.24em] text-mute">NODE SSH CONSOLE / SOCKJS</div>
             <div className="flex items-baseline gap-2">
-              <span className="truncate text-[14px] font-medium text-ink">{nodeName}</span>
-              <span className="mono truncate text-[12px] text-ink-3">{hostInput || '手动连接'} / {username || 'root'}</span>
+              <span className="truncate text-[14px] font-medium text-ink">{activeLabel}</span>
+              <span className="mono truncate text-[12px] text-ink-3">共 {tabs.length} 个终端</span>
             </div>
           </div>
           <div className="ml-auto flex items-center gap-2">
@@ -239,20 +437,17 @@ export function NodeTerminalModal({
               <span
                 className={cn(
                   'h-1.5 w-1.5',
-                  conn === 'open' ? 'bg-[#3fa87a]' : conn === 'connecting' ? 'bg-[#d29a1c]' : conn === 'error' ? 'bg-signal' : 'bg-[#6b7275]',
+                  activeConn === 'open'
+                    ? 'bg-[#3fa87a]'
+                    : activeConn === 'connecting'
+                      ? 'bg-[#d29a1c]'
+                      : activeConn === 'error'
+                        ? 'bg-signal'
+                        : 'bg-[#6b7275]',
                 )}
               />
-              <span className="font-mono text-[12px] tracking-[0.14em] text-ink-2">{stateLabel[conn]}</span>
+              <span className="font-mono text-[12px] tracking-[0.14em] text-ink-2">{stateLabel[activeConn]}</span>
             </div>
-            <Tip content="重新获取 ticket 并连接">
-              <button
-                onClick={() => connect(false)}
-                disabled={loading || !info}
-                className="flex h-8 w-8 items-center justify-center border border-line text-ink-3 transition-colors hover:border-signal hover:text-signal disabled:opacity-40"
-              >
-                <RotateCw size={13} />
-              </button>
-            </Tip>
             <button
               onClick={onClose}
               className="flex h-8 w-8 items-center justify-center border border-line text-ink-3 transition-colors hover:border-signal hover:bg-signal hover:text-white"
@@ -263,124 +458,56 @@ export function NodeTerminalModal({
           </div>
         </header>
 
-        {!info ? (
-          <div className="flex flex-1 items-center justify-center px-6">
-            <div className="w-full max-w-[520px] border border-line-strong bg-paper-2 shadow-[0_18px_50px_rgba(0,0,0,0.35)]">
-              <div className="flex h-9 items-center justify-between border-b border-line bg-head px-3">
-                <span className="w-6" />
-                <span className="text-[13px] tracking-[0.08em] text-ink">终端登录</span>
-                <button
-                  onClick={onClose}
-                  className="flex h-6 w-6 items-center justify-center text-ink-3 transition-colors hover:text-ink"
-                  aria-label="关闭"
-                >
-                  <X size={12} />
-                </button>
-              </div>
-              <div className="space-y-3.5 px-7 py-6">
-                <div className="flex items-center gap-3">
-                  <label className="w-[76px] flex-none text-right text-[13px] text-ink-2">
-                    <span className="mr-0.5 text-danger">*</span>主机IP：
-                  </label>
-                  <input
-                    className="field flex-1 font-mono"
-                    value={hostInput}
-                    onChange={(event) => setHostInput(event.target.value)}
-                    placeholder="主机 IP 或域名"
-                    autoFocus
-                  />
-                </div>
-                <div className="flex items-center gap-3">
-                  <label className="w-[76px] flex-none text-right text-[13px] text-ink-2">SSH 端口：</label>
-                  <input
-                    className="field flex-1 font-mono"
-                    value={port}
-                    onChange={(event) => setPort(event.target.value.replace(/[^0-9]/g, ''))}
-                    onBlur={() => setPort((value) => (value.trim() ? value : '22'))}
-                    placeholder="22"
-                  />
-                </div>
-                <div className="flex items-center gap-3">
-                  <label className="w-[76px] flex-none text-right text-[13px] text-ink-2">账号：</label>
-                  <input
-                    className="field flex-1 font-mono"
-                    value={username}
-                    placeholder="root"
-                    onChange={(event) => setUsername(event.target.value)}
-                    onBlur={() => setUsername((value) => (value.trim() ? value : 'root'))}
-                  />
-                </div>
-                <div className="flex items-center gap-3">
-                  <label className="w-[76px] flex-none text-right text-[13px] text-ink-2">密码：</label>
-                  <input
-                    className="field flex-1"
-                    type="password"
-                    value={password}
-                    onChange={(event) => setPassword(event.target.value)}
-                    onFocus={() => {
-                      setUsername((value) => (value.trim() ? value : 'root'))
-                      setPort((value) => (value.trim() ? value : '22'))
-                    }}
-                    onKeyDown={(event) => {
-                      if (event.key === 'Enter') connect()
-                    }}
-                  />
-                </div>
-                {error && (
-                  <div className="border-l-2 border-danger bg-danger/10 px-3 py-2 text-[12px] leading-relaxed text-danger">
-                    {error}
-                  </div>
+        <div className="flex h-9 flex-none items-center gap-1.5 border-b border-line bg-paper px-3">
+          {tabs.map((tab) => {
+            const active = tab.id === activeId
+            return (
+              <div
+                key={tab.id}
+                className={cn(
+                  'group flex h-7 items-center border px-2 text-[12px] transition-colors',
+                  active ? 'border-signal bg-info-bg text-signal' : 'border-line bg-paper-2 text-ink-3 hover:text-ink',
                 )}
-                <div className="flex justify-end gap-2 pt-1">
-                  <Button size="sm" onClick={onClose}>
-                    取消
-                  </Button>
-                  <Button size="sm" variant="signal" loading={loading} onClick={() => connect()}>
-                    确定
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </div>
-        ) : (
-          <div className="relative min-h-0 flex-1">
-            <div ref={termHostRef} className="console-term h-full w-full" />
-            {loading && (
-              <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-black/50">
-                <div className="flex items-center gap-2 border border-line bg-paper-2 px-3 py-2">
-                  <Loader2 size={12} className="animate-spin text-[#d29a1c]" />
-                  <span className="font-mono text-[12px] tracking-[0.16em] text-ink-2">REQUESTING TICKET…</span>
-                </div>
-              </div>
-            )}
-            {conn === 'closed' && !loading && (
-              <div className="absolute inset-0 flex items-center justify-center bg-black/50">
-                <div className="flex items-center gap-2 border border-line bg-paper-2 px-3 py-2">
-                  <span className="h-1.5 w-1.5 bg-signal" />
-                  <span className="font-mono text-[12px] tracking-[0.16em] text-ink-2">SSH SESSION CLOSED</span>
-                  <button onClick={() => connect(false)} className="mono ml-2 text-[12px] tracking-widest text-signal hover:underline">
-                    RECONNECT
+              >
+                <button
+                  className="flex items-center gap-1"
+                  onClick={() => setActiveId(tab.id)}
+                  title={tab.host || '新终端页'}
+                >
+                  {tab.nodeName || tab.host || '新终端页'}
+                </button>
+                {tabs.length > 1 && (
+                  <button
+                    className="ml-1.5 text-ink-3 transition-colors hover:text-danger"
+                    onClick={() => closeTab(tab.id)}
+                    aria-label="关闭终端"
+                  >
+                    <X size={10} />
                   </button>
-                </div>
+                )}
               </div>
-            )}
-            {conn === 'error' && error && (
-              <div className="absolute bottom-2 left-2 right-2 border border-danger/40 bg-danger/10 px-3 py-2 text-[12px] text-danger">
-                {error}
-              </div>
-            )}
-          </div>
-        )}
+            )
+          })}
+          <button
+            onClick={addTab}
+            className="flex h-7 w-7 items-center justify-center border border-line text-ink-3 transition-colors hover:border-signal hover:text-signal"
+            aria-label="新建终端"
+            title="新建终端"
+          >
+            <Plus size={12} />
+          </button>
+        </div>
 
-        <footer className="flex h-7 flex-none items-center gap-3 border-t border-line bg-paper-2 px-4 font-mono text-[12px] tracking-[0.14em] text-mute">
-          <span className="flex items-center gap-1.5">
-            <span className="h-1 w-1 bg-signal" />
-            SOCKJS /node/exec
-          </span>
-          <span className="hidden sm:inline">HOST / {hostInput ? hostInput + ':' + port : '手动连接'}</span>
-          <span className="hidden sm:inline">TTY / {COLS}×{ROWS}</span>
-          <span className="ml-auto">ESC 关闭</span>
-        </footer>
+        {tabs.map((tab) => (
+          <TerminalPane
+            key={tab.id}
+            host={tab.host}
+            nodeName={tab.nodeName}
+            active={tab.id === activeId}
+            onStatus={(state) => setStatus((prev) => (prev[tab.id] === state ? prev : { ...prev, [tab.id]: state }))}
+            onCloseTab={() => closeTab(tab.id)}
+          />
+        ))}
       </div>
     </div>
   )
