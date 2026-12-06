@@ -156,7 +156,7 @@ function AddressPopover({ addresses }: { addresses: string[] }) {
           >
             {addresses.map((address) => (
               <div key={address} className="flex items-center gap-2">
-                <span className="whitespace-nowrap font-mono text-[12px] text-[#dbe9f7]">{address}</span>
+                <span className="whitespace-nowrap font-mono text-[12px] text-ink-2">{address}</span>
                 <button
                   type="button"
                   aria-label="复制"

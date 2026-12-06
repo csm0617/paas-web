@@ -359,7 +359,7 @@ export default function WorkloadsPage() {
         </Button>
       </PageToolbar>
 
-      <Panel title="部署文件" bodyClassName="p-0">
+      <Panel bodyClassName="p-0">
         <DataTable
           columns={columns}
           rows={filtered}
