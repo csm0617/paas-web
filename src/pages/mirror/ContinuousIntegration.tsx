@@ -35,6 +35,7 @@ const emptyForm = {
   imageName: '',
   desc: '',
   dockerfile: '',
+  dockerfileEncoding: 'UTF-8',
 }
 
 function formatDateTime(value?: number | string | null) {
@@ -195,6 +196,7 @@ export default function ContinuousIntegrationPage() {
       imageName: task.imageName || '',
       desc: task.description || task.desc || '',
       dockerfile: task.dockerfileContent || task.dockerfile || emptyForm.dockerfile,
+      dockerfileEncoding: 'UTF-8',
     })
     setFormOpen(true)
   }
@@ -478,6 +480,19 @@ export default function ContinuousIntegrationPage() {
           <FormRow label="Dockerfile" required labelWidth={140}>
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-3">
+                <span className="text-[14px] text-ink-3">编码：</span>
+                <Select
+                  className="w-[120px]"
+                  value={form.dockerfileEncoding}
+                  options={[
+                    { value: 'UTF-8', label: 'UTF-8' },
+                    { value: 'GBK', label: 'GBK' },
+                    { value: 'Big5', label: 'Big5' },
+                    { value: 'EUC-JP', label: 'EUC-JP' },
+                    { value: 'KOI8-R', label: 'KOI8-R' },
+                  ]}
+                  onChange={(value) => setForm({ ...form, dockerfileEncoding: value })}
+                />
                 <input
                   ref={dockerfileRef}
                   type="file"
@@ -486,7 +501,7 @@ export default function ContinuousIntegrationPage() {
                   onChange={async (event) => {
                     const file = event.target.files?.[0]
                     if (file) {
-                      const text = await file.text()
+                      const text = new TextDecoder(form.dockerfileEncoding).decode(await file.arrayBuffer())
                       setForm((prev) => ({ ...prev, dockerfile: text }))
                     }
                     event.target.value = ''
@@ -494,13 +509,13 @@ export default function ContinuousIntegrationPage() {
                 />
                 <button
                   type="button"
-                  className="inline-flex h-8 items-center gap-1.5 border border-signal px-3 text-[14px] text-signal transition-colors hover:border-signal hover:text-info"
+                  className="ml-auto inline-flex h-8 items-center gap-1.5 border border-signal px-3 text-[14px] text-signal transition-colors hover:border-signal hover:text-info"
                   onClick={() => dockerfileRef.current?.click()}
                 >
                   <Upload size={12} /> 读取文件内容
                 </button>
-                <span className="text-[12px] text-mute">请上传 Dockerfile 文件或直接粘贴内容</span>
               </div>
+              <div className="text-[12px] text-mute">请上传 Dockerfile 文件或直接粘贴内容</div>
               <textarea
                 className="field min-h-[320px] resize-y font-mono text-[12px] leading-relaxed"
                 value={form.dockerfile}
