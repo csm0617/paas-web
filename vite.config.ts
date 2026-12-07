@@ -27,11 +27,23 @@ export default defineConfig(({ mode }) => {
           secure: false,
           ws: true,
         },
+        '/lyra-cloud': {
+          target,
+          changeOrigin: true,
+          secure: false,
+          ws: true,
+        },
       },
     },
     preview: {
       proxy: {
         '/api/gaop': {
+          target,
+          changeOrigin: true,
+          secure: false,
+          ws: true,
+        },
+        '/lyra-cloud': {
           target,
           changeOrigin: true,
           secure: false,
