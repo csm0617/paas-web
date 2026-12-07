@@ -441,6 +441,13 @@ export default function BaseServicesPage({ type = 1 }: { type?: number }) {
       cell: (row) => {
         const status = statusOf(row)
         const running = status.label === '运行中' || status.label === '滚动发布中' || status.label === '启动中'
+        const openConsole = (mode: 'logs' | 'terminal') => {
+          if (status.label === '已停止') {
+            toast.error('服务未启动')
+            return
+          }
+          setConsoleState({ service: k8sName(row), mode })
+        }
         // 与厂商一致：仅基础服务可停止/启动，框架服务禁止停止
         const canToggle = type === 2
         return (
@@ -485,8 +492,8 @@ export default function BaseServicesPage({ type = 1 }: { type?: number }) {
                   label: '历史日志',
                   onSelect: () => setHistoryTarget(k8sName(row)),
                 },
-                { label: '实时日志', onSelect: () => setConsoleState({ service: k8sName(row), mode: 'logs' }) },
-                { label: '终端登录', onSelect: () => setConsoleState({ service: k8sName(row), mode: 'terminal' }) },
+                { label: '实时日志', onSelect: () => openConsole('logs') },
+                { label: '终端登录', onSelect: () => openConsole('terminal') },
                 { label: '监控', onSelect: () => setMonitorTarget(row) },
                 { label: '重启', danger: true, onSelect: () => restartMutation.mutate(k8sName(row)) },
               ]}

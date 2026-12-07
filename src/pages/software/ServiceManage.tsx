@@ -1424,6 +1424,13 @@ export default function ServiceManagePage() {
       cell: (row) => {
         const status = statusOf(row)
         const running = status.label === 'RUNNING' || status.label === 'PENDING'
+        const openConsole = (mode: 'logs' | 'terminal') => {
+          if (status.label === 'STOPPED') {
+            toast.error('服务未启动')
+            return
+          }
+          setConsoleState({ service: serviceKey(row), mode })
+        }
         return (
           <div className="flex items-center justify-center gap-2.5 text-[14px]">
             <button
@@ -1460,8 +1467,8 @@ export default function ServiceManagePage() {
                   label: '历史日志',
                   onSelect: () => setHistoryTarget(serviceKey(row)),
                 },
-                { label: '实时日志', onSelect: () => setConsoleState({ service: serviceKey(row), mode: 'logs' }) },
-                { label: '终端登录', onSelect: () => setConsoleState({ service: serviceKey(row), mode: 'terminal' }) },
+                { label: '实时日志', onSelect: () => openConsole('logs') },
+                { label: '终端登录', onSelect: () => openConsole('terminal') },
                 { label: '监控', onSelect: () => setMonitorTarget(row) },
                 {
                   label: '重启',
