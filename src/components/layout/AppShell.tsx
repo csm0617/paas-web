@@ -1027,22 +1027,27 @@ function LicenseBanner({ onAuthorize }: { onAuthorize: () => void }) {
     data?.trialPeriod !== undefined && data?.currentTime !== undefined
       ? Math.max(0, Math.ceil((data.trialPeriod - data.currentTime) / 86_400_000))
       : Math.max(0, data?.daysRemaining ?? 0)
+  const expiredWithoutTrial = !!data?.expired && trialDays === 0
 
   useEffect(() => {
     if (!data || forced.current) return
-    // 与厂商一致：试用期结束且仍未授权时，清掉所有登录会话
-    if (trialDays === 0 && data.trialPeriod !== undefined && (!data.authStatus || data.expired)) {
+    // 与厂商一致：已授权过期，或试用期结束且仍未授权时，清掉所有登录会话
+    const trialEnded =
+      trialDays === 0 && data.trialPeriod !== undefined && (!data.authStatus || data.expired)
+    if (expiredWithoutTrial || trialEnded) {
       forced.current = true
       api.get('/v1/licence/loginOutAllUser').catch(() => undefined)
     }
-  }, [data, trialDays])
+  }, [data, trialDays, expiredWithoutTrial])
 
   if (!data) return null
-  if (!(!data.authStatus || data.expired) || trialDays <= 0) return null
+  if (!expiredWithoutTrial && (!(!data.authStatus || data.expired) || trialDays <= 0)) return null
 
   return (
     <div className="flex h-9 flex-none items-center justify-center gap-1 bg-[#f04438] text-[14px] text-white">
-      <span>框架试用还有{trialDays}天后到期，请进行</span>
+      <span>
+        {expiredWithoutTrial ? '框架授权已到期，请重新' : `框架试用还有${trialDays}天后到期，请进行`}
+      </span>
       <button type="button" className="underline underline-offset-2 hover:text-white/80" onClick={onAuthorize}>
         授权
       </button>

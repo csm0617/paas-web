@@ -8,6 +8,7 @@ import { useAuthStore } from '@/stores/auth'
 import { toast } from '@/stores/toast'
 import type { LoginResult, RoleItem } from '@/types'
 import { Button, Select } from '@/components/ui'
+import { UnifiedAuthModal } from '@/components/settings/PlatformSettings'
 
 function LoginRow({
   icon,
@@ -42,6 +43,32 @@ export default function LoginPage() {
   const [error, setError] = useState<string | null>(null)
   const [accountOpen, setAccountOpen] = useState(false)
   const [accountKeyword, setAccountKeyword] = useState(username)
+  const [licenseOpen, setLicenseOpen] = useState(false)
+
+  const licenceQuery = useQuery({
+    queryKey: ['licence-login'],
+    queryFn: () =>
+      api.get<{
+        authStatus?: boolean
+        expired?: boolean
+        state?: string
+        trialPeriod?: number
+        currentTime?: number
+        daysRemaining?: number
+      }>('/v1/licence/info'),
+    enabled: !token,
+    retry: false,
+  })
+
+  useEffect(() => {
+    const data = licenceQuery.data
+    if (!data) return
+    const trialDays =
+      data.trialPeriod !== undefined && data.currentTime !== undefined
+        ? Math.max(0, Math.ceil((data.trialPeriod - data.currentTime) / 86_400_000))
+        : Math.max(0, data.daysRemaining ?? 0)
+    if ((data.expired || data.state === 'EXPIRED') && trialDays === 0) setLicenseOpen(true)
+  }, [licenceQuery.data])
 
   const usersQuery = useQuery({
     queryKey: ['login-users', accountKeyword],
@@ -215,6 +242,8 @@ export default function LoginPage() {
           </Button>
         </form>
       </motion.div>
+
+      <UnifiedAuthModal open={licenseOpen} onOpenChange={setLicenseOpen} />
     </div>
   )
 }
