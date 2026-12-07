@@ -85,7 +85,7 @@ export function ServiceConsole({
   const logSocketRef = useRef<SockJsClient | null>(null)
   const termHostRef = useRef<HTMLDivElement | null>(null)
   const termRef = useRef<Terminal | null>(null)
-  const termSocketRef = useRef<WebSocket | SockJsClient | null>(null)
+  const termSocketRef = useRef<WebSocket | null>(null)
   const atBottomRef = useRef(true)
   const pausedRef = useRef(false)
   const pendingRef = useRef('')
@@ -248,31 +248,28 @@ export function ServiceConsole({
     setError(null)
     setConn('connecting')
 
-    let socket: WebSocket | SockJsClient | null = null
-    let transport: 'native' | 'vendor' | null = null
+    /* 前端与克隆后端约定的终端协议（JSON 帧）：
+     * 客户端：{ type: 'stdin', data } / { type: 'resize', cols, rows }
+     * 服务端：{ type: 'ready', container, command } / { type: 'stdout', data }
+     *        / { type: 'exit', code } / { type: 'error', message }
+     */
+    let socket: WebSocket | null = null
     let disposed = false
     let gotShell = false
-    let fallbackStarted = false
 
-    const currentSocket = () => socket
     const sendResize = () => {
-      const current = currentSocket()
-      if (!current || current.readyState !== 1) return
-      const payload = JSON.stringify({
-        type: 'resize',
-        rows: Math.min(term.rows, EXEC_ROWS),
-        cols: Math.min(term.cols, EXEC_COLS),
-      })
-      current.send(payload)
+      if (!socket || socket.readyState !== 1) return
+      socket.send(
+        JSON.stringify({
+          type: 'resize',
+          rows: Math.min(term.rows, EXEC_ROWS),
+          cols: Math.min(term.cols, EXEC_COLS),
+        }),
+      )
     }
     const sendInput = (data: string) => {
-      const current = currentSocket()
-      if (!current || current.readyState !== 1) return
-      if (transport === 'native') {
-        current.send(JSON.stringify({ type: 'stdin', data }))
-      } else {
-        current.send(data)
-      }
+      if (!socket || socket.readyState !== 1) return
+      socket.send(JSON.stringify({ type: 'stdin', data }))
     }
     const dataSub = term.onData(sendInput)
     const observer = new ResizeObserver(() => {
@@ -285,80 +282,8 @@ export function ServiceConsole({
     })
     observer.observe(host)
 
-    const failTerminal = () => {
-      setConn('closed')
-      setError('目标镜像不包含 bash，且平台 exec 未回退到 sh；请更换含 bash 的镜像或联系管理员。')
-      term.write('\r\n\x1b[31m[no bash in image / sh fallback unavailable]\x1b[0m\r\n')
-    }
-
-    /* 克隆后端使用 /lyra-cloud/ws/pods/:ns/:pod/exec；连不上时回退到厂商 /exec。 */
-    const connectVendor = () => {
-      if (disposed || fallbackStarted) return
-      fallbackStarted = true
-      transport = 'vendor'
-      setConn('connecting')
-      const previous = socket
-      if (previous) {
-        try {
-          previous.close()
-        } catch {
-          /* ignore */
-        }
-      }
-      try {
-        const rows = Math.min(term.rows, EXEC_ROWS)
-        const cols = Math.min(term.cols, EXEC_COLS)
-        const vendor = new SockJS(`${API_BASE}/exec?pod=${encodeURIComponent(pod)}&rows=${rows}&cols=${cols}`)
-        socket = vendor
-        termSocketRef.current = vendor
-        vendor.onopen = () => {
-          setConn('open')
-          setError(null)
-          term.focus()
-          window.setTimeout(sendResize, 250)
-        }
-        vendor.onmessage = (event: MessageEvent) => {
-          if (typeof event.data !== 'string') return
-          if (!/bash.*not found|连接 Pod 终端失败|无法打开终端/.test(event.data)) {
-            if (event.data.trim()) gotShell = true
-            term.write(event.data)
-            return
-          }
-          term.write(event.data)
-          setError('目标镜像不包含 bash，正在重建 exec 会话并尝试 sh…')
-        }
-        vendor.onclose = () => {
-          if (disposed || transport !== 'vendor') return
-          if (gotShell) {
-            setConn('closed')
-            term.write('\r\n\x1b[31m[connection closed]\x1b[0m\r\n')
-            return
-          }
-          if (attemptRef.current < 2) {
-            attemptRef.current += 1
-            term.write(`\r\n\x1b[33m[exec init failed, retry ${attemptRef.current}/2]\x1b[0m\r\n`)
-            window.setTimeout(() => {
-              if (!disposed) setReconnectKey((key) => key + 1)
-            }, 900)
-            return
-          }
-          failTerminal()
-        }
-        vendor.onerror = () => {
-          if (transport !== 'vendor') return
-          setConn('error')
-          setError('连接终端异常,请尝试重新连接')
-          term.write('\r\n\x1b[31m[connection failed]\x1b[0m\r\n')
-        }
-      } catch (err) {
-        setConn('error')
-        setError(errorMessage(err))
-      }
-    }
-
     const connectNative = () => {
       if (disposed) return
-      transport = 'native'
       const rows = Math.min(term.rows, EXEC_ROWS)
       const cols = Math.min(term.cols, EXEC_COLS)
       const scheme = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
@@ -368,8 +293,9 @@ export function ServiceConsole({
         native = new WebSocket(
           `${scheme}//${window.location.host}/lyra-cloud/ws/pods/${encodeURIComponent(namespace)}/${encodeURIComponent(pod)}/exec?cols=${cols}&rows=${rows}&token=${encodeURIComponent(token)}`,
         )
-      } catch {
-        connectVendor()
+      } catch (err) {
+        setConn('error')
+        setError(errorMessage(err))
         return
       }
       socket = native
@@ -413,16 +339,28 @@ export function ServiceConsole({
         }
       }
       native.onclose = () => {
-        if (disposed || transport !== 'native') return
-        if (!gotShell) {
-          connectVendor()
+        if (disposed) return
+        if (gotShell) {
+          setConn('closed')
+          term.write('\r\n\x1b[31m[connection closed]\x1b[0m\r\n')
+          return
+        }
+        if (attemptRef.current < 2) {
+          attemptRef.current += 1
+          term.write(`\r\n\x1b[33m[exec init failed, retry ${attemptRef.current}/2]\x1b[0m\r\n`)
+          window.setTimeout(() => {
+            if (!disposed) setReconnectKey((key) => key + 1)
+          }, 900)
           return
         }
         setConn('closed')
-        term.write('\r\n\x1b[31m[connection closed]\x1b[0m\r\n')
+        setError('终端连接失败，请检查后端 WebSocket 服务')
+        term.write('\r\n\x1b[31m[terminal connection failed]\x1b[0m\r\n')
       }
       native.onerror = () => {
-        /* onclose 统一处理：先尝试厂商兼容端点 */
+        setConn('error')
+        setError('连接终端异常,请尝试重新连接')
+        term.write('\r\n\x1b[31m[connection failed]\x1b[0m\r\n')
       }
     }
 
