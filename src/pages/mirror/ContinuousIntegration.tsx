@@ -495,7 +495,6 @@ export default function ContinuousIntegrationPage() {
                 <input
                   ref={dockerfileRef}
                   type="file"
-                  accept="Dockerfile,.dockerfile,.txt,text/plain"
                   className="hidden"
                   onChange={async (event) => {
                     const file = event.target.files?.[0]
