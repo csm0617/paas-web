@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { Plus, RefreshCw, UploadCloud } from 'lucide-react'
+import { Plus, RefreshCw, Upload, UploadCloud } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import SockJS from 'sockjs-client'
 import { api, API_BASE, errorMessage } from '@/lib/api'
@@ -70,6 +70,7 @@ export default function ContinuousIntegrationPage() {
   const [detailName, setDetailName] = useState<string | null>(null)
   const [imageNameOpen, setImageNameOpen] = useState(false)
   const imageNameRef = useRef<HTMLDivElement | null>(null)
+  const dockerfileRef = useRef<HTMLInputElement | null>(null)
 
   const listQuery = useQuery({
     queryKey: ['ci-builds', keyword],
@@ -475,13 +476,39 @@ export default function ContinuousIntegrationPage() {
             />
           </FormRow>
           <FormRow label="Dockerfile" required labelWidth={140}>
-            <textarea
-              className="field min-h-[320px] resize-y font-mono text-[12px] leading-relaxed"
-              value={form.dockerfile}
-              onChange={(event) => setForm({ ...form, dockerfile: event.target.value })}
-              placeholder="请输入Dockerfile文件内容"
-              spellCheck={false}
-            />
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center gap-3">
+                <input
+                  ref={dockerfileRef}
+                  type="file"
+                  accept="Dockerfile,.dockerfile,.txt,text/plain"
+                  className="hidden"
+                  onChange={async (event) => {
+                    const file = event.target.files?.[0]
+                    if (file) {
+                      const text = await file.text()
+                      setForm((prev) => ({ ...prev, dockerfile: text }))
+                    }
+                    event.target.value = ''
+                  }}
+                />
+                <button
+                  type="button"
+                  className="inline-flex h-8 items-center gap-1.5 border border-signal px-3 text-[14px] text-signal transition-colors hover:border-signal hover:text-info"
+                  onClick={() => dockerfileRef.current?.click()}
+                >
+                  <Upload size={12} /> 读取文件内容
+                </button>
+                <span className="text-[12px] text-mute">请上传 Dockerfile 文件或直接粘贴内容</span>
+              </div>
+              <textarea
+                className="field min-h-[320px] resize-y font-mono text-[12px] leading-relaxed"
+                value={form.dockerfile}
+                onChange={(event) => setForm({ ...form, dockerfile: event.target.value })}
+                placeholder="请输入Dockerfile文件内容"
+                spellCheck={false}
+              />
+            </div>
           </FormRow>
         </div>
       </Modal>
