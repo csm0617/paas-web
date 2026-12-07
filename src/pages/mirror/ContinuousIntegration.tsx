@@ -514,11 +514,14 @@ export default function ContinuousIntegrationPage() {
                   <Upload size={12} /> 读取文件内容
                 </button>
               </div>
-              <div className="overflow-hidden rounded-[2px] border border-line-strong">
+              <div
+                className="resize-y overflow-hidden rounded-[2px] border border-line-strong"
+                style={{ height: 320, minHeight: 180 }}
+              >
                 <DockerfileEditor
                   value={form.dockerfile}
                   onChange={(value) => setForm((prev) => ({ ...prev, dockerfile: value }))}
-                  height={320}
+                  height="100%"
                 />
               </div>
             </div>

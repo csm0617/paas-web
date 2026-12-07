@@ -21,7 +21,7 @@ export function DockerfileEditor({
 }: {
   value: string
   onChange: (value: string) => void
-  height?: number
+  height?: number | string
 }) {
   const { mode } = useTheme()
   return (
