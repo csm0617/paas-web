@@ -602,7 +602,12 @@ export function MultiSelect({
                   onClick={() =>
                     onChange(checked ? value.filter((item) => item !== option.value) : [...value, option.value])
                   }
-                  className="flex w-full items-center gap-1.5 px-2 py-1.5 text-left text-[14px] text-ink-3 transition-colors hover:bg-line/40 hover:text-ink"
+                  className={cn(
+                    'flex w-full items-center gap-1.5 px-2 py-1.5 text-left text-[14px] transition-colors',
+                    checked
+                      ? 'bg-signal/15 text-signal hover:bg-signal/20'
+                      : 'text-ink-3 hover:bg-line/40 hover:text-ink',
+                  )}
                 >
                   <span className="flex w-3 flex-none justify-center">{checked && <Check size={11} />}</span>
                   <span className="truncate">{option.label}</span>
