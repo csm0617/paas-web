@@ -474,7 +474,7 @@ export default function ContinuousIntegrationPage() {
               onChange={(event) => setForm({ ...form, desc: event.target.value })}
             />
           </FormRow>
-          <FormRow label="dockerfile" required labelWidth={140}>
+          <FormRow label="Dockerfile" required labelWidth={140}>
             <textarea
               className="field min-h-[320px] resize-y font-mono text-[12px] leading-relaxed"
               value={form.dockerfile}
