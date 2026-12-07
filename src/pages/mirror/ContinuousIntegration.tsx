@@ -7,6 +7,7 @@ import { useAuthStore } from '@/stores/auth'
 import { toast } from '@/stores/toast'
 import type { ImageProject } from '@/types'
 import { DataTable, type Column } from '@/components/DataTable'
+import { DockerfileEditor } from '@/components/DockerfileEditor'
 import { LogViewer } from '@/components/LogViewer'
 import { Button, Field, FormRow, Modal, PageToolbar, Panel, Select, useConfirm } from '@/components/ui'
 import { ImageDetailDrawer } from './MirrorPage'
@@ -513,13 +514,13 @@ export default function ContinuousIntegrationPage() {
                   <Upload size={12} /> 读取文件内容
                 </button>
               </div>
-              <textarea
-                className="field min-h-[320px] resize-y font-mono text-[12px] leading-relaxed"
-                value={form.dockerfile}
-                onChange={(event) => setForm({ ...form, dockerfile: event.target.value })}
-                placeholder="请输入Dockerfile文件内容"
-                spellCheck={false}
-              />
+              <div className="overflow-hidden rounded-[2px] border border-line-strong">
+                <DockerfileEditor
+                  value={form.dockerfile}
+                  onChange={(value) => setForm((prev) => ({ ...prev, dockerfile: value }))}
+                  height={320}
+                />
+              </div>
             </div>
           </FormRow>
         </div>
