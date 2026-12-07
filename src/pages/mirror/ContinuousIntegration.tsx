@@ -480,7 +480,6 @@ export default function ContinuousIntegrationPage() {
           <FormRow label="Dockerfile" required labelWidth={140}>
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="text-[14px] text-ink-3">编码：</span>
                 <Select
                   className="w-[120px]"
                   value={form.dockerfileEncoding}
@@ -515,7 +514,6 @@ export default function ContinuousIntegrationPage() {
                   <Upload size={12} /> 读取文件内容
                 </button>
               </div>
-              <div className="text-[12px] text-mute">请上传 Dockerfile 文件或直接粘贴内容</div>
               <textarea
                 className="field min-h-[320px] resize-y font-mono text-[12px] leading-relaxed"
                 value={form.dockerfile}
