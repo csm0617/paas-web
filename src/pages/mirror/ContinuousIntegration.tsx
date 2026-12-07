@@ -34,7 +34,7 @@ const emptyForm = {
   imageStorage: '',
   imageName: '',
   desc: '',
-  dockerfile: 'FROM nginx:1.22.0\nCOPY dist/ /usr/share/nginx/html/\n',
+  dockerfile: '',
 }
 
 function formatDateTime(value?: number | string | null) {
