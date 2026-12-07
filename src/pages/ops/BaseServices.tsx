@@ -120,8 +120,24 @@ function k8sName(service: ServiceItem) {
   return service.deployment?.metadata?.name || serviceName(service)
 }
 
+const BASE_SERVICE_LABELS: Record<string, string> = {
+  'gaop-auth': '框架授权',
+  'gaop-be': '框架后端',
+  'gaop-gateway-auth': '网关',
+  'gaop-mysql': '框架数据库',
+  'gaop-redis': '框架 Redis',
+  'gaop-startup': '框架分批启动控制',
+  'gaop-web': '框架前端',
+  redis: 'Redis',
+  kafka: 'kafka',
+  'kafka-ui': 'kafka-ui',
+  'gaop-fdfs': '文件服务',
+  'gaop-image-uploader': '镜像服务',
+}
+
 function serviceLabel(service: ServiceItem) {
   return (
+    BASE_SERVICE_LABELS[k8sName(service)] ||
     service.deployment?.spec?.template?.metadata?.annotations?.['gaop/serviceLabel'] ||
     service.deployment?.spec?.template?.metadata?.annotations?.['lyra.cloud/display-name'] ||
     service.nameFr ||
