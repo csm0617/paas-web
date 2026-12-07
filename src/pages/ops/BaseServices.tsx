@@ -443,7 +443,7 @@ export default function BaseServicesPage({ type = 1 }: { type?: number }) {
         const running = status.label === '运行中' || status.label === '滚动发布中' || status.label === '启动中'
         const openConsole = (mode: 'logs' | 'terminal') => {
           if (status.label === '已停止') {
-            toast.error('服务未启动')
+            toast.error('服务未启动', undefined, 'center')
             return
           }
           setConsoleState({ service: k8sName(row), mode })

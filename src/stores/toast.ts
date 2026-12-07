@@ -2,12 +2,14 @@ import { create } from 'zustand'
 import { alignToastTitle } from '@/lib/vendor-messages'
 
 export type ToastKind = 'success' | 'error' | 'info' | 'warn'
+export type ToastPosition = 'top-right' | 'center'
 
 export interface ToastItem {
   id: number
   kind: ToastKind
   title: string
   description?: string
+  position?: ToastPosition
 }
 
 interface ToastState {
@@ -35,8 +37,8 @@ export const useToastStore = create<ToastState>((set, get) => ({
 export const toast = {
   success: (title: string, description?: string) =>
     useToastStore.getState().push({ kind: 'success', title, description }),
-  error: (title: string, description?: string) =>
-    useToastStore.getState().push({ kind: 'error', title, description }),
+  error: (title: string, description?: string, position?: ToastPosition) =>
+    useToastStore.getState().push({ kind: 'error', title, description, position }),
   info: (title: string, description?: string) =>
     useToastStore.getState().push({ kind: 'info', title, description }),
   warn: (title: string, description?: string) =>

@@ -1426,7 +1426,7 @@ export default function ServiceManagePage() {
         const running = status.label === 'RUNNING' || status.label === 'PENDING'
         const openConsole = (mode: 'logs' | 'terminal') => {
           if (status.label === 'STOPPED') {
-            toast.error('服务未启动')
+            toast.error('服务未启动', undefined, 'center')
             return
           }
           setConsoleState({ service: serviceKey(row), mode })

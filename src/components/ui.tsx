@@ -1363,46 +1363,60 @@ export function InlineError({ message, onRetry }: { message: string; onRetry?: (
 export function ToastHost() {
   const items = useToastStore((state) => state.items)
   const dismiss = useToastStore((state) => state.dismiss)
+  const renderToast = (item: (typeof items)[number]) => {
+    // 与厂商 notification 一致：错误只展示后端 msg，不再用「删除失败」当主标题。
+    const hasErrorDetail = item.kind === 'error' && !!item.description
+    const message = hasErrorDetail ? item.description! : item.title
+    const detail = hasErrorDetail ? undefined : item.description
+    const Icon =
+      item.kind === 'success' ? CheckCircle2 : item.kind === 'error' ? XCircle : item.kind === 'warn' ? AlertTriangle : Info
+    const iconTone =
+      item.kind === 'success'
+        ? 'text-ok'
+        : item.kind === 'error'
+          ? 'text-danger'
+          : item.kind === 'warn'
+            ? 'text-warn'
+            : 'text-info'
+    return (
+      <div
+        key={item.id}
+        className="toast-item pointer-events-auto relative flex w-full items-start gap-3 border border-transparent bg-paper-2 py-4 pl-6 pr-12 shadow-[0_3px_6px_-4px_rgba(0,0,0,0.12),0_6px_16px_rgba(0,0,0,0.08),0_9px_28px_8px_rgba(0,0,0,0.05)]"
+      >
+        <Icon size={22} strokeWidth={1.8} className={cn('mt-0.5 flex-none', iconTone)} />
+        <div className="min-w-0 flex-1">
+          <div className="text-[16px] leading-6 text-ink">{message}</div>
+          {detail && (
+            <div className="mt-1 break-words text-[14px] leading-[22px] text-ink-3">{detail}</div>
+          )}
+        </div>
+        <button
+          onClick={() => dismiss(item.id)}
+          aria-label="关闭"
+          className="absolute right-3 top-2.5 inline-flex h-6 w-6 items-center justify-center text-ink-3 transition-colors hover:text-ink"
+        >
+          <X size={14} />
+        </button>
+      </div>
+    )
+  }
+  const topItems = items.filter((item) => item.position !== 'center')
+  const centerItems = items.filter((item) => item.position === 'center')
   return (
-    <div className="pointer-events-none fixed right-6 top-6 z-[90] flex w-[384px] max-w-[calc(100vw-32px)] flex-col gap-4">
-      {items.map((item) => {
-        // 与厂商 notification 一致：错误只展示后端 msg，不再用「删除失败」当主标题。
-        const hasErrorDetail = item.kind === 'error' && !!item.description
-        const message = hasErrorDetail ? item.description! : item.title
-        const detail = hasErrorDetail ? undefined : item.description
-        const Icon =
-          item.kind === 'success' ? CheckCircle2 : item.kind === 'error' ? XCircle : item.kind === 'warn' ? AlertTriangle : Info
-        const iconTone =
-          item.kind === 'success'
-            ? 'text-ok'
-            : item.kind === 'error'
-              ? 'text-danger'
-              : item.kind === 'warn'
-                ? 'text-warn'
-                : 'text-info'
-        return (
-          <div
-            key={item.id}
-            className="toast-item pointer-events-auto relative flex w-full items-start gap-3 border border-transparent bg-paper-2 py-4 pl-6 pr-12 shadow-[0_3px_6px_-4px_rgba(0,0,0,0.12),0_6px_16px_rgba(0,0,0,0.08),0_9px_28px_8px_rgba(0,0,0,0.05)]"
-          >
-            <Icon size={22} strokeWidth={1.8} className={cn('mt-0.5 flex-none', iconTone)} />
-            <div className="min-w-0 flex-1">
-              <div className="text-[16px] leading-6 text-ink">{message}</div>
-              {detail && (
-                <div className="mt-1 break-words text-[14px] leading-[22px] text-ink-3">{detail}</div>
-              )}
-            </div>
-            <button
-              onClick={() => dismiss(item.id)}
-              aria-label="关闭"
-              className="absolute right-3 top-2.5 inline-flex h-6 w-6 items-center justify-center text-ink-3 transition-colors hover:text-ink"
-            >
-              <X size={14} />
-            </button>
+    <>
+      {topItems.length > 0 && (
+        <div className="pointer-events-none fixed right-6 top-6 z-[90] flex w-[384px] max-w-[calc(100vw-32px)] flex-col gap-4">
+          {topItems.map(renderToast)}
+        </div>
+      )}
+      {centerItems.length > 0 && (
+        <div className="pointer-events-none fixed inset-0 z-[90] flex items-center justify-center px-4">
+          <div className="flex w-[384px] max-w-[calc(100vw-32px)] flex-col gap-4">
+            {centerItems.map(renderToast)}
           </div>
-        )
-      })}
-    </div>
+        </div>
+      )}
+    </>
   )
 }
 
