@@ -554,7 +554,12 @@ function MultiSelectBox({
                     onChange(checked ? value.filter((entry) => entry !== option) : [...value, option])
                     setKeyword('')
                   }}
-                  className="flex w-full items-center justify-between gap-2 px-2 py-1.5 text-left text-[14px] text-ink-3 transition-colors hover:bg-line/40 hover:text-ink"
+                  className={cn(
+                    'flex w-full items-center justify-between gap-2 px-2 py-1.5 text-left text-[14px] transition-colors',
+                    checked
+                      ? 'bg-signal/15 text-signal hover:bg-signal/20'
+                      : 'text-ink-3 hover:bg-line/40 hover:text-ink',
+                  )}
                 >
                   <span className="truncate">{option}</span>
                   {checked && <Check size={12} className="flex-none text-signal" />}
@@ -1322,7 +1327,10 @@ export default function ServiceManagePage() {
                           checked ? prev.filter((item) => item !== option.value) : [...prev, option.value],
                         )
                       }}
-                      className="flex h-8 cursor-pointer items-center gap-2 px-3 text-[14px] text-ink/85 outline-none data-[highlighted]:bg-white/10"
+                      className={cn(
+                        'flex h-8 cursor-pointer items-center gap-2 px-3 text-[14px] outline-none data-[highlighted]:bg-white/10',
+                        checked ? 'bg-signal/15 text-signal' : 'text-ink/85',
+                      )}
                     >
                       <span
                         className={cn(
